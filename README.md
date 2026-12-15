@@ -34,7 +34,7 @@ Then open http://localhost:4177/.
 
 ## On a phone
 
-On a phone (a touch device up to 640 px wide) the site is one list of the flows: the onboarding, the cash out and the referral program. Each has **Auto**, which plays it by itself, and **Manual**, which you tap through; it is the web app itself that plays. It opens full screen, with no bar above it: **Back** is a small see-through button over the top-left corner (Escape works too). The pages, navigation, theme switch and Figma link are hidden. Tablets and desktops get the full site, and so does any mouse-driven window however narrow or zoomed in, so zooming loses nothing. To try the phone version on a desktop, turn on touch emulation in the browser's device toolbar.
+On a phone (a touch device up to 640 px wide) the site is one list of the flows: the onboarding, the cash out and the referral program. Each has **Auto**, which plays it by itself, and **Manual**, which you tap through; it is the web app itself that plays. It opens full screen, with no bar above it: **Back** is a small see-through button over the top-left corner (Escape works too). The pages, navigation and Figma link are hidden. Tablets and desktops get the full site, and so does any mouse-driven window however narrow or zoomed in, so zooming loses nothing. To try the phone version on a desktop, turn on touch emulation in the browser's device toolbar.
 
 It is portrait only. The flows are portrait iPhone screens, so there is no landscape layout: held sideways, a touch phone shows a "Turn your phone upright" screen instead of the list or the flow.
 
