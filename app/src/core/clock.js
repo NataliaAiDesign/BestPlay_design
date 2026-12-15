@@ -5,9 +5,10 @@
    to another screen and back does not restart them. At 00:00:00 a countdown shows that for a second and then starts again from its full time,
    so there is always one running. One interval serves them all, and it stops while the page is hidden; each countdown works its text out from
    the clock, so nothing drifts. <Countdown id="convert" /> is the text of one; useRemaining() is for what has to know the time left.
-   shift("convert", 3600) takes an hour off one (Convert sooner on the Home); at 00:00:00 it starts again from its full time, as always.
+   shift("convert", secs) takes time off one (the first cash out's coins turning into cash, core/first-cash.js); at 00:00:00 it starts
+   again from its full time, as always.
 
-   A countdown to a moment runs out once and stays at 00:00:00: the Roulette tile's, until the free spins come back (core/roulette.js).
+   A countdown to a moment runs out once and stays at 00:00:00: the Roulette's, until the free spins come back (core/roulette.js).
    It takes the moment (ms, as Date.now()) in place of the id: <Countdown at=${back} />, useRemaining(back). */
 import { useState, useEffect } from "../../vendor/htm-preact.js";
 
@@ -15,7 +16,6 @@ import { useState, useEffect } from "../../vendor/htm-preact.js";
 export const START = {
   convert: 2 * 3600 + 25 * 60 + 15,   // "Converts to cash in" in the top bar (design: 02:25:15)
   event: 22 * 3600 + 30 * 60,         // "Starts in" on the Events August card and the Treasure Trove (design: 22h:30m)
-  banner: 4 * 3600 + 15 * 60 + 25,    // the event banner's timer on the Home (design: 04:15:25)
   july: 4 * 3600 + 15 * 60 + 25,      // the July event on Events, running now (design: 04:15:25)
   tournament: 22 * 3600 + 15 * 60 + 22,   // the weekly tournament on the Leaderboard (design: 22:15:22)
 };
@@ -76,5 +76,5 @@ export function useRemaining(which, grain = 1) {
 /** take secs off a countdown, now: every one on screen shows it at once */
 export function shift(which, secs) { ahead[which] = (ahead[which] || 0) + secs; tick(); }
 
-/** the text of a countdown: <${Countdown} id="banner" />, or to a moment: <${Countdown} at=${back} /> */
+/** the text of a countdown: <${Countdown} id="event" />, or to a moment: <${Countdown} at=${back} /> */
 export function Countdown({ id, at }) { return hms(useRemaining(at != null ? at : id)); }

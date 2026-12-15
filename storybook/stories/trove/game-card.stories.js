@@ -1,6 +1,5 @@
 import { html } from "../../../app/vendor/htm-preact.js";
-import { GameCard } from "../../../app/src/screens/trove.js";
-import { GAMES } from "../../../app/src/screens/home-cards.js";
+import { GameCard, GAMES } from "../../../app/src/screens/trove.js";
 import { docs } from "../figma.js";
 
 // the Home's first game of each speed: its picture

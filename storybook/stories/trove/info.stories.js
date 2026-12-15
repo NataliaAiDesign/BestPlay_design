@@ -29,7 +29,7 @@ export default {
   args: { show: "Bar", count: "1250 /  2000", cents: "$0.02", more: "76338", part: "0.014%", prize: "$0.56", trend: "None" },
   render: ({ count, trend, ...a }) => {
     const m = /^(\d+)\s*\/\s*(\d+)$/.exec(String(count ?? "").trim());
-    return html`<${TroveInfo} x=${0} y=${0} count=${count} done=${m ? m[1] / m[2] : 1} trend=${trend === "None" ? null : trend.toLowerCase()} ...${a} />`;
+    return html`<${TroveInfo} x=${0} y=${0} count=${count} done=${m ? m[1] / m[2] : 1} trend=${trend && trend !== "None" ? trend.toLowerCase() : null} ...${a} />`;
   },
 };
 

@@ -1,9 +1,9 @@
 /* The onboarding on the Home (screens/onboarding-ui.js, logic in core/onboarding.js), from the Figma flow on the page "Home · Components and
    screen" (frames 31803:12823 ... 31920:111952). It is in the Home's own system: Figma pixels times --u (home.css), the type scale, Plus
    Jakarta Sans Medium and Bold, Baloo for the big words, and the colours of the shared palette (palette.css, --p-...), as in Figma. Each part is styled once and used everywhere it appears: the card, the dots, the buttons
-   with their video icon, the pills, the starburst (and its 2x coins badge), 2X COINS, the no-wifi sign, the countdown. */
+   with their video icon, the pills, the starburst, 2X COINS, the no-wifi sign, the countdown. */
 
-/* ---------- the purple card above the Tasks, Money Safe and Roulette tiles ---------- */
+/* ---------- the purple card on the Home ---------- */
 .screen.home .ob-sec { z-index: 1; width: calc(1038 * var(--u)); }
 .ob-card {
   position: relative; height: calc(var(--ch) * var(--u)); border-radius: calc(46 * var(--u));
@@ -99,11 +99,6 @@
   --fs: 72; font: 800 calc(var(--fs) * var(--u)) / calc(var(--fs) * .9583 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; }
 .ob-card.boost .ob-star { animation: ob-throb 2.4s ease-in-out infinite; transition: width .45s var(--push), height .45s var(--push); }
 .ob-card.boost .ob-star .word { transition: font-size .45s var(--push), line-height .45s var(--push); }
-/* the 2x coins badge (Starburst Kind=2x coins) on the Tasks and Roulette tiles and the ad while the boost is on: it pops in, then throbs */
-.ob-star.badge { z-index: 2; animation: ob-pop .5s cubic-bezier(.34, 1.56, .64, 1) both, ob-throb 2.4s .5s ease-in-out infinite; }
-.ob-star.badge svg { filter: drop-shadow(0 calc(5.28 * var(--u)) calc(2.35 * var(--u)) var(--p-alpha-black-25)); }
-.ob-star.badge path { stroke-width: 3.52; }
-.ob-star.badge .t { font: 800 calc(60 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-white); }
 .ob-card.boost.on .ob-star .word { animation: ob-stamp .5s cubic-bezier(.34, 1.56, .64, 1) both; }
 /* Size=Thin: the folded card (.small). The starburst 205 wide with its word on 48 (Starburst w, fs), cut at the bar's edges (in Figma it
    is in the variant's Clip), the clock white with no pill */
@@ -141,6 +136,18 @@
 .ob-tap:focus-visible { outline: none; }
 .ob-layer .ob-next { font-weight: 700; color: var(--p-white); pointer-events: none; animation: ob-fade .4s .5s both; }
 .ob-tap .ob-line { width: calc(660 * var(--u)); margin-left: calc(-330 * var(--u)); }   /* two even lines over the top strip, as the brief draws it */
+.ob-line em.gold { color: var(--p-yellow-200); }
+/* the cash version's tour of the head: its lines on Jakarta/Bold/72, broken where the flow breaks them */
+.ob-line.tour { width: calc(1000 * var(--u)); margin-left: calc(-500 * var(--u)); font-size: calc(72 * var(--u)); white-space: pre-line; }
+/* its coins turning into cash: coins arc from the balance into the pill, bills out of it to Cash out, over and over */
+.ob-arc { position: absolute; height: auto; pointer-events: none; opacity: 0; animation: ob-arc 2.4s ease-in-out infinite both; }
+@keyframes ob-arc {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  12% { opacity: 1; }
+  50% { transform: translate(calc(var(--dx) * .5 * var(--u)), calc((var(--dy) * .5 - 110) * var(--u))) scale(1); }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) scale(.7); }
+}
 .ob-intro { position: absolute; width: calc(1038 * var(--u)); height: calc(354 * var(--u)); pointer-events: none; animation: ob-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
 .ob-intro-bg { border-radius: calc(46 * var(--u)); background: linear-gradient(180deg, var(--p-purple-500), var(--p-purple-600)); box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); }
 
@@ -236,6 +243,8 @@
   .ob-btn.hint, .ob-btn.hint::after, .ob-wifi, .ob-offer-art { animation: none !important; }
   .ob-count .left { transition: none; }
   .ob-card, .ob-mv, .ob-pop, .ob-pop-body, .ob-in { transition: none; }
+  /* the coins and the bills stay on their way, as the frame draws them */
+  .ob-arc { animation: none; opacity: 1; transform: translate(calc(var(--dx) * .5 * var(--u)), calc((var(--dy) * .5 - 110) * var(--u))); }
 }
 
 /* the balance in the top bar gives a little when coins land (ui/fly.js) */

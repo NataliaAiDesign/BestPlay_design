@@ -7,7 +7,7 @@ export default {
   title: "Referral/Cash landed",
   parameters: {
     ...docs(
-      "A cash reward lands: the Home's own Top strip over the dim, the Added amount by the cash (which counts up), the Message and the " +
+      "A cash reward lands: the Home's top card (Current UI/Top card) over the dim, the Added amount by the cash (which counts up), the Message and the " +
         "Hint; a tap anywhere closes it.",
       "Referral/Cash landed",
     ),

@@ -1,7 +1,8 @@
 /* Tasks ("Bonus Play") and the Money Safe, from the Figma design (file "test", page "Home · Components and screen", section
    "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header (Task 1-5 turn the ticks on), Money Safe/Header with
    its Gem bar (Gems 5-10); three states of each (none, 2, all done) in the section of screens next to it, from the designer's frames "tasks" and "money
-   safe"). Both open from their tiles on the Home; Back, in the top-left corner, is the Home.
+   safe"). Tasks opens over the Home from its Tasks tab, the Money Safe at #/safe (their tiles are on the new Home, in Figma only);
+   Back, in the top-left corner, is the Home.
 
    They are the same screen in two colours: a header picture with the title (HeadTitle, as on Events), the band under it (Band) with what
    the list adds up to, and five task cards that scroll under the band: the game's icon, the task, how far it is (a bar, when it counts
@@ -54,7 +55,7 @@ const SCREENS = {
   },
 };
 
-/* ---------- how far the player is: core/progress.js (the Home's tiles show it too) ----------
+/* ---------- how far the player is: core/progress.js ----------
    PLAY finishes a task: Tasks ticks one of its five dots and a toast says the coins; the Money Safe gets one more gem. */
 function play(kind, i) {
   if (!progress.finish(kind, i)) return;

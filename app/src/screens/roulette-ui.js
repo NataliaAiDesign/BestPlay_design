@@ -1,4 +1,4 @@
-/* The Cash Roulette on the real Home (the logic is core/roulette.js): the layer the Roulette tile opens over the dimmed Home, from the
+/* The Cash Roulette on the real Home (the logic is core/roulette.js): the layer the debug dashboard opens over the dimmed Home (in Figma the new Home's Roulette tile does), from the
    Figma page "Home - Roulette" ("Cash Roulette main v1" and its states R1 · Spin by video, R2 · Free spin, R3 · Spinning). The parts are
    in roulette-parts.js, one per Figma component.
 

@@ -12,7 +12,7 @@ import { player, become } from "../core/player.js";
 import { press, BackIcon, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, flyTo } from "../ui/fly.js";
-import { TopStrip } from "./home-cards.js";
+import { TopCard } from "./home-current.js";
 import { useStore } from "../core/store.js";
 
 hooks.rect = rectOf;
@@ -289,9 +289,10 @@ export const PushNotification = ({ layout = "Basic", title = "💸 You earned $2
   </button>`;
 };
 
-// Referral/Cash landed: the Home's own top bar over the dim, the Added amount by the cash, the Message and the Hint
+// Referral/Cash landed: the Home's own top card over the dim (Current UI/Top card, a still copy, where it is on the Home), the Added amount
+// under its Cash out, the Message and the Hint
 export const CashLanded = ({ coins = "236,378", cash = "$2.60", added = "+$0.50", message = "+$0.50 added to your cash balance", hint = "Tap anywhere to continue", plus = true }) => html`<div class="screen home cfhome">
-  <${TopStrip} still=${true} mark="cfCash" coins=${coins} cash=${cash} />
+  <div class="hc-k cftop"><${TopCard} still mark="cfCash" coins=${coins} cash=${cash} /></div>
   <span class=${"cfplus" + (plus ? " on" : "")}>${added}</span>
   <div class="cfmsg"><b>${message}</b><small>${hint}</small></div>
 </div>`;

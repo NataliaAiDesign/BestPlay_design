@@ -6,19 +6,15 @@ export default {
   title: "First cash out/Reward chip",
   parameters: {
     ...docs(
-      "What turning notifications on pays, in the yellow chip: Size Card on the Turn on alerts card (Jakarta/Bold/42), Size Big on Earn " +
-        "More With Notifications and Attention! (Jakarta/Bold/52, with its amber shadow). One component on all three, edited once.",
+      "What turning notifications on pays, in the yellow chip, Size Big: on Attention! (Jakarta/Bold/52, with its amber shadow). (Size " +
+        "Card, Jakarta/Bold/42, is the new Home's Turn on alerts card, in Figma only.)",
       "First cash out/Reward chip",
     ),
     stage: { w: 340, h: 150 },
   },
-  argTypes: {
-    size: { name: "Size", control: "inline-radio", options: ["Card", "Big"] },
-    amount: { name: "Amount", control: "text" },
-  },
-  args: { size: "Card", amount: "+$0.50" },
-  render: ({ size, amount }) => html`<${RewardChip} x=${20} y=${20} amount=${amount} big=${size === "Big"} />`,
+  argTypes: { amount: { name: "Amount", control: "text" } },
+  args: { amount: "+$0.50" },
+  render: ({ amount }) => html`<${RewardChip} x=${20} y=${20} amount=${amount} />`,
 };
 
-export const Card = {};
-export const Big = { args: { size: "Big" } };
+export const Big = {};

@@ -4,8 +4,8 @@
    under the top card, Turn on alerts, the notifications popup and the phone's own ask, Attention!, Congrats, the first cash out's sheet
    and the phone's notifications) only draw what it says and call its actions. The onboarding pays its rewards in cash in this version
    (core/onboarding.js, a run with cash on); the balance is the one wallet's (core/cashout.js), which this run gives the first cash out's
-   minimum: on the Home the bar, Cash out and the Cashout tab open this run's sheet (Oh no! under it), and the Cash out sheet, locked under
-   it, is what our new Home (hidden for now) opens.
+   minimum: on the Home the bar, Cash out and the Cashout tab open this run's sheet (Oh no! under it), the Cash out sheet once the first
+   cash out is made.
 
    on:      the player is this one                    paid:   the first cash out has been made: the bar, the card and the popup are gone
    notif:   the phone's notifications: "ask" (never asked), "off" (said no, or closed the ask), "on"

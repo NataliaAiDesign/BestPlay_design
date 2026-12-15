@@ -3,8 +3,8 @@
    calendar under the "Exclusive Events" title, and one card a month scrolling under them; the tabs at the bottom (ui/tab-bar.js).
    events.css says how it is sized (Figma pixels, like the Home).
 
-   August is the $4,000 Treasure Trove, drawn with the Home event banner's pictures and emerald bar: its card opens the event's page
-   (screens/trove.js); its title's timer counts to the same end as the banner's ("event" in core/clock.js), and once the player has
+   August is the $4,000 Treasure Trove, drawn with the pictures and emerald bar of the event banner (the new Home's, in Figma only): its
+   card opens the event's page (screens/trove.js); its title's timer counts to the same end as the page's ("event" in core/clock.js), and once the player has
    qualified it says "Hurry up! Event is on!" with their share and the sack of money. July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
    August card hops now and then while the event runs (still once it has ended); the Lucky Draw tickets jump and flip, land, the x2 pops and a shine runs over them (events.css). When the screen is in place the three cards come up and
    fade in, one after another. */
@@ -48,7 +48,7 @@ function August({ i, onOpen, state }) {
   const still = !state && s.phase !== "on";   // the event has ended: the box does not hop
   const [cents, more] = state ? ["$0.02", "678"] : centsOf(shareOf(s));   // the Storybook: Figma's
   const count = state ? (qualified ? "2750" : "0 /  2000") : bar.count, done = state ? (qualified ? 1 : 0) : bar.done;
-  // the Home event banner's forest, the title (TroveTitle, ui/trove-title.js, with its timer) and the emerald bar (ui/emerald-bar.js),
+  // the event banner's forest (Figma's new Home), the title (TroveTitle, ui/trove-title.js, with its timer) and the emerald bar (ui/emerald-bar.js),
   // laid out in the card's 1038 x 415
   return html`<section class="ev-card enter" style=${`--i:${i}`}>
     <${MonthRow} month="August" when=${qualified ? "Hurry up! Event is on!" : "Qualification ongoing"} />

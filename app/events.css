@@ -54,7 +54,7 @@
 .ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--p-blue-650); color: var(--p-white); }
 .ev-art .t { font-weight: 500; }
 
-/* August, the Treasure Trove: the Home event banner's pictures, its emerald bar (.emb) and its hopping box (.box-hop), in trove.css.
+/* August, the Treasure Trove: the event banner's pictures (Figma's new Home), its emerald bar (.emb) and its hopping box (.box-hop), in trove.css.
    The words in bold on the cards: Get more emeralds, Get more tickets */
 .ev-art .t.bold { font-weight: 700; }
 

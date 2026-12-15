@@ -138,6 +138,14 @@
       "title": "Welcome Reward",
       "action": "Claim Now!"
     },
+    "tour": {
+      "about": "Before the card, the coach shows the head of the Home, one part at a time (Figma \"Home - First cash out current\", TUTORIAL, the three frames \"Coins1\" before the first task): the coins (the hand on them), the coins turning into cash (the pill lit in gold, coins flying into it and bills out of it to Cash out, the hand on Cash out), Double Your Coins. A tap anywhere goes on (Tap to go NEXT), then the card lit. **words** are the green accent, *words* the gold one; the app fills in {time}, the time to the next conversion, and breaks the line at \\n.",
+      "lines": [
+        "Collect Game Coins!",
+        "In *{time}* your coins will\nturn into **MONEY**",
+        "Reach your Target!"
+      ]
+    },
     "coach": "Reach **$10** to unlock your first **CASH OUT**",
     "next": "Tap to go NEXT >",
     "bar": {
@@ -725,7 +733,7 @@
       "kind": "card",
       "figma": "31803:14463",
       "web": true,
-      "what": "It's ON, with the boost's clock counting down; back on the Home after the video the fox pops (springs up, overshoots and settles). The Tasks and Roulette tiles and the ad wear a 2x coins badge while it runs. When the boost ends the card and the badges go.",
+      "what": "It's ON, with the boost's clock counting down; back on the Home after the video the fox pops (springs up, overshoots and settles). When the boost ends the card goes.",
       "at": {
         "card": "on"
       },
@@ -742,7 +750,7 @@
       "kind": "card",
       "figma": "31803:14489",
       "web": true,
-      "what": "Scrolled down, the card folds into the thin bar, Size=Thin (2X COINS, It's ON on a smaller starburst, the clock in white); back at the top it opens again, and the fox springs back in. While the boost is on, the Tasks and Roulette tiles and the ad wear a 2x coins badge.",
+      "what": "Scrolled down, the card folds into the thin bar, Size=Thin (2X COINS, It's ON on a smaller starburst, the clock in white); back at the top it opens again, and the fox springs back in.",
       "at": {
         "card": "on",
         "compact": true

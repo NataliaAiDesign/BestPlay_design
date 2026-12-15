@@ -8,10 +8,11 @@ They are pictures (shaded art), not vectors, and carry no tokens.
 
 | File | Where it is used |
 |---|---|
-| `head.webp` | the frame's top behind the top card: the blue with the games drawn on it and its wave (1080 x 954; up 116 without the bar) |
+| `head.webp` | the frame's top behind the top card: the blue with the games drawn on it and its wave (1080 x 954; up 116 without the bar). The head stays at the top as the page scrolls under it, so its wave is solid, on the page's `grey/50`, not see-through |
 | `menu.webp` | the menu at the top right, which opens the Profile |
 | `double.webp` | Double Your Coins!, under the top card (a button: coming next) |
 | `streak.webp` | the streak, under it (a button: coming next) |
+| `double-small.webp` | Double Your Coins! as the head shows it folded, as the page scrolls (the frame `homescreen` 48551, 995 x 135): drawn from `double.png`'s own art, the target, the coin and the sparkles lifted out of it (a button: coming next) |
 | `card-fox.webp` | the fox on the cash onboarding's card (`CashCard()` in `app/src/screens/first-cash-ui.js`) |
 | `shortcut.webp` | Shortcut to big money!, the card when there is no onboarding card (a button: coming next) |
 | `rest.webp` | the rest of the page under the card: the Mission Board to the end of the games |

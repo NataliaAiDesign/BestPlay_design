@@ -10,7 +10,7 @@ const state = (task, status, cash) => ({ card: "tasks", cash, t: task - 1, m: [0
 export default {
   title: "Onboarding/Tasks card",
   parameters: docs(
-    "The tasks, one at a time, on the purple card above the Home's tiles: the title, the dots, and the task's row (its icon, what to " +
+    "The tasks, one at a time, on the purple card on the Home: the title, the dots, and the task's row (its icon, what to " +
       "do, the coins and the button). GO! plays the task; Claim! claims it (after a video when one is ready), then the row turns green " +
       "with Claimed! and the next task comes in. While a task comes in, its button names it (Task 2). Cash on (the cash onboarding): " +
       "Get your $5!, each task paying cash (Onboarding/Coins with Cash on).",
