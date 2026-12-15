@@ -18,6 +18,7 @@
    The scenarios, the actions and the codes to try are here, and only here: the debug menu lists them (referralFeature in screens/referral-ui.js),
    and the website's web-app page shows that menu. */
 import { toast } from "../ui/toast.js";
+import { BILLS } from "../ui/fly.js";
 import { cashout } from "./cashout.js";
 import { createStore } from "./store.js";
 import { fmt } from "./format.js";
@@ -28,7 +29,6 @@ export const LINK = "https://bestplay.onelink.me/IZ8a/" + MY_CODE;
 export const SHARE = "Join me on BestPlay with my code " + MY_CODE + " and get 200K coins to start!";
 export const SHARE_TITLE = "BestPlay invite";
 const COIN = "assets/home/coin.webp";
-const CASH = "assets/home/cash.webp";
 
 const round2 = (n) => Math.round(n * 100) / 100;
 
@@ -281,7 +281,7 @@ export const referral = {
     s.cf = { coins: s.coins, cash: was, amt, plus: false }; emit();
     await sleep(reducedMotion() ? 80 : 420);
     if (!alive(s)) return;
-    await hooks.flyTo(from, '[data-rf="cfCash"]', 8, CASH);
+    await hooks.flyTo(from, '[data-rf="cfCash"]', 8, BILLS);
     if (!alive(s)) return;
     cashout.credit(amt); s.cf.cash = cashout.state.balance; s.cf.plus = true; s.busy = false; emit();
   },

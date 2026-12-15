@@ -4,8 +4,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Plus+Jakarta+Sans:wght@500;700&display=swap">
 <style>{{tokens_css}}</style>
 <style>
-/* A flow of the real web app (app/), in a phone, with the app's own debug menu beside it: the onboarding, the cash out and the referral
-   program, which were prototypes before they were built in the app, the Treasure Trove and the Help. Opened as webapp.html?flow=onboarding (any flow one of the app's
+/* A flow of the real web app (app/), in a phone, with the app's own debug menu beside it: the onboarding with the first cash out, the
+   cash out and the referral program, the Treasure Trove and the Help. Opened as webapp.html?flow=firstcash (any flow one of the app's
    features returns, listed in app/src/main.js). The phone is the old prototypes'; inside it is the app itself, framed at that flow
    (app/index.html?flow=, see app/src/core/embed.js), so what plays here is what ships. This page knows nothing about the flow: its name,
    the groups of buttons beside the phone and "Suggested next" are what the app's debug menu has for that flow on the screen that is open,
@@ -129,7 +129,7 @@ html.kit-phone .kit-story { margin-top: 0; border-top: 0; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
-  var flow = q.get("flow") || "onboarding", frame = $("app"), shown = "", drawn = [];
+  var flow = q.get("flow") || "firstcash", frame = $("app"), shown = "", drawn = [];
 
   // The app's Play hooks (app/src/core/embed.js): it is on the same site, so the page calls them and taps its controls itself.
   // null until the app has started.

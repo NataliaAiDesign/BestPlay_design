@@ -19,8 +19,7 @@
    words and amounts are FLOW.cash (design-system/onboarding-flow.json). */
 import { html, useRef, useState, useEffect, useLayoutEffect } from "../../vendor/htm-preact.js";
 import { firstCash, hooks, CASH, GOAL, progressOf, toGo } from "../core/first-cash.js";
-import { hooks as obHooks, onboarding, MISSIONS, payOf, rich, cardCash } from "../core/onboarding.js";
-import { FLOW } from "../core/onboarding-flow.js";
+import { hooks as obHooks, onboarding, TASKS, payOf, rich, cardCash } from "../core/onboarding.js";
 import { remaining, hm } from "../core/clock.js";
 import { cashout } from "../core/cashout.js";
 import { player, become, startAs } from "../core/player.js";
@@ -28,19 +27,19 @@ import { fmt, fill } from "../core/format.js";
 import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { press } from "../ui/kit.js";
-import { rectOf, flyTo } from "../ui/fly.js";
+import { rectOf, flyTo, BILLS } from "../ui/fly.js";
 import { A, H, at, fold, CloseIcon, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useFit, useShown, onboardingStory } from "./onboarding-ui.js";
 import { whole } from "./cashout-ui.js";
 
-const BILL = H("cash.webp");
 const FC = (f) => "assets/first-cash/" + f, HC = (f) => "assets/home-current/" + f;
 // the bills fly to the end of the bar's fill (scrolled out of sight, the page brings it back first: inSight in ui/fly.js)
-const toBar = (from, n) => flyTo(from, '[data-fc="bar"]', n, BILL);
+const toBar = (from, n) => flyTo(from, '[data-fc="bar"]', n, BILLS);
 hooks.rect = rectOf;
 hooks.fly = toBar;
-obHooks.flyCash = toBar;   // the onboarding's cash, the same way
+// the onboarding's cash flies to both bars: the first cash out's ($10, under the top card) and the card's own ($5)
+obHooks.flyCash = (from, n) => Promise.all([toBar(from, n), flyTo(from, '[data-fc="card-bar"]', n, BILLS)]);
 
 export function useFirstCash() {
   useStore(firstCash);
@@ -203,8 +202,8 @@ export function CashTask({ s, i, y, lit }) {
   const press_ = () => (bonus ? onboarding.claimComplete() : onboarding.pressTask());
   return html`<div class=${"f fc-task" + (done ? " done" : "")} style=${at(36, y, 964, 140)} data-ob=${lit ? "lit" : null}>
     <span class="f fc-task-panel" style=${at(0, 0, 190, 140)}></span>
-    <span class="t c mid fc-task-pay" style=${at(0, 0, 190, 140, 60)} data-fly=${bonus ? "complete" : "task" + i}>${fmt.cash(payOf(s, bonus ? undefined : i))}</span>
-    <span class="t mid fc-task-what" style=${at(224, 0, 470, 140, 42)}><span>${words(bonus ? FLOW.complete.title : C.tasks[i])}</span></span>
+    <span class="t c mid fc-task-pay" style=${at(0, 0, 190, 140, 60)} data-fly=${bonus ? "complete" : "task" + i}>${fmt.cash(payOf(bonus ? null : i))}</span>
+    <span class="t mid fc-task-what" style=${at(224, 0, 470, 140, 42)}><span>${words(bonus ? C.complete : C.tasks[i])}</span></span>
     ${done ? html`
       <span class="f fc-task-veil" style=${at(0, 0, 964, 140)}></span>
       <span class="t c mid fc-task-claimed" style=${at(700, 0, 240, 140, 42)} role="status">${C.claimed}</span>`
@@ -215,12 +214,12 @@ export function CashTask({ s, i, y, lit }) {
   </div>`;
 }
 
-/** the card of the cash onboarding (Figma "Current UI/Cash card", in "homescreen" 49154 at 20, 997): the fox, the time left, Get your
-    first $5 and the cash so far on its bar, then the three tasks (CashTask), all of them in sight; once they are claimed, Mission
-    complete alone. s: the onboarding's state */
+/** the card of the onboarding (Figma "Current UI/Cash card", in "homescreen" 49154 at 20, 997): the fox, the time left, Get your first
+    $5 and the cash so far on its bar (the bills of a claim fly to its end too, data-fc="card-bar"), then the three tasks (CashTask), all
+    of them in sight; once they are claimed, Mission complete alone. Once that is claimed the card goes. s: the onboarding's state */
 export function CashCard({ s }) {
   const C = CASH.card, { paid, total } = cardCash(s), bonus = s.card === "complete";
-  const rows = bonus ? [null] : MISSIONS.map((_, i) => i), h = 344 + rows.length * 157 + 35;
+  const rows = bonus ? [null] : TASKS, h = 344 + rows.length * 157 + 35, fw = Math.max(43, 338 * Math.min(1, paid / total));
   const lit = s.step === "coach" && !bonus ? s.t : -1;
   return html`<div class="fc-ccard" style=${`--ch:${h}`} data-ob="card">
     <span class="f fc-ccard-head" style=${at(0, 0, 1038, 326)}></span>
@@ -232,7 +231,8 @@ export function CashCard({ s }) {
     <h3 class="t c mid fc-ccard-title" style=${at(437, 131, 400, 80, 52)}>${C.title}</h3>
     <span class="t c mid fc-gold" style=${at(804, 115, 140, 90, 72)}>${C.goal}</span>
     <span class="f fc-ccard-track" style=${at(462, 238, 338, 43)}></span>
-    <span class="f fc-ccard-fill" style=${at(462, 238, Math.max(43, 338 * Math.min(1, paid / total)), 43)}></span>
+    <span class="f fc-ccard-fill" style=${at(462, 238, fw, 43)}></span>
+    <span class="f fc-tip" style=${at(462 + fw - 43, 238, 43, 43)} data-fc="card-bar"></span>
     <span class="t c mid fc-ccard-paid" style=${at(820, 222, 160, 60, 42)}>${fmt.cash(paid)}</span>
     ${rows.map((i, k) => html`<${CashTask} key=${i == null ? "bonus" : i} s=${s} i=${i} y=${361 + 157 * k} lit=${i === lit} />`)}
   </div>`;
@@ -441,17 +441,18 @@ function firstCashStory() {
 }
 
 /* ---------- around the screens: the debug dashboard and the website's web-app page ----------
-   "First cash out" in the debug dashboard: be the cash onboarding's player at a point of the bar (FLOW.cash.scenarios: none done, a few
-   done, nearly there, ready, after the first cash out). While that player plays, three more: the notifications as they would be (not
+   "First cash out" in the debug dashboard: be the first-time player at a point of the bar (FLOW.cash.scenarios: none done, a few
+   done, nearly there, ready, after the first cash out). While that player plays, four more: the notifications as they would be (not
    asked yet, off: the Turn on alerts bar, on), "make it happen": the Home's coins converting in 3 s (the bar moves) and the app opening
-   again (Congrats again while the first cash out waits), and the phone's notifications, each shown now. What it returns is how the web-app page runs it (core/embed.js, ?flow=firstcash).
+   again (Congrats again while the first cash out waits), the phone's notifications, each shown now (the flow sends none by itself), and
+   "No ad available": no rewarded video loads (as when the ad network has none), so the video icons go and every Claim claims at once. What it returns is how the web-app page runs it (core/embed.js, ?flow=firstcash).
    main.js calls it once. */
 export function firstCashFeature(nav) {
   const groups = () => {
-    const s = firstCash.state, mine = player.scenario === "cash" && !!s;
+    const s = firstCash.state, mine = player.scenario === "first" && !!s;
     debug.set("firstcash", { title: "First cash out", scope: ["/"], items: Object.entries(CASH.scenarios).map(([id, sc]) => ({
-      label: sc.name, pick: mine && s.scenario === id, run: () => startAs(nav, "cash", id) })) });
-    if (!mine) { debug.remove("firstcash-alerts"); debug.remove("firstcash-try"); debug.remove("firstcash-push"); return; }
+      label: sc.name, pick: mine && s.scenario === id, run: () => startAs(nav, "first", id) })) });
+    if (!mine) { ["firstcash-alerts", "firstcash-try", "firstcash-push", "firstcash-ads"].forEach((g) => debug.remove(g)); return; }
     debug.set("firstcash-alerts", { title: "First cash out: notifications", scope: ["/"], items: [
       { label: "Not asked yet", pick: s.notif === "ask", run: () => firstCash.setNotif("ask") },
       { label: "Off (Turn on alerts)", pick: s.notif === "off", run: () => firstCash.setNotif("off") },
@@ -463,10 +464,13 @@ export function firstCashFeature(nav) {
       { label: "After a task (expanded)", run: () => firstCash.showPush("tasks") },
       { label: "Near $10 (compact)", run: () => firstCash.showPush("goal") },
       { label: "Locked phone", run: () => firstCash.showPush("gift") }] });
+    debug.set("firstcash-ads", { title: "Onboarding: rewarded video", scope: ["/"], items: [
+      { label: "No ad available", pick: onboarding.noAd, run: () => onboarding.setNoAd(!onboarding.noAd) }] });
   };
   groups();
   firstCash.subscribe(groups);
+  onboarding.subscribe(groups);
   player.subscribe(groups);
   return { id: "firstcash", name: "First cash out", machine: firstCash, scenario: () => firstCash.state && firstCash.state.scenario,
-    setup: () => become("cash"), story: firstCashStory };
+    setup: () => become("first"), story: firstCashStory };
 }

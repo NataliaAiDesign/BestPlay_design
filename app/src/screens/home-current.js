@@ -1,16 +1,15 @@
 /* The Home as the app looks today (Figma "Home - First cash out current", the frames "homescreen" 49154 and 38588; "Current UI/Home
-   screen"): the app's only Home (our new Home, "Home/Screen", is in Figma only), and every flow plays here: the onboarding with its coins, the cash onboarding and the first cash out, the Cash out, the Referral, the Treasure Trove
-   (through the Events tab) and the Help (through the menu).
+   screen"): the app's only Home (our new Home, "Home/Screen", is in Figma only), and every flow plays here: the onboarding and the
+   first cash out, the Cash out, the Referral, the Treasure Trove (through the Events tab) and the Help (through the menu).
 
    Top to bottom, as the frame has it, in its own Figma pixels (1080 wide: .hc-k gives these parts --u for that width, app/home.css):
-     - the head: the blue picture with the games drawn on it and its wave (head.webp), the menu (to the Profile), the top card (TopCard:
-       the coins, the time to the next conversion, Cash out), the first cash out's bar under it for the cash player (CurrentCashBar,
-       screens/first-cash-ui.js), Double Your Coins and the streak (pictures). Without the bar the two move up by its height and the
-       picture with them, so its wave stays 79 under the streak
-     - the card, 122 under the streak: the cash onboarding's (CashCard, screens/first-cash-ui.js), the coins onboarding's and its 2x coins
-       (MissionCard, screens/onboarding-ui.js: our design, for now), or else Shortcut to big money! (a picture); the Referral's banner
-       (InviteBanner, screens/referral-ui.js) above it while a friend flow is on
-     - Turn on notifications (CurrentAlerts, screens/first-cash-ui.js) while the cash player has notifications off
+     - the head: the blue with its wave (HeadWave: Figma "wave", its three layers drawn here) and the games drawn on it (the pattern, a
+       picture), the menu (to the Profile), the top card (TopCard: the coins, the time to the next conversion, Cash out), the first cash
+       out's bar under it for the first-time player (CurrentCashBar, screens/first-cash-ui.js), Double Your Coins and the streak
+       (pictures). Without the bar the two move up by its height and the blue with them, so its wave stays 79 under the streak
+     - the card, 122 under the streak: the onboarding's (CashCard, screens/first-cash-ui.js) until its $5 is collected, or else Shortcut
+       to big money! (a picture); the Referral's banner (InviteBanner, screens/referral-ui.js) above it while a friend flow is on
+     - Turn on notifications (CurrentAlerts, screens/first-cash-ui.js) while the first-time player has notifications off
      - the rest of the page, the Mission Board to the games (a picture)
    The tabs (a picture: Home, Tasks, Cashout, Events) stay at the foot, with a tap area on each quarter, and a blue strip under the
    phone's status bar stays at the top as the page scrolls under it. The head stays at the top too, under the strip, and folds as the
@@ -23,7 +22,7 @@ import { press } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { useRemaining, hm } from "../core/clock.js";
 import { at, fold } from "../ui/onboarding-parts.js";
-import { MissionCard, useOnboarding } from "./onboarding-ui.js";
+import { useOnboarding } from "./onboarding-ui.js";
 import { CashCard, CurrentCashBar, CurrentAlerts, useFirstCash } from "./first-cash-ui.js";
 import { firstCash } from "../core/first-cash.js";
 
@@ -63,16 +62,28 @@ export function TopCard({ coins = "236,378", cash = "$99,99", zero = false, bar 
   </div>`;
 }
 
-/** the card under the head: the cash onboarding's, the coins onboarding's (or its 2x coins), else Shortcut to big money! */
+/** the card under the head: the onboarding's until its $5 is collected (and while the first cash out waits), else Shortcut to big
+    money! */
 function Card() {
   const o = useOnboarding(), f = useFirstCash();
-  const cash = !!o && o.cash && (o.card === "tasks" || o.card === "complete");
-  if (cash && !firstCash.ready && !(f && f.paid)) return html`<section class="hc-k hc-card" aria-label="Your tasks"><${CashCard} s=${o} /></section>`;
-  if (o && o.card && !cash) return html`<${MissionCard} />`;
+  if (o && o.card && !firstCash.ready && !(f && f.paid)) return html`<section class="hc-k hc-card" aria-label="Your tasks"><${CashCard} s=${o} /></section>`;
   return html`<button class="hm-btn hc-pic hc-shortcut" aria-label="Shortcut to big money!" onClick=${press(soon("Shortcut to big money!"))}>
     <img src=${A("shortcut.webp")} alt="" loading="lazy" />
   </button>`;
 }
+
+/** the head's blue with its wave (Figma "wave", on "Home - First cash out current"): the blue (wave_1, blue/550) over two of the deeper
+    blue (wave 2 and wave_3, blue/650 at 50% and 45%, turned round), drawn as their shapes, so the page that scrolls under the head goes
+    under the wave itself; then the games drawn on the blue (the pattern, a picture: white, faint), from the blue's top. dy: up by the
+    bar's height without the bar. Both go up with the page as the head folds (.hc-up). The blue is 1074 wide in Figma: it is drawn the screen's width, so no light line shows at
+    its right edge */
+export const HeadWave = ({ dy = 0 }) => html`
+  <svg class="f hc-wave hc-up" style=${at(0, -10 + dy, 1080, 964)} viewBox="0 -10 1080 964" preserveAspectRatio="none" aria-hidden="true">
+    <path class="deep" opacity=".45" transform="translate(1080 -2.5) scale(-1 1)" d="M0 0H1080V935.702C1080 935.702 914.5 956.5 782 956.5C590.036 956.5 382.265 928.182 190.5 935.702C85.1678 939.832 0 955.113 0 955.113V0Z" />
+    <path class="deep" opacity=".5" transform="translate(1080 -6) scale(-1 1)" d="M0 0H1080V931.527C1080 931.527 924 953 791.5 953C599.536 953 488.476 927.677 299.5 920.562C117.5 913.708 0 935.182 0 935.182V0Z" />
+    <path class="blue" transform="translate(0 -10) scale(1.00559 1)" d="M0 0H1074V936.294C1074 936.294 914.392 907.678 782.628 907.678C591.73 907.678 462.68 939.04 271.981 944.674C167.234 947.768 0 927.848 0 927.848V0Z" />
+  </svg>
+  <img class="f hc-pattern hc-up" style=${at(-8, -10 + dy, 1095, 813)} src=${A("pattern.webp")} alt="" draggable="false" />`;
 
 // the four tabs of the picture, a quarter of its width each
 const TABS = [["home", "Home"], ["tasks", "Tasks"], ["cashout", "Cashout"], ["events", "Events"]];
@@ -83,7 +94,8 @@ const FOLD = 325;   // how far the page scrolls while the head folds: the streak
     scrolls (scroller: its ref, for the coach marks and the Home tab) and the tabs. coins, cash: the balances as the Home shows them;
     zero: no cash yet; invite: the Referral's banner, or nothing. The head stays at the top as the page scrolls under it, and folds as
     it goes (--hp, 0 to 1 over the first FOLD of the scroll): the top card and the bar to their Size Small, Double Your Coins and the
-    streak go up with the page and fade, the small Double Your Coins comes, and the picture's wave goes up with the page to sit under it */
+    streak go up with the page and fade, the small Double Your Coins comes, and the blue with its wave goes up with the page to sit under
+    it; the page goes on scrolling under the wave */
 export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite = null }) {
   const f = useFirstCash(), o = useOnboarding(), head = useRef(null);
   const lit = !!o && o.step === "tour" && o.tour === 1;   // the tour's coins turning into cash: the pill in gold
@@ -117,7 +129,7 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
     <div class="hc-status"></div>
     <div class="hm-scroll hc-scroll" ref=${scroller}>
       <header class="hc-k hc-head" ref=${head} style=${`--hh:${875 + dy};--fold:${FOLD}`}>
-        <img class="f hc-bg hc-up" style=${at(0, dy, 1080, 954)} src=${A("head.webp")} alt="" draggable="false" />
+        <${HeadWave} dy=${dy} />
         <button class="f hm-btn hc-pic hc-up hc-full" style=${at(18, 452 + dy, 1045, 202)} aria-label="Double Your Coins!" data-coach="double" onClick=${press(soon("Double Your Coins"))}>
           <img src=${A("double.webp")} alt="" />
         </button>

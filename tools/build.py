@@ -287,36 +287,34 @@ def build_app(out):
     write(os.path.join(dst, 'sw.js'), sw)
 
 # ---------- the flows: design-system/<name>-flow.json ----------
-FLOW_KINDS = {'onboarding': ('coach', 'popup', 'motion', 'card', 'wait'),
-              'cashout': ('home', 'sheet', 'history')}
-# where a state of the onboarding puts the web app (its "at"), as app/src/core/onboarding.js reads it
-FLOW_AT = {'step': ('intro', 'coach'), 'status': ('next', 'go', 'claim', 'claimed'), 'card': ('complete', 'offer', 'on'),
-           'popup': ('reward', 'double', 'time'), 'wait': ('store', 'ad'), 'play': ('reward', 'claim')}
-FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'doubled', 'coins', 'cash', 'converted', 'left', 'goal', 'coin', 'bills'),   # {n} {game} {time} {cash} {converted} {left} {goal} are the app's, {coin} and {bills} its pictures; the build fills the rest
+FLOW_KINDS = {'cashout': ('home', 'sheet', 'history')}   # a flow with states: the kinds its states are
+FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'cash', 'converted', 'left', 'goal', 'coin', 'bills'),   # all the app's: {coin} and {bills} are its pictures
              'cashout': ('amount', 'convert', 'wait', 'goal', 'left')}     # all the app's: the balance, the Home's Convert in time, the clock, the first cash out's minimum and what is left to it
 
 
 def flow_load(name='onboarding'):
-    """design-system/<name>-flow.json, checked, with what the build can work out filled in. What every flow is checked for is here: its
-    states (unique ids, a kind, a Figma node or null when the page does not draw it, where they go) and its phases (every state once). What
-    only one flow has is checked by its own function below. The words, amounts and states are in the file; the layout is the app's."""
+    """design-system/<name>-flow.json, checked. What every flow with states (FLOW_KINDS) is checked for is here: its states (unique ids,
+    a kind, a Figma node or null when the page does not draw it, where they go) and its phases (every state once). What only one flow has
+    is checked by its own function below. The words, amounts and states are in the file; the layout is the app's."""
     W = 'design-system/%s-flow.json' % name
     f = json.load(open(P(W), encoding='utf-8'))
     def bad(msg): sys.exit('%s: %s' % (W, msg))
     if f['id'] != name: bad('id is "%s", the file name says "%s"' % (f['id'], name))
-    kinds = FLOW_KINDS[name]
 
-    ids = [x['id'] for x in f['states']]
-    if len(set(ids)) != len(ids): bad('state ids are not unique: %s' % sorted({i for i in ids if ids.count(i) > 1}))
-    byid = {x['id']: x for x in f['states']}
-    for x in f['states']:
-        where = 'state %s' % x['id']
-        if x['kind'] not in kinds: bad('%s: kind "%s" is not one of %s' % (where, x['kind'], ', '.join(kinds)))
-        if x['figma'] is not None and not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667 (or null)' % (where, x['figma']))
-        for nx in x['next']:
-            if nx['to'] not in byid: bad('%s: goes to "%s", which is not a state' % (where, nx['to']))
-    placed = [i for ph in f['phases'] for i in ph['states']]
-    if sorted(placed) != sorted(ids): bad('phases must list every state once: missing %s, extra %s' % (sorted(set(ids) - set(placed)), sorted(set(placed) - set(ids)) + sorted({i for i in placed if placed.count(i) > 1})))
+    byid = {}
+    if name in FLOW_KINDS:
+        kinds = FLOW_KINDS[name]
+        ids = [x['id'] for x in f['states']]
+        if len(set(ids)) != len(ids): bad('state ids are not unique: %s' % sorted({i for i in ids if ids.count(i) > 1}))
+        byid = {x['id']: x for x in f['states']}
+        for x in f['states']:
+            where = 'state %s' % x['id']
+            if x['kind'] not in kinds: bad('%s: kind "%s" is not one of %s' % (where, x['kind'], ', '.join(kinds)))
+            if x['figma'] is not None and not re.fullmatch(r'\d+:\d+', x['figma']): bad('%s: figma "%s" is not a node id like 31599:1667 (or null)' % (where, x['figma']))
+            for nx in x['next']:
+                if nx['to'] not in byid: bad('%s: goes to "%s", which is not a state' % (where, nx['to']))
+        placed = [i for ph in f['phases'] for i in ph['states']]
+        if sorted(placed) != sorted(ids): bad('phases must list every state once: missing %s, extra %s' % (sorted(set(ids) - set(placed)), sorted(set(placed) - set(ids)) + sorted({i for i in placed if placed.count(i) > 1})))
 
     f = {'onboarding': _onboarding_checks, 'cashout': _cashout_checks}[name](f, bad, byid)
     def fill(v, path):   # what is left in {braces} has to be one the apps fill in
@@ -330,59 +328,25 @@ def flow_load(name='onboarding'):
     return fill(f, 'flow')
 
 
-def onboarding_key(at):
-    """Which moment of the onboarding a state is, as a short key. The web app (app/src/core/onboarding.js, key()) works it out the same
-    way from where the player is, so it can say which state that is; here every state has to have a key of its own. A state for when no
-    video is ready (at.noAd) is its twin's key and ":noad". A wait or a popup over a card other than the tasks (the video of Mission complete's
-    bonus or of the 2x offer, the double offer of the bonus or of the boost) names the card."""
-    if at.get('step') == 'intro': k = 'intro'
-    elif at.get('wait'): k = 'wait:' + at['wait'] + (':' + at['card'] if at.get('card') else '')
-    elif at.get('popup'): k = 'popup:' + at['popup'] + (':' + at['card'] if at.get('card') else '')
-    elif at.get('play'): k = 'play:' + at['play']
-    elif at.get('card'): k = at['card'] + (':compact' if at.get('compact') else '')
-    else: k = '%s:%d:%s' % (at.get('step') or 'task', at.get('task', 0), at.get('status', 'go'))
-    return k + (':noad' if at.get('noAd') else '')
+ONBOARDING_AT = ('start', 'done')   # where a scenario of the first cash out starts the onboarding (onboarding.start in app/src/core/onboarding.js)
 
 
 def _onboarding_checks(f, bad, byid):
-    """The onboarding's own: the tasks, where each state puts the web app (its "at", FLOW_AT), the scenarios (each starts at a state), and
-    the amounts the build fills in: {minutes}, {doubled} (twice the minutes) and {coins}."""
-    n = len(f['missions'])
-    for i, m in enumerate(f['missions']):
-        if m['coins'] <= 0 or m['fly'] <= 0: bad('mission %d: coins and fly must be above 0' % i)
-        if i and not m['game']: bad('mission %d: every task after the welcome bonus is a game to play' % i)
-    for k, sc in f['scenarios'].items():
-        if sc['at'] not in byid: bad('scenario "%s": at "%s" is not a state' % (k, sc['at']))
-    C = f['cash']   # the cash version (the first cash out's bar): a cash amount for each task, a goal the card's $5 stays under
+    """The onboarding's own (it has no states: the first cash out's scenarios start it): a cash amount for each task, the card's words for
+    each, the goal the card's $5 stays under, and where each scenario starts the onboarding (ONBOARDING_AT)."""
+    C = f['cash']
+    card, n = C['card'], len(C['card']['tasks'])
+    if not n or len(card['games']) != n: bad('cash.card: a game (or null) for each of the %d tasks' % n)
+    if card['games'][0] is not None or not all(card['games'][1:]): bad('cash.card.games: the welcome bonus (the first) opens its reward, every task after it a game')
+    if len(card['lines']) > n: bad('cash.card.lines: a coach line for a task at most')
     if len(C['missions']) != n or min(C['missions']) <= 0: bad('cash.missions: one amount above 0 for each of the %d tasks' % n)
-    if C['complete'] <= 0 or C['alerts']['amount'] <= 0 or C['convert']['coins'] <= 0 or C['convert']['cash'] <= 0: bad('cash: complete, alerts.amount and convert are above 0')
+    if C['complete'] <= 0 or C['fly'] <= 0 or C['alerts']['amount'] <= 0 or C['convert']['coins'] <= 0 or C['convert']['cash'] <= 0: bad('cash: complete, fly, alerts.amount and convert are above 0')
     if sum(C['missions']) + C['complete'] + C['alerts']['amount'] >= C['goal']: bad('cash: the onboarding alone reaches the goal ($%s)' % C['goal'])
     for k, sc in C['scenarios'].items():
-        if sc['at'] not in f['scenarios']: bad('cash.scenarios.%s: at "%s" is not one of the scenarios' % (k, sc['at']))
+        if sc['at'] not in ONBOARDING_AT: bad('cash.scenarios.%s: at "%s" is not one of %s' % (k, sc['at'], ', '.join(ONBOARDING_AT)))
         if sc['notif'] not in ('ask', 'off', 'on'): bad('cash.scenarios.%s: notif is ask, off or on' % k)
         if sc['paid'] and sc['balance'] >= C['goal']: bad('cash.scenarios.%s: after the first cash out the balance starts again under the goal' % k)
-    keys = {}
-    for x in f['states']:
-        where, at = 'state %s' % x['id'], x['at']
-        extra = set(at) - set(FLOW_AT) - {'task', 'compact', 'noAd'}
-        if extra: bad('%s: at has %s; the app knows %s, task, compact and noAd' % (where, sorted(extra), ', '.join(FLOW_AT)))
-        for key, ok in FLOW_AT.items():
-            if key in at and at[key] not in ok: bad('%s: at.%s "%s" is not one of %s' % (where, key, at[key], ', '.join(ok)))
-        if 'task' in at and not 0 <= at['task'] < n: bad('%s: at.task %s is not a task (0 to %d)' % (where, at['task'], n - 1))
-        if 'card' in at and 'task' in at: bad('%s: at has a card and a task; a task is on the tasks card' % where)
-        k = onboarding_key(at)
-        if k in keys: bad('%s and %s are the same moment (%s): the app could not tell which one it is in' % (keys[k], x['id'], k))
-        keys[k] = x['id']; x['key'] = k
-    def filler(fills):
-        def fill(v):
-            if isinstance(v, str):
-                for k, x in fills.items(): v = v.replace('{%s}' % k, x)
-                return v
-            if isinstance(v, list): return [fill(x) for x in v]
-            if isinstance(v, dict): return {k: x if k == 'about' else fill(x) for k, x in v.items()}
-            return v
-        return fill
-    return filler({'minutes': str(f['boost']['minutes']), 'doubled': str(2 * f['boost']['minutes']), 'coins': str(f['missions'][0]['coins'])})(f)
+    return f
 
 
 CASHOUT_SHEETS = ('earned', 'empty', 'pending', 'success')
@@ -443,7 +407,7 @@ def onboarding_flow():
     f = flow_load('onboarding')
     note = 'generated by tools/build.py from design-system/onboarding-flow.json: do not edit it, change the flow file and run `python3 tools/build.py`.'
     write(P('app', 'src', 'core', 'onboarding-flow.js'),
-          '/* The onboarding flow: its copy, amounts, missions, hints, popups, scenarios and states.\n   %s */\nexport const FLOW = %s;\n'
+          '/* The onboarding flow: its copy and amounts, the cash onboarding and the first cash out, with their scenarios.\n   %s */\nexport const FLOW = %s;\n'
           % (note, json.dumps(f, indent=1, ensure_ascii=False)))
 
 

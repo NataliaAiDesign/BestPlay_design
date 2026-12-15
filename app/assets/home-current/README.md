@@ -8,7 +8,7 @@ They are pictures (shaded art), not vectors, and carry no tokens.
 
 | File | Where it is used |
 |---|---|
-| `head.webp` | the frame's top behind the top card: the blue with the games drawn on it and its wave (1080 x 954; up 116 without the bar). The head stays at the top as the page scrolls under it, so its wave is solid, on the page's `grey/50`, not see-through |
+| `pattern.webp` | the games drawn on the head's blue (Figma `pattern 1` in the frame `wave`: white, faint, 1095 x 813, lossless), over the blue from its top (up 116 without the bar). The blue and its wave are not a picture: `HeadWave()` in `app/src/screens/home-current.js` draws the frame's three wave layers as their shapes in palette colours, so the page that scrolls under the head goes under the wave itself |
 | `menu.webp` | the menu at the top right, which opens the Profile |
 | `double.webp` | Double Your Coins!, under the top card (a button: coming next) |
 | `streak.webp` | the streak, under it (a button: coming next) |

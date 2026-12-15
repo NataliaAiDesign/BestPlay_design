@@ -14,7 +14,6 @@ import { Leaders } from "./screens/leaders.js";
 import { Trove, TroveRewards, troveFeature } from "./screens/trove.js";
 import { TroveLayer } from "./screens/trove-popups.js";
 import { Tasks, Safe, tasksFeature } from "./screens/tasks.js";
-import { onboardingFeature } from "./screens/onboarding-ui.js";
 import { cashoutFeature } from "./screens/cashout-ui.js";
 import { firstCashFeature } from "./screens/first-cash-ui.js";
 import { rouletteFeature } from "./screens/roulette-ui.js";
@@ -63,7 +62,7 @@ render(html`<${ReferralLayer} nav=${nav} />`, rfHost);
 
 // Each feature puts its groups in the debug dashboard (core/debug.js) and keeps them up to date, next to its own screens; a flow the
 // website's web-app page runs also says how (core/embed.js). To add one: write its feature(nav) beside its screens and list it here.
-const flows = [homeFeature, onboardingFeature, firstCashFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature, helpFeature].map((feature) => feature(nav)).filter(Boolean);
+const flows = [homeFeature, firstCashFeature, cashoutFeature, tasksFeature, referralFeature, rouletteFeature, troveFeature, helpFeature].map((feature) => feature(nav)).filter(Boolean);
 
 holdFullScreen(document.getElementById("app"));
 startFit(document.getElementById("app"));   // a text too long for its box takes a smaller size of its scale

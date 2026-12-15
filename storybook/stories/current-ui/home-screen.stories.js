@@ -8,10 +8,10 @@ const nav = { go() {}, back() {}, replace() {}, home() {} };
 
 const PLAYERS = {
   week: ["week"],
-  start: ["cash", "start"],
-  few: ["cash", "few"],
-  almost: ["cash", "almost"],
-  ready: ["cash", "ready"],
+  start: ["first", "start"],
+  few: ["first", "few"],
+  almost: ["first", "almost"],
+  ready: ["first", "ready"],
 };
 
 export default {
@@ -21,7 +21,7 @@ export default {
       "The Home as the app looks today, the app's only Home (our new one, Home/Screen, is in Figma only): \"Home - First cash out current\", " +
         "the frames homescreen 49154 and 38588. The blue strip, then the page scrolling under it: the head (the top card, Current UI/Top " +
         "card, with the first cash out's bar under it while there is one, then Double Your Coins and the streak), the Referral's banner " +
-        "for a player of a week, the card (the cash onboarding's, Current UI/Cash card; the onboarding's Mission Board; or Shortcut to big " +
+        "for a player of a week, the card (the onboarding's, Current UI/Cash card, until its $5 is collected; or else Shortcut to big " +
         "money!), Turn on alerts while it is wanted, and the rest of the page; the tabs over the foot. The pictures are the frame's own. " +
         "What shows follows the player.",
       ["Current UI/Home screen", "Current UI/Top card"],

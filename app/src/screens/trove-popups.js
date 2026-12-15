@@ -38,7 +38,7 @@ import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
 import { Sparkles, GLINTS } from "../ui/sparkle.js";
 import { at, VideoIcon } from "../ui/onboarding-parts.js";
-import { flyTo, rectOf } from "../ui/fly.js";
+import { flyTo, rectOf, BILLS } from "../ui/fly.js";
 import { Header, ShareBlock, Qualification, HILLS } from "./trove.js";
 
 const A = (f) => "assets/trove/" + f;
@@ -268,7 +268,7 @@ function Claim({ s }) {
     let gone = false;
     const t = setTimeout(() => {
       const from = rectOf(pot.current), prize = v.prize;
-      flyTo(from, '.layer.on [data-home="cash"]', 10, "assets/home/cash.webp").then(() => {
+      flyTo(from, '.layer.on [data-home="cash"]', 10, BILLS).then(() => {
         if (gone) return;
         cashout.credit(prize);
         setTimeout(() => { if (!gone) trove.claimed(); }, reducedMotion() ? 200 : 700);

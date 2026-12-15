@@ -1,6 +1,5 @@
 import { html } from "../../../app/vendor/htm-preact.js";
-import { TopCard } from "../../../app/src/screens/home-current.js";
-import { at } from "../../../app/src/ui/onboarding-parts.js";
+import { TopCard, HeadWave } from "../../../app/src/screens/home-current.js";
 import { docs } from "../figma.js";
 
 export default {
@@ -11,7 +10,8 @@ export default {
         "the game coins, Converts in with the time to the next conversion on the grey pill, and Cash out with the cash on the green. With " +
         "the first cash out's bar under it (Bar), its foot is square. Size Small (the frame homescreen 48551): the head folded as the page " +
         "scrolls, the card 993 wide at 40, the pill and Cash out lower, the words under the numbers gone. Lit: the onboarding's tour on " +
-        "the coins turning into cash, the pill in gold (the frames Coins1). Shown here on the Home's head, as the app draws it.",
+        "the coins turning into cash, the pill in gold (the frames Coins1). Shown here on the Home's head (its blue, the wave and the " +
+        "pattern: HeadWave), as the app draws it.",
       "Current UI/Top card",
     ),
     stage: { w: 1074, h: 210 },
@@ -27,7 +27,7 @@ export default {
   args: { coins: "5,900,378", cash: "$2.81", zero: false, bar: false, size: "Full", lit: false },
   render: ({ coins, cash, zero, bar, size, lit }) => html`<div class="hc-k sb-k" style=${`--hp:${size === "Small" ? 1 : 0};--fold:325`}>
     <div class="sb-k" style="top: calc(-134 * var(--u))">
-      <img class="f hc-up" style=${at(0, 0, 1080, 954)} src="assets/home-current/head.webp" alt="" />
+      <${HeadWave} />
       <${TopCard} coins=${coins} cash=${cash} zero=${zero} bar=${bar} lit=${lit} onCash=${() => {}} />
     </div>
   </div>`,

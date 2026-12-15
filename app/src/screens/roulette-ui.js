@@ -24,7 +24,7 @@ import { tick, reducedMotion } from "../core/platform.js";
 import { HeadTitle } from "../ui/screen-head.js";
 import { WaitLine } from "../ui/onboarding-parts.js";
 import { FLOW } from "../core/onboarding-flow.js";
-import { rectOf, fly, flyTo } from "../ui/fly.js";
+import { rectOf, fly, flyTo, BILLS } from "../ui/fly.js";
 import { Wheel, Rim, Pin, SuperSpin, Footer, Dim, G } from "./roulette-parts.js";
 
 export function useRoulette() {
@@ -171,7 +171,7 @@ const prizeWords = (sec) => (sec.prize === "cash" ? "$" + sec.amount : sec.prize
 function pay(sec, from, spinsLanded) {
   const at = rectOf(from);
   if (sec.prize === "coins") return fly(at, Math.min(14, 6 + Math.round(sec.amount / 125)));
-  if (sec.prize === "cash") return flyTo(at, '[data-home="cash"]', 6, "assets/home/cash.webp");
+  if (sec.prize === "cash") return flyTo(at, '[data-home="cash"]', 6, BILLS);
   return flyTo(at, ".rl-spins", sec.amount * 2, "assets/roulette/hub.webp").then(spinsLanded);
 }
 

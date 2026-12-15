@@ -7,10 +7,10 @@ export default {
   title: "Onboarding/Coach line",
   parameters: {
     ...docs(
-      "The coach's line over the dim, above the lit card, on Jakarta/Bold/52: the accent in green (Great job!) when Accent is on, then " +
-        "the line. The words are the flow's (coach in design-system/onboarding-flow.json): Task 1: Claim your reward, then Great job! " +
-        "Now Task 2 and 3. Tour: the first cash out's tour on the Home (the frames Coins1, cash.tour in the flow), on Jakarta/Bold/72, " +
-        "the gold words in gold, the green in green.",
+      "The coach's line over the dim, above the lit task, on Jakarta/Bold/52: the accent in green when Accent is on, then the line. " +
+        "The words are the flow's (design-system/onboarding-flow.json): over the first and the second task (cash.card.lines), on the " +
+        "first cash out's bar (cash.coach). Tour: the tour of the Home's head before the first task (the frames Coins1, cash.tour), " +
+        "on Jakarta/Bold/72, the gold words in gold, the green in green.",
       "Onboarding/Coach line",
     ),
     stage: { w: 1074, h: 200, dim: true },
@@ -21,10 +21,11 @@ export default {
     line: { name: "Line", control: "text" },
     tour: { name: "Tour", control: "boolean" },
   },
-  args: { accent: true, accentText: "Great job!", line: "Now Task 2", tour: false },
+  args: { accent: false, accentText: "Great job!", line: FLOW.cash.card.lines[0], tour: false },
   render: ({ accent, accentText, line, tour }) => html`<${CoachLine} line=${(accent ? `**${accentText}** ` : "") + line} top=${tour ? 190 : 130} tour=${tour} />`,
 };
 
-export const Next = { name: "Great job! Now Task 2" };
-export const First = { name: "Task 1", args: { accent: false, line: FLOW.coach.first } };
-export const Tour = { name: "Tour", args: { accent: false, tour: true, line: FLOW.cash.tour.lines[1].replace("{time}", "2h 25m") } };
+export const First = { name: "First task" };
+export const Second = { name: "Second task", args: { line: FLOW.cash.card.lines[1] } };
+export const Bar = { name: "First cash out", args: { line: FLOW.cash.coach } };
+export const Tour = { name: "Tour", args: { tour: true, line: FLOW.cash.tour.lines[1].replace("{time}", "2h 25m") } };

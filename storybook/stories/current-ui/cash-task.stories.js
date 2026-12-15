@@ -26,7 +26,7 @@ export default {
     const i = task === "Mission complete" ? null : +task - 1;
     const m = ["go", "go", "go"];
     if (i != null) m[i] = state;
-    const s = { cash: true, busy: false, step: null, card: i == null ? "complete" : "tasks", t: i == null ? 2 : now ? i : (i + 1) % 3, m };
+    const s = { busy: false, step: null, card: i == null ? "complete" : "tasks", t: i == null ? 2 : now ? i : (i + 1) % 3, m };
     return html`<div class="hc-k sb-k"><${CashTask} s=${s} i=${i} y=${20} /></div>`;
   },
 };
