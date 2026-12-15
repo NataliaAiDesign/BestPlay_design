@@ -17,7 +17,7 @@
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { onboarding, hooks, MISSIONS, payOf } from "../core/onboarding.js";
 import { firstCash } from "../core/first-cash.js";
-import { fmt } from "../core/format.js";
+import { fmt, fill } from "../core/format.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { hms, hm, useRemaining } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
@@ -32,8 +32,6 @@ import { become, startAs } from "../core/player.js";
 
 hooks.rect = rectOf;
 hooks.fly = fly;   // the coins that fly to the balance are the app's own (ui/fly.js), as every claim on the Home flies them
-
-const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 
 export function useOnboarding() {
   useStore(onboarding);
@@ -154,8 +152,10 @@ export function OnboardingLayer({ scroller }) {
 }
 
 /* where the place to light is, in the Home's Figma pixels (and its button: bx, by, bw, bh), once the Home has scrolled it to the middle of
-   the screen (as far as the page goes: the bar at its top stays there). The coach lines need not be where the place rests on the Home: in
-   the middle, the line above it and the hand under it have room. While it is lit the page does not scroll. */
+   the screen (as far as the page goes). A part of the head (the coins, the pill, Double Your Coins, the bar) stays at the top as the page
+   scrolls and folds with it, so for those the page goes back to its top, the head whole. The coach lines need not be where the place rests
+   on the Home: in the middle, the line above it and the hand under it have room. It is measured once the page has stopped (the head has
+   folded or opened with it); while it is lit the page does not scroll. */
 function useLit(sel, scroller, deps) {
   const [g, setG] = useState(null);
   useLayoutEffect(() => {
@@ -168,15 +168,23 @@ function useLit(sel, scroller, deps) {
       setG({ x: (r.left - R.left) / u, y: (r.top - R.top) / u, w: r.width / u, h: r.height / u, H: R.height / u,
         bx: br ? (br.left - R.left) / u : 0, by: br ? (br.top - R.top) / u : 0, bw: br ? br.width / u : 0, bh: br ? br.height / u : 0 });
     };
-    let wait = 40;
     const c = el(), root = document.querySelector(".screen.home");
+    let top = sc ? sc.scrollTop : 0;
     if (sc && c && root) {
       const r = c.getBoundingClientRect(), R = root.getBoundingClientRect();
-      const top = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, sc.scrollTop + (r.top + r.bottom) / 2 - (R.top + R.bottom) / 2));
-      if (Math.abs(top - sc.scrollTop) > 2) { sc.scrollTo({ top, behavior: reducedMotion() ? "auto" : "smooth" }); wait = reducedMotion() ? 40 : 480; }
+      top = c.closest(".hc-head") ? 0
+        : Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, sc.scrollTop + (r.top + r.bottom) / 2 - (R.top + R.bottom) / 2));
+      if (Math.abs(top - sc.scrollTop) > 2) sc.scrollTo({ top, behavior: reducedMotion() ? "auto" : "smooth" });
       sc.style.overflowY = "hidden";   // what is lit must not move
     }
-    t = setTimeout(place, wait);
+    // measure once the page is where it goes (a smooth scroll takes a moment; at most a second), two frames on, for the head's fold
+    const t0 = Date.now();
+    const settle = () => {
+      if (dead) return;
+      if (sc && Math.abs(sc.scrollTop - top) > 1 && Date.now() - t0 < 1000) { t = setTimeout(settle, 50); return; }
+      requestAnimationFrame(() => requestAnimationFrame(place));
+    };
+    t = setTimeout(settle, 40);
     addEventListener("resize", place);
     return () => { dead = true; clearTimeout(t); removeEventListener("resize", place); if (sc) sc.style.overflowY = ""; };
   }, deps);
@@ -202,14 +210,20 @@ function CashCoach({ s, scroller }) {
   const intro = s.step === "intro", g = useLit(intro ? '[data-ob="card"]' : '[data-ob="lit"]', scroller, [s.t, s.step]);
   if (!g) return null;
   const go = () => (intro ? onboarding.introNext() : onboarding.pressTask()), line = !intro && FLOW.cash.card.lines[s.t];
-  return html`<div class="ob-tap" role="button" tabindex="0" aria-label=${FLOW.cash.next} onClick=${press(go)}
-      onKeyDown=${(e) => { if (e.key === "Enter" || e.key === " ") go(); }}>
+  return html`<${TapNext} H=${g.H} onTap=${go}>
     <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} r=${intro ? null : 32} />
     ${line && html`<${CoachLine} key=${line} line=${line} top=${g.y - 40} />`}
     ${!intro && html`<${Hand} x=${g.bx + g.bw / 2 - 36} y=${g.by + g.bh * 0.62} />`}
-    <${NextLine} y=${g.H - 330} line=${FLOW.cash.next} />
-  </div>`;
+  </${TapNext}>`;
 }
+
+/** the cash coach's steps: over the whole screen, Tap to go NEXT at the foot (H: the screen's height, in the Home's Figma pixels), and a
+    tap anywhere, Enter or Space goes on (onTap) */
+const TapNext = ({ H, onTap, children }) => html`<div class="ob-tap" role="button" tabindex="0" aria-label=${FLOW.cash.next} onClick=${press(onTap)}
+    onKeyDown=${(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(); } }}>
+  ${children}
+  <${NextLine} y=${H - 330} line=${FLOW.cash.next} />
+</div>`;
 
 /** the cash version's tour of the Home's head, before its card (Figma "Home - First cash out current", TUTORIAL, the three frames
     "Coins1"): the coins lit, the hand on them (Collect Game Coins!); the pill and Cash out lit, the pill in gold, coins flying into it and
@@ -222,17 +236,15 @@ const TOUR = [
   { sel: '[data-coach="double"]', line: 207 },
 ];
 function TourCoach({ s, scroller }) {
-  const T = TOUR[s.tour], g = useLit(T.sel, scroller, [s.tour]), left = useRemaining("convert", 60);
-  if (!g || !T) return null;
-  const line = fill(FLOW.cash.tour.lines[s.tour], { time: hm(left) }), go = () => onboarding.tourNext();
-  return html`<div class="ob-tap" role="button" tabindex="0" aria-label=${FLOW.cash.next} onClick=${press(go)}
-      onKeyDown=${(e) => { if (e.key === "Enter" || e.key === " ") go(); }}>
+  const T = TOUR[Math.min(s.tour, TOUR.length - 1)], g = useLit(T.sel, scroller, [s.tour]), left = useRemaining("convert", 60);
+  if (!g) return null;
+  const line = fill(FLOW.cash.tour.lines[s.tour], { time: hm(left) });
+  return html`<${TapNext} H=${g.H} onTap=${() => onboarding.tourNext()}>
     <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} />
-    ${s.tour === 1 && html`<${CoinsToCash} />`}
+    ${s.tour === 1 && html`<${CoinsToCash} key=${g.x + "," + g.y + "," + g.w} />`}
     <${CoachLine} line=${line} tour top=${g.y + g.h + T.line} />
     ${T.hand && html`<${Hand} x=${g.x + T.hand[0]} y=${g.y + T.hand[1]} />`}
-    <${NextLine} y=${g.H - 330} line=${FLOW.cash.next} />
-  </div>`;
+  </${TapNext}>`;
 }
 
 // the middle of a part of the Home, in the Home's Figma pixels (as useLit measures)
@@ -244,7 +256,8 @@ function middle(sel) {
 }
 
 /** the coins turning into cash, over and over (the tour's second part): two coins arc from the balance's coin into the pill, three bills
-    out of it to Cash out (Figma: the coins and the bills on their way, in the frame "Coins1" 4681) */
+    out of it to Cash out (Figma: the coins and the bills on their way, in the frame "Coins1" 4681). Measured as it is drawn: TourCoach
+    draws it anew (its key) when the screen changes size */
 function CoinsToCash() {
   const coin = middle('[data-fly="balance"]'), pill = middle('[data-coach="convert"]'), cash = middle('[data-home="cash"]');
   if (!coin || !pill || !cash) return null;
@@ -261,12 +274,10 @@ function CoinsToCash() {
 function BarCoach({ scroller }) {
   const g = useLit('[data-fc="row"]', scroller, []);
   if (!g) return null;
-  return html`<div class="ob-tap" role="button" tabindex="0" aria-label=${FLOW.cash.next} onClick=${press(() => onboarding.barNext())}
-      onKeyDown=${(e) => { if (e.key === "Enter" || e.key === " ") onboarding.barNext(); }}>
+  return html`<${TapNext} H=${g.H} onTap=${() => onboarding.barNext()}>
     <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} />
     <${CoachLine} line=${FLOW.cash.coach} top=${g.y + g.h + 330} />
-    <${NextLine} y=${g.H - 330} line=${FLOW.cash.next} />
-  </div>`;
+  </${TapNext}>`;
 }
 
 // the card, big, for the 1, 2, 3: the fox and the three dots filling

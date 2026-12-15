@@ -27,7 +27,6 @@ import { at, fold } from "../ui/onboarding-parts.js";
 import { MissionCard, useOnboarding } from "./onboarding-ui.js";
 import { CashCard, CurrentCashBar, CurrentAlerts, useFirstCash } from "./first-cash-ui.js";
 import { firstCash } from "../core/first-cash.js";
-import { cashout } from "../core/cashout.js";
 
 const A = (f) => "assets/home-current/" + f;
 const BAR = 116;   // the first cash out's bar, under the top card: what the parts under it move down by
@@ -89,17 +88,23 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
   const lit = !!o && o.step === "tour" && o.tour === 1;   // the tour's coins turning into cash: the pill in gold
   const bar = !!f && !f.paid, dy = bar ? 0 : -BAR;   // without the bar the double, the streak and the picture move up
   const top = () => scroller.current && scroller.current.scrollTo({ top: 0, behavior: "smooth" });
-  const openCash = () => (f ? firstCash.openCash() : cashout.open());
+  const openCash = () => firstCash.openCash();   // the run's sheet before the first cash out, else the Cash out sheet
   const tab = (id) => () => (id === "home" ? top() : id === "cashout" ? openCash() : nav.go("/" + id));
   useEffect(() => {
     const sc = scroller.current, hd = head.current;
     if (!sc || !hd) return;
-    let raf = 0;
+    let raf = 0, was = null;
     const set = () => {
       raf = 0;
       const u = hd.offsetWidth / 1080, hp = u ? Math.max(0, Math.min(1, sc.scrollTop / (FOLD * u))) : 0;
+      const min = hp > 0.5;
       hd.style.setProperty("--hp", hp.toFixed(4));
-      hd.classList.toggle("min", hp > 0.5);
+      // what has faded out takes no tap, no focus and is not read out: the big Double Your Coins and the streak folded, the small one open
+      if (min !== was) {
+        was = min; hd.classList.toggle("min", min);
+        hd.querySelectorAll(":scope > .hc-full").forEach((b) => (b.inert = min));
+        hd.querySelectorAll(":scope > .hc-small").forEach((b) => (b.inert = !min));
+      }
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(set); };
     sc.addEventListener("scroll", on, { passive: true });

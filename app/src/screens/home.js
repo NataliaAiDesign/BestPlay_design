@@ -30,7 +30,7 @@ import { InstallBlock } from "../ui/install-block.js";
 import { TabBar } from "../ui/tab-bar.js";
 import { TopStrip, ConvertSooner, Banner, StreakRow, WatchEarn, Missions, Ad, Recent, Games, Offer } from "./home-cards.js";
 import { MissionCard, OnboardingLayer, useOnboarding } from "./onboarding-ui.js";
-import { cashout } from "../core/cashout.js";
+import { firstCash } from "../core/first-cash.js";
 import { progress } from "../core/progress.js";
 import { useStore } from "../core/store.js";
 import { CashoutLayer, useCashout } from "./cashout-ui.js";
@@ -165,7 +165,7 @@ export function NewHome({ nav, ask = true }) {
   const boost = !!ob && ob.card === "on";   // the onboarding's 2x coins: the tiles and the ad wear its badge while it runs (Figma D7, D8)
 
   return html`<section class="screen home">
-    <${TopStrip} coins=${b.coins} cash=${b.cash} zero=${b.zero} boosted=${hs.boosted} onCash=${() => cashout.open()} below=${html`<${FirstCashRow} />`} />
+    <${TopStrip} coins=${b.coins} cash=${b.cash} zero=${b.zero} boosted=${hs.boosted} onCash=${() => firstCash.openCash()} below=${html`<${FirstCashRow} />`} />
 
     <div class="hm-scroll" ref=${scroller}>
       <${HomePage} nav=${nav} sooner=${week ? hs.boosts : 0} invite=${html`<${InviteBanner} nav=${nav} />`} alerts=${html`<${AlertsRow} />`} boost=${boost} />

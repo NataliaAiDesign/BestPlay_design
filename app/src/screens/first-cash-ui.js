@@ -27,7 +27,7 @@ import { FLOW } from "../core/onboarding-flow.js";
 import { remaining, hm } from "../core/clock.js";
 import { cashout } from "../core/cashout.js";
 import { player, become, startAs } from "../core/player.js";
-import { fmt } from "../core/format.js";
+import { fmt, fill } from "../core/format.js";
 import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { press } from "../ui/kit.js";
@@ -44,8 +44,6 @@ const toBar = (from, n) => flyTo(from, '[data-fc="bar"]', n, BILL);
 hooks.rect = rectOf;
 hooks.fly = toBar;
 obHooks.flyCash = toBar;   // the onboarding's cash, the same way
-
-const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 
 export function useFirstCash() {
   useStore(firstCash);
@@ -86,8 +84,8 @@ export const ProgressBar = ({ x, y, w, h, done }) => {
 };
 
 /** the bar under the top strip (Figma "First cash out/Bar"). State Progress: First cash out, the bar with its %, the $10; State Ready
-    (the cash has reached $10): Ready!, the bar full with Cash out and the amount, the $10. Pressed, it opens the Cash out sheet (locked
-    under $10, it says how far there is to go). pct: the % (text), done: 0 to 1, amount: the balance (Ready's), goal: "$10" */
+    (the cash has reached $10): Ready!, the bar full with Cash out and the amount, the $10. Pressed, onOpen (the Home: the first cash out's
+    sheet, Oh no! under $10). pct: the % (text), done: 0 to 1, amount: the balance (Ready's), goal: "$10" */
 export function FirstCashBar({ ready = false, pct = "0%", done = 0, amount = "$0.00", goal = "$10", bump = 0, onOpen }) {
   const B = CASH.bar;
   // bump: cash has landed (a count), and the bar gives a little: a glow that plays again for each
@@ -381,16 +379,21 @@ export function CashPush({ layout = "Expanded", cash = "$0.30", goal = "$5.00", 
 
 /* ---------- on the Home: the run's bar, card and layer ---------- */
 
+// how many times cash has landed (the balance went up): the bar gives a little each time (its glow, keyed on the count, plays again)
+function useBump(balance) {
+  const last = useRef(balance), n = useRef(0);
+  if (balance > last.current) n.current++;
+  last.current = balance;
+  return n.current;
+}
+
 /** the bar as the run says (Home/Screen puts it under the top strip); null when there is none (another player, or after the first cash out) */
 export function FirstCashRow() {
-  const s = useFirstCash(), c = cashout.state;
-  const last = useRef(c.balance), bump = useRef(0);
-  if (c.balance > last.current) bump.current++;   // cash has landed: the bar gives a little (.fc-bar's pulse plays again)
-  last.current = c.balance;
+  const s = useFirstCash(), c = cashout.state, bump = useBump(c.balance);
   if (!s || s.paid) return null;
   const done = progressOf();
   return html`<div class="fc-row"><${FirstCashBar} ready=${firstCash.ready} pct=${Math.floor(done * 100) + "%"} done=${done}
-    amount=${fmt.cash(c.balance)} goal=${whole(GOAL)} bump=${bump.current} onOpen=${() => cashout.open()} /></div>`;
+    amount=${fmt.cash(c.balance)} goal=${whole(GOAL)} bump=${bump} onOpen=${() => firstCash.openCash()} /></div>`;
 }
 
 /** the Turn on alerts card while it is wanted: the run asked once, notifications are not on, no first cash out yet */
@@ -403,14 +406,11 @@ export function AlertsRow() {
 /** the bar on the Home as it is today (screens/home-current.js puts it under the top card, at y): null when there is none (another
     player, or after the first cash out). Pressed, the first cash out's sheet */
 export function CurrentCashBar({ y }) {
-  const s = useFirstCash(), c = cashout.state;
-  const last = useRef(c.balance), bump = useRef(0);
-  if (c.balance > last.current) bump.current++;   // cash has landed: the bar gives a little (.fc-glow plays again)
-  last.current = c.balance;
+  const s = useFirstCash(), c = cashout.state, bump = useBump(c.balance);
   if (!s || s.paid) return null;
   const done = progressOf();
   return html`<${CashBar} y=${y} ready=${firstCash.ready} pct=${Math.floor(done * 100) + "%"} done=${done} amount=${fmt.cash(c.balance)}
-    goal=${whole(GOAL)} bump=${bump.current} onOpen=${() => firstCash.openCash()} />`;
+    goal=${whole(GOAL)} bump=${bump} onOpen=${() => firstCash.openCash()} />`;
 }
 
 /** Turn on alerts on the Home as it is today, while it is wanted: the run asked once, notifications are not on, no first cash out yet */

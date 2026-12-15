@@ -3,7 +3,9 @@
 
      fmt.coins(5900378)   "5,900,378"
      fmt.cash(2.1)        "$2.10"
-     fmt.short(250000)    "250K" */
+     fmt.short(250000)    "250K"
+
+   and the flow files' words with their {names} filled: fill("Now Task {n}", { n: 2 }) is "Now Task 2" (a name with no value stays). */
 import { FLOW } from "./cashout-flow.js";
 
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });   // a coin is whole: a count on its way is rounded
@@ -14,3 +16,6 @@ export const fmt = {
   cash: (n) => money.format(n),
   short: (n) => (n >= 1e6 ? n / 1e6 + "M" : n >= 1e3 ? n / 1e3 + "K" : String(n)),
 };
+
+/** a flow string with its {names} filled from vars; a name vars has not stays as it is */
+export const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
