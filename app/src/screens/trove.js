@@ -510,8 +510,10 @@ export function troveFeature(nav) {
    video, an hour off the wait), a game (Domino Legends, the hyper one), back to the Home where Get More is up, Keep Playing, games until
    the player has 2000 (You're in, its Keep Playing a video), one more game to grow the share; back to the Home, Keep Going and Keep
    Playing, back again, then the event ends (Play makes that happen, after a pause), You won and Claim! (the prize flies to Cash out), or
-   Oh no and Okay. Then the event has ended and the next one is not ready: the banner says Event Ended and opens Previous rewards, the
-   winners. Met in the middle (almost: the boxes open, waiting), it starts at Get More. */
+   Oh no and Okay. Then the event has ended and the next one is not ready: the August card says so and opens Previous rewards, the
+   winners. Met in the middle (almost: the boxes open, waiting), it starts at Get More. The Home is the app as it looks today
+   (screens/home-current.js), which has no event banner: the way to the event is its Events tab and the August card there, and the way
+   back to the Home, Back and then Events' Home tab. */
 function troveStory(nav, end) {
   const q = (sel) => document.querySelector(".layer.on " + sel);   // on the page on top, not the one sliding away under it
   const top = (sel) => document.querySelector(sel);                 // the popups' layer, over every page
@@ -521,8 +523,17 @@ function troveStory(nav, end) {
   let away = false;   // from the start: once, after the first game, back to the Home (Get More), so the share has dropped on return
   let minus = false;  // -1h once, when the boxes are out of stock
   let grown = false;  // qualified: one more game, past 2000
+  let homeward = false;   // on the way back to the Home (Events is between it and the event)
+  // to the event from the Home: the Events tab, then the August card; on Events on the way back, its Home tab
+  const toEvent = (p) => {
+    if (p === "/") { homeward = false; return q('.hc-tabs [data-tab="events"]'); }
+    if (p === "/events") return homeward ? q('.hm-tabs .tab[data-tab="home"]') : q(".ev-art.aug");
+    return q(".scr-back");
+  };
   // true once ms have passed since this wait (by its name) began
   const after = (name, ms) => { const now = Date.now(); waits[name] = waits[name] || now; return now - waits[name] >= ms; };
+  // a reminder on its way to the Home: wait for it, unless the Home shows none (HOME_POPUPS off)
+  const waitRemind = (s) => HOME_POPUPS && s.remind;
   return () => {
     const s = trove.state, p = pattern(), page = PAGE.includes(p);
     if (s.playing || s.video || s.busy || s.gain || s.claim != null) return null;
@@ -534,29 +545,30 @@ function troveStory(nav, end) {
     if (s.run !== run || s.phase !== "on") {
       if (/rewards$/.test(p)) return after("rewards", 3500) ? "done" : null;
       if (page) return q(".tt-prev");
-      if (p === "/") return after("home", 1200) ? q(".hm-banner") : null;
-      return q(".scr-back");
+      if (p === "/") return after("home", 1200) ? toEvent(p) : null;
+      return toEvent(p);
     }
     // collect: the boxes while there are some, -1h once, then games, until 2000
     if (s.mine < GOAL) {
       if (page) {
         if (boxReady(s)) return q(".tt-open:not(.wait)");
         if (s.boxAt && !minus) { const b = q(".tt-open.wait"); if (b) minus = true; return b; }
-        if (s.scenario === "none" && s.games === 1 && !away) { away = true; return q(".scr-back"); }
+        if (s.scenario === "none" && s.games === 1 && !away) { away = homeward = true; return q(".scr-back"); }
         return q('.tt-game[data-at="0"]');
       }
-      if (p === "/") return s.remind ? null : q(".hm-banner");
-      return q(".scr-back");
+      if (p === "/") return waitRemind(s) ? null : toEvent(p);
+      return toEvent(p);
     }
     // qualified: one more game grows the share
     if (!grown) {
       if (page) { grown = true; return q('.tt-game[data-at="1"]'); }
-      if (p === "/") return s.remind ? null : q(".hm-banner");
-      return q(".scr-back");
+      if (p === "/") return waitRemind(s) ? null : toEvent(p);
+      return toEvent(p);
     }
     // enough: back to the Home, Keep Going comes up, then the event ends
-    if (page || /rewards$/.test(p)) return q(".scr-back");
-    if (p !== "/" || s.remind) return null;
+    if (page || /rewards$/.test(p)) { homeward = true; return q(".scr-back"); }
+    if (p === "/events") return toEvent(p);
+    if (p !== "/" || waitRemind(s)) return null;
     if (after("end", 1800)) end();
     return null;
   };

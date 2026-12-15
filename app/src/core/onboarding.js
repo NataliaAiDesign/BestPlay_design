@@ -8,8 +8,9 @@
                                                             the 2x coins offer, the boost on (its clock running); null once the boost is over
    t, m[i]: the task on the card, and where each is: "next" (it has just come in: its button names it, Task 2), "go" (GO!), "claim" (played:
             Claim!, with a video), "claimed" (the green Claimed! before the next comes in)
-   step:    null | "intro" (the dim and the card big, its dots filling 1, 2, 3: dots) | "coach" (the dim, a line, the hand on the button)
-            | "bar" (the cash version's: the dim with the first cash out's bar lit, a line and the hand)
+   step:    null | "intro" (the dim and the card big, its dots filling 1, 2, 3: dots; in the cash version the card lit until a tap,
+            introNext) | "coach" (the dim, a line, the hand on the button) | "bar" (the cash version's: the dim with the first cash out's
+            bar lit and a line)
    popup:   null | "reward" | "double" | "time"             the welcome reward; after a claim's video, when another is ready, the offer to
                                                             double it: Double Coins (offer: the coins on offer) or Double Time (the 2x
                                                             boost; count: the seconds its countdown has left)
@@ -17,7 +18,8 @@
    cash:    the cash version (the player "First-time player, cash", core/first-cash.js): the welcome reward, the three tasks and Mission
             complete pay cash (FLOW.cash), which flies to the first cash out's bar and lands in the wallet (core/cashout.js), and no double
             offer comes; after the welcome reward the coach points at the bar (step "bar": a tap anywhere goes on), then the notifications
-            are asked for (hooks.alerts), then Task 2. The 2x coins is as it is: coins still turn into cash
+            are asked for (hooks.alerts), then Task 2. Each claim after the coach tells core/first-cash.js (hooks.paid), which sends the
+            phone's notification of the card's cash so far. The 2x coins is as it is: coins still turn into cash
    compact: the boost card folded into one line (the Home scrolled down; back at the top it opens): the boost on, or the offer with no video
    no video ready (the debug switch noAd, or offline): every button with the video icon loses it and claims at once; no double offer; the 2x
             offer cannot be taken, a line says why where its button was, and the card stays, so a player who reconnects can still take it
@@ -55,8 +57,8 @@ addEventListener("offline", emit);
 
 // what only the screen can do: where something is (a rect in the page, or null) and flying coins from there to the balance; in the cash
 // version, flying bills to the first cash out's bar (flyCash), and the ask for notifications (alerts: core/first-cash.js answers it, once
-// the player has answered)
-export const hooks = { rect: () => null, fly: () => Promise.resolve(), flyCash: () => Promise.resolve(), alerts: () => Promise.resolve(false) };
+// the player has answered), and a task's cash has landed (paid: core/first-cash.js sends its notification)
+export const hooks = { rect: () => null, fly: () => Promise.resolve(), flyCash: () => Promise.resolve(), alerts: () => Promise.resolve(false), paid: () => {} };
 const CASH = FLOW.cash;
 
 function fresh(scenario, cash = false) {
@@ -83,6 +85,14 @@ async function flyCash(s, from, amount) {
 }
 /** what a task pays: its coins, or in the cash version its dollars */
 export const payOf = (s, i) => (s && s.cash ? (i == null ? CASH.complete : CASH.missions[i]) : i == null ? FLOW.complete.coins : MISSIONS[i].coins);
+/** the cash version's card: what it has paid so far, what it pays in all ($5) and how many of its claims are left (the tasks, then Mission
+    complete) */
+export function cardCash(s) {
+  const done = s && s.card !== "tasks" && s.card !== "complete";   // Mission complete claimed: the 2x coins offer or the boost
+  const paid = (s ? s.m.reduce((n, st, i) => n + (st === "claimed" ? CASH.missions[i] : 0), 0) : 0) + (done ? CASH.complete : 0);
+  const left = s ? s.m.filter((st) => st !== "claimed").length + (done ? 0 : 1) : 0;
+  return { paid: Math.round(paid * 100) / 100, total: CASH.missions.reduce((n, x) => n + x, 0) + CASH.complete, left };
+}
 
 // a rewarded video stands in for the ad; the reward unlocks when it ends. No video ready: nothing to watch, the reward comes at once
 async function video(s) {
@@ -91,16 +101,17 @@ async function video(s) {
   if (alive(s)) { s.wait = null; emit(); } await sleep(250);
 }
 
-// 1, 2, 3: the dots fill one by one, then the first task
+// 1, 2, 3: the dots fill one by one, then the first task. The cash version has no dots: its card is lit until a tap (introNext)
 async function countdown(s) {
-  for (let k = s.dots + 1; k <= MISSIONS.length; k++) { await sleep(T.dot); if (!alive(s)) return; s.dots = k; emit(); }
+  for (let k = s.dots + 1; k <= MISSIONS.length; k++) { await sleep(T.dot); if (!alive(s) || s.step !== "intro") return; s.dots = k; emit(); }
   await sleep(T.dot);
-  if (alive(s)) { s.step = "coach"; s.t = 0; emit(); }
+  if (alive(s) && s.step === "intro") { s.step = "coach"; s.t = 0; emit(); }
 }
 
 // a task is claimed: Claimed! (its dot fills with it), then the next comes in naming itself (Task 2), then GO! (the coach for the second)
 async function claimed(s, i) {
   s.busy = true; s.m[i] = "claimed"; emit();
+  if (s.cash) hooks.paid(s);
   await sleep(T.claimed); if (!alive(s)) return;
   if (i + 1 >= MISSIONS.length) { s.card = "complete"; s.busy = false; emit(); return; }
   if (s.cash && i === 0 && !(await barCoach(s))) return;
@@ -179,6 +190,7 @@ async function bonus(s, asked) {
   else await flyCoins(s, hooks.rect('[data-fly="complete"]'), Math.round(C.fly * (x > 1 ? 1.5 : 1)), C.coins * x);
   if (!alive(s)) return;
   s.busy = false; s.card = "offer"; emit();
+  if (s.cash) hooks.paid(s);
 }
 
 // the 2x offer's Claim!: its video, Double Time when another video is ready (yes: the boost runs twice as long), then the boost
@@ -225,7 +237,7 @@ function open(x, scenario, { cash = false, coins } = {}) {
   if (at.card === "on") { startBoost(s); s.compact = !!at.compact; }
   emit();
   // the states that are a moment of motion play it, and go on from there as a live run would
-  if (s.step === "intro") countdown(s);
+  if (s.step === "intro") { if (!cash) countdown(s); }
   else if (at.status === "claimed") claimed(s, s.t);
   else if (at.status === "next") arrive(s, s.t);
   else if (at.wait === "store") play(s, s.t);
@@ -302,6 +314,8 @@ export const onboarding = {
     } else if (st === "claim") { s.step = null; claimTask(s, i); }
   },
   rewardOk() { const s = S; if (s && s.popup === "reward" && !s.busy) claimReward(s); },
+  // the cash version's card lit at the start: a tap anywhere goes on to the first task
+  introNext() { const s = S; if (s && s.cash && s.step === "intro") { s.step = "coach"; s.t = 0; emit(); } },
   // the cash version's coach on the bar: a tap anywhere goes on
   barNext() { const s = S; if (s && s.step === "bar" && s.next) { const go = s.next; s.next = null; go(); } },
   // the Home's coins turn into cash (core/first-cash.js): they go to 0, and how many there were is said; topUp: at least n coins (the

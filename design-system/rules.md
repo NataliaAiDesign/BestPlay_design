@@ -8,7 +8,7 @@ and `design-system/figma-home/README.md` point to it.
 
 | What | Where | What it holds |
 |---|---|---|
-| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the onboarding and the Cash Roulette on their own pages, "Home - Onboarding" and "Home - Roulette", the Profile and the Help on "Home - Help", the first cash out on "Home - First cash out") | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
+| **Figma** | file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the onboarding and the Cash Roulette on their own pages, "Home - Onboarding" and "Home - Roulette", the Profile and the Help on "Home - Help", the first cash out on "Home - First cash out", and as the app shows it now on "Home - First cash out current") | the design: components in sections per feature, screens built from their instances, the palette (the colour variables) and the text styles |
 | **The app** | `app/` | the same components as code: one function per Figma component, with the same properties |
 | **The Storybook** | `storybook/` | one page per component, drawn by the app's own code, with its Figma link, its properties and where it lives in the app |
 | **The snapshot** | `design-system/figma-home/snapshot.json` | the last read of the Figma file: each component's id, properties and layers, and a `code` line saying where it is in the app |
@@ -48,6 +48,9 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   "Home screen - Convert sooner" are `Home/Screen` instances, "Home screen - full length" a `Home/Page` instance, and so is every
   other frame that shows the Home (the Home under the Cash Roulette), never a copy of its parts. The Referral's Home frames show the
   Home as the app looks today: `Current UI/Home screen` (in "Referral components"), with `Referral/Home banner` nested and exposed.
+  For now the app shows only the Home as it looks today (`CurrentHome()` in `app/src/screens/home-current.js`, drawn from "Home -
+  First cash out current", its parts `Current UI/...`), and every flow plays on it; our new Home (`Home/Screen`, `NewHome()`) is hidden:
+  kept in Figma, the code and the Storybook, not shown.
 - A screen with progress (Tasks, the Money Safe and the like) keeps **three states**: none done, a few done, all done. Not one screen
   per step: the app draws every step between, and its debug menu jumps to them.
 

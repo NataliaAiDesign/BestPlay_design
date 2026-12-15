@@ -1103,7 +1103,7 @@
     },
     "Home/Screen": {
       "id": "32114:4144", "size": [1074, 2394],
-      "code": "Home({nav, ask}) in app/src/screens/home.js (.screen.home in app/home.css): TopStrip (.hm-head), HomePage in .hm-scroll, TabBar (app/src/ui/tab-bar.js, .hm-tabs). Home screen, Home screen - Convert sooner, the Referral's three Home frames and the Home under each Cash Roulette frame are instances of it",
+      "code": "NewHome({nav, ask}) in app/src/screens/home.js (.screen.home in app/home.css), hidden for now: the app shows the Home as it looks today (Home() draws CurrentHome in app/src/screens/home-current.js). TopStrip (.hm-head), HomePage in .hm-scroll, TabBar (app/src/ui/tab-bar.js, .hm-tabs). Home screen, Home screen - Convert sooner, the Referral's three Home frames and the Home under each Cash Roulette frame are instances of it",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
@@ -3709,7 +3709,7 @@
     },
     "First cash out/Progress bar / Part=Track": {
       "id": "32315:4", "size": [540, 48],
-      "code": "ProgressBar() in app/src/screens/first-cash-ui.js (in FirstCashBar); .fc-track (Part=Track), .fc-fill (Part=Fill) in app/first-cash.css",
+      "code": "ProgressBar() in app/src/screens/first-cash-ui.js (in FirstCashBar, on the new Home, hidden for now); .fc-track (Part=Track), .fc-fill (Part=Fill) in app/first-cash.css. On the Home as it looks today it is CashProgress()",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:purple/800 #440792", "stroke": "", "weight": 0, "radius": 24, "box": [0, 0, 540, 48]}
@@ -3717,7 +3717,7 @@
     },
     "First cash out/Progress bar / Part=Fill": {
       "id": "32315:5", "size": [540, 48],
-      "code": "ProgressBar() in app/src/screens/first-cash-ui.js (in FirstCashBar); .fc-track (Part=Track), .fc-fill (Part=Fill) in app/first-cash.css",
+      "code": "ProgressBar() in app/src/screens/first-cash-ui.js (in FirstCashBar, on the new Home, hidden for now); .fc-track (Part=Track), .fc-fill (Part=Fill) in app/first-cash.css. On the Home as it looks today it is CashProgress()",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 24, "box": [0, 0, 540, 48]}
@@ -3725,7 +3725,7 @@
     },
     "First cash out/Bell / Look=Gold": {
       "id": "32315:7", "size": [84, 84],
-      "code": "Bell() in app/src/screens/first-cash-ui.js; .fc-bell (Look=Gold), .fc-bell.phone (Look=Phone: look phone) in app/first-cash.css",
+      "code": "Bell() in app/src/screens/first-cash-ui.js; .fc-bell (Look=Gold), .fc-bell.phone (Look=Phone: look phone), .fc-bell.white (on the alerts bar of the Home as it looks today: look white) in app/first-cash.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Body", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [12.4, 7.7, 59.2, 56.4]},
@@ -3734,7 +3734,7 @@
     },
     "First cash out/Bell / Look=Phone": {
       "id": "32315:11", "size": [84, 84],
-      "code": "Bell() in app/src/screens/first-cash-ui.js; .fc-bell (Look=Gold), .fc-bell.phone (Look=Phone: look phone) in app/first-cash.css",
+      "code": "Bell() in app/src/screens/first-cash-ui.js; .fc-bell (Look=Gold), .fc-bell.phone (Look=Phone: look phone), .fc-bell.white (on the alerts bar of the Home as it looks today: look white) in app/first-cash.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Body", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 0, "box": [12.4, 7.7, 59.2, 56.4]},
@@ -3761,7 +3761,7 @@
     },
     "First cash out/Bar / State=Progress": {
       "id": "32315:21", "size": [1032, 96],
-      "code": "FirstCashBar() in app/src/screens/first-cash-ui.js (State=Ready: ready), in FirstCashRow() under the top strip (TopStrip's below, app/src/screens/home-cards.js); .fc-row, .fc-bar, .fc-title, .fc-pct, .fc-goal, .fc-sparks in app/first-cash.css",
+      "code": "FirstCashBar() in app/src/screens/first-cash-ui.js (State=Ready: ready), in FirstCashRow() under the top strip of the new Home (hidden for now: TopStrip's below, app/src/screens/home-cards.js); .fc-row, .fc-bar, .fc-title, .fc-pct, .fc-goal, .fc-sparks in app/first-cash.css. On the Home as it looks today the bar is CashBar()",
       "props": {"Percent": "50%", "Cash out": "Cash out $10.15", "Goal": "$10"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 48, "box": [0, 0, 1032, 96]},
@@ -3776,7 +3776,7 @@
     },
     "First cash out/Bar / State=Ready": {
       "id": "32315:32", "size": [1032, 96],
-      "code": "FirstCashBar() in app/src/screens/first-cash-ui.js (State=Ready: ready), in FirstCashRow() under the top strip (TopStrip's below, app/src/screens/home-cards.js); .fc-row, .fc-bar, .fc-title, .fc-pct, .fc-goal, .fc-sparks in app/first-cash.css",
+      "code": "FirstCashBar() in app/src/screens/first-cash-ui.js (State=Ready: ready), in FirstCashRow() under the top strip of the new Home (hidden for now: TopStrip's below, app/src/screens/home-cards.js); .fc-row, .fc-bar, .fc-title, .fc-pct, .fc-goal, .fc-sparks in app/first-cash.css. On the Home as it looks today the bar is CashBar()",
       "props": {"Percent": "50%", "Cash out": "Cash out $10.15", "Goal": "$10"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 48, "box": [0, 0, 1032, 96]},
@@ -3791,7 +3791,7 @@
     },
     "First cash out/Alerts card": {
       "id": "32315:44", "size": [1032, 128],
-      "code": "AlertsCard() in app/src/screens/first-cash-ui.js, in AlertsRow() (HomePage's alerts, app/src/screens/home.js); .fc-alerts, .fc-dot in app/first-cash.css",
+      "code": "AlertsCard() in app/src/screens/first-cash-ui.js, in AlertsRow() (HomePage's alerts on the new Home, hidden for now: app/src/screens/home.js); .fc-alerts, .fc-dot in app/first-cash.css. On the Home as it looks today it is AlertsBar()",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/550 #1364ff 0, var:blue/650 #1154d0 100]", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1032, 128]},
@@ -3814,7 +3814,7 @@
     },
     "First cash out/Notifications popup": {
       "id": "32316:5", "size": [1074, 1450],
-      "code": "NotifyPopup() in app/src/screens/first-cash-ui.js, on the onboarding's .ob-pop (app/onboarding.css); .fc-card, .fc-pop-title, .fc-note, .fc-turn in app/first-cash.css",
+      "code": "NotifyPopup() in app/src/screens/first-cash-ui.js, drawn now as the frame 46207 of \"Home - First cash out current\" (no X: a tap off the card closes it), on the onboarding's .ob-pop (app/onboarding.css); .fc-card, .fc-head, .fc-pop-title, .fc-notify-amount, .fc-note-box, .fc-note, .fc-turn in app/first-cash.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Card", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 70, "box": [59, 400, 956, 1030]},
@@ -3865,7 +3865,7 @@
     },
     "First cash out/Unlocked popup": {
       "id": "32316:57", "size": [1074, 1400],
-      "code": "UnlockedPopup() in app/src/screens/first-cash-ui.js; .fc-blue, .fc-ready, .fc-cashnow, .fc-continue in app/first-cash.css; the gold .ob-pop-amount in app/onboarding.css",
+      "code": "Not drawn any more: CONGRATS! is CashPopup() (Kind Congrats) in app/src/screens/first-cash-ui.js, the frames Congrats_cash 42618 and 44418 of \"Home - First cash out current\"; .fc-cpop, .fc-gold in app/first-cash.css",
       "props": {"Amount": "$10.15"},
       "layers": [
         {"k": "shape", "name": "Card", "fill": "GLINEAR[var:blue/550 #1364ff 0, var:navy/200 #0c23cf 100]", "stroke": "var:cyan/150 #6bfaff", "weight": 8, "radius": 70, "box": [119, 430, 836, 820]},

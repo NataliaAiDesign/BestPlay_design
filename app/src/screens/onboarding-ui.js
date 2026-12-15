@@ -8,9 +8,11 @@
    repeat, so each is drawn once here and used everywhere it appears: the purple Card, the Dots, the action Button with its VideoIcon, the
    Coins amount, the light Pill (plain, or with the clock and a time), the Starburst, the 2X COINS title, the no-wifi sign and the
    Countdown. Every claim button lights up on a loop until it is pressed (.ob-btn.hint). What they say is FLOW (design-system/onboarding-flow.json);
-   this file is how it looks. The cash version (a run with cash on, the player "First-time player, cash": core/first-cash.js) is the same
-   card titled Get your $5!, each task's coins as cash (Coins with Cash on), the welcome reward in cash (the bills in place of the coin
-   pile), and a coach step on the first cash out's bar after it (BarCoach); the bar itself and its popups are screens/first-cash-ui.js. */
+   this file is how it looks. The cash version (a run with cash on, the player "First-time player, cash": core/first-cash.js) is drawn the
+   way the app looks today (Figma "Home - First cash out current"): its card is CashCard in screens/first-cash-ui.js, with all three tasks
+   in sight, and here are its coach (CashCoach: the card lit, then the first and the second task lit with their line and the hand, a tap
+   anywhere goes on), its welcome reward (CashPopup's Welcome, screens/first-cash-ui.js) and a coach step on the first cash out's bar after
+   it (BarCoach); the bar itself and its popups are screens/first-cash-ui.js. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { onboarding, hooks, MISSIONS, payOf } from "../core/onboarding.js";
 import { firstCash } from "../core/first-cash.js";
@@ -22,6 +24,7 @@ import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
 import { A, H, at, VideoIcon, Button, Dots, Coins, CashPile, Pill, Starburst, TwoX, Card, NoWifi, Countdown, CloseIcon, WaitLine, CoachLine, Hand, Dim, NextLine, TaskIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
+import { CashPopup } from "./first-cash-ui.js";
 import { useStore } from "../core/store.js";
 import { debug } from "../core/debug.js";
 import { become, startAs } from "../core/player.js";
@@ -140,30 +143,31 @@ export function OnboardingLayer({ scroller }) {
   const s = useOnboarding();
   if (!s) return null;
   return html`<div class="ob-layer">
-    ${(s.step === "intro" || s.step === "coach") && html`<${Coach} s=${s} scroller=${scroller} key=${"coach" + s.t} />`}
-    ${s.step === "bar" && html`<${BarCoach} />`}
+    ${(s.step === "intro" || s.step === "coach") && (s.cash ? html`<${CashCoach} s=${s} scroller=${scroller} key=${s.step + s.t} />`
+      : html`<${Coach} s=${s} scroller=${scroller} key=${"coach" + s.t} />`)}
+    ${s.step === "bar" && html`<${BarCoach} scroller=${scroller} />`}
     <${PopupHost} s=${s} />
     ${s.wait && html`<${Wait} s=${s} />`}
   </div>`;
 }
 
-/** the dim with the card lit, a line above it and the hand on the button; during the 1, 2, 3 the card is big, with the fox, over the dim */
-function Coach({ s, scroller }) {
-  const [g, setG] = useState(null), intro = s.step === "intro";
+/* where the place to light is, in the Home's Figma pixels (and its button: bx, by, bw, bh), once the Home has scrolled it to the middle of
+   the screen (as far as the page goes: the bar at its top stays there). The coach lines need not be where the place rests on the Home: in
+   the middle, the line above it and the hand under it have room. While it is lit the page does not scroll. */
+function useLit(sel, scroller, deps) {
+  const [g, setG] = useState(null);
   useLayoutEffect(() => {
     let dead = false, t = 0;
-    const sc = scroller.current, card = () => document.querySelector('[data-ob="card"]');
+    const sc = scroller && scroller.current, el = () => document.querySelector(sel);
     const place = () => {
-      const root = document.querySelector(".screen.home"), c = card(), b = document.querySelector('[data-coach="go"]');
+      const root = document.querySelector(".screen.home"), c = el(), b = c && document.querySelector('[data-coach="go"]');
       if (dead || !root || !c) return;
       const R = root.getBoundingClientRect(), u = R.width / 1074, r = c.getBoundingClientRect(), br = b && b.getBoundingClientRect();
       setG({ x: (r.left - R.left) / u, y: (r.top - R.top) / u, w: r.width / u, h: r.height / u, H: R.height / u,
-        bx: br ? (br.left - R.left) / u : 0, by: br ? (br.top - R.top) / u : 0 });
+        bx: br ? (br.left - R.left) / u : 0, by: br ? (br.top - R.top) / u : 0, bw: br ? br.width / u : 0, bh: br ? br.height / u : 0 });
     };
-    // the Home scrolls so the card is in the middle of the screen (the top bar stays where it is), then everything is placed. The 1, 2, 3
-    // and the coach lines need not be where the card rests on the Home: in the middle, the line above it and the hand under it have room
     let wait = 40;
-    const c = card(), root = document.querySelector(".screen.home");
+    const c = el(), root = document.querySelector(".screen.home");
     if (sc && c && root) {
       const r = c.getBoundingClientRect(), R = root.getBoundingClientRect();
       const top = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, sc.scrollTop + (r.top + r.bottom) / 2 - (R.top + R.bottom) / 2));
@@ -173,7 +177,13 @@ function Coach({ s, scroller }) {
     t = setTimeout(place, wait);
     addEventListener("resize", place);
     return () => { dead = true; clearTimeout(t); removeEventListener("resize", place); if (sc) sc.style.overflowY = ""; };
-  }, [s.t, s.step]);
+  }, deps);
+  return g;
+}
+
+/** the dim with the card lit, a line above it and the hand on the button; during the 1, 2, 3 the card is big, with the fox, over the dim */
+function Coach({ s, scroller }) {
+  const intro = s.step === "intro", g = useLit('[data-ob="card"]', scroller, [s.t, s.step]);
   if (!g) return null;
   const line = intro ? FLOW.coach.intro : s.t === 0 ? FLOW.coach.first : fill(FLOW.coach.next, { n: s.t + 1 });
   return html`<${Fragment}>
@@ -183,29 +193,32 @@ function Coach({ s, scroller }) {
   </${Fragment}>`;
 }
 
-/** the cash version's coach step on the first cash out's bar (under the top strip, screens/first-cash-ui.js), after the welcome reward:
-    the dim with the bar lit, the line above it, the hand under it pointing up, and Tap to go NEXT at the foot; a tap anywhere goes on
-    (to the ask for notifications). The bar is in the top bar, so nothing scrolls */
-function BarCoach() {
-  const [g, setG] = useState(null);
-  useLayoutEffect(() => {
-    let dead = false;
-    const place = () => {
-      const root = document.querySelector(".screen.home"), b = document.querySelector('[data-fc="row"]');
-      if (dead || !root || !b) return;
-      const R = root.getBoundingClientRect(), u = R.width / 1074, r = b.getBoundingClientRect();
-      setG({ x: (r.left - R.left) / u, y: (r.top - R.top) / u, w: r.width / u, h: r.height / u, H: R.height / u });
-    };
-    const t = setTimeout(place, 40);
-    addEventListener("resize", place);
-    return () => { dead = true; clearTimeout(t); removeEventListener("resize", place); };
-  }, []);
+/** the cash version's coach on its card (Figma "Home - First cash out current", the frames "I2 · First task"): first the card lit (step
+    intro), then the task the run is on lit, its line above it (the first and the second task have one) and the hand on its button (step
+    coach). Tap to go NEXT at the foot: a tap anywhere goes on (the card: to the first task; a task: as its button would) */
+function CashCoach({ s, scroller }) {
+  const intro = s.step === "intro", g = useLit(intro ? '[data-ob="card"]' : '[data-ob="lit"]', scroller, [s.t, s.step]);
+  if (!g) return null;
+  const go = () => (intro ? onboarding.introNext() : onboarding.pressTask()), line = !intro && FLOW.cash.card.lines[s.t];
+  return html`<div class="ob-tap" role="button" tabindex="0" aria-label=${FLOW.cash.next} onClick=${press(go)}
+      onKeyDown=${(e) => { if (e.key === "Enter" || e.key === " ") go(); }}>
+    <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} r=${intro ? null : 32} />
+    ${line && html`<${CoachLine} key=${line} line=${line} top=${g.y - 40} />`}
+    ${!intro && html`<${Hand} x=${g.bx + g.bw / 2 - 36} y=${g.by + g.bh * 0.62} />`}
+    <${NextLine} y=${g.H - 330} line=${FLOW.cash.next} />
+  </div>`;
+}
+
+/** the cash version's coach step on the first cash out's bar (under the top card, screens/first-cash-ui.js), after the welcome reward:
+    the Home back at its top, the dim with the bar lit, the line under it and Tap to go NEXT at the foot; a tap anywhere goes on (to the
+    ask for notifications) */
+function BarCoach({ scroller }) {
+  const g = useLit('[data-fc="row"]', scroller, []);
   if (!g) return null;
   return html`<div class="ob-tap" role="button" tabindex="0" aria-label=${FLOW.cash.next} onClick=${press(() => onboarding.barNext())}
       onKeyDown=${(e) => { if (e.key === "Enter" || e.key === " ") onboarding.barNext(); }}>
     <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} />
-    <${CoachLine} line=${FLOW.cash.coach} top=${g.y - 26} />
-    <${Hand} x=${g.x + g.w * 0.42} y=${g.y + g.h - 18} />
+    <${CoachLine} line=${FLOW.cash.coach} top=${g.y + g.h + 330} />
     <${NextLine} y=${g.H - 330} line=${FLOW.cash.next} />
   </div>`;
 }
@@ -228,7 +241,15 @@ function PopupHost({ s }) {
   }, [s.popup]);
   const kind = s.popup || last;
   if (!kind) return null;
-  return kind === "reward" ? html`<${Reward} s=${s} live=${!!s.popup} />` : html`<${DoubleOffer} s=${s} kind=${kind} live=${s.popup === kind} key=${kind} />`;
+  if (kind === "reward") return s.cash ? html`<${CashReward} s=${s} live=${!!s.popup} />` : html`<${Reward} s=${s} live=${!!s.popup} />`;
+  return html`<${DoubleOffer} s=${s} kind=${kind} live=${s.popup === kind} key=${kind} />`;
+}
+
+// the cash version's welcome reward: the cash popup's Welcome (screens/first-cash-ui.js), +$0.50 counting up; its bills fly to the bar
+function CashReward({ s, live }) {
+  const n = useCount(payOf(s, 0), { ms: 800, from: 0 });
+  return html`<${CashPopup} kind="Welcome" amount=${"+" + fmt.cash(n)} live=${live} off=${s.busy || !live} ad=${onboarding.videoReady}
+    fly="reward" onAction=${() => onboarding.rewardOk()} />`;
 }
 
 // a popup is h Figma pixels tall: on a screen shorter than that (and a margin) it is drawn smaller, whole (the first cash out's popups too)
@@ -305,8 +326,8 @@ export function DoubleOffer({ s, kind, live }) {
 
 /* ---------- the waits: the game opening in the App Store, a rewarded video (a line over the dim) ---------- */
 function Wait({ s }) {
-  const store = s.wait === "store", m = MISSIONS[s.t] || {};
-  return html`<${WaitLine} line=${store ? fill(FLOW.store, { game: m.game || "" }) : FLOW.video.title} />`;
+  const store = s.wait === "store", game = s.cash ? FLOW.cash.card.games[s.t] : (MISSIONS[s.t] || {}).game;   // the cash card's own games
+  return html`<${WaitLine} line=${store ? fill(FLOW.store, { game: game || "" }) : FLOW.video.title} />`;
 }
 
 /* ---------- Play on the website: what a player taps next ----------

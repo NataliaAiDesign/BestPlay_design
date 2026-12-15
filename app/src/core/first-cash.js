@@ -1,9 +1,11 @@
 /* The first cash out, for the player of the cash onboarding ("First-time player, cash", core/player.js): the product brief "Min cashout
-   progress bar". A new player earns real cash from the first minute and sees a bar on the Home filling up to the first cash out, $10.
-   It is a small state machine; the screens (screens/first-cash-ui.js: the bar under the top strip, the Turn on alerts card, the
-   notifications popup and the phone's own ask, Attention!, and the popup when the first cash out is ready) only draw what it says and
-   call its actions. The onboarding pays its rewards in cash in this version (core/onboarding.js, a run with cash on); the balance is the
-   one wallet's (core/cashout.js), which this run gives the first cash out's minimum, so the Cash out sheet stays locked under it.
+   progress bar", as the Figma page "Home - First cash out current" draws it. A new player earns real cash from the first minute and sees
+   a bar on the Home filling up to the first cash out, $10. It is a small state machine; the screens (screens/first-cash-ui.js: the bar
+   under the top card, Turn on alerts, the notifications popup and the phone's own ask, Attention!, Congrats, the first cash out's sheet
+   and the phone's notifications) only draw what it says and call its actions. The onboarding pays its rewards in cash in this version
+   (core/onboarding.js, a run with cash on); the balance is the one wallet's (core/cashout.js), which this run gives the first cash out's
+   minimum: on the Home the bar, Cash out and the Cashout tab open this run's sheet (Oh no! under it), and the Cash out sheet, locked under
+   it, is what our new Home (hidden for now) opens.
 
    on:      the player is this one                    paid:   the first cash out has been made: the bar, the card and the popup are gone
    notif:   the phone's notifications: "ask" (never asked), "off" (said no, or closed the ask), "on"
@@ -12,11 +14,15 @@
    popup:   null | "notify" (Earn More With Notifications) | "system" (the phone's Allow / Don't allow) | "attention" (off: the phone will not
             ask again, so the way is its settings) | "congrats" (the first cash out is ready)
    wait:    null | "settings" (the phone's settings opening)
-   ready:   the balance has reached the goal: the bar says Ready! and Cash out; the popup comes once, then at every app open until the
-            first cash out (appOpen) */
+   sheet:   the first cash out's own sheet is up (Well done! from $10, Oh no! under it): the bar, Cash out and the Cashout tab open it
+   push:    null | { kind, id }: the phone's notification sliding down over the app: "tasks" when a claim of the card has paid (the
+            card's cash so far of its $5, the claims left), "goal" once the cash passes FLOW.cash.push.near (the bar to $10), "gift" the
+            same as a locked phone shows it (the debug menu's only). It goes by itself after a few seconds, or with a tap
+   ready:   the balance has reached the goal: the bar shows the cash, full; Congrats comes once, then at every app open until the first
+            cash out (appOpen), and the sheet is Well done! */
 import { FLOW } from "./onboarding-flow.js";
 import { cashout } from "./cashout.js";
-import { onboarding, hooks as obHooks } from "./onboarding.js";
+import { onboarding, hooks as obHooks, cardCash } from "./onboarding.js";
 import { remaining, shift } from "./clock.js";
 import { createStore } from "./store.js";
 import { toast } from "../ui/toast.js";
@@ -24,7 +30,7 @@ import { toast } from "../ui/toast.js";
 export const CASH = FLOW.cash;
 export const GOAL = CASH.goal;
 const RATE = CASH.convert.cash / CASH.convert.coins;   // dollars for a coin (the prototype's 17,500 coins for $0.65)
-const T = { system: 350, landed: 250, settings: 1400, congrats: 600 };
+const T = { system: 350, landed: 250, settings: 1400, congrats: 600, push: 1100, shown: 4200 };
 
 let S = null, runs = 0;
 const store = createStore(), emit = store.emit;
@@ -83,7 +89,7 @@ async function congrats(s) {
   if (s.popup === "congrats" || s.waiting) return;
   s.waiting = true;
   await sleep(T.congrats);
-  while (alive(s) && (s.popup || s.wait || busyOnboarding())) await sleep(300);
+  while (alive(s) && (s.popup || s.wait || s.sheet || busyOnboarding())) await sleep(300);
   s.waiting = false;
   if (!alive(s) || !isReady(s)) return;
   s.popup = "congrats"; s.seen = true; emit();
@@ -94,11 +100,26 @@ const busyOnboarding = () => { const o = onboarding.state; return !!o && (!!o.po
 function watch() {
   const s = S; if (!s || s.paid) return;
   const c = cashout.state;
-  if (c.view === "success") { s.paid = true; s.popup = null; emit(); return; }
+  if (c.view === "success") { s.paid = true; s.popup = null; s.sheet = false; emit(); return; }
   if (isReady(s) && !s.seen) congrats(s);
+  if (!s.near && !isReady(s) && balance() >= CASH.push.near) { s.near = true; notify(s, "goal", T.push); }
   emit();
 }
 cashout.subscribe(watch);
+
+/* The phone's notification: it slides down over the app a moment after what it tells (after ms), stays a few seconds and goes. A new one
+   takes the old one's place */
+async function notify(s, kind, ms = 0) {
+  if (ms) await sleep(ms);
+  if (!alive(s) || s.paid) return;
+  const id = ++pushes;
+  s.push = { kind, id }; emit();
+  await sleep(T.shown);
+  if (alive(s) && s.push && s.push.id === id) { s.push = null; emit(); }
+}
+let pushes = 0;
+// a claim of the card has paid: the notification of the card's cash so far, while claims are left
+obHooks.paid = (o) => { const s = S; if (s && o.step !== "bar" && cardCash(o).left > 0 && o.m[0] === "claimed" && o.t > 0) notify(s, "tasks", T.push); };
 
 /* The Home's coins turn into cash when "Converts to cash in" runs out (core/clock.js, "convert"): the coins go to 0 and the cash flies from
    the time to the bar, and a line says so. Once a turn of the clock. */
@@ -118,7 +139,8 @@ async function convert(s) {
 const money = (n) => "$" + n.toFixed(2);
 
 function fresh(sc) {
-  return { id: ++runs, scenario: sc, notif: "ask", asked: false, paid: false, popup: null, wait: null, busy: false, answer: null, seen: false, waiting: false };
+  return { id: ++runs, scenario: sc, notif: "ask", asked: false, paid: false, popup: null, wait: null, busy: false, answer: null, seen: false, waiting: false,
+    sheet: false, push: null, near: false };
 }
 
 export const firstCash = {
@@ -140,6 +162,7 @@ export const firstCash = {
     S = s;
     onboarding.start(sc.at, { cash: true, coins: sc.coins });
     s.notif = sc.notif; s.asked = sc.at !== "first"; s.paid = sc.paid;
+    s.near = sc.balance >= CASH.push.near;   // a run that starts past it has had its notification (set before the wallet moves: watch)
     cashout.start("earned", sc.balance, sc.paid ? 0 : GOAL);
     if (isReady(s)) congrats(s);
     emit();
@@ -172,11 +195,23 @@ export const firstCash = {
   /** the X on the ask or on Attention!: no cash */
   close() { const s = S; if (s && (s.popup === "notify" || s.popup === "attention") && !s.busy) settle(s, false); },
 
-  /** the first cash out is ready: Cash Out Now! opens the Cash out sheet, Tap to continue the Home */
-  cashOutNow() { const s = S; if (!s || s.popup !== "congrats") return; s.popup = null; emit(); cashout.open(); },
+  /** the first cash out is ready: Cash Out Now! opens its sheet (Well done!); a tap off the card, the Home */
+  cashOutNow() { const s = S; if (!s || s.popup !== "congrats") return; s.popup = null; s.sheet = true; emit(); },
   dismiss() { const s = S; if (s && s.popup === "congrats") { s.popup = null; emit(); } },
   /** the app opens again (it comes back to the front, or the debug menu says so): the popup again while the first cash out waits */
-  appOpen() { const s = S; if (isReady(s) && !s.popup && !cashout.state.view) { s.seen = true; congrats(s); } },
+  appOpen() { const s = S; if (isReady(s) && !s.popup && !s.sheet && !cashout.state.view) { s.seen = true; congrats(s); } },
+
+  /** Cash out (the top card's button, the bar, the Cashout tab): this run's sheet before the first cash out, the Cash out sheet after */
+  openCash() { const s = S; if (s && !s.paid) { if (!s.popup && !s.sheet) { s.sheet = true; emit(); } } else cashout.open(); },
+  /** the sheet's Keep playing and Back to Home, or a tap above it */
+  closeSheet() { const s = S; if (s && s.sheet) { s.sheet = false; emit(); } },
+  /** the sheet's Cashout (from $10): the payout, on the Cash out sheet (it says when it is on its way, then the success) */
+  sheetCashOut() { const s = S; if (!s || !s.sheet || !isReady(s)) return; s.sheet = false; emit(); cashout.open(); cashout.cashOut(); },
+  /** the sheet's History: the Cash out's history */
+  sheetHistory() { const s = S; if (!s || !s.sheet) return; s.sheet = false; emit(); cashout.open(); cashout.history(); },
+  /** the phone's notification: the debug menu shows one (kind "tasks", "goal" or "gift"), a tap puts it away */
+  showPush(kind) { const s = S; if (s && !s.paid) notify(s, kind); },
+  hidePush() { const s = S; if (s && s.push) { s.push = null; emit(); } },
 
   /** the debug menu's: the notifications as they would be (ask, off, on), and coins that convert in 3 seconds */
   setNotif(n) { const s = S; if (!s || s.popup) return; s.notif = n; s.asked = s.asked || n !== "ask"; emit(); },

@@ -7,15 +7,17 @@ export default {
   parameters: {
     ...docs(
       "The bell of the notifications ask: Look Gold (yellow, its clapper amber, with a shadow) on the Turn on alerts card, where it rings " +
-        "now and then, and on Earn More With Notifications; Look Phone (the phone's blue, flat) on the phone's own ask.",
+        "now and then; Look Phone (the phone's blue, flat) on the phone's own ask and on Earn more with Notifications; Look White on Turn on " +
+        "alerts on the Home as the app looks today (Current UI/Alerts bar).",
       "First cash out/Bell",
     ),
     stage: { w: 124, h: 124 },
   },
-  argTypes: { look: { name: "Look", control: "inline-radio", options: ["Gold", "Phone"] } },
+  argTypes: { look: { name: "Look", control: "inline-radio", options: ["Gold", "Phone", "White"] } },
   args: { look: "Gold" },
-  render: ({ look }) => html`<${Bell} x=${20} y=${20} w=${84} look=${look.toLowerCase()} />`,
+  render: ({ look }) => html`${look === "White" ? html`<span class="sb-blue"></span>` : null}<${Bell} x=${20} y=${20} w=${84} look=${look.toLowerCase()} />`,
 };
 
 export const Gold = {};
 export const Phone = { args: { look: "Phone" } };
+export const White = { args: { look: "White" } };

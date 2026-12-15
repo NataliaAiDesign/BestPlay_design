@@ -65,6 +65,6 @@ export const parameters = {
   controls: { expanded: true, sort: "none" },
   docs: { toc: true },
   options: {
-    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Home", "Events", "Leaderboard", "Trove", "Tasks", "Money Safe", "Onboarding", "Roulette", "Referral", "Cash out", "Help"] },
+    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Current UI", "Home", "Events", "Leaderboard", "Trove", "Tasks", "Money Safe", "Onboarding", "First cash out", "Roulette", "Referral", "Cash out", "Help"] },
   },
 };

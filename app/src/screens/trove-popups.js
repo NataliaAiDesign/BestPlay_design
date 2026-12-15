@@ -263,12 +263,12 @@ function Claim({ s }) {
   useEffect(() => {
     if (!on) return;
     // the top strip stays lit over the dim, so the money is seen landing in Cash out
-    const head = rectOf(".layer.on .hm-head"), layer = pot.current && pot.current.closest(".tpx");
+    const head = rectOf('.layer.on [data-home="head"]'), layer = pot.current && pot.current.closest(".tpx");
     if (head && layer) { const b = layer.getBoundingClientRect(); setHole({ x: head.x - b.left, y: head.y - b.top, w: head.w, h: head.h }); }
     let gone = false;
     const t = setTimeout(() => {
       const from = rectOf(pot.current), prize = v.prize;
-      flyTo(from, ".layer.on .hm-cash", 10, "assets/home/cash.webp").then(() => {
+      flyTo(from, '.layer.on [data-home="cash"]', 10, "assets/home/cash.webp").then(() => {
         if (gone) return;
         cashout.credit(prize);
         setTimeout(() => { if (!gone) trove.claimed(); }, reducedMotion() ? 200 : 700);

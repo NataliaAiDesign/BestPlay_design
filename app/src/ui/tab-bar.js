@@ -30,7 +30,7 @@ export function TabBar({ nav, on, onTop }) {
     else nav.replace(t.path);
   };
   return html`<nav class="hm-tabs" aria-label="Main">
-    ${TABS.map((t) => html`<button class=${"hm-btn tab" + (t.id === on ? " on" : "")} key=${t.id} aria-current=${t.id === on ? "page" : null} onClick=${press(() => open(t))}>
+    ${TABS.map((t) => html`<button class=${"hm-btn tab" + (t.id === on ? " on" : "")} key=${t.id} data-tab=${t.id} aria-current=${t.id === on ? "page" : null} onClick=${press(() => open(t))}>
       <i style=${`${box(t.at)};-webkit-mask-image:url(${A(t.icon)});mask-image:url(${A(t.icon)})`}></i>
       <span>${t.label}</span>
     </button>`)}

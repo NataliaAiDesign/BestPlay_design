@@ -634,7 +634,7 @@ function helpStory(nav) {
       if (/\/chat$/.test(p)) { given = !!s.draft.trim(); from = s.log.length; base = mine(s); }
     }
     if (s.typing) return null;
-    if (p === "/") return [...document.querySelectorAll(".layer.on .hm-tabs .tab")].find((b) => /Profile/.test(b.textContent)) || null;
+    if (p === "/") return q('[data-home="menu"]');   // the Home as it looks today: its menu opens the Profile
     if (p === "/profile") return after("look", 1200) ? q(".hp-pcard.ask") : null;
     if (p === "/profile/help") return read ? (after("back", 900) ? q(".hp-more") : null) : (after("look", 1200) ? q(".hp-q") : null);
     if (/\/q\/[^/]+$/.test(p)) {

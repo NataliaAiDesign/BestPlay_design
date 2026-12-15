@@ -28,7 +28,7 @@ const pos = (o) => Object.entries(o).map(([k, v]) => `${k}:${u(v)}`).join(";"); 
 // the cash onboarding: screens/first-cash-ui.js), or nothing
 export function TopStrip({ coins, cash, onCash, still, mark, zero, boosted = 0, below = null }) {
   const Cash = still ? "div" : "button";
-  return html`<header class="hm-head" aria-hidden=${still ? "true" : null}>
+  return html`<header class="hm-head" aria-hidden=${still ? "true" : null} data-home=${still ? null : "head"}>
     <div class="hm-strip">
       ${!still && html`<${Fragment}>
         <span class="f" data-coach="coins" style="--x:30;--y:30;--w:560;--h:96;pointer-events:none"></span>
@@ -37,7 +37,7 @@ export function TopStrip({ coins, cash, onCash, still, mark, zero, boosted = 0, 
       <img class="f" data-fly=${still ? null : "balance"} style="--x:50;--y:43.7;--w:55;--h:79" src=${A("top-coin.png")} alt="" />
       <p class="t" style="--x:118;--y:50;--fs:52">${coins}</p>
       <p class="t hm-convert-line" style="--x:56;--y:122;--fs:36">Converts to cash in <${ConvertTime} boosted=${boosted} /></p>
-      <${Cash} class=${"hm-btn hm-cash" + (zero ? " zero" : "")} data-rf=${mark || null} aria-label=${still ? null : "Cash out " + cash} onClick=${still ? null : press(onCash)}>
+      <${Cash} class=${"hm-btn hm-cash" + (zero ? " zero" : "")} data-rf=${mark || null} data-home=${still ? null : "cash"} aria-label=${still ? null : "Cash out " + cash} onClick=${still ? null : press(onCash)}>
         <span class="t c" style="--x:75;--y:86;--w:171;--h:41;--fs:36">Cash out</span>
         <span class="t c" style="--x:58;--y:14.9;--w:204;--h:69;--fs:52">${cash}</span>
       </${Cash}>
