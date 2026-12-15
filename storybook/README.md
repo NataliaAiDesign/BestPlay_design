@@ -1,7 +1,7 @@
 # The Storybook
 
 The app's components, drawn by the app's own code, with their Figma links, properties and rules. Live at
-https://natalivm.github.io/design-system/storybook/ (built by `.github/workflows/pages.yml` into `dist/storybook/`).
+https://nataliaaidesign.github.io/BestPlay_design/storybook/ (built by `.github/workflows/pages.yml` into `dist/storybook/`).
 
 ## Run it
 
