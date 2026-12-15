@@ -9,6 +9,8 @@
    joining counts. Cash goes to the Money Balance the moment it is claimed.
 
    A person: { n, age (days since joining), earned ($ since joining), days (streak), played, done[7], inactive (days, 0 = active) }.
+   A friend who has not played for 7 days is inactive, until they play again (the rule a server applies; here the debug menu's scenarios
+   set it). An inactive friend's avatar is grey, their status "Inactive for N days", and they come last in My referrals.
    Claiming is the only thing a player does to a milestone; everything else (a friend joins, time passes, a streak breaks) is what the debug
    dashboard makes happen (sim) and what a server would tell the app.
 
@@ -177,7 +179,7 @@ const somethingReady = (s) => readyCash(s) > 0 || !!(s.me && readyOf(s.me, ME).l
 function chapter(s) { while (s.ch < CH.length && CH[s.ch].done(s)) s.ch++; return s.ch; }
 
 function pushReady(s, f, i) {
-  s.push = { title: "Your friend reached milestone " + (i + 1), body: "Claim " + fmt.cash(FR[i].cash) + " now.", n: f.n };
+  s.push = { title: "💸 You earned " + fmt.cash(FR[i].cash) + "!", body: "Tap to claim your reward 🤑", n: f.n };
   emit();
   clearTimeout(pushT);
   pushT = setTimeout(() => { if (alive(s) && s.push) { s.push = null; emit(); } }, 6000);
@@ -248,7 +250,8 @@ export const referral = {
   },
   wonDone() {
     const s = S; if (!s || !s.won || !s.won.ready) return;
-    s.won = null; s.fresh = true; s.did.redeemed = true; emit();
+    // gift 2 (a first game) is in too: this player has played, so the rewards page shows it collected (2/7), and its 50K are paid with the code
+    s.won = null; s.coins += ME[1].coins; s.fresh = true; s.did.redeemed = true; emit();
     setTimeout(() => { if (alive(s)) { s.fresh = false; emit(); } }, 900);
   },
 

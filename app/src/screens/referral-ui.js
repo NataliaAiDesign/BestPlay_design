@@ -14,6 +14,7 @@ import { reducedMotion } from "../core/platform.js";
 import { rectOf, flyTo } from "../ui/fly.js";
 import { TopStrip } from "./home-cards.js";
 import { useStore } from "../core/store.js";
+import { home } from "../core/home.js";
 
 hooks.rect = rectOf;
 hooks.flyTo = flyTo;
@@ -266,11 +267,28 @@ export const ShareSheet = ({ onApp = noop, onCopy = noop, onCancel = noop, sheet
   </div>
 </div>`;
 
-// Referral/Push notification: a friend reached a milestone; on slides it in
-export const PushNotification = ({ message = "Your friend reached milestone 3. Claim $0.50 now.", on = true, onTap = noop }) => html`<button class=${"rf-push" + (on ? " on" : "")} aria-label=${"Notification: " + message} onClick=${press(onTap)}>
-  <span class="push-icon"><img src=${O("fox.webp")} alt="" /></span>
-  <span class="push-main"><span class="push-top">BestPlay<span>now</span></span><p>${message}</p></span>
-</button>`;
+// Referral/Push notification (Figma set, Layout = Collapsed, Expanded, Basic; Title, Text): a reward is available. The app slides the Basic one
+// in over the page (on); Collapsed (in the shade) and Expanded (pulled open, with CLAIM) are the phone's own, drawn for the Storybook
+const PUSH_ICON = html`<span class="f rf-pi" style="--x:36.4;--y:42;--w:126;--h:123.2"><img src=${R("app-icon.webp")} alt="" /></span>`;
+const PUSH_FOXES = (x, y, s, r) => html`<span class="f rf-pf" style=${`--x:${x};--y:${y};--w:${s};--h:${s};border-radius:calc(${r} * var(--u))`}><img class="fill" src=${R("fox-duo.webp")} alt="" /></span>`;
+export const PushNotification = ({ layout = "Basic", title = "💸 You earned $2!", text = "Tap to claim your reward 🤑", on = true, onTap = noop }) => {
+  const label = "Notification: " + title + (layout === "Collapsed" ? "" : " " + text);
+  if (layout === "Collapsed") return html`<button class=${"rf-push collapsed" + (on ? " on" : "")} aria-label=${label} onClick=${press(onTap)}>
+    ${PUSH_ICON}<span class="f rf-pg" style="--x:204;--y:45;--w:708;--h:115"></span>${PUSH_FOXES(213, 50, 104, 52)}
+    <b class="t" style="--x:339;--y:72;--w:560;--h:45;--fs:36">${title}</b><svg class="f rf-pchev" style="--x:938;--y:98;--w:30.8;--h:16.8" viewBox="0 0 30.8 16.8" aria-hidden="true"><path d="M0 0 15.4 16.8 30.8 0" /></svg>
+  </button>`;
+  if (layout === "Expanded") return html`<button class=${"rf-push expanded" + (on ? " on" : "")} aria-label=${label} onClick=${press(onTap)}>
+    ${PUSH_ICON}<span class="t m w" style="--x:204;--y:28;--w:119;--h:35;--fs:28">BestPlay</span><span class="t m w" style="--x:361;--y:28;--w:116;--h:35;--fs:28">11:08 AM</span>
+    <svg class="f rf-pchev" style="--x:941;--y:33.2;--w:30.8;--h:16.8" viewBox="0 0 30.8 16.8" aria-hidden="true"><path d="M0 16.8 15.4 0 30.8 16.8" /></svg>
+    <span class="f rf-pg" style="--x:204;--y:81;--w:781;--h:336"></span>${PUSH_FOXES(224, 101, 218, 21)}
+    <b class="t" style="--x:462;--y:120;--w:500;--h:45;--fs:36">${title}</b><span class="t m" style="--x:462;--y:218;--w:500;--h:35;--fs:28">${text}</span>
+    <span class="f rf-pclaim" style="--x:244;--y:336;--w:703;--h:56"></span><span class="t m c w" style="--x:244;--y:346;--w:703;--h:35;--fs:28">CLAIM</span>
+  </button>`;
+  return html`<button class=${"rf-push basic" + (on ? " on" : "")} aria-label=${label} onClick=${press(onTap)}>
+    ${PUSH_ICON}<b class="t" style="--x:213;--y:39;--w:640;--h:45;--fs:36">${title}</b><span class="t m" style="--x:213;--y:106;--w:640;--h:35;--fs:28">${text}</span>
+    <b class="t rf-now" style="--x:890;--y:53;--w:82;--h:45;--fs:36">Now</b>
+  </button>`;
+};
 
 // Referral/Cash landed: the Home's own top bar over the dim, the Added amount by the cash, the Message and the Hint
 export const CashLanded = ({ coins = "236,378", cash = "$2.60", added = "+$0.50", message = "+$0.50 added to your cash balance", hint = "Tap anywhere to continue", plus = true }) => html`<div class="screen home cfhome">
@@ -528,7 +546,7 @@ function Push({ s, nav }) {
   const { v, show, on } = useShown(s && s.push);
   if (!show) return null;
   const tap = () => { const to = referral.tapPush(); if (to) nav.go(to); };
-  return html`<div role="alert"><${PushNotification} message=${v.title + ". " + v.body} on=${on} onTap=${tap} /></div>`;
+  return html`<div role="alert"><${PushNotification} title=${v.title} text=${v.body} on=${on} onTap=${tap} /></div>`;
 }
 
 
@@ -622,13 +640,17 @@ export function referralFeature(nav) {
   const act = (id) => { const to = referral.sim(id); if (to) goTo(nav, to); };
   let mine = false;   // is the "Suggested next" on the dashboard the referral's?
   const refresh = () => {
-    if (!live()) { debug.remove("referral"); debug.remove("referral-act"); debug.remove("referral-codes"); }
+    if (!live()) { debug.remove("referral"); debug.remove("referral-act"); debug.remove("referral-codes"); debug.remove("referral-home"); }
     else {
       const now = referral.state.scn, hint = referral.hint(where());
       debug.set("referral", { title: "Referral", scope: SCOPE, items: SCENARIOS.map((x) => ({ label: x.label, pick: now === x.id, run: () => start(x.id) })) });
       debug.set("referral-act", { title: "Referral: make it happen", scope: SCOPE, items: Object.keys(LABEL).map((id) => ({
         label: LABEL[id], pick: !!hint && hint.pick === id, run: () => act(id) })) });
       debug.set("referral-codes", { title: "Referral: try a code", scope: SCOPE, items: CODES.map(([label, code]) => ({ label, run: () => referral.tryCode(code, where()) })) });
+      // which Home the banner is on: ours, or the app as players have it today (screens/home-current.js); only while the Referral is on,
+      // as the Home shows the current UI only then (Home in screens/home.js)
+      debug.set("referral-home", { title: "Home design", scope: SCOPE, items: [["new", "New design"], ["current", "Current UI"]].map(([v, label]) => ({
+        label, pick: home.state.ui === v, run: () => { home.setUi(v); if (placeOf(nav) !== "home") goTo(nav, "/"); } })) });
     }
     const h = live() && SCOPE.includes(nav.route && nav.route.pattern) ? referral.hint(where()) : null;
     if (h) { mine = true; debug.suggest(h.text, h.label, h.pick ? () => act(h.pick) : null, "referral"); }
@@ -636,6 +658,7 @@ export function referralFeature(nav) {
   };
   referral.subscribe(refresh);
   player.subscribe(refresh);
+  home.subscribe(refresh);
   nav.subscribe(refresh);
   refresh();
   // a player of a week who comes back (the choice is kept) or opens a link straight onto one of the pages has the program running
