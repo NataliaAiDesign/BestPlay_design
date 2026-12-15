@@ -409,29 +409,8 @@ main { min-width: 0; padding-top: 56px; }
 .page-head h1 { font-size: clamp(38px, 5.4vw, 78px); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; margin: 0; max-width: 16ch; text-wrap: balance; }
 .page-head .lede { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.4; color: var(--site-muted); max-width: 56ch; margin: 22px 0 0; }
 .page-head { padding-bottom: 12px; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; }
-.hero-art { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
-.hero-art > :nth-child(1) { grid-column: 1 / 9; grid-row: 1; }
-.hero-art > :nth-child(2) { grid-column: 6 / 13; grid-row: 1; margin-top: 240px; z-index: 1; }
-.counts { display: flex; flex-wrap: wrap; gap: 10px 34px; margin: 34px 0 0; padding: 0; list-style: none; font: 400 13px/1.4 var(--f-mono); color: var(--site-muted); }
-.counts b { display: block; font: 600 34px/1.1 var(--f-display); letter-spacing: -.02em; color: var(--site-fg); font-variant-numeric: tabular-nums; }
 
-
-/* ---------- landing strips: what just landed, and what is still coming ---------- */
-.strip { padding-top: 76px; border-top: 1px solid var(--site-line); margin-top: 24px; }
-.strip-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 30px; }
-.strip-head h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.08; letter-spacing: -.03em; font-weight: 600; margin: 0; }
-.strip-note { margin: 0; font: 400 12.5px/1.5 var(--f-mono); color: var(--site-faint); }
-
-/* newly added: its own blue band. The features run down the left; the one picked shows every
-   component it added on the right, each with its preview playing. */
-#newly { --nb: #07305a; --nb-deep: #03182f; --fx-ink: var(--nb-deep); background: var(--nb); border-top: 0; margin: 40px calc(var(--gutter-r) * -1) 0 calc(var(--gutter-l) * -1); padding: clamp(32px, 3.4vw, 52px) clamp(20px, 3vw, 46px); }
-#newly .strip-head, #soon .strip-head { margin-bottom: 22px; }
-#newly .strip-head h2 { font-size: clamp(14px, 1.6vw, 22px); letter-spacing: -.01em; }
-#newly .strip-note { color: rgba(255,255,255,.72); }
-
-/* the feature picker, shared by both bands: a vertical tab list and the panel it controls */
-.fx { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+/* ---------- the feature list of the Components page (parked): a vertical tab list ---------- */
 .fx-list { display: grid; gap: 6px; }
 .fx-tab { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 12px 14px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05); color: var(--site-fg); font: 600 15px/1.2 var(--f-display); letter-spacing: -.01em; text-align: left; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .fx-tab:hover { background: rgba(255,255,255,.11); }
@@ -439,130 +418,11 @@ main { min-width: 0; padding-top: 56px; }
 .fx-tab[aria-selected="true"] { background: var(--site-fg); border-color: var(--site-fg); color: var(--fx-ink); }
 .fx-n { flex: none; min-width: 26px; box-sizing: border-box; padding: 5px 7px; border-radius: 999px; background: rgba(255,255,255,.16); font: 400 11px/1 var(--f-mono); text-align: center; }
 .fx-tab[aria-selected="true"] .fx-n { background: var(--fx-ink); color: var(--site-fg); }
-.fx-panel { min-width: 0; }
-.fx-panel[hidden] { display: none; }
-.fx-panel:focus-visible { outline: 2px solid var(--site-fg); outline-offset: 4px; }
-
-/* the components a feature added: preview on top, what changed underneath */
-.nc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-.nc { display: flex; flex-direction: column; min-width: 0; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05); }
-.nc-stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 200px; padding: 24px 18px; overflow: hidden; }
-.nc-stage .mock { width: 100%; max-width: 300px; }
-.nc-stage .float { flex: none; }
-.nc-stage .float.flush { border-radius: 16px; background: none; }
-.nc-stage .float[data-spec^="row-"] { border-radius: 12px; }
-.nc-stage .pv-fit { max-width: none; }
-.pv-fit.is-auto { width: max-content; }
-.nc-body { display: grid; justify-items: start; gap: 6px; padding: 14px 16px 16px; border-top: 1px solid rgba(255,255,255,.14); }
-.nc-top { display: flex; align-items: center; gap: 10px; }
-.nc-body h3 { margin: 2px 0 0; font: 600 16px/1.2 var(--f-display); letter-spacing: -.015em; }
-.nc-body p { margin: 0; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.8); }
-
-.ch-kind { justify-self: start; font: 400 10px/1 var(--f-mono); color: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.34); border-radius: 999px; padding: 4px 7px; white-space: nowrap; }
-.ch-kind.is-new { color: var(--nb-deep); background: var(--site-fg); border-color: var(--site-fg); }
-.ch-name { min-width: 0; font: 600 14px/1.25 var(--f-display); letter-spacing: -.01em; overflow-wrap: break-word; }
-.ch-when { font: 400 10.5px/1 var(--f-mono); color: rgba(255,255,255,.7); white-space: nowrap; }
-.ch-when.is-today { color: var(--site-fg); }
-.ch-note { font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.78); }
-
-/* cards rise in when the band is reached, and again each time another feature is picked */
-.new-grid.anim-ready .nc { opacity: 0; }
-.new-grid.in .nc { opacity: 1; animation: riseIn .45s cubic-bezier(.2,.9,.3,1) backwards; }
-.new-grid.in .nc:nth-child(2) { animation-delay: .05s; }
-.new-grid.in .nc:nth-child(3) { animation-delay: .1s; }
-.new-grid.in .nc:nth-child(n+4) { animation-delay: .15s; }
-@keyframes riseIn { from { opacity: 0; transform: translateY(10px); } }
-
-/* the mock components themselves, drawn with the app tokens so the theme switch still works */
-.mock { font-family: var(--f-display); color: var(--ink); background: var(--surface); border-radius: 20px; box-shadow: var(--site-shadow); width: 100%; box-sizing: border-box; }
-.mock b { display: block; font-size: 13.5px; line-height: 17px; font-weight: 700; }
-.mock i { display: block; font-style: normal; font-size: 11.5px; line-height: 15px; color: var(--ink-secondary); margin-top: 2px; }
-.mock-toast { display: flex; align-items: center; gap: 10px; padding: 12px 16px 12px 12px; border-radius: 999px; }
-.mt-dot { flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--mint-400); box-shadow: 0 0 0 4px rgba(11,221,102,.18); }
-.mock-referral { padding: 14px; display: grid; gap: 8px; }
-.mr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.mr-pill { font: 700 11.5px/1 var(--f-display); color: #7a5a00; background: var(--gold-400); border-radius: 999px; padding: 5px 9px; }
-.mr-sub { margin: 0; font-size: 11.5px; line-height: 15px; color: var(--ink-secondary); }
-.mr-btn { margin-top: 2px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--on-accent); background: var(--blue-500); border-radius: 999px; padding: 9px; }
-.mock-ring { display: flex; align-items: center; gap: 12px; padding: 14px; }
-.mg-ring { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 999px; background: conic-gradient(var(--blue-500) 0 60%, var(--separator) 0); }
-.mg-ring span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 700; }
-.mg-ring i { display: inline; font-size: 10px; color: var(--ink-secondary); margin: 0; }
-.mock-empty { display: grid; justify-items: center; gap: 2px; padding: 18px 14px; text-align: center; }
-.me-art { display: flex; align-items: flex-end; gap: 4px; height: 26px; margin-bottom: 8px; }
-.me-art span { width: 9px; border-radius: 3px; background: var(--separator); }
-.me-art span:nth-child(1) { height: 12px; } .me-art span:nth-child(2) { height: 20px; } .me-art span:nth-child(3) { height: 15px; }
-
-
-/* each preview plays back what the component does */
-@property --mg { syntax: "<percentage>"; initial-value: 0%; inherits: false; }
-
-.mock-toast { animation: toastIn 5s ease-in-out infinite; }
-@keyframes toastIn { 0% { opacity: 0; translate: 0 -16px; } 9%, 84% { opacity: 1; translate: 0 0; } 94%, 100% { opacity: 0; translate: 0 -12px; } }
-/* No ping: this dot sits in a static toast specimen and is tied to nothing live, so the pulse was
-   decorative liveness. It stays as a plain status dot. */
-@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(11,221,102,.5); } 72% { box-shadow: 0 0 0 10px rgba(11,221,102,0); } 100% { box-shadow: 0 0 0 0 rgba(11,221,102,0); } }
-
-.mr-pill { animation: pillPop 4s ease-in-out infinite; }
-@keyframes pillPop { 0%, 68%, 100% { transform: scale(1); } 77% { transform: scale(1.18); } 86% { transform: scale(.97); } }
-.mr-btn { position: relative; overflow: hidden; }
-.mr-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 22%, rgba(255,255,255,.4) 50%, transparent 78%); translate: -130% 0; animation: sheen 3.6s ease-in-out infinite; }
-@keyframes sheen { 0%, 52% { translate: -130% 0; } 84%, 100% { translate: 130% 0; } }
-
-.mg-ring { --mg: 60%; animation: fill 4.6s cubic-bezier(.4,0,.2,1) infinite; }
-@keyframes fill { 0% { --mg: 0%; } 46%, 82% { --mg: 60%; } 98%, 100% { --mg: 0%; } }
-
-.me-art span { transform-origin: bottom; animation: bars 1.9s ease-in-out infinite; }
-.me-art span:nth-child(2) { animation-delay: -.28s; }
-.me-art span:nth-child(3) { animation-delay: -.56s; }
-@keyframes bars { 0%, 100% { scale: 1 1; } 50% { scale: 1 1.4; } }
-
-/* coming soon: the plum band, the same picker with the open tasks of the feature picked */
-#soon { --pb: #53093d; --fx-ink: #3a0529; background: var(--pb); border-top: 0; margin: -28px calc(var(--gutter-r) * -1) 0 calc(var(--gutter-l) * -1); padding: clamp(32px, 3.4vw, 52px) clamp(20px, 3vw, 46px); }
-#soon .strip-head h2 { font-size: clamp(14px, 1.6vw, 22px); letter-spacing: -.01em; }
-#soon .strip-note { color: rgba(255,255,255,.72); }
-#soon .fx-tab { border-style: dashed; }
-#soon .fx-tab[aria-selected="true"] { border-style: solid; }
-.sx-head { display: flex; align-items: center; gap: 14px; min-height: 48px; }
-.sx-head .feat-count { font: 400 12px/1 var(--f-mono); color: rgba(255,255,255,.78); white-space: nowrap; }
-.soon-bars { flex: 1; max-width: 260px; height: 3px; background: rgba(255,255,255,.14); }
-.soon-bars span { display: block; height: 100%; background: var(--site-spark); }
-.sx-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.22); }
-.sx-list li { display: grid; grid-template-columns: 84px minmax(140px, 240px) minmax(0, 1fr); column-gap: 16px; row-gap: 3px; align-items: center; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
-.ch-kind.is-now { color: var(--site-canvas-deep); background: var(--site-spark); border-color: var(--site-spark); }
-/* Dimmed with a lighter border rather than opacity: opacity multiplied into the label colour and
-   dropped "Backlog" under AA. */
-.ch-kind.is-wait { border-color: rgba(255,255,255,.14); }
-.ch-kind.is-done { border-color: transparent; padding-left: 0; }
-.is-done ~ .ch-name { font-weight: 500; color: rgba(255,255,255,.72); }
-
-/* the notes the team keeps sending about those flows: a row under the picker */
-.notes { display: flex; flex-wrap: wrap; gap: 20px; padding: 30px 6px 0; }
-.note-card { position: relative; flex: 0 1 290px; box-sizing: border-box; padding: 18px 16px 14px; color: #15231d; font-family: var(--f-display); box-shadow: 0 18px 34px rgba(1,30,22,.32); animation: pop .62s cubic-bezier(.2,1.5,.42,1) backwards, sway 7s ease-in-out infinite; transition: transform .3s cubic-bezier(.2,.8,.3,1), box-shadow .3s; }
-.note-card::before { content: ""; position: absolute; top: -9px; left: 50%; width: 58px; height: 16px; transform: translateX(-50%) rotate(-2.5deg); background: rgba(255,255,255,.42); }
-.note-card p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.42; }
-.note-by { display: flex; align-items: center; gap: 8px; font: 500 11px/1 var(--f-mono); color: rgba(21,35,29,.68); }
-.note-who { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: rgba(21,35,29,.15); font: 700 11px/1 var(--f-display); color: #15231d; }
-.note-card:hover { transform: rotate(0deg) scale(1.035); box-shadow: 0 26px 46px rgba(1,30,22,.42); animation-play-state: paused, paused; }
-.pop-1 { background: #ffe98a; transform: rotate(-2.2deg); animation-delay: .1s, 0s; }
-.pop-2 { background: #ffc6d6; transform: rotate(1.8deg); animation-delay: .26s, -2.4s; }
-.pop-3 { background: #b9e2ff; transform: rotate(-1.2deg); animation-delay: .42s, -4.8s; }
-@keyframes pop { from { opacity: 0; transform: rotate(-7deg) scale(.84) translateY(18px); } }
-@keyframes sway { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-@media (prefers-reduced-motion: reduce) {
-  .note-card, .new-grid.in .nc, .mock-toast, .mr-pill, .mr-btn::after, .mg-ring, .me-art span { animation: none; }
-  .new-grid.anim-ready .nc { opacity: 1; }
-  .note-card:hover { transform: none; }
-}
 @media (max-width: 760px) {
-  /* the features wrap into a row of tabs above the panel */
-  .fx { grid-template-columns: minmax(0, 1fr); }
+  /* the features wrap into a row of tabs */
   .fx-list { display: flex; flex-wrap: wrap; gap: 6px; }
   .fx-tab { width: auto; min-height: 40px; padding: 8px 10px 8px 12px; font-size: 14px; }
-  .sx-list li { grid-template-columns: 76px minmax(0, 1fr); align-items: baseline; }
-  .sx-list .ch-note { grid-column: 2; }
 }
-@media (max-width: 700px) { .strip { padding-top: 56px; } }
 
 /* ---------- panels ---------- */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -572,10 +432,6 @@ main { min-width: 0; padding-top: 56px; }
 .panel h2::before, .panel h3::before { content: ""; flex: none; width: 6px; height: 6px; border: 1px solid var(--site-fg); transform: translateY(-4px); }
 .panel .desc { font-size: clamp(19px, 1.75vw, 25px); line-height: 1.28; letter-spacing: -.015em; color: var(--site-muted); margin: 10px 0 0 18px; max-width: 30ch; text-wrap: balance; }
 .panel.wide .desc { max-width: 48ch; }
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 18px 0 0 18px; }
-.gobtn { display: inline-flex; align-items: center; min-height: 48px; font: 400 16px/1 var(--f-mono); color: #5d6d67; background: #ffffff; border: 0; border-radius: 999px; padding: 14px 26px; cursor: pointer; text-decoration: none; }
-.gobtn:hover { color: #11241d; }
-.hero-acts { gap: 12px; }
 .note { font: 400 12px/1.5 var(--f-mono); color: var(--site-faint); }
 .points { margin: 14px 0 0 18px; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; color: var(--site-muted); }
 .points li { padding-left: 16px; position: relative; }
@@ -777,44 +633,18 @@ main { padding-top: 28px; }
 .eyebrow { margin-bottom: 8px; }
 .page-head h1 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.25; letter-spacing: -.015em; max-width: none; }
 .page-head .lede { font-size: 15px; line-height: 1.5; max-width: 72ch; margin-top: 6px; }
-.hero { order: 0; align-items: end; gap: 28px; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
-.hero .hero-art { order: -1; }
-.counts { margin-top: 18px; gap: 8px 26px; font-size: 12px; }
-.counts b { font-size: 24px; }
 .panel { padding: 24px; gap: 18px; }
 .panel > .stage { margin-top: 0; }
 .panel h2, .panel h3 { font-size: 17px; letter-spacing: -.01em; }
 .panel h2::before, .panel h3::before { transform: translateY(-2px); }
 .panel .desc, .panel.wide .desc { font-size: 14.5px; line-height: 1.5; letter-spacing: 0; max-width: 62ch; margin: 6px 0 0 18px; text-wrap: pretty; }
-.acts { margin-top: 12px; }
 .points { font-size: 14px; margin-top: 10px; }
 .proto-frame { background: var(--site-panel); }
 .fig figcaption { margin-top: 10px; }
 .fig figcaption b { font-size: 15px; }
-@media (max-width: 1180px) { .hero { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 460px) { .panel .desc, .panel.wide .desc { margin-left: 0; } }
 
-/* overview hero: the sheet at its real width with the countdown card pinned to its corner */
-.hero { grid-template-columns: auto minmax(0, 1fr); gap: 48px; }
-.hero .hero-art { display: block; position: relative; width: min(393px, 100%); margin-right: 150px; }
-/* Hangs off the bottom-right corner, clear of the sheet's primary action. At bottom: 44px it sat
-   across the Cash out button and clipped its label. */
-.hero-art > :nth-child(2) { position: absolute; right: -150px; bottom: -70px; width: 280px; margin-top: 0; }
-@media (max-width: 1180px) { .hero { grid-template-columns: minmax(0, 1fr); } }
-.hero .hero-art { margin-left: 32px; }
-/* Narrow: the headline leads instead of a decorative phone mock, and the countdown card stops
-   being pinned over the sheet — absolutely positioned it covered the Cash out button and clipped
-   "Keep playing" to "Ke". It stacks under the phone instead. */
-@media (max-width: 600px) {
-  .hero .hero-art { margin-right: 0; margin-left: 0; margin-bottom: 40px; order: 1; }
-  .hero > div:first-child { order: 0; }
-  .hero-art > :nth-child(2) { position: static; right: auto; bottom: auto; width: min(280px, 100%); margin: 16px auto 0; }
-}
-
-/* ---------- landing: the Overview is a full-screen hero with the navigation under it ---------- */
-.landing .hero { min-height: calc(100svh - var(--bar-h, 66px)); box-sizing: border-box; padding-block: 40px; align-items: center; align-content: center; }
 .shell > main { padding-top: 0; }
-/* tabs under the hero; they stay under the top bar while you scroll */
 /* the Flows tab: the flows stacked as bordered sections, a list on the left that follows the scroll */
 .protos { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: start; }
 .protos[hidden] { display: none; }
@@ -849,8 +679,6 @@ main { padding-top: 28px; }
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .hero-art { max-width: 520px; }
 }
 @media (max-width: 860px) {
   .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -862,13 +690,12 @@ main { padding-top: 28px; }
   /* "App UI" stays: it is the only thing that says Light/Dark themes the examples and not the
      site, and hiding it left two unexplained toggles. */
   .seg span { padding: 0 6px 0 8px; }
-  .hero-art > :nth-child(2) { margin-top: 200px; }
 }
 @media (max-width: 460px) {
   :root { --gutter-l: max(16px, env(safe-area-inset-left, 0px)); --gutter-r: max(16px, env(safe-area-inset-right, 0px)); }
   /* The Figma link is the one route to the source; it shrinks here rather than disappearing. */
   .cta { font-size: 14px; padding: 9px 14px; }
-  .panel .desc, .acts, .points { margin-left: 0; }
+  .panel .desc, .points { margin-left: 0; }
   .sc-row { grid-template-columns: 84px 44px minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -883,7 +710,7 @@ main { padding-top: 28px; }
 .comp-find input::placeholder { color: #9ec9b4; }
 .sum { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--site-muted); }
 .comp-find input:focus-visible { outline: 2px solid var(--site-spark); outline-offset: 2px; }
-/* The same feature picker as Newly added on the Overview (.fx-list, .fx-tab): the picked feature
+/* The feature list (.fx-list, .fx-tab): the picked feature
    fills the grid, the others show a count. It stays in view while a long grid scrolls. */
 .comp-layout { --fx-ink: var(--site-canvas-deep); display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
 .comp-feats { position: sticky; top: 96px; }
@@ -933,7 +760,7 @@ main { padding-top: 28px; }
    and opens full screen. Every other page, the navigation and the switches are hidden. The list is drawn by the
    script after the page (from the .proto-sec sections above), so a new flow shows up here too.
    Touch devices only: a touch screen up to 640px wide, or held sideways (the turn-upright screen below). A mouse-driven
-   window, however narrow or zoomed in, keeps the full site: replacing it would take the Overview and the rest away from
+   window, however narrow or zoomed in, keeps the full site: replacing it would take the Flows page and the rest away from
    anyone who zooms (WCAG 1.4.10). To try this on a desktop, turn on touch emulation in the browser's device toolbar.
    The media query is repeated as PHONE in that script: change both together. */
 .m-app, .m-player { display: none; }
@@ -1008,7 +835,7 @@ main { padding-top: 28px; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="#overview">BestPlay Design System</a>
+    <a class="brand" href="#onboarding">BestPlay Design System</a>
     <nav class="mainnav" id="mainnav" aria-label="Sections"></nav>
     <span class="bar-sp"></span>
     <div class="seg" role="group" aria-label="Theme of the app examples">
@@ -1031,199 +858,6 @@ main { padding-top: 28px; }
      Put app UI inside <div class="ui float" data-spec="..."> and register the
      spec in the SPECS table at the bottom of this file.
      ===================================================================== -->
-
-<!-- ============================ OVERVIEW ============================ -->
-<section class="page landing" data-page="overview" data-label="Overview">
-  <div class="page-head hero">
-    <div>
-      <p class="eyebrow" id="synced">Synced with Figma</p>
-      <h1>One system for every BestPlay screen.</h1>
-      <p class="lede">The onboarding, the cash out and the referral program, played in the web app itself. Kept in sync with Figma.</p>
-      <ul class="counts" id="counts"></ul>
-      <div class="acts hero-acts" style="margin-left:0;margin-top:28px">
-        <a class="gobtn" href="#onboarding">Flows</a>
-      </div>
-    </div>
-    <div class="hero-art" role="group" aria-label="Cash out sheet and countdown card">
-      <div class="ui float flush" role="group" aria-label="Cash out sheet preview"><div data-spec="sheet-earned-bare"></div></div>
-      <div class="ui float" role="group" aria-label="Countdown card preview" data-spec="count-card"></div>
-    </div>
-  </div>
-
-  <!-- ---------- NEWLY ADDED: what landed in the last two days. The features run down the left;
-       the one picked shows its components on the right, each preview an animated mock or the
-       real component drawn through data-spec. The first feature starts picked. ---------- -->
-  <section class="strip" id="newly" aria-labelledby="newly-h">
-    <div class="strip-head">
-      <h2 id="newly-h">Newly added</h2>
-      <p class="strip-note">9 changes across 3 features since yesterday &middot; drafts, not yet in Figma</p>
-    </div>
-    <div class="fx new-grid">
-      <div class="fx-list" role="tablist" aria-label="Newly added features" aria-orientation="vertical">
-        <button type="button" class="fx-tab" role="tab" id="nt-1" aria-controls="np-1" aria-selected="true" tabindex="0"><span>Cash out</span><span class="fx-n">4<span class="vh"> changes</span></span></button>
-        <button type="button" class="fx-tab" role="tab" id="nt-2" aria-controls="np-2" aria-selected="false" tabindex="-1"><span>Onboarding</span><span class="fx-n">3<span class="vh"> changes</span></span></button>
-        <button type="button" class="fx-tab" role="tab" id="nt-3" aria-controls="np-3" aria-selected="false" tabindex="-1"><span>Core</span><span class="fx-n">2<span class="vh"> changes</span></span></button>
-      </div>
-      <div class="fx-panel" role="tabpanel" id="np-1" aria-labelledby="nt-1" tabindex="0">
-        <div class="nc-grid">
-          <article class="nc">
-            <div class="nc-stage"><div class="ui mock mock-referral"><div class="mr-top"><b>Invite a friend</b><span class="mr-pill">+500</span></div><p class="mr-sub">They play one level, you both get coins.</p><div class="mr-btn">Share link</div></div></div>
-            <div class="nc-body">
-              <div class="nc-top"><span class="ch-kind is-new">New</span><span class="ch-when is-today">Today</span></div>
-              <h3>ReferralCard</h3>
-              <p>States the reward on both sides before the tap.</p>
-            </div>
-          </article>
-          <article class="nc">
-            <div class="nc-stage"><div class="ui float pv-fit" style="width:280px" data-spec="hero-earned"></div></div>
-            <div class="nc-body">
-              <div class="nc-top"><span class="ch-kind">Updated</span><span class="ch-when is-today">Today</span></div>
-              <h3>AmountHero</h3>
-              <p>Fee line moved under the amount.</p>
-            </div>
-          </article>
-          <article class="nc">
-            <div class="nc-stage"><div class="ui mock mock-empty"><div class="me-art"><span></span><span></span><span></span></div><b>No cash-outs yet</b><i>Your first one shows up here.</i></div></div>
-            <div class="nc-body">
-              <div class="nc-top"><span class="ch-kind is-new">New</span><span class="ch-when">Yesterday</span></div>
-              <h3>EmptyState</h3>
-              <p>History before a first cash out.</p>
-            </div>
-          </article>
-          <article class="nc">
-            <div class="nc-stage"><div class="ui float pv-fit" style="width:340px" data-spec="history"></div></div>
-            <div class="nc-body">
-              <div class="nc-top"><span class="ch-kind">Fixed</span><span class="ch-when">Yesterday</span></div>
-              <h3>HistoryList</h3>
-              <p>Long payout emails no longer clip.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="fx-panel" role="tabpanel" id="np-2" aria-labelledby="nt-2" tabindex="0" hidden>
-        <div class="nc-grid">
-          <article class="nc">
-            <div class="nc-stage"><div class="ui mock mock-ring"><div class="mg-ring"><span>3<i>/5</i></span></div><span class="mg-text"><b>Missions done</b><i>2 left to cash out</i></span></div></div>
-            <div class="nc-body">
-              <div class="nc-top"><span class="ch-kind is-new">New</span><span class="ch-when is-today">Today</span></div>
-              <h3>ProgressRing</h3>
-              <p>Missions done against the number needed.</p>
-            </div>
-          </article>
-          <article class="nc">
-            <div class="nc-stage"><div class="ui float pv-fit flush" style="width:380px" data-spec="coach"></div></div>
-            <div class="nc-body">
-              <div class="nc-top"><span class="ch-kind">Updated</span><span class="ch-when is-today">Today</span></div>
-              <h3>CoachMark</h3>
-              <p>Arrow follows the target on rotation.</p>
-            </div>
-          </article>
-          <article class="nc">
-            <div class="nc-stage"><div class="ui float pv-fit flush" style="width:351px" data-spec="row-progress"></div></div>
-            <div class="nc-body">
-              <div class="nc-top"><span class="ch-kind">Fixed</span><span class="ch-when">Yesterday</span></div>
-              <h3>MissionRow</h3>
-              <p>Step counter legible on the green card.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="fx-panel" role="tabpanel" id="np-3" aria-labelledby="nt-3" tabindex="0" hidden>
-        <div class="nc-grid">
-          <article class="nc">
-            <div class="nc-stage"><div class="ui mock mock-toast"><span class="mt-dot"></span><span class="mt-text"><b>Level 12 unlocked</b><i>+250 coins added</i></span></div></div>
-            <div class="nc-body">
-              <div class="nc-top"><span class="ch-kind is-new">New</span><span class="ch-when is-today">Today</span></div>
-              <h3>LevelUpToast</h3>
-              <p>Dismisses itself, never blocks a tap.</p>
-            </div>
-          </article>
-          <article class="nc">
-            <div class="nc-stage"><div class="ui float pv-fit" style="width:300px" data-spec="btn-all"></div></div>
-            <div class="nc-body">
-              <div class="nc-top"><span class="ch-kind">Updated</span><span class="ch-when">Yesterday</span></div>
-              <h3>Button</h3>
-              <p>Loading state keeps the label width.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- COMING SOON: the open tasks of each flow, picked the same way, with the notes we were sent ---------- -->
-  <section class="strip" id="soon" aria-labelledby="soon-h">
-    <div class="strip-head">
-      <h2 id="soon-h">Coming soon</h2>
-      <p class="strip-note">16 tasks across 5 features &middot; notes from the team</p>
-    </div>
-    <div class="fx">
-      <div class="fx-list" role="tablist" aria-label="Coming soon features" aria-orientation="vertical">
-        <button type="button" class="fx-tab" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true" tabindex="0"><span>Leaderboard</span><span class="fx-n">4<span class="vh"> tasks</span></span></button>
-        <button type="button" class="fx-tab" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1"><span>Daily streak</span><span class="fx-n">3<span class="vh"> tasks</span></span></button>
-        <button type="button" class="fx-tab" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1"><span>Profile &amp; settings</span><span class="fx-n">4<span class="vh"> tasks</span></span></button>
-        <button type="button" class="fx-tab" role="tab" id="st-4" aria-controls="sp-4" aria-selected="false" tabindex="-1"><span>Support chat</span><span class="fx-n">3<span class="vh"> tasks</span></span></button>
-        <button type="button" class="fx-tab" role="tab" id="st-5" aria-controls="sp-5" aria-selected="false" tabindex="-1"><span>Game detail</span><span class="fx-n">2<span class="vh"> tasks</span></span></button>
-      </div>
-      <div class="fx-panel" role="tabpanel" id="sp-1" aria-labelledby="st-1" tabindex="0">
-        <div class="sx-head"><span class="feat-count">1 of 4 done</span><div class="soon-bars" aria-hidden="true"><span style="width:25%"></span></div></div>
-        <ul class="sx-list">
-          <li><span class="ch-kind is-done">&#10003; Done</span><span class="ch-name">Weekly ranks</span></li>
-          <li><span class="ch-kind is-now">In design</span><span class="ch-name">Prize row</span><span class="ch-note">Pinned to the top of the list.</span></li>
-          <li><span class="ch-kind is-now">In design</span><span class="ch-name">Friend filter</span></li>
-          <li><span class="ch-kind">Next up</span><span class="ch-name">Empty week state</span></li>
-        </ul>
-      </div>
-      <div class="fx-panel" role="tabpanel" id="sp-2" aria-labelledby="st-2" tabindex="0" hidden>
-        <div class="sx-head"><span class="feat-count">1 of 3 done</span><div class="soon-bars" aria-hidden="true"><span style="width:33%"></span></div></div>
-        <ul class="sx-list">
-          <li><span class="ch-kind is-done">&#10003; Done</span><span class="ch-name">Calendar</span></li>
-          <li><span class="ch-kind is-now">In design</span><span class="ch-name">Catch-up buy-back</span><span class="ch-note">Price must not read as a cash-out.</span></li>
-          <li><span class="ch-kind">Next up</span><span class="ch-name">Lost-streak pop-up</span></li>
-        </ul>
-      </div>
-      <div class="fx-panel" role="tabpanel" id="sp-3" aria-labelledby="st-3" tabindex="0" hidden>
-        <div class="sx-head"><span class="feat-count">0 of 4 done</span><div class="soon-bars" aria-hidden="true"><span style="width:0%"></span></div></div>
-        <ul class="sx-list">
-          <li><span class="ch-kind is-now">In design</span><span class="ch-name">Payout method</span></li>
-          <li><span class="ch-kind">Next up</span><span class="ch-name">Avatar picker</span></li>
-          <li><span class="ch-kind">Next up</span><span class="ch-name">Notification list</span><span class="ch-note">All eleven toggles on one screen.</span></li>
-          <li><span class="ch-kind is-wait">Backlog</span><span class="ch-name">Delete account</span></li>
-        </ul>
-      </div>
-      <div class="fx-panel" role="tabpanel" id="sp-4" aria-labelledby="st-4" tabindex="0" hidden>
-        <div class="sx-head"><span class="feat-count">0 of 3 done</span><div class="soon-bars" aria-hidden="true"><span style="width:0%"></span></div></div>
-        <ul class="sx-list">
-          <li><span class="ch-kind">Next up</span><span class="ch-name">Payout dispute path</span><span class="ch-note">Legal asked for this first.</span></li>
-          <li><span class="ch-kind is-wait">Backlog</span><span class="ch-name">Ticket states</span></li>
-          <li><span class="ch-kind is-wait">Backlog</span><span class="ch-name">Canned answers</span></li>
-        </ul>
-      </div>
-      <div class="fx-panel" role="tabpanel" id="sp-5" aria-labelledby="st-5" tabindex="0" hidden>
-        <div class="sx-head"><span class="feat-count">0 of 2 done</span><div class="soon-bars" aria-hidden="true"><span style="width:0%"></span></div></div>
-        <ul class="sx-list">
-          <li><span class="ch-kind is-wait">Backlog</span><span class="ch-name">Cover art and coin rate</span></li>
-          <li><span class="ch-kind is-wait">Backlog</span><span class="ch-name">Play button loading state</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <aside class="notes" aria-label="Notes from the team">
-      <article class="note-card pop-1">
-        <p>&ldquo;Leaderboard before the Q1 launch, please. The prize row is the whole point.&rdquo;</p>
-        <div class="note-by"><span class="note-who">M</span>Maya &middot; Product</div>
-      </article>
-      <article class="note-card pop-2">
-        <p>&ldquo;Streak buy-back needs a price that does not look like a cash-out. Do not reuse AmountHero.&rdquo;</p>
-        <div class="note-by"><span class="note-who">D</span>Dani &middot; Growth</div>
-      </article>
-      <article class="note-card pop-3">
-        <p>&ldquo;Support chat can wait, but the dispute screen cannot. Legal asked twice.&rdquo;</p>
-        <div class="note-by"><span class="note-who">R</span>Robin &middot; Ops</div>
-      </article>
-    </aside>
-  </section>
-</section>
 
 <!-- ============================ FOUNDATIONS ============================
      PARKED: not in the navigation (it is not in TAB in the script), so it never shows. The page and the code
@@ -1504,7 +1138,7 @@ main { padding-top: 28px; }
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && shown) { e.preventDefault(); back.click(); } });
 
-  // A phone link (#referral/auto) on a bigger screen goes to that flow's own page (#referral), not the Overview, which is
+  // A phone link (#referral/auto) on a bigger screen goes to that flow's own page (#referral), not the first flow, which is
   // what the page's router makes of a hash it does not know. Rewritten before the router reads it.
   function desktopHash() {
     var m = ROUTE.exec(location.hash);
@@ -2104,9 +1738,8 @@ main { padding-top: 28px; }
   };
 
   /* ---------- build: components page ---------- */
-  /* Each component belongs to one feature. The features run down the left, in the same order as
-     on the Overview, and the first starts picked; the grid shows the picked feature's components,
-     searched and shown compact or full. */
+  /* Each component belongs to one feature. The features run down the left, and the first starts
+     picked; the grid shows the picked feature's components, searched and shown compact or full. */
   var FEATS = [["cashout", "Cash out"], ["onboarding", "Onboarding"], ["core", "Core"]];
   var FEAT_NAME = {};
   FEATS.forEach(function (f) { FEAT_NAME[f[0]] = f[1]; });
@@ -2221,16 +1854,11 @@ main { padding-top: 28px; }
   });
   drawComps();
 
-  /* ---------- build: overview ---------- */
-  var T = TOKENS, colorN = T.color.tokens.length, typeN = T.type.groups.reduce(function (n, g) { return n + g.styles.length; }, 0);
-  /* the count under the headline: the flows played in the web app itself (the Flows tab) */
-  [[document.querySelectorAll("#protos .proto-sec").length, "flows in the web app"]].forEach(function (c) {
-    var li = el("li"); li.appendChild(el("b", null, String(c[0]))); li.appendChild(document.createTextNode(c[1])); document.getElementById("counts").appendChild(li);
-  });
+  /* ---------- build: the Figma sync date (footer) and the Figma link (top bar) ---------- */
+  var T = TOKENS;
   var synced = T.meta && T.meta.synced;
   if (synced) {
     var d = new Date(synced + "T00:00:00"), nice = d.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
-    document.getElementById("synced").textContent = "Synced with Figma · " + nice;
     document.getElementById("foot-sync").textContent = "Synced from Figma on " + nice;
   }
   var fl = document.getElementById("figma-link");
@@ -2322,13 +1950,7 @@ main { padding-top: 28px; }
      replays. They were once made inert to keep pictured buttons out of the tab order, which also
      switched all of that off, so instead each preview is a named group ("AmountHero preview,
      Earned"; "Sheet presentation preview") and a screen reader hears its buttons as part of a
-     preview. Component cards are named by their figure caption; the cards under Newly added by
-     their heading; the rest carry role="group" and an aria-label in the markup. */
-  document.querySelectorAll(".nc .ui").forEach(function (n) {
-    var h3 = n.closest(".nc").querySelector("h3");
-    n.setAttribute("role", "group");
-    n.setAttribute("aria-label", (h3 ? h3.textContent : "Component") + " preview");
-  });
+     preview. Component cards are named by their figure caption. */
 
   /* ---------- app theme toggle (examples only; the site keeps one look) ---------- */
   function setTheme(th, save) {
@@ -2340,86 +1962,26 @@ main { padding-top: 28px; }
   setTheme(saved === "dark" ? "dark" : "light");
   document.querySelectorAll("[data-theme-set]").forEach(function (b) { b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme-set"), true); }); });
 
-  /* ---------- newly added: rise the cards in when the band is reached ---------- */
-  var newGrid = document.querySelector(".new-grid");
-  if (newGrid) {
-    newGrid.classList.add("anim-ready");
-    var revealNew = function () { newGrid.classList.add("in"); };
-    if (window.IntersectionObserver) {
-      var newSpy = new IntersectionObserver(function (es) {
-        es.forEach(function (en) { if (en.isIntersecting) { revealNew(); newSpy.disconnect(); } });
-      }, { rootMargin: "0px 0px -12% 0px" });
-      newSpy.observe(newGrid);
-    } else revealNew();
-  }
-
-  /* ---------- feature pickers: the tab list on the left picks the panel on the right ----------
-     Real components are drawn at their app width and zoomed down when their card is narrower.
-     The zoom is worked out from the natural width (the drawn width over the current zoom), so
-     re-measuring after a zoom lands on the same value and the ResizeObserver settles. */
-  function fitPreview(f) {
-    var st = f.parentNode, cs = getComputedStyle(st);
-    var room = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var z = parseFloat(f.style.zoom) || 1, w = f.getBoundingClientRect().width / z;
-    if (room <= 0 || !w) return;
-    var nz = Math.min(1, room / w);
-    if (Math.abs(nz - z) > 0.002) f.style.zoom = nz === 1 ? "" : String(nz);
-  }
-  var pvFits = [].slice.call(document.querySelectorAll(".pv-fit"));
-  if (window.ResizeObserver) {
-    var pvSpy = new ResizeObserver(function (es) {
-      es.forEach(function (en) {
-        var f = en.target.classList.contains("pv-fit") ? en.target : en.target.querySelector(".pv-fit");
-        if (f) fitPreview(f);
-      });
-    });
-    pvFits.forEach(function (f) { pvSpy.observe(f); pvSpy.observe(f.parentNode); });
-  } else window.addEventListener("resize", function () { pvFits.forEach(fitPreview); });
-
-  document.querySelectorAll(".fx").forEach(function (fx) {
-    var tabs = [].slice.call(fx.querySelectorAll('[role="tab"]'));
-    function pick(t, focus) {
-      tabs.forEach(function (x) {
-        var on = x === t;
-        x.setAttribute("aria-selected", on ? "true" : "false");
-        x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
-      });
-      document.getElementById(t.getAttribute("aria-controls")).querySelectorAll(".pv-fit").forEach(fitPreview);
-      if (focus) t.focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { pick(t); });
-      t.addEventListener("keydown", function (ev) {
-        if (ev.altKey || ev.ctrlKey || ev.metaKey) return; // Alt+Left (Back), Cmd+Left, Ctrl+Home/End belong to the browser
-        var k = ev.key, j = k === "ArrowDown" || k === "ArrowRight" ? i + 1 : k === "ArrowUp" || k === "ArrowLeft" ? i - 1 : k === "Home" ? 0 : k === "End" ? tabs.length - 1 : null;
-        if (j === null) return;
-        ev.preventDefault();
-        pick(tabs[(j + tabs.length) % tabs.length], true);
-      });
-    });
-  });
-
-  /* The pickers are vertical tab lists until the stylesheet lays them out as a wrapping row (760px and
+  /* The Components page's feature list is a vertical tab list until the stylesheet lays it out as a wrapping row (760px and
      narrower: the @media (max-width: 760px) rule for .fx-list), so aria-orientation follows that breakpoint. */
   var FX_ROW = window.matchMedia("(max-width: 760px)");
   function fxOrient() { [].forEach.call(document.querySelectorAll(".fx-list"), function (l) { l.setAttribute("aria-orientation", FX_ROW.matches ? "horizontal" : "vertical"); }); }
   fxOrient();
   if (FX_ROW.addEventListener) FX_ROW.addEventListener("change", fxOrient); else if (FX_ROW.addListener) FX_ROW.addListener(fxOrient);
 
-  /* ---------- pages: the hero is one page, each destination is another; the #hash picks it ---------- */
-  var pages = [].slice.call(document.querySelectorAll(".page")), overview = pages[0];
+  /* ---------- pages: each destination is a page; the #hash picks it, and the first flow is the default ---------- */
+  var pages = [].slice.call(document.querySelectorAll(".page"));
   /* components and foundations are parked: still in the page, but not here, so they have no tab. */
   /* No prototype chain: a hash like #constructor or #toString must not find a property of Object and show a blank page. */
   var TAB = Object.assign(Object.create(null), { onboarding: "flows", cashout: "flows", referral: "flows" });
   /* A flow added the documented way (a .proto-sec in #protos, a line in its list) joins the Flows tab
-     without a line above; without this its #hash fell back to the Overview. */
+     without a line above; without this its #hash fell back to the first flow. */
   pages.forEach(function (p) { if (p.classList.contains("proto-sec")) TAB[p.getAttribute("data-page")] = "flows"; });
-  /* The nav is every top-level page in document order: the Overview plus each page that is its own
-     tab. Flow sub-pages (onboarding, cashout, referral) share the "flows" tab and are listed by the
-     .sublist inside it, so they are skipped here. The tab itself is the first of them (PROTO). */
+  /* The nav is the Flows tab, then each other page that is its own tab, in document order. Flow
+     sub-pages (onboarding, cashout, referral) share the "flows" tab and are listed by the .sublist
+     inside it, so they are skipped here. The tab itself is the first of them (PROTO). */
   var PROTO = document.querySelector("#protos .sublist a").getAttribute("data-sub");
-  var NAV = [{ id: "overview", label: "Overview" }].concat(
+  var NAV = [{ id: PROTO, label: "Flows" }].concat(
     pages.filter(function (p) {
       var id = p.getAttribute("data-page");
       return TAB[id] && TAB[id] !== "flows";
@@ -2427,7 +1989,6 @@ main { padding-top: 28px; }
       return { id: p.getAttribute("data-page"), label: p.getAttribute("data-label") || p.getAttribute("data-page") };
     })
   );
-  NAV.splice(1, 0, { id: PROTO, label: "Flows" });   // Overview, Flows
   var mainnav = document.getElementById("mainnav"), footnav = document.getElementById("footnav");
   NAV.forEach(function (n) {
     [mainnav, footnav].forEach(function (host) {
@@ -2466,48 +2027,44 @@ main { padding-top: 28px; }
   }
   window.addEventListener("resize", barHeight); barHeight();
   function show(scroll) {
-    var id = location.hash.slice(1), top = !TAB[id];
-    if (top) id = "overview";
+    var id = location.hash.slice(1);
+    if (!TAB[id]) id = PROTO;   // no #hash, or one that names no page: the first flow
     var tab = TAB[id];
-    overview.hidden = !top;
     pages.forEach(function (p) {
-      if (p === overview) return;
-      var pid = p.getAttribute("data-page");
-      p.hidden = top || pid !== id;   // on the Flows tab, only the flow picked in the list
+      p.hidden = p.getAttribute("data-page") !== id;   // on the Flows tab, only the flow picked in the list
     });
-    protos.hidden = top || tab !== "flows";
+    protos.hidden = tab !== "flows";
     runFlows();
     markProto(id);
     markNav(id);
-    document.body.setAttribute("data-route", id);
-    /* one title per route (every Flows route is "Flows · BestPlay Design System"); the Overview keeps the plain one */
+    /* one title per tab: every Flows route is "Flows · BestPlay Design System" */
     var cur = NAV.filter(function (n) { return n.id === (tab === "flows" ? PROTO : id); })[0];
-    document.title = top || !cur ? SITE_TITLE : cur.label + " · " + SITE_TITLE;
-    if (scroll) land(top, id, true);
+    document.title = cur ? cur.label + " · " + SITE_TITLE : SITE_TITLE;
+    if (scroll) land(id, true);
   }
   function markProto(id) {
     protos.querySelectorAll(".sublist a").forEach(function (a) { if (a.getAttribute("data-sub") === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   }
-  function land(top, id, focus) {
+  function land(id, focus) {
     window.scrollTo(0, 0);
     /* A flow is the only one on the page, at the top. Focus goes to it when the visitor moved (a link in the list, Back): the next
        Tab then starts inside that flow. Not on a first load of #referral. */
-    if (focus && !top && TAB[id] === "flows") {
+    if (focus && TAB[id] === "flows") {
       var head = document.querySelector('[data-page="' + id + '"] h2');
       if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
     }
   }
-  // The skip link moves focus to <main> and leaves the route alone: its href (#main) is not a page, and the router would send it to the Overview.
+  // The skip link moves focus to <main> and leaves the route alone: its href (#main) is not a page, and the router would send it to the first flow.
   document.querySelector(".skip").addEventListener("click", function (e) { e.preventDefault(); document.getElementById("main").focus(); });
   // Clicking the link you are already on still takes you there.
-  [].forEach.call(document.querySelectorAll(".hero-acts a, .sublist a, .mainnav a, .footnav a, .brand"), function (a) {
+  [].forEach.call(document.querySelectorAll(".sublist a, .mainnav a, .footnav a, .brand"), function (a) {
     a.addEventListener("click", function (e) { if (location.hash === a.getAttribute("href")) { e.preventDefault(); show(true); } });
   });
   window.addEventListener("hashchange", function () { show(true); });
   show(false);
   // A link straight to a tab (e.g. #referral) lands on it once the page has finished laying out.
-  if (location.hash && location.hash !== "#overview") {
-    var first = location.hash.slice(1), go = function () { land(!TAB[first], first); };
+  if (location.hash) {
+    var go = function () { land(location.hash.slice(1)); };
     if (document.readyState === "complete") setTimeout(go, 0); else window.addEventListener("load", function () { setTimeout(go, 0); });
   }
 })();
