@@ -298,13 +298,12 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
 .rfx .rf-ul li .ic svg { width: calc(49.5 * var(--u)); height: calc(49.5 * var(--u)); fill: none; stroke: var(--p-blue-550); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .rfx .rf-ul li .ic img { width: calc(50.8 * var(--u)); height: calc(75.7 * var(--u)); object-fit: contain; }
 
-/* the cash lands: the Home's own top bar (Home/Top strip, a still copy) over the dim, where Figma has it (300 down, 18 in), the +$0.50 under
-   its cash tile and the line in the middle (Figma "Referral/Cash landed"); the coins that fly arrive at its cash tile */
+/* the cash lands: the Home's own top card (Current UI/Top card, a still copy) over the dim, where it is on the Home (154 under the status
+   strip), the +$0.50 under its Cash out and the line in the middle (Figma "Referral/Cash landed"); the coins that fly arrive at Cash out */
 .rfx .rf-ov.cf { cursor: pointer; outline: 0; }
 .rfx .cfhome { --u: calc(100cqw / 1080); background: none; pointer-events: none; }
-.rfx .cfhome .hm-head { position: absolute; left: 0; right: 0; top: calc(300 * var(--u) + max(0px, calc(var(--safe-t) - 46px))); padding-top: 0; background: none; }
-.rfx .cfhome .hm-strip::before { content: ""; position: absolute; left: calc(18 * var(--u)); top: calc(22 * var(--u)); width: calc(1038 * var(--u)); height: calc(170 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-grey-50); }   /* the strip's own bar, which on the Home is the page */
-.rfx .cfhome .cfplus { position: absolute; left: calc(868 * var(--u)); top: calc(511 * var(--u) + max(0px, calc(var(--safe-t) - 46px))); font: 700 calc(48 * var(--u)) / 1.26 var(--font-sans); color: var(--p-green-200); opacity: 0; transform: translateY(calc(20 * var(--u))); transition: opacity .3s, transform .4s cubic-bezier(.2, .9, .3, 1); }
+.rfx .cfhome .cftop { position: absolute; left: 0; right: 0; top: var(--safe-t); }
+.rfx .cfhome .cfplus { position: absolute; left: calc(665 * var(--u)); width: calc(379 * var(--u)); top: calc(335 * var(--u) + var(--safe-t)); text-align: center; font: 700 calc(48 * var(--u)) / 1.26 var(--font-sans); color: var(--p-green-200); opacity: 0; transform: translateY(calc(20 * var(--u))); transition: opacity .3s, transform .4s cubic-bezier(.2, .9, .3, 1); }
 .rfx .cfhome .cfplus.on { opacity: 1; transform: none; }
 .rfx .cfhome .cfmsg { position: absolute; left: calc(82 * var(--u)); width: calc(915 * var(--u)); top: calc(797 * var(--u) + max(0px, calc(var(--safe-t) - 46px))); display: flex; flex-direction: column; gap: calc(27 * var(--u)); text-align: center; color: var(--p-white); }
 .rfx .cfhome .cfmsg b { font: 700 calc(72 * var(--u)) / 1.26 var(--font-sans); }

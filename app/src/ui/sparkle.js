@@ -1,7 +1,6 @@
 /* The emeralds' sparkle: glints twinkling on the Treasure Trove's emerald pictures, so they catch the light. Small white four-pointed
    stars with a cyan/150 glow (trove.css .spk) light up, turn a little and fade, one after another, each where a facet catches the light.
-   On the emerald of Trove/Emerald bar (ui/emerald-bar.js: the Home event banner, the Events August card, the Trove header, the intro and
-   Get More), the stack and the emerald of Trove/Share block, the strip over the games, the game cards' emeralds and Get More's pile
+   On the emerald of Trove/Emerald bar (ui/emerald-bar.js: the Events August card, the Trove header, the intro and Get More), the stack and the emerald of Trove/Share block, the strip over the games, the game cards' emeralds and Get More's pile
    (screens/trove.js, screens/trove-popups.js). An animation of the app's, as the box's hop and the bell's ring: Figma shows the pictures
    still. None with reduced motion. */
 import { html } from "../../vendor/htm-preact.js";

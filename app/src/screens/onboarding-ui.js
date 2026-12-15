@@ -1,5 +1,5 @@
 /* What the onboarding looks like on the real Home (the logic is core/onboarding.js), from the Figma flow on the page "Home - Onboarding"
-   (the parts: section "Onboarding components" 31830:5441; the states: the frames in a row above it, I1 31803:12823 to A3 31920:111952). Two places: the card that sits above the Tasks, Money Safe and Roulette tiles
+   (the parts: section "Onboarding components" 31830:5441; the states: the frames in a row above it, I1 31803:12823 to A3 31920:111952). Two places: the card on the Home
    (MissionCard: the tasks one at a time, Mission complete, the 2x coins offer and the boost on), and a layer over the Home (OnboardingLayer:
    the dim with its line and the hand, the 1, 2, 3, the welcome reward, the double offers, and the waits for the App Store and a video).
 
@@ -237,7 +237,7 @@ const TOUR = [
 ];
 function TourCoach({ s, scroller }) {
   const T = TOUR[Math.min(s.tour, TOUR.length - 1)], g = useLit(T.sel, scroller, [s.tour]), left = useRemaining("convert", 60);
-  // a step whose place is not on this Home is skipped (our new Home, hidden, has the coins but not the pill or Double Your Coins)
+  // a step whose place is not on the Home is skipped, so the tour never stalls with nothing lit to tap on
   useEffect(() => { if (!document.querySelector(T.sel)) onboarding.tourNext(); }, [s.tour]);
   if (!g) return null;
   const line = fill(FLOW.cash.tour.lines[s.tour], { time: hm(left) });

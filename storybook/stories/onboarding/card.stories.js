@@ -5,7 +5,7 @@ import { docs } from "../figma.js";
 export default {
   title: "Onboarding/Card",
   parameters: docs(
-    "The purple card every state of the onboarding sits on, above the Home's tiles: 1038 wide, as tall as its state (the tasks 342, " +
+    "The purple card every state of the onboarding sits on, on the Home: 1038 wide, as tall as its state (the tasks 342, " +
       "Mission complete 273, the boost folded 164). It grows and shrinks between states.",
     "Onboarding/Card",
   ),

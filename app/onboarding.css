@@ -1,9 +1,9 @@
 /* The onboarding on the Home (screens/onboarding-ui.js, logic in core/onboarding.js), from the Figma flow on the page "Home · Components and
    screen" (frames 31803:12823 ... 31920:111952). It is in the Home's own system: Figma pixels times --u (home.css), the type scale, Plus
    Jakarta Sans Medium and Bold, Baloo for the big words, and the colours of the shared palette (palette.css, --p-...), as in Figma. Each part is styled once and used everywhere it appears: the card, the dots, the buttons
-   with their video icon, the pills, the starburst (and its 2x coins badge), 2X COINS, the no-wifi sign, the countdown. */
+   with their video icon, the pills, the starburst, 2X COINS, the no-wifi sign, the countdown. */
 
-/* ---------- the purple card above the Tasks, Money Safe and Roulette tiles ---------- */
+/* ---------- the purple card on the Home ---------- */
 .screen.home .ob-sec { z-index: 1; width: calc(1038 * var(--u)); }
 .ob-card {
   position: relative; height: calc(var(--ch) * var(--u)); border-radius: calc(46 * var(--u));
@@ -99,11 +99,6 @@
   --fs: 72; font: 800 calc(var(--fs) * var(--u)) / calc(var(--fs) * .9583 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; }
 .ob-card.boost .ob-star { animation: ob-throb 2.4s ease-in-out infinite; transition: width .45s var(--push), height .45s var(--push); }
 .ob-card.boost .ob-star .word { transition: font-size .45s var(--push), line-height .45s var(--push); }
-/* the 2x coins badge (Starburst Kind=2x coins) on the Tasks and Roulette tiles and the ad while the boost is on: it pops in, then throbs */
-.ob-star.badge { z-index: 2; animation: ob-pop .5s cubic-bezier(.34, 1.56, .64, 1) both, ob-throb 2.4s .5s ease-in-out infinite; }
-.ob-star.badge svg { filter: drop-shadow(0 calc(5.28 * var(--u)) calc(2.35 * var(--u)) var(--p-alpha-black-25)); }
-.ob-star.badge path { stroke-width: 3.52; }
-.ob-star.badge .t { font: 800 calc(60 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-white); }
 .ob-card.boost.on .ob-star .word { animation: ob-stamp .5s cubic-bezier(.34, 1.56, .64, 1) both; }
 /* Size=Thin: the folded card (.small). The starburst 205 wide with its word on 48 (Starburst w, fs), cut at the bar's edges (in Figma it
    is in the variant's Clip), the clock white with no pill */

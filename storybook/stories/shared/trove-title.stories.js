@@ -8,8 +8,8 @@ export default {
     ...docs(
       "The event's title: Win the $4,000 Prize on Baloo, yellow with a navy outline, and, with Timer on, the clock and the time left " +
         "beside Prize, on its baseline. Show = Share, on the Events August card once the player has qualified: Grow your share and the " +
-        "share, its cents big and three decimals after them small, the timer under it. One component for the Home event banner, the " +
-        "Events August card and the Treasure Trove's header (and the popups' tops), so a change to its words, colours or the timer's " +
+        "share, its cents big and three decimals after them small, the timer under it. One component for the Events August card" +
+        " and the Treasure Trove's header (and the popups' tops), so a change to its words, colours or the timer's " +
         "place is made once. In the app the time counts down (core/clock.js).",
       "Trove/Title",
     ),

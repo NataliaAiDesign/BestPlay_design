@@ -1,18 +1,18 @@
 /* The $4,000 Treasure Trove, the event's page, from the Figma design (file "test", page "Home · Components and screen"): Trove/Page, the
    whole page, made of Trove/Header (with Trove/Title and Trove/Info), Trove/Share block, Trove/Emerald Box (with Trove/Box button), its
    strip over the games, Trove/Game card and Trove/See previous rewards (sections "Events, Treasure Trove, Tasks and Money Safe
-   components" and "Treasure Trove flow components"), and the states of the section "Treasure Trove flow". It opens from the Home's
-   event banner, from the intro and the reminders on the Home, and from the August card on Events; Back, in the top-left corner, is where
+   components" and "Treasure Trove flow components"), and the states of the section "Treasure Trove flow". It opens from the intro and
+   the reminders on the Home, and from the August card on Events; Back, in the top-left corner, is where
    it came from.
 
-   At the top, over everything: the forest with the fox and his sack, the event's title with its countdown (Trove/Title, the Home event
-   banner's, ui/trove-title.js), the green hills and, at their foot, Trove/Info: before 2000 emeralds "Qualifying Emeralds" with the
+   At the top, over everything: the forest with the fox and his sack, the event's title with its countdown (Trove/Title, as on the
+   Events August card, ui/trove-title.js), the green hills and, at their foot, Trove/Info: before 2000 emeralds "Qualifying Emeralds" with the
    event's emerald bar (ui/emerald-bar.js), after it "Grow your share" with the player's share in dollars, its cents big and five more
    decimals small, so a few emeralds more or less can be seen. Under it the page scrolls, on its dark green: once qualified the share
    block (the designer's block of Keep Going!: a stack of emeralds, all players' emeralds, the player's and their share as a percentage),
    then the Emerald Box (two boxes to open, each a rewarded video and then its emeralds; then Out of stock, Next Box available in and
-   -1h, a rewarded video that takes an hour off the wait), "Play games to get more emeralds" on its dark strip, and the Home's games
-   (home-cards.js) in their emerald version, a dark bar at the foot with 3, 2 or 1 emeralds for how fast the game earns. Last, "See
+   -1h, a rewarded video that takes an hour off the wait), "Play games to get more emeralds" on its dark strip, and the games
+   (GAMES below) in their emerald version, a dark bar at the foot with 3, 2 or 1 emeralds for how fast the game earns. Last, "See
    previous rewards", which opens the winners of the event before (TroveRewards). trove.css says how it is sized (Figma pixels, 1080
    wide).
 
@@ -50,7 +50,6 @@ import { roulette } from "../core/roulette.js";
 import { onboarding } from "../core/onboarding.js";
 import { referral } from "../core/referral.js";
 import { reducedMotion } from "../core/platform.js";
-import { GAMES } from "./home-cards.js";
 import { Row } from "./leaders.js";
 
 const A = (f) => "assets/trove/" + f;
@@ -80,7 +79,7 @@ const Hills = () => html`<svg class="f tt-hills" style="--x:0;--y:0;--w:1080;--h
   <g class="front" transform="translate(0 437)">${LEAVES_FRONT.map((d) => html`<path d=${d} />`)}</g>
 </svg>`;
 
-// Qualification Passed, Missed or Event Ended (Figma "Trove/Qualification"): ui/qualification.js, shared with the Home event banner
+// Qualification Passed, Missed or Event Ended (Figma "Trove/Qualification"): ui/qualification.js, shared with the popups
 export { Qualification };
 
 /** the share in dollars as "Grow your share" writes it: the cents big (Figma Cents, Baloo 100) and the decimals after them small (More,
@@ -118,7 +117,7 @@ export function TroveInfo({ show = "Bar", count = "0 /  2000", done = 0, cents =
   </div>`;
 }
 
-/** the top, over everything (Figma "Trove/Header", 1080 x 646): the forest (the Home event banner's) and the fox with his sack (Picture)
+/** the top, over everything (Figma "Trove/Header", 1080 x 646): the forest (the event banner's, as in Figma) and the fox with his sack (Picture)
     inside the banner's 1080 x 550, the event's title (Title: Trove/Title, with timer, the clock and the time left, off on Previous
     rewards; time, words or a countdown; ends, the time left in words, for a screen reader), Event Ended under it (ended), the hills and
     their leaves, and at their foot Trove/Info (foot: "Bar", "Share", "Result", or null for none) with what it shows */
@@ -217,6 +216,18 @@ export const GamesStrip = ({ y = 0 }) => html`<div class="f" style=${frame(0, y,
     sits */
 export const SectionTitle = ({ title = "Congratulations, winners!", x = 0, y = 0 }) => html`<h2 class="t c tt-more" style=${`--x:${x};--y:${y};--w:902;--fs:42`}>${title}</h2>`;
 
+/** the games the Trove lists (Figma "Trove/Game card" on Trove/Page): name, the picture (assets/home/game-N.webp), how fast it pays and
+    whether its logo is on the picture */
+export const GAMES = [
+  { name: "Domino Legends", art: 1, speed: "hyper" },
+  { name: "Yatzy", art: 2, speed: "fast" },
+  { name: "Water Sort Puzzle", art: 3, speed: "slow" },
+  { name: "Spades Stars", art: 4, speed: "fast" },
+  { name: "Domino Legends", art: 5, speed: "slow" },
+  { name: "Ball Sort Puzzle", art: 6, speed: "fast", logo: true },
+  { name: "Yatzy", art: 7, speed: "fast" },
+];
+
 /* how fast a game earns, in emeralds (Figma "Component 6": three gems overlapping, or two) and in words; x is where the words start */
 const SPEED = {
   hyper: { gems: 3, words: "Hyper Earning Speed", x: 273 },
@@ -225,7 +236,7 @@ const SPEED = {
 };
 
 /** a game (Figma "Trove/Game card", Speed = Hyper, Fast or Slow; Logo puts the game's logo on its picture): the Home's picture (art, the
-    game-N of GAMES in home-cards.js) and the dark bar at the foot with 3, 2 or 1 emeralds and the speed. at: which card it is on the
+    game-N of GAMES above) and the dark bar at the foot with 3, 2 or 1 emeralds and the speed. at: which card it is on the
     page (where its emeralds fly from); onOpen(name, speed, at) plays it */
 export function GameCard({ name = "Domino Legends", art = 1, speed = "hyper", logo = false, x = 0, y = 0, at, onOpen = noop }) {
   const s = SPEED[speed];

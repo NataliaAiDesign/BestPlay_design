@@ -35,8 +35,5 @@ html, body { height: auto; overflow: auto; background: #fff; color: #053183; -we
 .sb-home { position: absolute; inset: 0; background: var(--p-grey-50); }
 /* a part placed where its parent has it (a task icon at 30, 125 on its row): moved back to the corner of its stage */
 .sb-at { position: absolute; left: calc(var(--ax) * var(--u)); top: calc(var(--ay) * var(--u)); }
-/* the Home's page (Home/Page) at its whole length, as "Home screen - full length": the scroll grows with it, no padding around it */
-.sb-frame.screen.home.sb-page { padding: 0; }
-.sb-page > .hm-scroll { overflow: visible; }
 /* a part of the Home as the app looks today, in that frame's own 1080 Figma pixels (.hc-k gives it --u for that width): on its stage */
 .sb-k { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; }

@@ -10,7 +10,7 @@ export default {
     ...docs(
       "The pill that says where the player is with the Treasure Trove: Qualification Passed in cyan on You’re in! (2000 emeralds), " +
         "Qualification Missed in red on Oh, no!, and Event Ended, smaller, under the event's title once it has ended: on Previous " +
-        "rewards (Trove/Header's Ended) and on the Home event banner until the next event starts (Home/Event banner's Ended).",
+        "rewards (Trove/Header's Ended).",
       "Trove/Qualification",
     ),
     screen: "tp",

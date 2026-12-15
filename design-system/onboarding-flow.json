@@ -733,7 +733,7 @@
       "kind": "card",
       "figma": "31803:14463",
       "web": true,
-      "what": "It's ON, with the boost's clock counting down; back on the Home after the video the fox pops (springs up, overshoots and settles). The Tasks and Roulette tiles and the ad wear a 2x coins badge while it runs. When the boost ends the card and the badges go.",
+      "what": "It's ON, with the boost's clock counting down; back on the Home after the video the fox pops (springs up, overshoots and settles). When the boost ends the card goes.",
       "at": {
         "card": "on"
       },
@@ -750,7 +750,7 @@
       "kind": "card",
       "figma": "31803:14489",
       "web": true,
-      "what": "Scrolled down, the card folds into the thin bar, Size=Thin (2X COINS, It's ON on a smaller starburst, the clock in white); back at the top it opens again, and the fox springs back in. While the boost is on, the Tasks and Roulette tiles and the ad wear a 2x coins badge.",
+      "what": "Scrolled down, the card folds into the thin bar, Size=Thin (2X COINS, It's ON on a smaller starburst, the clock in white); back at the top it opens again, and the fox springs back in.",
       "at": {
         "card": "on",
         "compact": true

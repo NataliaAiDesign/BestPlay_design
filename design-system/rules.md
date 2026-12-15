@@ -44,13 +44,13 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   both frames are instances of it ("Home screen - full length" is the `Home/Page` that the Home screens show, hugging its height), so a
   position is edited once and both follow; every frame that shows a page is an instance of it (the Treasure Trove flow's page frames
   are `Trove/Page`, its `Share` row on once qualified). Where a top strip and tabs stay put over the scroll, the page is what
-  scrolls and a screen component holds it under them (`Home/Page` in `Home/Screen`, `HomePage()` in `Home()`): "Home screen" and
+  scrolls and a screen component holds it under them (`Home/Page` in `Home/Screen`): "Home screen" and
   "Home screen - Convert sooner" are `Home/Screen` instances, "Home screen - full length" a `Home/Page` instance, and so is every
   other frame that shows the Home (the Home under the Cash Roulette), never a copy of its parts. The Referral's Home frames show the
   Home as the app looks today: `Current UI/Home screen` (in "Referral components"), with `Referral/Home banner` nested and exposed.
   For now the app shows only the Home as it looks today (`CurrentHome()` in `app/src/screens/home-current.js`, drawn from "Home -
-  First cash out current", its parts `Current UI/...`), and every flow plays on it; our new Home (`Home/Screen`, `NewHome()`) is hidden:
-  kept in Figma, the code and the Storybook, not shown.
+  First cash out current", its parts `Current UI/...`), and every flow plays on it; our new Home (`Home/Screen`) is in
+  Figma only: it is not in the code or the Storybook.
 - A screen with progress (Tasks, the Money Safe and the like) keeps **three states**: none done, a few done, all done. Not one screen
   per step: the app draws every step between, and its debug menu jumps to them.
 
@@ -113,13 +113,11 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 - **One function per Figma component**, with **props named after its Figma properties**: a text property is a string prop, a boolean a
   boolean, a variant a prop with options (`Button({ tone: "go" | "claim", big, label, ad })` for `Onboarding/Button`).
 - **Shared parts live in `app/src/ui/`** (`tab-bar.js`, `screen-head.js`, `emerald-bar.js`, `onboarding-parts.js`); a part used by one
-  screen stays next to it (`app/src/screens/home-cards.js`). Its styles go in its feature's stylesheet (`app/home.css`,
+  screen stays next to it (`CashBar()` in `app/src/screens/first-cash-ui.js`). Its styles go in its feature's stylesheet (`app/home.css`,
   `app/onboarding.css`, …).
 - **Words live in the feature's flow** (`design-system/onboarding-flow.json` for the onboarding); the component is how
   they look.
-- **Motion** is the app's own and calm (things come up a little and fade in); nothing moves with reduced motion. The one that keeps
-  going is the Roulette tile's wheel, lit as at a fair: its sections one after another and the bulbs on its rim in turns (`WheelLights`),
-  while there are spins left; with none (the round is over) it is still and the tile counts down to the next round (`No spins`).
+- **Motion** is the app's own and calm (things come up a little and fade in); nothing moves with reduced motion.
 - **Don't add elements that are not in the design.**
 - **Clean up after a fix.** Once an issue is fixed, what showed it goes: the designer's sketch or copy of a component (a loose
   frame beside the components, such as the Event Ended banner drawn for `Home/Event banner`'s `Ended`), and any old layer, frame or

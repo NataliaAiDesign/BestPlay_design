@@ -1,6 +1,7 @@
-/* The Cash Roulette: the wheel the Home's Roulette tile opens over the Home. It is a small state machine; the layer (screens/roulette-ui.js)
-   only draws what it says, turns the wheel and calls its actions. The Figma page "Home - Roulette" draws its states: R1 · Spin by video,
-   R2 · Free spin and R3 · Spinning, in the design of "Cash Roulette main v1", and the wheel's sections are components (Roulette/Section).
+/* The Cash Roulette: the wheel that opens over the Home (from the debug menu's Roulette; in Figma the new Home's Roulette tile opens it).
+   It is a small state machine; the layer (screens/roulette-ui.js) only draws what it says, turns the wheel and calls its actions. The
+   Figma page "Home - Roulette" draws its states: R1 · Spin by video, R2 · Free spin and R3 · Spinning, in the design of "Cash Roulette
+   main v1", and the wheel's sections are components (Roulette/Section).
 
    The wheel has ten sections, clockwise from the pin at the top (SECTIONS). The spins come in rounds (ROUND): a few a rewarded video pays
    for (the button with the video icon: the video plays first, ad: Rewarded video over the dim, as in the onboarding, then the wheel turns),
@@ -8,9 +9,8 @@
    spin counts towards the Super Spin, ten of them (the bar under the wheel); the eleventh starts the count again.
 
    With none left at all the round is over and the next comes after a cooldown (ROUND.secs, from when the last spin went, or from when the
-   app opens with none): the button shows the clock and the time left and does not answer, and the Home's Roulette tile shows the same in
-   place of Spin!, its wheel still (Missions() in screens/home-cards.js). When it runs out the spins by video are back and the tile says
-   Spin! and lights up again.
+   app opens with none): the button shows the clock and the time left and does not answer. When it runs out the spins by video are
+   back.
 
      open:     the layer is up                    spins:   free spins available (won on the wheel)
      ads:      spins by video left in this round
@@ -45,7 +45,7 @@ export const label = (sec) => (sec.prize === "cash" ? "$" + sec.amount : String(
 export const words = (sec) => (sec.prize === "cash" ? "$" + sec.amount : sec.prize === "spins" ? sec.amount + " free spins" : sec.amount + " coins");
 
 // a round: this many spins by video (the design: 2 or 3), then, once they and any free ones are gone, this long until the next (the
-// design's 02:45:35 on the button and the Home's Roulette tile, Figma Roulette/Button Clock and Home/Tile - Roulette No spins)
+// design's 02:45:35 on the button, Figma Roulette/Button Clock; and on the new Home's Roulette tile, Home/Tile - Roulette No spins, in Figma only)
 export const ROUND = { ads: 3, secs: 2 * 3600 + 45 * 60 + 35 };
 
 // the states the debug dashboard starts, one Figma frame each (page "Home - Roulette"): the button's (Spin by video, Free spin, No spins
@@ -122,7 +122,7 @@ export const roulette = {
   start(scenario, open = true) { if (!SCENARIOS[scenario]) return; const coins = S.coins; S = fresh(scenario); S.coins = coins; S.open = open; emit(); },
   /** a new player (core/player.js): nothing won yet */
   reset() { S = fresh("video"); emit(); },
-  /** the Home's Roulette tile */
+  /** opens the layer (the debug dashboard; in Figma the new Home's Roulette tile) */
   open() { if (!S.open) { S.open = true; emit(); } },
   /** Close x, the phone's back. Not while the video plays or the wheel turns: the prize is on its way */
   close() { if (S.open && !S.spinning && !S.ad) { S.open = false; S.win = null; emit(); } },

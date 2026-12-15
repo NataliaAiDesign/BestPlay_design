@@ -97,7 +97,7 @@
   "components": {
     "Home/Ad banner": {
       "id": "31503:1066", "size": [1038, 293],
-      "code": "Ad() in app/src/screens/home-cards.js; .hm-ad in app/home.css; art app/assets/home/ad-*.webp",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {},
       "layers": [
         {"k": "text", "name": "50,000", "chars": "50,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [569, 136, 318, 157]}
@@ -105,7 +105,7 @@
     },
     "Home/Top strip": {
       "id": "31504:1037", "size": [1038, 192],
-      "code": "TopStrip() in app/src/screens/home-cards.js (zero: Zero); .hm-head, .hm-strip, .hm-convert-line, .hm-cash (the green gradient, green/200 to green/450) in app/home.css, .hm-cash.zero (blue/300 at $0.00, nothing to cash out) in app/cashout.css; Converts to cash in counts down from START.convert in app/src/core/clock.js, an hour sooner for each boost of Home/Convert sooner (shift)",
+      "code": "not in the code: the new Home is in Figma only (the Home as it looks today has Current UI/Top card, TopCard() in app/src/screens/home-current.js)",
       "props": {"Balance": "5,900,378", "Convert time": "02:25:15", "Convert label": "Converts to cash in", "Cash amount": "$99.99", "Cash label": "Cash out", "Zero": false},
       "layers": [
         {"k": "shape", "name": "bar", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 22, 1038, 170]},
@@ -124,7 +124,7 @@
     },
     "Home/Event banner": {
       "id": "31504:1058", "size": [1028, 505],
-      "code": "Banner() in app/src/screens/home-cards.js; .hm-banner, .hm-box-shadow, .hm-more in app/home.css; the title and its timer are Trove/Title (TroveTitle in app/src/ui/trove-title.js, .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js); the emerald bar is Trove/Emerald bar (app/src/ui/emerald-bar.js), with Get more emeralds (Bar); the box hops (.box-hop in app/trove.css); art app/assets/home/banner-bg.webp, banner-box.webp; Time counts down from START.banner in app/src/core/clock.js. Ended (the event has ended, its reward collected, and the next one is not ready: core/trove.js phase ended, Figma Trove 15): Event Ended under the title (Trove/Qualification Status=Ended, Qualification in app/src/ui/qualification.js), Bar off and the title's Timer off; it opens Previous rewards",
+      "code": "not in the code: the new Home is in Figma only (its Trove/Title and Trove/Emerald bar are in the code, on the Events August card and the Trove)",
       "props": {"Chip label": "Starts in", "Chip time": "22h:30m", "Chip and i": false, "Ended": false, "Bar": true},
       "layers": [
         {"k": "shape", "name": "Rectangle 7491", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1028, 505]},
@@ -144,7 +144,7 @@
     },
     "Home/Keep Playing": {
       "id": "31507:1914", "size": [979.8, 300],
-      "code": "Recent() in app/src/screens/home-cards.js; .hm-rec, .hm-title in app/home.css; icons app/assets/home/recent-*.webp",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {"Title": "Keep Playing"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7273", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 15, "box": [0, 11.6, 53, 42]},
@@ -155,7 +155,7 @@
     },
     "Home/Tile - Tasks": {
       "id": "31508:1633", "size": [325, 441],
-      "code": "Missions() in app/src/screens/home-cards.js (first .hm-tile); .hm-tile in app/home.css; art app/assets/home/m-tasks.webp",
+      "code": "not in the code: the new Home is in Figma only (Tasks opens from the Home's Tasks tab)",
       "props": {"Title": "Tasks", "Count": "3/5"},
       "layers": [
         {"k": "shape", "name": "panel", "fill": "var:grey/50 #f5f4f4", "stroke": "var:blue/100 #dfe5f2", "weight": 3, "radius": 54, "box": [0, 59, 324, 382]},
@@ -168,7 +168,7 @@
     },
     "Home/Tile - Money Safe": {
       "id": "31508:1661", "size": [325, 441],
-      "code": "Missions() in app/src/screens/home-cards.js (second .hm-tile); .hm-tile in app/home.css; art app/assets/home/m-safe.webp",
+      "code": "not in the code: the new Home is in Figma only (the Money Safe opens at #/safe)",
       "props": {"Title": "Money Safe", "Count": "9/10"},
       "layers": [
         {"k": "shape", "name": "panel", "fill": "var:grey/50 #f5f4f4", "stroke": "var:blue/100 #dfe5f2", "weight": 3, "radius": 54, "box": [0, 59, 325, 382]},
@@ -181,7 +181,7 @@
     },
     "Home/Tile - Roulette": {
       "id": "31508:1709", "size": [325, 441],
-      "code": "Missions() in app/src/screens/home-cards.js (.hm-tile.spin; No spins = refresh, the clock and the countdown to the next round of spins, ROUND in app/src/core/roulette.js); .hm-tile.spin, .hm-tile.spin.out in app/home.css; art app/assets/home/m-wheel.webp",
+      "code": "not in the code: the new Home is in Figma only (the Roulette opens from the debug menu; ROUND in app/src/core/roulette.js)",
       "props": {"Title": "Roulette", "Spin label": "Spin!", "No spins": false},
       "layers": [
         {"k": "shape", "name": "panel", "fill": "GRADIAL[var:amber/400 #ea7e00 23.1, var:pink/450 #dd51ce 59]", "stroke": "", "weight": 0, "radius": 54, "box": [0, 58, 325, 383]},
@@ -192,7 +192,7 @@
     },
     "Home/Game card - Domino Legends": {
       "id": "31509:1627", "size": [1039, 519],
-      "code": "Games() / GAMES[0] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-1.webp",
+      "code": "not in the code: the new Home is in Figma only (the art and the names are the Trove's Game card: GAMES in app/src/screens/trove.js)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Style_1", "main": "Property 1=Variant2", "props": {"Property 1": "Variant2"}, "box": [1, 0, 1038, 519]},
@@ -211,7 +211,7 @@
     },
     "Home/Offer wall": {
       "id": "31509:1752", "size": [1038, 281.1],
-      "code": "Offer() in app/src/screens/home-cards.js; .hm-offer in app/home.css; art app/assets/home/offer-*.webp",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {"Title": "Unique Deals!", "Body": "Check them out, many games available and big payouts!"},
       "layers": [
         {"k": "shape", "name": "Rectangle 6036", "fill": "GLINEAR[var:yellow/50 #fff3a1 0, var:amber/200 #faa83e 40.3, var:amber/600 #a15600 100]", "stroke": "GLINEAR[var:amber/650 #884302 0, var:yellow/50 #fff3a1 100]", "weight": 3, "radius": 46, "box": [0, 0, 1038, 281.1]},
@@ -228,7 +228,7 @@
     },
     "Home/Game card - Yatzy": {
       "id": "31517:1672", "size": [1038, 519],
-      "code": "Games() / GAMES[1] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-2.webp",
+      "code": "not in the code: the new Home is in Figma only (the art and the names are the Trove's Game card: GAMES in app/src/screens/trove.js)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "YTZ_1050x525", "main": "YTZ_1050x525", "props": {}, "box": [0, 0, 1038, 519]},
@@ -246,7 +246,7 @@
     },
     "Home/Game card - Water Sort Puzzle": {
       "id": "31517:1710", "size": [1038, 519],
-      "code": "Games() / GAMES[2] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-3.webp",
+      "code": "not in the code: the new Home is in Figma only (the art and the names are the Trove's Game card: GAMES in app/src/screens/trove.js)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "WSP_1050x525", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [0, 0, 1038, 519]},
@@ -263,7 +263,7 @@
     },
     "Home/Game card - Spades Stars": {
       "id": "31517:1743", "size": [1050, 525],
-      "code": "Games() / GAMES[3] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-4.webp",
+      "code": "not in the code: the new Home is in Figma only (the art and the names are the Trove's Game card: GAMES in app/src/screens/trove.js)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "SPD_3 4", "fill": "IMG + IMG", "stroke": "", "weight": 0, "radius": 0, "box": [-92, -64, 1179, 589]},
@@ -281,7 +281,7 @@
     },
     "Home/Game card - Domino Legends 2": {
       "id": "31517:1776", "size": [1039, 519],
-      "code": "Games() / GAMES[4] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-5.webp",
+      "code": "not in the code: the new Home is in Figma only (the art and the names are the Trove's Game card: GAMES in app/src/screens/trove.js)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Style_1", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [1, 0, 1038, 519]},
@@ -298,7 +298,7 @@
     },
     "Home/Game card - Ball Sort Puzzle": {
       "id": "31517:1825", "size": [1038, 519],
-      "code": "Games() / GAMES[5] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-6.webp",
+      "code": "not in the code: the new Home is in Figma only (the art and the names are the Trove's Game card: GAMES in app/src/screens/trove.js)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [0, 377.6, 1038, 141.4]},
@@ -315,7 +315,7 @@
     },
     "Home/Game card - Yatzy 2": {
       "id": "31681:2025", "size": [1038, 519],
-      "code": "Games() / GAMES[6] in app/src/screens/home-cards.js; .game, .lb in app/home.css; art app/assets/home/game-7.webp",
+      "code": "not in the code: the new Home is in Figma only (the art and the names are the Trove's Game card: GAMES in app/src/screens/trove.js)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "YTZ_1050x525", "main": "YTZ_1050x525", "props": {}, "box": [0, 0, 1038, 519]},
@@ -333,7 +333,7 @@
     },
     "Home/Section title": {
       "id": "31517:1910", "size": [587, 65],
-      "code": "the title row in Games() (app/src/screens/home-cards.js): .hm-title and the title icon; Keep Playing has its own title inside Home/Keep Playing",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {"Title": "Browse New Games"},
       "layers": [
         {"k": "shape", "name": "Rectangle 7273", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 15, "box": [0, 11.6, 53, 42]},
@@ -344,7 +344,7 @@
     },
     "Tab bar / Current=Home": {
       "id": "31666:2538", "size": [1080, 229],
-      "code": "TabBar in app/src/ui/tab-bar.js with on=\"home\" (Home() in app/src/screens/home.js); .hm-tabs, .tab in app/home.css; icons app/assets/home/tab-*.svg, drawn in var(--p-blue-550) for the current tab and var(--p-grey-500) for the rest",
+      "code": "not in the code: the new Home is in Figma only (the Home as it looks today has its own tabs, .hc-tabs in CurrentHome(), app/src/screens/home-current.js). TabBar in app/src/ui/tab-bar.js draws the other Currents; .hm-tabs, .tab in app/home.css; icons app/assets/home/tab-*.svg, drawn in var(--p-blue-550) for the current tab and var(--p-grey-500) for the rest",
       "props": {"Tab 1 label": "Home", "Tab 2 label": "Events", "Tab 3 label": "Leaderboard", "Tab 4 label": "Profile"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "var:blue/100 #dfe5f2", "radius": 0, "box": [0, 0, 1080, 229]},
@@ -965,7 +965,7 @@
     },
     "Home/Progress bar / Part=Track": {
       "id": "31753:3403", "size": [188, 24],
-      "code": "the Home tiles' bar: .hm-tile .bar (Track) and .bar i (Fill) in app/home.css, colours var(--p-blue-300), var(--p-blue-100), var(--p-blue-750); placed by Missions() in app/src/screens/home-cards.js",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/300 #a5b1cc", "stroke": "var:blue/100 #dfe5f2", "weight": 3, "radius": 54, "box": [0, 0, 188, 24]}
@@ -973,7 +973,7 @@
     },
     "Home/Progress bar / Part=Fill": {
       "id": "31753:3404", "size": [140, 24],
-      "code": "the Home tiles' bar: .hm-tile .bar (Track) and .bar i (Fill) in app/home.css, colours var(--p-blue-300), var(--p-blue-100), var(--p-blue-750); placed by Missions() in app/src/screens/home-cards.js",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/750 #0e3eee", "stroke": "", "weight": 0, "radius": 54, "box": [0, 0, 140, 24]}
@@ -981,7 +981,7 @@
     },
     "Home/Convert sooner": {
       "id": "31989:8559", "size": [1035, 96],
-      "code": "ConvertSooner() in app/src/screens/home-cards.js (boosts: home.state.boosts in app/src/core/home.js; -1h plays a rewarded video, then takes an hour off Converts to cash in); .hm-sooner, .hm-sooner-line, .hm-sooner-btn in app/home.css. Shown to a player of a week while a boost is left (frame \"Home screen - Convert sooner\")",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {"Label": "Convert sooner", "Boosts": "2 Boost", "Left": "left", "Button label": "-1h", "Video": true},
       "layers": [
         {"k": "shape", "name": "strip", "fill": "var:blue/450 #5487de", "stroke": "", "weight": 0, "radius": 26, "box": [0, 0, 1035, 96]},
@@ -995,7 +995,7 @@
     },
     "Home/Streak": {
       "id": "31991:8683", "size": [237, 255],
-      "code": "Streak() in app/src/screens/home-cards.js (in StreakRow()); .hm-card, .hm-streak in app/home.css; art app/assets/home/streak-fire.webp",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {"Day": "Day 25"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/400 #3396ea", "stroke": "", "weight": 0, "radius": 29, "box": [0, 0, 237, 255]},
@@ -1004,7 +1004,7 @@
     },
     "Double coins/Progress bar / Part=Track": {
       "id": "31991:8686", "size": [611, 60],
-      "code": ".hm-dc-track in app/home.css (DoubleCoins() in app/src/screens/home-cards.js)",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/500 #0b7abf", "stroke": "", "weight": 0, "radius": 30, "box": [0, 0, 611, 60]}
@@ -1012,7 +1012,7 @@
     },
     "Double coins/Progress bar / Part=Fill": {
       "id": "31991:8687", "size": [304, 60],
-      "code": ".hm-dc-fill in app/home.css (DoubleCoins(): its width is done)",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 30, "box": [0, 0, 304, 60]}
@@ -1020,7 +1020,7 @@
     },
     "Home/Double coins": {
       "id": "31991:8689", "size": [777, 255],
-      "code": "DoubleCoins() in app/src/screens/home-cards.js (in StreakRow(); title, progress, done); .hm-double, .hm-dc-track, .hm-dc-fill in app/home.css; art app/assets/home/dc-coins.webp, dyc-2x.png",
+      "code": "not in the code: the new Home is in Figma only (the Home as it looks today has its own Double Your Coins, a picture in CurrentHome())",
       "props": {"Title": "Double your coins", "Progress": "200k/400k"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/400 #3396ea", "stroke": "", "weight": 0, "radius": 29, "box": [0, 0, 777, 255]},
@@ -1036,7 +1036,7 @@
     },
     "Watch & Earn/Progress bar / Part=Track": {
       "id": "31992:8683", "size": [721, 34],
-      "code": "pills(\"track\", of) in WatchEarn(), app/src/screens/home-cards.js; .hm-we-bar i in app/home.css",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Video 1", "fill": "var:grey/100 #d9d9d9", "stroke": "", "weight": 0, "radius": 17, "box": [0, 0, 65, 34]},
@@ -1053,7 +1053,7 @@
     },
     "Watch & Earn/Progress bar / Part=Fill": {
       "id": "31992:8694", "size": [429.4, 34],
-      "code": "pills(\"done\", watched) in WatchEarn(); .hm-we-bar.done i in app/home.css",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Video 1", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 17, "box": [0, 0, 65, 34]},
@@ -1070,7 +1070,7 @@
     },
     "Home/Watch & Earn": {
       "id": "31992:8706", "size": [986, 257],
-      "code": "WatchEarn() in app/src/screens/home-cards.js (watched: home.state.watched in app/src/core/home.js; Go! plays a rewarded video, at 10 of 10 it opens the giftbox); .hm-we, .hm-we-title, .hm-we-bar, .hm-go, .hm-gift (it wiggles) in app/home.css; art app/assets/home/we-gift.webp",
+      "code": "not in the code: the new Home is in Figma only",
       "props": {"Title": "Watch & Earn", "Count": "6/10", "Line": "4 more to open the giftbox", "Button label": "Go!"},
       "layers": [
         {"k": "text", "name": "Title", "chars": "Watch & Earn", "font": "Baloo Regular", "size": 52, "fill": "var:blue/550 #1364ff", "box": [1, 57, 314, 82]},
@@ -1103,7 +1103,7 @@
     },
     "Home/Screen": {
       "id": "32114:4144", "size": [1074, 2394],
-      "code": "NewHome({nav, ask}) in app/src/screens/home.js (.screen.home in app/home.css), hidden for now: the app shows the Home as it looks today (Home() draws CurrentHome in app/src/screens/home-current.js). TopStrip (.hm-head), HomePage in .hm-scroll, TabBar (app/src/ui/tab-bar.js, .hm-tabs). Home screen, Home screen - Convert sooner, the Referral's three Home frames and the Home under each Cash Roulette frame are instances of it",
+      "code": "not in the code: the new Home is in Figma only: the app draws the Home as it looks today (Home() in app/src/screens/home.js draws CurrentHome, app/src/screens/home-current.js). Home screen, Home screen - Convert sooner, the Referral's three Home frames and the Home under each Cash Roulette frame are instances of it",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
@@ -1114,7 +1114,7 @@
     },
     "Home/Page": {
       "id": "32114:4022", "size": [1074, 6608.1],
-      "code": "HomePage({nav, sooner, invite, boost}) in app/src/screens/home.js, in .hm-scroll: the parts of app/src/screens/home-cards.js (ConvertSooner, Banner, StreakRow, WatchEarn, Missions, Ad, Recent, Games, Offer), InviteBanner (app/src/screens/referral-ui.js) and MissionCard (app/src/screens/onboarding-ui.js); their gaps and left offsets in app/home.css (.hm-sec and the rest, .hm-sooner + .hm-banner 10). Home screen - full length is an instance of it",
+      "code": "not in the code: the new Home is in Figma only. Home screen - full length is an instance of it",
       "props": {"Convert sooner": false, "Invite banner": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 6608.1]},
@@ -1801,7 +1801,7 @@
     },
     "Onboarding/Starburst / Kind=2x coins": {
       "id": "31929:7988", "size": [176, 170.1],
-      "code": "Starburst() in app/src/ui/onboarding-parts.js (kind \"2x coins\"), on the Tasks and Roulette tiles and the ad while the 2x boost is on (Missions() and Ad() in app/src/screens/home-cards.js); .ob-star.badge in app/onboarding.css",
+      "code": "not in the code: the new Home is in Figma only (the badge of its Tasks and Roulette tiles and its ad; Kind=Word is Starburst() in app/src/ui/onboarding-parts.js)",
       "props": {"Word": "Boost!"},
       "layers": [
         {"k": "text", "name": "2x", "chars": "2x", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [25, 38, 63, 94]},
@@ -3040,7 +3040,7 @@
     },
     "Referral/Cash landed": {
       "id": "32040:340", "size": [1080, 548],
-      "code": "CashLanded() in app/src/screens/referral-ui.js, in CashCard(); .cfhome, .cfplus and .cfmsg in app/referral.css (the Top strip is the Home's TopStrip)",
+      "code": "CashLanded() in app/src/screens/referral-ui.js, in CashCard(); .cfhome, .cftop, .cfplus and .cfmsg in app/referral.css (in the app the top is the Home's top card as it looks today, TopCard() in app/src/screens/home-current.js; in Figma the new Home's Top strip)",
       "props": {"Added": "+$0.50", "Message": "+$0.50 added to your cash balance", "Hint": "Tap anywhere to continue"},
       "layers": [
         {"k": "text", "name": "Added", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:green/200 #11d933", "box": [868, 0, 179, 60]},
@@ -3709,7 +3709,7 @@
     },
     "First cash out/Progress bar / Part=Track": {
       "id": "32315:4", "size": [540, 48],
-      "code": "ProgressBar() in app/src/screens/first-cash-ui.js (in FirstCashBar, on the new Home, hidden for now); .fc-track (Part=Track), .fc-fill (Part=Fill) in app/first-cash.css. On the Home as it looks today it is CashProgress()",
+      "code": "not in the code: the new Home is in Figma only (it was on the new Home's bar); the Home as it looks today has Current UI/Progress bar, CashProgress() in app/src/screens/first-cash-ui.js",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:purple/800 #440792", "stroke": "", "weight": 0, "radius": 24, "box": [0, 0, 540, 48]}
@@ -3717,7 +3717,7 @@
     },
     "First cash out/Progress bar / Part=Fill": {
       "id": "32315:5", "size": [540, 48],
-      "code": "ProgressBar() in app/src/screens/first-cash-ui.js (in FirstCashBar, on the new Home, hidden for now); .fc-track (Part=Track), .fc-fill (Part=Fill) in app/first-cash.css. On the Home as it looks today it is CashProgress()",
+      "code": "not in the code: the new Home is in Figma only (it was on the new Home's bar); the Home as it looks today has Current UI/Progress bar, CashProgress() in app/src/screens/first-cash-ui.js",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 24, "box": [0, 0, 540, 48]}
@@ -3725,7 +3725,7 @@
     },
     "First cash out/Bell / Look=Gold": {
       "id": "32315:7", "size": [84, 84],
-      "code": "Bell() in app/src/screens/first-cash-ui.js; .fc-bell (Look=Gold), .fc-bell.phone (Look=Phone: look phone), .fc-bell.white (on the alerts bar of the Home as it looks today: look white) in app/first-cash.css",
+      "code": "not in the code: the new Home is in Figma only (it was on the new Home's alerts card); Look=Phone and the white one are Bell() in app/src/screens/first-cash-ui.js, .fc-bell, .fc-bell.white in app/first-cash.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Body", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [12.4, 7.7, 59.2, 56.4]},
@@ -3734,7 +3734,7 @@
     },
     "First cash out/Bell / Look=Phone": {
       "id": "32315:11", "size": [84, 84],
-      "code": "Bell() in app/src/screens/first-cash-ui.js; .fc-bell (Look=Gold), .fc-bell.phone (Look=Phone: look phone), .fc-bell.white (on the alerts bar of the Home as it looks today: look white) in app/first-cash.css",
+      "code": "Bell() in app/src/screens/first-cash-ui.js (the default look), in NotifyPopup() and SystemAsk(); .fc-bell, and .fc-bell.white on the alerts bar of the Home as it looks today (look white), in app/first-cash.css. Look=Gold (the new Home's alerts card) is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Body", "fill": "var:blue/650 #1154d0", "stroke": "", "weight": 0, "radius": 0, "box": [12.4, 7.7, 59.2, 56.4]},
@@ -3743,7 +3743,7 @@
     },
     "First cash out/Reward chip / Size=Card": {
       "id": "32315:16", "size": [214, 80],
-      "code": "RewardChip() in app/src/screens/first-cash-ui.js (Size=Big: big), in AlertsCard() (Card), NotifyPopup() and Attention() (Big); .fc-chip, .fc-chip.big in app/first-cash.css",
+      "code": "not in the code: the new Home is in Figma only (it was on the new Home's alerts card); Size=Big is RewardChip() in app/src/screens/first-cash-ui.js",
       "props": {"Amount": "+$0.50"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 40, "box": [0, 0, 214, 80]},
@@ -3752,7 +3752,7 @@
     },
     "First cash out/Reward chip / Size=Big": {
       "id": "32315:18", "size": [300, 110],
-      "code": "RewardChip() in app/src/screens/first-cash-ui.js (Size=Big: big), in AlertsCard() (Card), NotifyPopup() and Attention() (Big); .fc-chip, .fc-chip.big in app/first-cash.css",
+      "code": "RewardChip() in app/src/screens/first-cash-ui.js, in NotifyPopup() and Attention(); .fc-chip in app/first-cash.css. Size=Card (the new Home's alerts card) is in Figma only",
       "props": {"Amount": "+$0.50"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 300, 110]},
@@ -3761,7 +3761,7 @@
     },
     "First cash out/Bar / State=Progress": {
       "id": "32315:21", "size": [1032, 96],
-      "code": "FirstCashBar() in app/src/screens/first-cash-ui.js (State=Ready: ready), in FirstCashRow() under the top strip of the new Home (hidden for now: TopStrip's below, app/src/screens/home-cards.js); .fc-row, .fc-bar, .fc-title, .fc-pct, .fc-goal, .fc-sparks in app/first-cash.css. On the Home as it looks today the bar is CashBar()",
+      "code": "not in the code: the new Home is in Figma only (the bar under its top strip); on the Home as it looks today the bar is CashBar() in app/src/screens/first-cash-ui.js",
       "props": {"Percent": "50%", "Cash out": "Cash out $10.15", "Goal": "$10"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 48, "box": [0, 0, 1032, 96]},
@@ -3776,7 +3776,7 @@
     },
     "First cash out/Bar / State=Ready": {
       "id": "32315:32", "size": [1032, 96],
-      "code": "FirstCashBar() in app/src/screens/first-cash-ui.js (State=Ready: ready), in FirstCashRow() under the top strip of the new Home (hidden for now: TopStrip's below, app/src/screens/home-cards.js); .fc-row, .fc-bar, .fc-title, .fc-pct, .fc-goal, .fc-sparks in app/first-cash.css. On the Home as it looks today the bar is CashBar()",
+      "code": "not in the code: the new Home is in Figma only (the bar under its top strip); on the Home as it looks today the bar is CashBar() in app/src/screens/first-cash-ui.js",
       "props": {"Percent": "50%", "Cash out": "Cash out $10.15", "Goal": "$10"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 48, "box": [0, 0, 1032, 96]},
@@ -3791,7 +3791,7 @@
     },
     "First cash out/Alerts card": {
       "id": "32315:44", "size": [1032, 128],
-      "code": "AlertsCard() in app/src/screens/first-cash-ui.js, in AlertsRow() (HomePage's alerts on the new Home, hidden for now: app/src/screens/home.js); .fc-alerts, .fc-dot in app/first-cash.css. On the Home as it looks today it is AlertsBar()",
+      "code": "not in the code: the new Home is in Figma only; on the Home as it looks today it is AlertsBar() in app/src/screens/first-cash-ui.js",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:blue/550 #1364ff 0, var:blue/650 #1154d0 100]", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1032, 128]},

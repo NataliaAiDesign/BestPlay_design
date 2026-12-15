@@ -1,5 +1,5 @@
 /* How far the player is on Tasks and the Money Safe: which of each screen's five tasks are done, in the order they were played. The two
-   screens draw it (screens/tasks.js) and so do the Home's tiles (Missions in screens/home-cards.js, from screens/home.js).
+   screens draw it (screens/tasks.js).
 
    It starts where the Home's design is: 3 of 5 tasks on Tasks, and 9 of 10 gems on the Money Safe, which starts at 5 gems and gets one
    for each of its tasks (so 4 of them done). Kept while the app is open; the debug dashboard jumps to any state (tasksFeature).

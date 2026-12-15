@@ -101,9 +101,6 @@
 .cox.on .cox-sheet { transform: none; }
 .cox-body { display: flex; flex-direction: column; gap: var(--space-6); }
 
-/* the Home's Cash out button with nothing to cash out: grey-blue, as in Figma (Home/Top strip, Zero on; state C2). Its words stay white. */
-.hm-cash.zero { background: var(--p-blue-300); }
-
 @media (prefers-reduced-motion: reduce) {
   .cox-sheet { transition: opacity var(--duration-base) linear; transform: none; opacity: 0; }
   .cox.on .cox-sheet { opacity: 1; }

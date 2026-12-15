@@ -117,7 +117,7 @@ export function cents(v) { const t = Math.max(0, v).toFixed(7), i = t.indexOf(".
 export const percent = (part) => (Math.max(0, part) * 100).toFixed(3) + "%";
 /** the count on the emerald bar: "1250 /  2000" (Figma's two spaces), the emeralds alone once qualified */
 export const countOf = (mine) => (mine >= GOAL ? String(mine) : `${mine} /  ${GOAL}`);
-/** the emerald bar of the Home event banner and the Events August card: the player's emeralds, from 0 / 2000 (as the event starts, and
+/** the emerald bar of the Events August card and the Trove header: the player's emeralds, from 0 / 2000 (as the event starts, and
     where it is not live: the website's other flows, the Storybook). said: the count in words, for a screen reader */
 export function barOf(s = S) {
   return { count: countOf(s.mine), done: Math.min(1, s.mine / GOAL), said: s.mine >= GOAL ? `${s.mine}, qualified` : `${s.mine} of ${GOAL}` };

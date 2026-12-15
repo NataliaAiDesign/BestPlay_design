@@ -6,8 +6,8 @@ export default {
   title: "Events/Card",
   parameters: {
     ...docs(
-      "A month's card on Events: its row (Events/Month row) over its picture. August is the $4,000 Treasure Trove, drawn with the Home " +
-        "event banner's pictures and its emerald bar (Trove/Emerald bar); its card opens the event's page. Qualifying: Qualification " +
+      "A month's card on Events: its row (Events/Month row) over its picture. August is the $4,000 Treasure Trove, drawn with the " +
+        "event banner's pictures (Figma's new Home) and its emerald bar (Trove/Emerald bar); its card opens the event's page. Qualifying: Qualification " +
         "ongoing, the title with its timer (Trove/Title), the hopping box. Qualified (2000 emeralds): Hurry up! Event is on!, Grow your " +
         "share with the share and the timer (Trove/Title, Show = Share), the sack of money, the bar full. July is the Lucky " +
         "Draw, its tickets jumping and flipping with the x2 popping; June is coming soon. On the screen the three come up one after another.",

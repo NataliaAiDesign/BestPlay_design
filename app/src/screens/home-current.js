@@ -1,6 +1,5 @@
 /* The Home as the app looks today (Figma "Home - First cash out current", the frames "homescreen" 49154 and 38588; "Current UI/Home
-   screen"): the only Home for now. Our new Home (NewHome and HomePage in screens/home.js) is kept in code and not shown, and every flow
-   plays here: the onboarding with its coins, the cash onboarding and the first cash out, the Cash out, the Referral, the Treasure Trove
+   screen"): the app's only Home (our new Home, "Home/Screen", is in Figma only), and every flow plays here: the onboarding with its coins, the cash onboarding and the first cash out, the Cash out, the Referral, the Treasure Trove
    (through the Events tab) and the Help (through the menu).
 
    Top to bottom, as the frame has it, in its own Figma pixels (1080 wide: .hc-k gives these parts --u for that width, app/home.css):
@@ -33,17 +32,19 @@ const BAR = 116;   // the first cash out's bar, under the top card: what the par
 
 /** the top card (Figma "Current UI/Top card", the frame "cash out" in "homescreen" 49154 at 21, 154): the coins with the coin, Game coins;
     the time to the next conversion, Converts in, on the grey pill with the green arrow; Cash out, the cash on the green button. bar: the
-    first cash out's bar is under it (its foot is square, the bar takes the corners). still: drawn only (the Storybook). Size Small (the
+    first cash out's bar is under it (its foot is square, the bar takes the corners). still: drawn only, nothing to press or for the
+    coach to point at (the Storybook; the Referral's Cash landed draws one over its dim); mark: names Cash out for the coins that fly
+    to it (data-rf). Size Small (the
     frame "homescreen" 48551, the head folded as the page scrolls): 993 wide, the pill and the button lower, the words under the numbers
     gone; it folds there with --hp (0 Full, 1 Small), the card staying where it is. lit: the onboarding's tour has the coins turning into
     cash lit, the pill in gold. Its two halves are the tour's places to light: the coins, and the pill with Cash out */
-export function TopCard({ coins = "236,378", cash = "$99,99", zero = false, bar = false, lit = false, still = false, onCash }) {
+export function TopCard({ coins = "236,378", cash = "$99,99", zero = false, bar = false, lit = false, still = false, mark = null, onCash }) {
   const left = useRemaining("convert", 60), time = hm(left).replace(/m$/, "");
-  const Cash = still ? "div" : "button";
-  return html`<div class=${"f hc-top" + (bar ? " bar" : "") + (lit ? " lit" : "")} style=${fold([21, 154, 1038, 170], [40, 154, 993, 137])} data-home="head">
-    <span class="f hc-spot" style=${fold([0, 0, 409, 170], [0, 0, 389, 137])} data-coach="coins"></span>
-    <span class="f hc-spot" style=${fold([409, 0, 629, 170], [389, 0, 604, 137])} data-coach="money"></span>
-    <span class="f hc-pill" style=${fold([409, 8, 204, 153], [389, 8, 204, 115])} data-coach="convert"></span>
+  const Cash = still ? "div" : "button", live = (v) => (still ? null : v);   // a still copy carries none of the Home's marks
+  return html`<div class=${"f hc-top" + (bar ? " bar" : "") + (lit ? " lit" : "")} style=${fold([21, 154, 1038, 170], [40, 154, 993, 137])} data-home=${live("head")}>
+    ${!still && html`<span class="f hc-spot" style=${fold([0, 0, 409, 170], [0, 0, 389, 137])} data-coach="coins"></span>
+      <span class="f hc-spot" style=${fold([409, 0, 629, 170], [389, 0, 604, 137])} data-coach="money"></span>`}
+    <span class="f hc-pill" style=${fold([409, 8, 204, 153], [389, 8, 204, 115])} data-coach=${live("convert")}></span>
     <svg class="f hc-arrow" style=${fold([481, 16, 66.93, 28.14], [461, 16, 66.93, 28.14])} viewBox="0 0 66.93 28.14" aria-hidden="true">
       <path d="M64.64 16.36L44.99 23.13L48.95 2.72Z M.01 7.94C.01 7.94 14.49 6.35 26 6.98C37.51 7.6 50.03 10.41 50.03 10.41L48.74 14.89C48.74 14.89 37.07 14.16 26.08 15.35C15.09 16.54.12 21.05.12 21.05Z" />
     </svg>
@@ -54,7 +55,7 @@ export function TopCard({ coins = "236,378", cash = "$99,99", zero = false, bar 
       <img src="assets/tasks/coin.svg" alt="" data-fly=${still ? null : "balance"} />
     </span>
     <span class="t c mid hc-under" style=${at(76, 99, 254, 56, 36)}>Game coins</span>
-    <${Cash} class=${"f hm-btn hc-cash" + (zero ? " zero" : "")} style=${fold([644, 13, 379, 144], [624, 13, 350, 102])} data-home="cash"
+    <${Cash} class=${"f hm-btn hc-cash" + (zero ? " zero" : "")} style=${fold([644, 13, 379, 144], [624, 13, 350, 102])} data-home=${live("cash")} data-rf=${mark}
         aria-label=${still ? null : "Cash out " + cash} onClick=${still ? null : press(onCash)}>
       <span class="t c mid" style=${fold([69, 15, 241, 69], [64, 18, 223, 49], 52)}>${cash}</span>
       <span class="t c mid hc-under" style=${at(89, 86, 202, 55, 36)}>Cash out</span>

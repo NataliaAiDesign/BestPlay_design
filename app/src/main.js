@@ -22,7 +22,8 @@ import { ReferralHub, ReferralPass, ReferralWelcome, ReferralLayer, referralFeat
 import { Profile, HelpHome, AllQuestions, Answer, Chat, helpFeature, HELP_ROUTES, ANSWER_ROUTES, CHAT_ROUTES } from "./screens/help-ui.js";
 
 // Events and the Leaderboard open over the Home (its tabs), so back from either is the Home; the Treasure Trove opens over Events (its
-// August card) and over the Home (its event banner), and its Previous rewards over it. Tasks and the Money Safe open over the Home, from its tiles.
+// August card) and over the Home (its popups' Go to Event), and its Previous rewards over it. Tasks opens over the Home from its Tasks tab, the Money Safe
+// at #/safe (their tiles are on the new Home, in Figma only).
 // The referral program's pages are stacked as they are reached: Home, the invite hub, then a friend's page or the welcome bonus.
 // The Profile opens over the Home (its tab), Help over the Profile: the Help home, All questions over it, an answer over any of the three
 // (the Profile's Learn card opens one straight away), and the chat with Besty over any of those (screens/help-ui.js).
@@ -30,7 +31,7 @@ const routes = [
   { pattern: "/", screen: Home },
   { pattern: "/events", screen: Events },
   { pattern: "/events/trove", screen: Trove },
-  { pattern: "/trove", screen: Trove },   // the same page from the Home's event banner: back is the Home
+  { pattern: "/trove", screen: Trove },   // the same page from the Home's popups: back is the Home
   { pattern: "/events/trove/rewards", screen: TroveRewards },   // the winners of the event before, from the page's See previous rewards
   { pattern: "/trove/rewards", screen: TroveRewards },
   { pattern: "/leaders", screen: Leaders },

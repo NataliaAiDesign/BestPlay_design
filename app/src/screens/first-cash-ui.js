@@ -14,9 +14,6 @@
    onboarding's Welcome Reward in cash), the first cash out's sheet (FirstCashSheet: Well done! from $10, Oh no! under it, in SheetHost)
    and the phone's notifications sliding down over all of it (CashPush, in PushHost).
 
-   Kept for our new Home, hidden for now (Home/Screen in the Storybook): its bar under the top strip (FirstCashBar in FirstCashRow, with
-   ProgressBar) and its Turn on alerts card (AlertsCard in AlertsRow), from the earlier page "Home - First cash out".
-
    Everything is in the Home's own system (home.css): Figma pixels times --u, placed with at(), the type scale and the shared palette. The
    popups are the onboarding's (.ob-pop: the dim, the body that fits the screen, the pop in); their own look is app/first-cash.css. The
    words and amounts are FLOW.cash (design-system/onboarding-flow.json). */
@@ -53,62 +50,15 @@ export function useFirstCash() {
 
 /* ---------- the components, as Figma would name them ---------- */
 
-/** the bell (Figma "First cash out/Bell"): Look Gold on the card and the ask, Look Phone (look="phone", blue) on the phone's ask and
-    the notifications popup, Look White (look="white") on the alerts bar of the Home as it is today */
-export const Bell = ({ x, y, w = 84, look = "gold" }) => html`<svg class=${"f fc-bell" + (look === "gold" ? "" : " " + look)} style=${at(x, y, w, w)} viewBox="0 0 24 24" aria-hidden="true">
+/** the bell (Figma "First cash out/Bell"): Look Phone (the phone's blue) on the phone's ask and the notifications popup, Look White
+    (look="white") on the alerts bar of the Home */
+export const Bell = ({ x, y, w = 84, look = "phone" }) => html`<svg class=${"f fc-bell" + (look === "white" ? " white" : "")} style=${at(x, y, w, w)} viewBox="0 0 24 24" aria-hidden="true">
   <path class="body" d="M12 2.2a1.6 1.6 0 0 1 1.6 1.6v.5a6.4 6.4 0 0 1 4.9 6.2v3.7l1.8 2.7a.9.9 0 0 1-.75 1.4H4.45a.9.9 0 0 1-.75-1.4l1.8-2.7v-3.7a6.4 6.4 0 0 1 4.9-6.2v-.5A1.6 1.6 0 0 1 12 2.2z" />
   <path class="clap" d="M9.4 19.4h5.2a2.6 2.6 0 0 1-5.2 0z" />
 </svg>`;
 
-/** what a notifications ask pays (Figma "First cash out/Reward chip"): Size Card on the Turn on alerts card, Size Big (big) on Earn More
-    With Notifications and Attention!; amount: the words, "+$0.50" */
-export const RewardChip = ({ x, y, amount, big = false, fc }) => big
-  ? html`<span class="f fc-chip big" style=${at(x, y, 300, 110)} data-fc=${fc}><span class="t c" style=${at(0, 21, 300, null, 52)}>${amount}</span></span>`
-  : html`<span class="f fc-chip" style=${at(x, y, 214, 80)} data-fc=${fc}><span class="t c" style=${at(0, 15, 214, null, 42)}>${amount}</span></span>`;
-
-/** two sparkles by the $10 (they twinkle) */
-const Sparkles = () => html`<span class="fc-sparks" aria-hidden="true">
-  <svg class="f" style=${at(998, 4, 30, 30)} viewBox="0 0 10 10"><path d="M5 0C5.4 3.6 6.4 4.6 10 5 6.4 5.4 5.4 6.4 5 10 4.6 6.4 3.6 5.4 0 5 3.6 4.6 4.6 3.6 5 0z" /></svg>
-  <svg class="f" style=${at(880, 62, 22, 22)} viewBox="0 0 10 10"><path d="M5 0C5.4 3.6 6.4 4.6 10 5 6.4 5.4 5.4 6.4 5 10 4.6 6.4 3.6 5.4 0 5 3.6 4.6 4.6 3.6 5 0z" /></svg>
-</span>`;
-
-/** the progress bar of the first cash out (Figma "First cash out/Progress bar", Part=Track and Part=Fill): the track at its full length,
-    the fill as long as the cash so far (never under 6 %, so a start shows), each part with its one colour. The bills fly to the fill's
-    end (data-fc="bar", a place, not drawn) */
-export const ProgressBar = ({ x, y, w, h, done }) => {
-  const d = Math.max(0.06, Math.min(1, done));
-  return html`
-    <span class="f fc-track" style=${at(x, y, w, h)}></span>
-    <span class="f fc-fill" style=${at(x, y, w * d, h)}></span>
-    <span class="f fc-tip" style=${at(x + w * d - h, y, h, h)} data-fc="bar"></span>`;
-};
-
-/** the bar under the top strip (Figma "First cash out/Bar"). State Progress: First cash out, the bar with its %, the $10; State Ready
-    (the cash has reached $10): Ready!, the bar full with Cash out and the amount, the $10. Pressed, onOpen (the Home: the first cash out's
-    sheet, Oh no! under $10). pct: the % (text), done: 0 to 1, amount: the balance (Ready's), goal: "$10" */
-export function FirstCashBar({ ready = false, pct = "0%", done = 0, amount = "$0.00", goal = "$10", bump = 0, onOpen }) {
-  const B = CASH.bar;
-  // bump: cash has landed (a count), and the bar gives a little: a glow that plays again for each
-  return html`<button class=${"hm-btn fc-bar" + (ready ? " ready" : "")} data-fc="row"
-      aria-label=${ready ? `${B.ready} ${B.action} ${amount}` : `${B.title}: ${pct} of ${goal}`} onClick=${press(onOpen)}>
-    <span class=${"t fc-title" + (ready ? " ok" : "")} style=${at(34, 24, null, null, 36)}>${ready ? B.ready : B.title}</span>
-    <${ProgressBar} x=${336} y=${24} w=${540} h=${48} done=${ready ? 1 : done} />
-    <span class="t c fc-pct" style=${at(336, 24, 540, 48, 36)}>${ready ? `${B.action} ${amount}` : pct}</span>
-    <span class="t c fc-goal" style=${at(890, 0, 130, 96, 60)}>${goal}</span>
-    <${Sparkles} />
-    ${bump ? html`<i class="fc-glow" key=${bump}></i>` : null}
-  </button>`;
-}
-
-/** the Turn on alerts card (Figma "First cash out/Alerts card"): the bell, the words, what it pays and a red dot; pressed, the ask */
-export function AlertsCard({ amount = "+$0.50", onOpen }) {
-  return html`<button class="hm-btn hm-sec fc-alerts" data-fc="alerts" aria-label=${`${CASH.alerts.card}: ${amount}`} onClick=${press(onOpen)}>
-    <${Bell} x=${34} y=${22} w=${84} />
-    <span class="t fc-alerts-word" style=${at(142, 34, null, null, 48)}>${CASH.alerts.card}</span>
-    <${RewardChip} x=${782} y=${24} amount=${amount} />
-    <i class="f fc-dot" style=${at(1004, -12, 40, 40)}></i>
-  </button>`;
-}
+/** what a notifications ask pays (Figma "First cash out/Reward chip", Size Big), on Attention!; amount: the words, "+$0.50" */
+export const RewardChip = ({ x, y, amount, fc }) => html`<span class="f fc-chip" style=${at(x, y, 300, 110)} data-fc=${fc}><span class="t c" style=${at(0, 21, 300, null, 52)}>${amount}</span></span>`;
 
 /** what a popup pays, with the bills right after it (the cash popup's gold, the notifications popup's blue): the two in one row across
     the card, centred, so the bills keep their place by the words however wide they are (Figma: 25 after the text, 1.27 times as
@@ -138,7 +88,7 @@ export function NotifyPopup({ amount = "$0.50", live = true, off = false, onTurn
       <span class="f fc-note-box" style=${at(129, 1228, 817, 170)}></span>
       <${Bulb} x=${161} y=${1255} />
       <p class="t mid fc-note" style=${at(308, 1255, 624, 115, 42)}>${W.note}</p>
-      <${Bell} x=${196} y=${1420} w=${80} look="phone" />
+      <${Bell} x=${196} y=${1420} w=${80} />
       <p class="t c mid fc-turn-line" style=${at(196, 1410, 780, 100, 60)}>${W.line}</p>
       <button class=${"f ob-btn pop-btn go fc-turn" + (off ? "" : " hint")} style=${at(129, 1551, 817, 184)} disabled=${off} onClick=${press(onTurnOn)}>
         <span class="lbl">${fill(W.action, { cash: amount })}</span>
@@ -154,7 +104,7 @@ export function SystemAsk({ live = true, off = false, onAllow, onDeny }) {
   return html`<div class=${"ob-pop fc-pop sys" + (on && live ? " on" : "")} role="alertdialog" aria-modal="true" aria-label=${W.title}>
     <div class="ob-pop-body" style=${`--k:${k};--bh:760`}>
       <span class="f fc-sys" style=${at(119, 0, 836, 760)} data-fc="system"></span>
-      <${Bell} x=${497} y=${56} w=${80} look="phone" />
+      <${Bell} x=${497} y=${56} w=${80} />
       <p class="t c fc-sys-title" style=${at(179, 170, 716, null, 48)}>${W.title}</p>
       <button class="f fc-sys-btn fc-allow" style=${at(179, 420, 716, 130)} disabled=${off} onClick=${press(onAllow)}><span class="t c" style=${at(0, 37, 716, null, 42)}>${W.allow}</span></button>
       <button class="f fc-sys-btn" style=${at(179, 575, 716, 130)} disabled=${off} onClick=${press(onDeny)}><span class="t c" style=${at(0, 37, 716, null, 42)}>${W.deny}</span></button>
@@ -172,7 +122,7 @@ export function Attention({ amount = "$0.50", live = true, off = false, onSettin
       <button class="f ob-x fc-x" style=${at(925, 35, 62, 62)} aria-label=${CASH.alerts.close} disabled=${off} onClick=${press(onClose)}><${CloseIcon} /></button>
       <h2 class="t c fc-warn" style=${at(59, 70, 956, null, 100)}>${W.title}</h2>
       <p class="t c fc-text" style=${at(139, 260, 796, null, 42)}>${W.text}</p>
-      <${RewardChip} big x=${387} y=${520} amount=${"+" + amount} />
+      <${RewardChip} x=${387} y=${520} amount=${"+" + amount} />
       <button class=${"f ob-btn pop-btn go fc-settings" + (off ? "" : " hint")} style=${at(129, 740, 817, 160)} disabled=${off} onClick=${press(onSettings)}>
         <span class="lbl">${W.action}</span>
       </button>
@@ -385,22 +335,6 @@ function useBump(balance) {
   if (balance > last.current) n.current++;
   last.current = balance;
   return n.current;
-}
-
-/** the bar as the run says (Home/Screen puts it under the top strip); null when there is none (another player, or after the first cash out) */
-export function FirstCashRow() {
-  const s = useFirstCash(), c = cashout.state, bump = useBump(c.balance);
-  if (!s || s.paid) return null;
-  const done = progressOf();
-  return html`<div class="fc-row"><${FirstCashBar} ready=${firstCash.ready} pct=${Math.floor(done * 100) + "%"} done=${done}
-    amount=${fmt.cash(c.balance)} goal=${whole(GOAL)} bump=${bump} onOpen=${() => firstCash.openCash()} /></div>`;
-}
-
-/** the Turn on alerts card while it is wanted: the run asked once, notifications are not on, no first cash out yet */
-export function AlertsRow() {
-  const s = useFirstCash();
-  if (!s || s.paid || !s.asked || s.notif === "on") return null;
-  return html`<${AlertsCard} amount=${"+" + fmt.cash(CASH.alerts.amount)} onOpen=${() => firstCash.ask("card")} />`;
 }
 
 /** the bar on the Home as it is today (screens/home-current.js puts it under the top card, at y): null when there is none (another

@@ -1,9 +1,9 @@
 /* The event's title (Figma "Trove/Title", Show = Prize or Share): "Win the $4,000 Prize" on Baloo (drawn with Baloo 2 ExtraBold, yellow/100
    over a navy/600 outline) and, with Timer on, the clock and the time left beside Prize, on Prize's baseline; once the player has
    qualified (Show = Share, on the Events August card), "Grow your share" and the share in dollars, its cents big and three decimals
-   after them small, the timer under it. One component for the Home event banner
-   (home-cards.js), the Events August card (events.js, Timer off) and the Treasure Trove's header (trove.js), as in Figma, so the three
-   cannot drift apart; the styles are .trt in trove.css. x, y: where its top left sits, in Figma pixels of the picture it is on (--u is
+   after them small, the timer under it. One component for the Events August card (events.js, Timer off) and the
+   Treasure Trove's header (trove.js), as in Figma (where the new Home's event banner, not in the code, has it too), so they cannot drift
+   apart; the styles are .trt in trove.css. x, y: where its top left sits, in Figma pixels of the picture it is on (--u is
    the screen's). */
 import { html } from "../../vendor/htm-preact.js";
 import { ClockIcon } from "./screen-head.js";
