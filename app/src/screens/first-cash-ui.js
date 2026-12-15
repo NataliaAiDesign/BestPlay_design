@@ -4,7 +4,8 @@
 
      - the bar under the top card (CashBar, "Current UI/First cash out bar", in CurrentCashBar), with its progress bar (CashProgress,
        "Current UI/Progress bar"): First Cash Out, the cash so far out of $10, filling with every cash gain, and the $10 in gold; at $10
-       the cash on the bar, full. Pressed, the first cash out's sheet. Gone once the first cash out is made
+       the cash on the bar, full. Pressed, the first cash out's sheet. Gone once the first cash out is made. It stays at the top with the
+       head and folds with it as the page scrolls (Size Small)
      - the cash onboarding's card (CashCard, "Current UI/Cash card", with its tasks: CashTask, "Current UI/Cash task")
      - Turn on alerts under the card (AlertsBar, "Current UI/Alerts bar", in CurrentAlerts) while notifications are off
 
@@ -31,7 +32,7 @@ import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { press } from "../ui/kit.js";
 import { rectOf, flyTo } from "../ui/fly.js";
-import { A, H, at, CloseIcon, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
+import { A, H, at, fold, CloseIcon, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useFit, useShown, onboardingStory } from "./onboarding-ui.js";
 import { whole } from "./cashout-ui.js";
@@ -111,6 +112,13 @@ export function AlertsCard({ amount = "+$0.50", onOpen }) {
   </button>`;
 }
 
+/** what a popup pays, with the bills right after it (the cash popup's gold, the notifications popup's blue): the two in one row across
+    the card, centred, so the bills keep their place by the words however wide they are (Figma: 25 after the text, 1.27 times as
+    tall as the figures, centred on them; app/first-cash.css). cls: the amount's look; fc: its data-fc */
+const Amount = ({ y, cls, fc, children }) => html`<p class="t fc-amount" style=${at(59, y, 956, 176, 100)} data-fc=${fc}>
+  <span class=${cls}>${children}</span><img class="fc-amount-bills" src=${FC("bills.webp")} alt="" />
+</p>`;
+
 /** Earn more with Notifications (Figma "First cash out/Notifications popup", the frame 46207 on "Home - First cash out current"): the fox
     with the phone over the green and blue head of the white card, what it pays (the bills by it), why (the bulb's note), Turn on
     notifications with the phone's bell, and Get $0.50. No X: the dim round it is the way out (a tap off the card, onClose). Placed in a
@@ -128,8 +136,7 @@ export function NotifyPopup({ amount = "$0.50", live = true, off = false, onTurn
       </svg>
       <img class="f fc-art" style=${at(60, 0, 956, 674)} src=${FC("notify-fox.webp")} alt="" />
       <h2 class="t c fc-pop-title" style=${at(60, 768, 956, 168, 72)}><span class="fc-more">${W.eyebrow}</span><br />${W.word}</h2>
-      <p class="t c fc-notify-amount" style=${at(227, 994, 490, 176, 100)} data-fc="notify">+${amount}</p>
-      <img class="f" style=${at(645, 1054, 301, 289)} src=${FC("bills.webp")} alt="" />
+      <${Amount} y=${994} cls="fc-notify-amount" fc="notify">+${amount}</${Amount}>
       <span class="f fc-note-box" style=${at(129, 1228, 817, 170)}></span>
       <${Bulb} x=${161} y=${1255} />
       <p class="t mid fc-note" style=${at(308, 1255, 624, 115, 42)}>${W.note}</p>
@@ -189,8 +196,7 @@ export function CashPopup({ kind = "Congrats", amount = "$10.15", live = true, o
       <span class="f fc-cpop-card" style=${at(59, 360, 956, 1406)}></span>
       <img class="f fc-art" style=${at(124, 0, 832, 720)} src=${FC("cash-fox.webp")} alt="" data-fly=${fly} />
       <h2 class="t c fc-cpop-title" style=${at(59, 750, 956, 142, 100)}>${W.title}</h2>
-      <p class="t c fc-gold fc-cpop-amount" style=${at(227, 970, 490, 176, 100)}>${amount}</p>
-      <img class="f" style=${at(650, 1029, 301, 289)} src=${FC("bills.webp")} alt="" />
+      <${Amount} y=${970} cls="fc-gold">${amount}</${Amount}>
       <p class="t c fc-cpop-text" style=${at(139, 1211, 803, 138, 52)}>${W.text}</p>
       <button class=${"f ob-btn pop-btn claim fc-cpop-btn" + (welcome ? "" : " fc-cashnow") + (ad ? " ad" : "") + (off ? "" : " hint")} style=${at(132, 1497, 817, 184)}
           disabled=${off} aria-label=${ad ? W.action + ", watch a video" : W.action} onClick=${press(onAction)}>
@@ -208,26 +214,31 @@ export const Bulb = ({ x, y }) => html`<span class="f fc-bulb" style=${at(x, y, 
 
 /** the first cash out's progress bar on the Home as it is today (Figma "Current UI/Progress bar", Part=Track and Part=Fill): the Track at
     its full length, the Fill (the green, lit along its top) as long as the cash so far, never shorter than it is tall. On Bar (the bar on
-    the Home: the bills fly to the Fill's end, data-fc="bar") or Sheet (the Oh no! sheet's, the Fill inside the Track by 2) */
-export const CashProgress = ({ x, y, w, h, done, on = "Bar" }) => {
-  const bar = on === "Bar", i = bar ? 0 : 2, fw = w - 2 * i, d = Math.max(h / w, Math.min(1, done));
+    the Home: the bills fly to the Fill's end, data-fc="bar") or Sheet (the Oh no! sheet's, the Fill inside the Track by 2). to: [x, w],
+    where it goes and how long it is in the head folded (the bar's Size=Small: it folds with --hp) */
+export const CashProgress = ({ x, y, w, h, done, on = "Bar", to = null }) => {
+  const bar = on === "Bar", i = bar ? 0 : 2;
+  const parts = (x, w) => { const fw = w - 2 * i, d = Math.max(h / w, Math.min(1, done));
+    return [[x, y, w, h], [x + i, y + i, fw * d, h - 2 * i], [x + fw * d - h, y, h, h]]; };
+  const a = parts(x, w), b = to ? parts(to[0], to[1]) : a, place = (k) => (to ? fold(a[k], b[k]) : at(...a[k]));
   return html`
-    <span class=${"f fc-ctrack" + (bar ? "" : " on-sheet")} style=${at(x, y, w, h)}></span>
-    <span class="f fc-cfill" style=${at(x + i, y + i, fw * d, h - 2 * i)}></span>
-    ${bar ? html`<span class="f fc-tip" style=${at(x + fw * d - h, y, h, h)} data-fc="bar"></span>` : null}`;
+    <span class=${"f fc-ctrack" + (bar ? "" : " on-sheet")} style=${place(0)}></span>
+    <span class="f fc-cfill" style=${place(1)}></span>
+    ${bar ? html`<span class="f fc-tip" style=${place(2)} data-fc="bar"></span>` : null}`;
 };
 
 /** the bar to the first cash out under the top card (Figma "Current UI/First cash out bar", in the frame "homescreen" 49154 at 21, 323):
     First Cash Out, the progress bar with the % (the cash, once ready: State Ready) and the $10 in gold. Pressed, it opens the first cash
-    out's sheet. x, y: where it is on the Home */
-export function CashBar({ x = 21, y = 323, ready = false, pct = "0%", done = 0, amount = "$0.00", goal = "$10", bump = 0, onOpen }) {
+    out's sheet. x, y: where it is on the Home. Size Small (the frame "homescreen" 48551, the head folded as the page scrolls): 993 wide,
+    under the small top card, its parts closer; it folds there with --hp (0 Full, 1 Small) from where it is to small: [x, y] */
+export function CashBar({ x = 21, y = 323, small = [40, 291], ready = false, pct = "0%", done = 0, amount = "$0.00", goal = "$10", bump = 0, onOpen }) {
   const B = CASH.bar;
-  return html`<button class=${"f hm-btn fc-cbar" + (ready ? " ready" : "")} style=${at(x, y, 1038, 116)} data-fc="row"
+  return html`<button class=${"f hm-btn fc-cbar" + (ready ? " ready" : "")} style=${fold([x, y, 1038, 116], [small[0], small[1], 993, 116])} data-fc="row"
       aria-label=${ready ? `${B.current}: ${amount}, ${B.action}` : `${B.current}: ${pct} of ${goal}`} onClick=${press(onOpen)}>
-    <span class="t mid fc-cbar-title" style=${at(48, 30, null, 53, 42)}>${B.current}</span>
-    <${CashProgress} x=${367} y=${30} w=${461} h=${53} done=${ready ? 1 : done} />
-    <span class="t c mid fc-cbar-count" style=${at(503.7, 30, 236, 53, 42)}>${ready ? amount : pct}</span>
-    <span class="t c mid fc-gold" style=${at(857, 3, 141, 91, 72)}>${goal}</span>
+    <span class="t mid fc-cbar-title" style=${fold([48, 30, null, 53], [46, 30, null, 53], 42)}>${B.current}</span>
+    <${CashProgress} x=${367} y=${30} w=${461} h=${53} done=${ready ? 1 : done} to=${[376, 383]} />
+    <span class="t c mid fc-cbar-count" style=${fold([503.7, 30, 236, 53], [449.5, 30, 236, 53], 42)}>${ready ? amount : pct}</span>
+    <span class="t c mid fc-gold" style=${fold([857, 3, 141, 91], [827, 3, 120, 91], 72)}>${goal}</span>
     ${bump ? html`<i class="fc-glow" key=${bump}></i>` : null}
   </button>`;
 }
@@ -459,10 +470,10 @@ export function FirstCashLayer() {
 }
 
 /* ---------- Play on the website: what a player taps next ----------
-   The onboarding's own story (screens/onboarding-ui.js), and this run's: the card lit and the coach (a tap anywhere), the card's Go! and
-   Claim!, Turn on notifications' Get $0.50, Allow, Open Settings, Cash Out Now!, the sheet's Cashout, and on the Cash out sheet Done.
-   Under $10, once the card is done with, the bar once: the Oh no! sheet, read a moment, and Back to Home. "done" once the first cash out
-   is made. */
+   The onboarding's own story (screens/onboarding-ui.js), and this run's: the tour of the head, the card lit and the coach (a tap
+   anywhere), the card's Go! and Claim!, Turn on notifications' Get $0.50, Allow, Open Settings, Cash Out Now!, the sheet's Cashout, and
+   on the Cash out sheet Done. Under $10, once the card is done with, the bar once: the Oh no! sheet, read a moment, and Back to Home.
+   "done" once the first cash out is made. */
 function firstCashStory() {
   const q = (sel) => document.querySelector(sel), ob = onboardingStory();
   let looked = false, seen = 0;   // the bar pressed under $10 once; when the sheet came up
@@ -484,7 +495,7 @@ function firstCashStory() {
     if (s.popup === "attention") return q(".fc-pop.on .fc-settings");
     if (s.popup === "congrats") return q(".fc-pop.on .fc-cashnow");
     const o = onboarding.state;
-    if (o && o.step) return q(".ob-tap");   // the card lit, the coach on a task, the coach on the bar: a tap anywhere
+    if (o && o.step) return q(".ob-tap");   // the tour, the card lit, the coach on a task, the coach on the bar: a tap anywhere
     const card = o && !o.popup && (o.card === "tasks" || o.card === "complete") && q(".fc-ccard");
     if (card) return o.busy || o.wait || o.flying ? null : card.querySelector(".ob-btn:not(:disabled)");
     const next = ob();

@@ -8,18 +8,20 @@
                                                             the 2x coins offer, the boost on (its clock running); null once the boost is over
    t, m[i]: the task on the card, and where each is: "next" (it has just come in: its button names it, Task 2), "go" (GO!), "claim" (played:
             Claim!, with a video), "claimed" (the green Claimed! before the next comes in)
-   step:    null | "intro" (the dim and the card big, its dots filling 1, 2, 3: dots; in the cash version the card lit until a tap,
-            introNext) | "coach" (the dim, a line, the hand on the button) | "bar" (the cash version's: the dim with the first cash out's
-            bar lit and a line)
+   step:    null | "tour" (the cash version's, first: the dim with a part of the Home's head lit, a line, Tap to go NEXT; tour: which
+            of the three, FLOW.cash.tour.lines, tourNext) | "intro" (the dim and the card big, its dots filling 1, 2, 3: dots; in the cash
+            version the card lit until a tap, introNext) | "coach" (the dim, a line, the hand on the button) | "bar" (the cash version's:
+            the dim with the first cash out's bar lit and a line)
    popup:   null | "reward" | "double" | "time"             the welcome reward; after a claim's video, when another is ready, the offer to
                                                             double it: Double Coins (offer: the coins on offer) or Double Time (the 2x
                                                             boost; count: the seconds its countdown has left)
    wait:    null | "store" | "ad"                           over the dim: the game opening in the App Store, a rewarded video playing
-   cash:    the cash version (the player "First-time player, cash", core/first-cash.js): the welcome reward, the three tasks and Mission
-            complete pay cash (FLOW.cash), which flies to the first cash out's bar and lands in the wallet (core/cashout.js), and no double
-            offer comes; after the welcome reward the coach points at the bar (step "bar": a tap anywhere goes on), then the notifications
-            are asked for (hooks.alerts), then Task 2. Each claim after the coach tells core/first-cash.js (hooks.paid), which sends the
-            phone's notification of the card's cash so far. The 2x coins is as it is: coins still turn into cash
+   cash:    the cash version (the player "First-time player, cash", core/first-cash.js): it starts with the tour of the head (step
+            "tour"), then the card lit; the welcome reward, the three tasks and Mission complete pay cash (FLOW.cash), which flies to the
+            first cash out's bar and lands in the wallet (core/cashout.js), and no double offer comes; after the welcome reward the
+            coach points at the bar (step "bar": a tap anywhere goes on), then the notifications are asked for (hooks.alerts), then Task
+            2. Each claim after the coach tells core/first-cash.js (hooks.paid), which sends the phone's notification of the card's cash
+            so far. The 2x coins is as it is: coins still turn into cash
    compact: the boost card folded into one line (the Home scrolled down; back at the top it opens): the boost on, or the offer with no video
    no video ready (the debug switch noAd, or offline): every button with the video icon loses it and claims at once; no double offer; the 2x
             offer cannot be taken, a line says why where its button was, and the card stays, so a player who reconnects can still take it
@@ -63,7 +65,7 @@ const CASH = FLOW.cash;
 
 function fresh(scenario, cash = false) {
   return {
-    id: ++runs, scenario, cash, coins: BASE, card: "tasks", t: 0, m: MISSIONS.map(() => "go"), step: null, dots: 0,
+    id: ++runs, scenario, cash, coins: BASE, card: "tasks", t: 0, m: MISSIONS.map(() => "go"), step: null, dots: 0, tour: 0,
     popup: null, wait: null, busy: false, flying: false, compact: false, left: BOOST_SECONDS, timer: 0,
     offer: 0, count: 0, tick: 0, answer: null, next: null,
   };
@@ -233,6 +235,7 @@ function open(x, scenario, { cash = false, coins } = {}) {
   s.coins = cash ? coins ?? CASH.coins : BASE + MISSIONS.reduce((n, m, i) => n + (s.m[i] === "claimed" ? m.coins : 0), 0) + (at.card === "offer" || at.card === "on" ? FLOW.complete.coins : 0);
   s.step = at.step || null; s.popup = at.popup || null; s.compact = !!at.compact;
   if (s.step === "intro") s.dots = 0;
+  if (cash && s.step === "intro") s.step = "tour";   // the cash version starts with the tour of the head, then the card lit
   S = s;
   if (at.card === "on") { startBoost(s); s.compact = !!at.compact; }
   emit();
@@ -259,6 +262,7 @@ const folded = (s) => s.compact && (s.card === "on" || (s.card === "offer" && !v
 // anywhere but the tasks card
 function key(s) {
   if (s.step === "intro") return "intro";
+  if (s.step === "tour") return "tour";   // the cash version's: no state of the flow file
   if (s.step === "bar") return "bar";   // the cash version's: no state of the flow file
   if (s.wait) return "wait:" + s.wait + (s.card !== "tasks" ? ":" + s.card : "");   // a wait over another card (the video of the bonus or the 2x offer) names it
   if (s.popup) return "popup:" + s.popup + (s.card !== "tasks" ? ":" + s.card : "");   // the double offer of the bonus or the boost names the card
@@ -305,7 +309,7 @@ export const onboarding = {
 
   // the task on the card: GO! (the welcome bonus opens its reward, a game opens in the App Store), Claim! (a video, then the coins)
   pressTask() {
-    const s = S; if (!s || s.busy || s.popup || s.wait || s.step === "intro" || s.card !== "tasks") return;
+    const s = S; if (!s || s.busy || s.popup || s.wait || s.step === "intro" || s.step === "tour" || s.card !== "tasks") return;
     const i = s.t, st = s.m[i];
     if (st === "go") {
       s.step = null;
@@ -314,6 +318,8 @@ export const onboarding = {
     } else if (st === "claim") { s.step = null; claimTask(s, i); }
   },
   rewardOk() { const s = S; if (s && s.popup === "reward" && !s.busy) claimReward(s); },
+  // the cash version's tour of the head at the start: a tap anywhere goes on to its next part, then to the card lit
+  tourNext() { const s = S; if (s && s.step === "tour") { if (++s.tour >= CASH.tour.lines.length) s.step = "intro"; emit(); } },
   // the cash version's card lit at the start: a tap anywhere goes on to the first task
   introNext() { const s = S; if (s && s.cash && s.step === "intro") { s.step = "coach"; s.t = 0; emit(); } },
   // the cash version's coach on the bar: a tap anywhere goes on

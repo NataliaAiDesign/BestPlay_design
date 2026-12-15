@@ -15,6 +15,12 @@ export const H = (f) => "assets/home/" + f;
 // a place in Figma pixels for .f and .t (home.css). A size not given is the content's own: --w and --h are cleared, not left to come down
 // from a part placed with them around this one
 export const at = (x, y, w, h, fs) => `--x:${x};--y:${y};--w:${w ?? "initial"};--h:${h ?? "initial"}` + (fs ? `;--fs:${fs}` : "");
+/** a place that folds between two, a and b ([x, y, w, h], each as at() takes them), with --hp from 0 (a) to 1 (b): the Home's head as the
+    page scrolls (screens/home-current.js sets --hp). What is the same in both stays a number */
+export const fold = (a, b, fs) => {
+  const v = (i) => (a[i] == null ? "initial" : a[i] === b[i] ? a[i] : `calc(${a[i]} + ${b[i] - a[i]} * var(--hp, 0))`);
+  return `--x:${v(0)};--y:${v(1)};--w:${v(2)};--h:${v(3)}` + (fs ? `;--fs:${fs}` : "");
+};
 
 /* ---------- the parts ---------- */
 
@@ -110,13 +116,14 @@ export const Card = ({ h, cls = "", children }) => html`<div class=${"ob-card " 
 
 /* ---------- the coach, over the Home ---------- */
 
-/** a flow string as markup: **words** are the accent (the coach lines' green) */
-const say = (str) => rich(str).map(([t, k]) => (k ? html`<em>${t}</em>` : t));
+/** a flow string as markup: **words** are the accent (the coach lines' green), *words* the gold one (the tour's time) */
+const say = (str) => rich(str).map(([t, k]) => (k ? html`<em class=${k === "em" ? "gold" : null}>${t}</em>` : t));
 
 /** the coach's line over the dim (Figma "Onboarding/Coach line": the Accent text in green, when Accent is on, then the Line), or during the
-    1, 2, 3 the bigger one with a black stroke (Figma "Onboarding/Intro line", intro). line is a flow string ("**Great job!** Now Task 2");
-    top is where its foot sits, in Figma pixels of the Home; it is centred on the screen */
-export const CoachLine = ({ line, intro = false, top = 0 }) => html`<p class=${"ob-line" + (intro ? " intro" : "")} style=${`top:calc(${top} * var(--u))`} role="status">${say(line)}</p>`;
+    1, 2, 3 the bigger one with a black stroke (Figma "Onboarding/Intro line", intro), or the cash version's tour's, bigger again on its
+    own lines (tour). line is a flow string ("**Great job!** Now Task 2"); top is where its foot sits, in Figma pixels of the Home; it is
+    centred on the screen */
+export const CoachLine = ({ line, intro = false, tour = false, top = 0 }) => html`<p class=${"ob-line" + (intro ? " intro" : "") + (tour ? " tour" : "")} style=${`top:calc(${top} * var(--u))`} role="status">${say(line)}</p>`;
 
 /** the hand pointing at the button to press (Figma "Onboarding/Hand"), tapping; x, y: its top left */
 export const Hand = ({ x = 0, y = 0 }) => html`<img class="ob-hand" style=${`left:calc(${x} * var(--u));top:calc(${y} * var(--u))`} src=${A("hand.webp")} alt="" />`;

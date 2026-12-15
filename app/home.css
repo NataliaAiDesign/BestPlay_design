@@ -241,8 +241,17 @@
 .hm-btn.f { position: absolute; }   /* a thing you can press, placed with Figma's numbers */
 .screen.home.hc .hc-scroll { padding-bottom: 0; }
 .hc-status { flex: none; height: var(--safe-t); background: var(--p-blue-550); }
-.hc-head { position: relative; height: calc(var(--hh) * var(--u)); }
-.hc-head > img { pointer-events: none; }
+/* the head stays at the top as the page scrolls under it, and folds as it goes: --hp, 0 to 1 over the first --fold of the scroll
+   (CurrentHome sets it). The picture, the big Double Your Coins and the streak go up with the page (.hc-up), and those two fade; the small
+   Double Your Coins comes in its place; the top card and the bar fold to their Size Small (fold() in their places). Only what shows of it
+   takes taps (the picture, under the rest, takes those that land on it), the page under the rest of its box gets them */
+.hc-head { position: sticky; top: 0; z-index: 2; height: calc(var(--hh) * var(--u)); pointer-events: none; }
+.hc-head > * { pointer-events: auto; }
+.hc-up { translate: 0 calc(var(--fold) * var(--hp, 0) * -1 * var(--u)); }   /* translate: a press still scales them */
+.hc-full { opacity: calc(1 - var(--hp, 0) * 2); }
+.hc-full.streak { opacity: calc(1 - var(--hp, 0) * 1.6); }
+.hc-small { opacity: calc(var(--hp, 0) * 2 - 1); }
+.hc-head.min > .hc-full, .hc-head:not(.min) > .hc-small { pointer-events: none; }
 .hc-pic img, .hc-menu img { width: 100%; height: 100%; }
 .hc-rest, .hc-shortcut, .hc-shortcut img, .hc-tabs img { width: 100%; height: auto; }
 /* the card under the head: 122 under the streak (Shortcut to big money! has 69 of room above its card in the picture), the Referral's
@@ -258,10 +267,16 @@
    square */
 .hc-top { border-radius: calc(46 * var(--u)); background: var(--p-grey-50); color: var(--p-navy-700); }
 .hc-top.bar { border-radius: calc(46 * var(--u)) calc(46 * var(--u)) 0 0; }
-.hc-top .hc-under { font-weight: 500; }
+.hc-top .hc-under { font-weight: 500; opacity: calc(1 - var(--hp, 0) * 2.5); }   /* the words under the numbers go as it folds */
 .hc-pill { border-radius: calc(70 * var(--u)); background: var(--p-grey-100); opacity: .8; box-shadow: inset 0 calc(1 * var(--u)) calc(6.6 * var(--u)) var(--p-alpha-black-25); }
 .hc-arrow { fill: var(--p-green-450); }
 .hc-time { color: var(--p-green-450); }
+.hc-spot { pointer-events: none; }   /* the onboarding tour's places to light: the coins, the pill with Cash out */
+/* the tour's coins turning into cash: the pill lit in gold (Figma's yellow grad, its glow), its words and arrow navy */
+.hc-top.lit .hc-pill { opacity: 1; background: linear-gradient(180deg, var(--p-yellow-100), var(--p-yellow-200));
+  box-shadow: 0 0 calc(10 * var(--u)) calc(3 * var(--u)) var(--p-yellow-100), 0 calc(4 * var(--u)) calc(8 * var(--u)) var(--p-alpha-black-40); }
+.hc-top.lit .hc-arrow { fill: var(--p-navy-350); }
+.hc-top.lit .hc-time, .hc-top.lit .conv { color: var(--p-navy-350); }
 .hc-coins { display: flex; align-items: center; justify-content: center; gap: calc(17 * var(--u)); }
 .hc-num { font-size: calc(var(--fs) * var(--u)); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .hc-coins img { flex: none; width: calc(71 * var(--u)); height: calc(98 * var(--u)); }

@@ -66,7 +66,7 @@
 .fc-head .b { stop-color: var(--p-blue-550); }
 .fc-pop .fc-pop-title { white-space: normal; line-height: calc(84 * var(--u)); color: var(--p-blue-550); }
 .fc-more { color: var(--p-green-200); }
-.fc-pop .fc-notify-amount { display: flex; align-items: center; justify-content: center; letter-spacing: calc(-5 * var(--u)); color: var(--p-blue-550); }
+.fc-pop .fc-notify-amount { letter-spacing: calc(-5 * var(--u)); color: var(--p-blue-550); }
 .fc-note-box { border-radius: calc(46 * var(--u)); background: var(--p-blue-50); }
 .fc-bulb { border-radius: 50%; background: var(--p-green-600); }
 .fc-pop .fc-note { white-space: normal; line-height: 1.31; font-weight: 500; color: var(--p-navy-350); }
@@ -79,8 +79,13 @@
 .fc-cpop-card { border-radius: calc(70 * var(--u)); background: linear-gradient(180deg, var(--p-purple-500), var(--p-navy-200)); }
 .fc-pop .fc-cpop-title { display: flex; align-items: center; justify-content: center; font: 800 calc(100 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif;
   text-transform: uppercase; color: var(--p-white); }
-.fc-pop .fc-cpop-amount { display: flex; align-items: center; justify-content: center; }
 .fc-pop .fc-cpop-text { display: flex; align-items: flex-end; justify-content: center; white-space: normal; line-height: 1.26; color: var(--p-white); }
+
+/* what a popup pays and the bills right after it, the two centred on the card: the bills 25 after the words, 1.27 times as tall as the
+   figures, centred on them (Figma, at the amount's 140; the picture's clear edges taken back by the margins) */
+.fc-pop .fc-amount { display: flex; align-items: center; justify-content: center; }
+.fc-pop .fc-amount > span { font-variant-numeric: tabular-nums; }   /* steady while it counts up */
+.fc-amount-bills { flex: none; width: 2.11em; height: 2.025em; margin: 0 -.224em 0 -.441em; }
 
 /* the gold amounts: the $10 of the bar, the $5 of the card, the cash popup's amount (Figma's three-stop gold, along the text, and its
    shadow) */

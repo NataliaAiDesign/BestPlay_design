@@ -10,7 +10,8 @@
    Countdown. Every claim button lights up on a loop until it is pressed (.ob-btn.hint). What they say is FLOW (design-system/onboarding-flow.json);
    this file is how it looks. The cash version (a run with cash on, the player "First-time player, cash": core/first-cash.js) is drawn the
    way the app looks today (Figma "Home - First cash out current"): its card is CashCard in screens/first-cash-ui.js, with all three tasks
-   in sight, and here are its coach (CashCoach: the card lit, then the first and the second task lit with their line and the hand, a tap
+   in sight, and here are its tour of the Home's head first (TourCoach: the coins, the coins turning into cash, Double Your Coins, each
+   lit with its line), its coach (CashCoach: the card lit, then the first and the second task lit with their line and the hand, a tap
    anywhere goes on), its welcome reward (CashPopup's Welcome, screens/first-cash-ui.js) and a coach step on the first cash out's bar after
    it (BarCoach); the bar itself and its popups are screens/first-cash-ui.js. */
 import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
@@ -18,7 +19,7 @@ import { onboarding, hooks, MISSIONS, payOf } from "../core/onboarding.js";
 import { firstCash } from "../core/first-cash.js";
 import { fmt } from "../core/format.js";
 import { FLOW } from "../core/onboarding-flow.js";
-import { hms } from "../core/clock.js";
+import { hms, hm, useRemaining } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, fly } from "../ui/fly.js";
@@ -145,6 +146,7 @@ export function OnboardingLayer({ scroller }) {
   return html`<div class="ob-layer">
     ${(s.step === "intro" || s.step === "coach") && (s.cash ? html`<${CashCoach} s=${s} scroller=${scroller} key=${s.step + s.t} />`
       : html`<${Coach} s=${s} scroller=${scroller} key=${"coach" + s.t} />`)}
+    ${s.step === "tour" && html`<${TourCoach} s=${s} scroller=${scroller} key=${"tour" + s.tour} />`}
     ${s.step === "bar" && html`<${BarCoach} scroller=${scroller} />`}
     <${PopupHost} s=${s} />
     ${s.wait && html`<${Wait} s=${s} />`}
@@ -207,6 +209,50 @@ function CashCoach({ s, scroller }) {
     ${!intro && html`<${Hand} x=${g.bx + g.bw / 2 - 36} y=${g.by + g.bh * 0.62} />`}
     <${NextLine} y=${g.H - 330} line=${FLOW.cash.next} />
   </div>`;
+}
+
+/** the cash version's tour of the Home's head, before its card (Figma "Home - First cash out current", TUTORIAL, the three frames
+    "Coins1"): the coins lit, the hand on them (Collect Game Coins!); the pill and Cash out lit, the pill in gold, coins flying into it and
+    bills out of it to Cash out, the hand on Cash out (In {time} your coins will turn into MONEY); Double Your Coins lit (Reach your
+    Target!). The line under what is lit, Tap to go NEXT at the foot; a tap anywhere goes on (tourNext), the last to the card lit. line: its
+    foot under what is lit, hand: the hand's top left from it, in Figma pixels as the frames have them */
+const TOUR = [
+  { sel: '[data-coach="coins"]', line: 590, hand: [123, 136] },
+  { sel: '[data-coach="money"]', line: 695, hand: [294, 138] },
+  { sel: '[data-coach="double"]', line: 207 },
+];
+function TourCoach({ s, scroller }) {
+  const T = TOUR[s.tour], g = useLit(T.sel, scroller, [s.tour]), left = useRemaining("convert", 60);
+  if (!g || !T) return null;
+  const line = fill(FLOW.cash.tour.lines[s.tour], { time: hm(left) }), go = () => onboarding.tourNext();
+  return html`<div class="ob-tap" role="button" tabindex="0" aria-label=${FLOW.cash.next} onClick=${press(go)}
+      onKeyDown=${(e) => { if (e.key === "Enter" || e.key === " ") go(); }}>
+    <${Dim} x=${g.x} y=${g.y} w=${g.w} h=${g.h} H=${g.H} />
+    ${s.tour === 1 && html`<${CoinsToCash} />`}
+    <${CoachLine} line=${line} tour top=${g.y + g.h + T.line} />
+    ${T.hand && html`<${Hand} x=${g.x + T.hand[0]} y=${g.y + T.hand[1]} />`}
+    <${NextLine} y=${g.H - 330} line=${FLOW.cash.next} />
+  </div>`;
+}
+
+// the middle of a part of the Home, in the Home's Figma pixels (as useLit measures)
+function middle(sel) {
+  const root = document.querySelector(".screen.home"), el = document.querySelector(sel);
+  if (!root || !el) return null;
+  const R = root.getBoundingClientRect(), u = R.width / 1074, r = el.getBoundingClientRect();
+  return { x: (r.left + r.width / 2 - R.left) / u, y: (r.top + r.height / 2 - R.top) / u };
+}
+
+/** the coins turning into cash, over and over (the tour's second part): two coins arc from the balance's coin into the pill, three bills
+    out of it to Cash out (Figma: the coins and the bills on their way, in the frame "Coins1" 4681) */
+function CoinsToCash() {
+  const coin = middle('[data-fly="balance"]'), pill = middle('[data-coach="convert"]'), cash = middle('[data-home="cash"]');
+  if (!coin || !pill || !cash) return null;
+  const arc = (from, to, delay, src, w) => html`<img class="ob-arc" src=${src} alt="" style=${`left:calc(${from.x - w / 2} * var(--u));top:calc(${from.y - w / 2} * var(--u));width:calc(${w} * var(--u));--dx:${to.x - from.x};--dy:${to.y - from.y};animation-delay:${delay}s`} />`;
+  return html`<${Fragment}>
+    ${[0, 0.35].map((d) => arc(coin, pill, d, "assets/tasks/coin.svg", 64))}
+    ${[1, 1.3, 1.6].map((d) => arc(pill, cash, d, "assets/first-cash/bills.webp", 120))}
+  </${Fragment}>`;
 }
 
 /** the cash version's coach step on the first cash out's bar (under the top card, screens/first-cash-ui.js), after the welcome reward:

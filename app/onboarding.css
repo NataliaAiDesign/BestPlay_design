@@ -141,6 +141,18 @@
 .ob-tap:focus-visible { outline: none; }
 .ob-layer .ob-next { font-weight: 700; color: var(--p-white); pointer-events: none; animation: ob-fade .4s .5s both; }
 .ob-tap .ob-line { width: calc(660 * var(--u)); margin-left: calc(-330 * var(--u)); }   /* two even lines over the top strip, as the brief draws it */
+.ob-line em.gold { color: var(--p-yellow-200); }
+/* the cash version's tour of the head: its lines on Jakarta/Bold/72, broken where the flow breaks them */
+.ob-line.tour { width: calc(1000 * var(--u)); margin-left: calc(-500 * var(--u)); font-size: calc(72 * var(--u)); white-space: pre-line; }
+/* its coins turning into cash: coins arc from the balance into the pill, bills out of it to Cash out, over and over */
+.ob-arc { position: absolute; height: auto; pointer-events: none; opacity: 0; animation: ob-arc 2.4s ease-in-out infinite both; }
+@keyframes ob-arc {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  12% { opacity: 1; }
+  50% { transform: translate(calc(var(--dx) * .5 * var(--u)), calc((var(--dy) * .5 - 110) * var(--u))) scale(1); }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) scale(.7); }
+}
 .ob-intro { position: absolute; width: calc(1038 * var(--u)); height: calc(354 * var(--u)); pointer-events: none; animation: ob-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
 .ob-intro-bg { border-radius: calc(46 * var(--u)); background: linear-gradient(180deg, var(--p-purple-500), var(--p-purple-600)); box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); }
 
@@ -236,6 +248,8 @@
   .ob-btn.hint, .ob-btn.hint::after, .ob-wifi, .ob-offer-art { animation: none !important; }
   .ob-count .left { transition: none; }
   .ob-card, .ob-mv, .ob-pop, .ob-pop-body, .ob-in { transition: none; }
+  /* the coins and the bills stay on their way, as the frame draws them */
+  .ob-arc { animation: none; opacity: 1; transform: translate(calc(var(--dx) * .5 * var(--u)), calc((var(--dy) * .5 - 110) * var(--u))); }
 }
 
 /* the balance in the top bar gives a little when coins land (ui/fly.js) */

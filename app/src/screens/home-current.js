@@ -14,15 +14,16 @@
      - Turn on notifications (CurrentAlerts, screens/first-cash-ui.js) while the cash player has notifications off
      - the rest of the page, the Mission Board to the games (a picture)
    The tabs (a picture: Home, Tasks, Cashout, Events) stay at the foot, with a tap area on each quarter, and a blue strip under the
-   phone's status bar stays at the top as the page scrolls under it.
+   phone's status bar stays at the top as the page scrolls under it. The head stays at the top too, under the strip, and folds as the
+   page scrolls (the frame "homescreen" 48551): see CurrentHome.
 
    The parts that are not live are pictures exported from the frame (app/assets/home-current/, masters in tools/assets/home-current/):
    this UI is not built from our library. What a player can change is live: the coins, the cash, the time, the bar, the card. */
-import { html } from "../../vendor/htm-preact.js";
+import { html, useRef, useEffect } from "../../vendor/htm-preact.js";
 import { press } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { useRemaining, hm } from "../core/clock.js";
-import { at } from "../ui/onboarding-parts.js";
+import { at, fold } from "../ui/onboarding-parts.js";
 import { MissionCard, useOnboarding } from "./onboarding-ui.js";
 import { CashCard, CurrentCashBar, CurrentAlerts, useFirstCash } from "./first-cash-ui.js";
 import { firstCash } from "../core/first-cash.js";
@@ -33,25 +34,30 @@ const BAR = 116;   // the first cash out's bar, under the top card: what the par
 
 /** the top card (Figma "Current UI/Top card", the frame "cash out" in "homescreen" 49154 at 21, 154): the coins with the coin, Game coins;
     the time to the next conversion, Converts in, on the grey pill with the green arrow; Cash out, the cash on the green button. bar: the
-    first cash out's bar is under it (its foot is square, the bar takes the corners). still: drawn only (the Storybook) */
-export function TopCard({ coins = "236,378", cash = "$99,99", zero = false, bar = false, still = false, onCash }) {
+    first cash out's bar is under it (its foot is square, the bar takes the corners). still: drawn only (the Storybook). Size Small (the
+    frame "homescreen" 48551, the head folded as the page scrolls): 993 wide, the pill and the button lower, the words under the numbers
+    gone; it folds there with --hp (0 Full, 1 Small), the card staying where it is. lit: the onboarding's tour has the coins turning into
+    cash lit, the pill in gold. Its two halves are the tour's places to light: the coins, and the pill with Cash out */
+export function TopCard({ coins = "236,378", cash = "$99,99", zero = false, bar = false, lit = false, still = false, onCash }) {
   const left = useRemaining("convert", 60), time = hm(left).replace(/m$/, "");
   const Cash = still ? "div" : "button";
-  return html`<div class=${"f hc-top" + (bar ? " bar" : "")} style=${at(21, 154, 1038, 170)} data-home="head">
-    <span class="f hc-pill" style=${at(409, 8, 204, 153)} data-coach="convert"></span>
-    <svg class="f hc-arrow" style=${at(481, 16, 66.93, 28.14)} viewBox="0 0 66.93 28.14" aria-hidden="true">
+  return html`<div class=${"f hc-top" + (bar ? " bar" : "") + (lit ? " lit" : "")} style=${fold([21, 154, 1038, 170], [40, 154, 993, 137])} data-home="head">
+    <span class="f hc-spot" style=${fold([0, 0, 409, 170], [0, 0, 389, 137])} data-coach="coins"></span>
+    <span class="f hc-spot" style=${fold([409, 0, 629, 170], [389, 0, 604, 137])} data-coach="money"></span>
+    <span class="f hc-pill" style=${fold([409, 8, 204, 153], [389, 8, 204, 115])} data-coach="convert"></span>
+    <svg class="f hc-arrow" style=${fold([481, 16, 66.93, 28.14], [461, 16, 66.93, 28.14])} viewBox="0 0 66.93 28.14" aria-hidden="true">
       <path d="M64.64 16.36L44.99 23.13L48.95 2.72Z M.01 7.94C.01 7.94 14.49 6.35 26 6.98C37.51 7.6 50.03 10.41 50.03 10.41L48.74 14.89C48.74 14.89 37.07 14.16 26.08 15.35C15.09 16.54.12 21.05.12 21.05Z" />
     </svg>
-    <span class="t c mid tick hc-time" style=${at(412, 42, 200, 50, 42)}>${time}</span>
-    <span class="t c mid hc-under" style=${at(385, 85, 254, 56, 28)}>Converts in</span>
-    <span class="f hc-coins" style=${at(72, 28, 307, 69)}>
+    <span class="t c mid tick hc-time" style=${fold([412, 42, 200, 50], [392, 42, 200, 50], 42)}>${time}</span>
+    <span class="t c mid hc-under conv" style=${at(385, 85, 254, 56, 28)}>Converts in</span>
+    <span class="f hc-coins" style=${fold([72, 28, 307, 69], [52, 28, 307, 69])}>
       <span class="hc-num" style="--fs:52">${coins}</span>
       <img src="assets/tasks/coin.svg" alt="" data-fly=${still ? null : "balance"} />
     </span>
     <span class="t c mid hc-under" style=${at(76, 99, 254, 56, 36)}>Game coins</span>
-    <${Cash} class=${"f hm-btn hc-cash" + (zero ? " zero" : "")} style=${at(644, 13, 379, 144)} data-home="cash"
+    <${Cash} class=${"f hm-btn hc-cash" + (zero ? " zero" : "")} style=${fold([644, 13, 379, 144], [624, 13, 350, 102])} data-home="cash"
         aria-label=${still ? null : "Cash out " + cash} onClick=${still ? null : press(onCash)}>
-      <span class="t c mid" style=${at(69, 15, 241, 69, 52)}>${cash}</span>
+      <span class="t c mid" style=${fold([69, 15, 241, 69], [64, 18, 223, 49], 52)}>${cash}</span>
       <span class="t c mid hc-under" style=${at(89, 86, 202, 55, 36)}>Cash out</span>
     </${Cash}>
   </div>`;
@@ -71,31 +77,55 @@ function Card() {
 // the four tabs of the picture, a quarter of its width each
 const TABS = [["home", "Home"], ["tasks", "Tasks"], ["cashout", "Cashout"], ["events", "Events"]];
 
+const FOLD = 325;   // how far the page scrolls while the head folds: the streak's foot (875) up to the small Double Your Coins' (550)
+
 /** the Home's parts, in the Home's screen (Home in screens/home.js, which adds the layers over it): the status strip, the page that
     scrolls (scroller: its ref, for the coach marks and the Home tab) and the tabs. coins, cash: the balances as the Home shows them;
-    zero: no cash yet; invite: the Referral's banner, or nothing */
+    zero: no cash yet; invite: the Referral's banner, or nothing. The head stays at the top as the page scrolls under it, and folds as
+    it goes (--hp, 0 to 1 over the first FOLD of the scroll): the top card and the bar to their Size Small, Double Your Coins and the
+    streak go up with the page and fade, the small Double Your Coins comes, and the picture's wave goes up with the page to sit under it */
 export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite = null }) {
-  const f = useFirstCash();
+  const f = useFirstCash(), o = useOnboarding(), head = useRef(null);
+  const lit = !!o && o.step === "tour" && o.tour === 1;   // the tour's coins turning into cash: the pill in gold
   const bar = !!f && !f.paid, dy = bar ? 0 : -BAR;   // without the bar the double, the streak and the picture move up
   const top = () => scroller.current && scroller.current.scrollTo({ top: 0, behavior: "smooth" });
   const openCash = () => (f ? firstCash.openCash() : cashout.open());
   const tab = (id) => () => (id === "home" ? top() : id === "cashout" ? openCash() : nav.go("/" + id));
+  useEffect(() => {
+    const sc = scroller.current, hd = head.current;
+    if (!sc || !hd) return;
+    let raf = 0;
+    const set = () => {
+      raf = 0;
+      const u = hd.offsetWidth / 1080, hp = u ? Math.max(0, Math.min(1, sc.scrollTop / (FOLD * u))) : 0;
+      hd.style.setProperty("--hp", hp.toFixed(4));
+      hd.classList.toggle("min", hp > 0.5);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(set); };
+    sc.addEventListener("scroll", on, { passive: true });
+    addEventListener("resize", on);
+    set();
+    return () => { sc.removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); };
+  }, []);
   return html`
     <div class="hc-status"></div>
     <div class="hm-scroll hc-scroll" ref=${scroller}>
-      <header class="hc-k hc-head" style=${`--hh:${875 + dy}`}>
-        <img class="f" style=${at(0, dy, 1080, 954)} src=${A("head.webp")} alt="" />
+      <header class="hc-k hc-head" ref=${head} style=${`--hh:${875 + dy};--fold:${FOLD}`}>
+        <img class="f hc-bg hc-up" style=${at(0, dy, 1080, 954)} src=${A("head.webp")} alt="" draggable="false" />
+        <button class="f hm-btn hc-pic hc-up hc-full" style=${at(18, 452 + dy, 1045, 202)} aria-label="Double Your Coins!" data-coach="double" onClick=${press(soon("Double Your Coins"))}>
+          <img src=${A("double.webp")} alt="" />
+        </button>
+        <button class="f hm-btn hc-pic hc-up hc-full streak" style=${at(5, 647 + dy, 1051, 228)} aria-label="Streak" onClick=${press(soon("Streak"))}>
+          <img src=${A("streak.webp")} alt="" />
+        </button>
+        <button class="f hm-btn hc-pic hc-small" style=${at(42, 415 + dy, 995, 135)} aria-label="Double Your Coins!" onClick=${press(soon("Double Your Coins"))}>
+          <img src=${A("double-small.webp")} alt="" />
+        </button>
         <button class="f hm-btn hc-menu" style=${at(903, 56, 109, 73)} aria-label="Menu" data-home="menu" onClick=${press(() => nav.go("/profile"))}>
           <img src=${A("menu.webp")} alt="" />
         </button>
-        <${TopCard} coins=${coins} cash=${cash} zero=${zero} bar=${bar} onCash=${openCash} />
+        <${TopCard} coins=${coins} cash=${cash} zero=${zero} bar=${bar} lit=${lit} onCash=${openCash} />
         <${CurrentCashBar} y=${323} />
-        <button class="f hm-btn hc-pic" style=${at(18, 452 + dy, 1045, 202)} aria-label="Double Your Coins!" onClick=${press(soon("Double Your Coins"))}>
-          <img src=${A("double.webp")} alt="" />
-        </button>
-        <button class="f hm-btn hc-pic" style=${at(5, 647 + dy, 1051, 228)} aria-label="Streak" onClick=${press(soon("Streak"))}>
-          <img src=${A("streak.webp")} alt="" />
-        </button>
       </header>
       ${invite}
       <${Card} />

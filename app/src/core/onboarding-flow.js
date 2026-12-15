@@ -140,6 +140,14 @@ export const FLOW = {
    "title": "Welcome Reward",
    "action": "Claim Now!"
   },
+  "tour": {
+   "about": "Before the card, the coach shows the head of the Home, one part at a time (Figma \"Home - First cash out current\", TUTORIAL, the three frames \"Coins1\" before the first task): the coins (the hand on them), the coins turning into cash (the pill lit in gold, coins flying into it and bills out of it to Cash out, the hand on Cash out), Double Your Coins. A tap anywhere goes on (Tap to go NEXT), then the card lit. **words** are the green accent, *words* the gold one; the app fills in {time}, the time to the next conversion, and breaks the line at \\n.",
+   "lines": [
+    "Collect Game Coins!",
+    "In *{time}* your coins will\nturn into **MONEY**",
+    "Reach your Target!"
+   ]
+  },
   "coach": "Reach **$10** to unlock your first **CASH OUT**",
   "next": "Tap to go NEXT >",
   "bar": {
