@@ -231,18 +231,44 @@
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 #overlay > .toast { pointer-events: none; }   /* "#overlay > *" turns taps on for the layer; a message, shown or not, must never catch one */
 
-/* ---------- the Home as the app looks today (screens/home-current.js, Figma "Current UI/Home screen"): pictures of it, with the
-   Referral's live banner between them, centred as in that frame (its home_scrollables centre their rows). A tap area (.hc-hit) lies on
-   Cash out and on each of the five tabs, a fifth of the bar each. The bar's picture keeps 75 of room under the tabs, as .hm-tabs does; a
-   taller home indicator adds the rest in white. ---------- */
+/* ---------- the Home as the app looks today (screens/home-current.js, Figma "Home - First cash out current", "homescreen" 49154): the
+   only Home for now. Its parts are in that frame's own Figma pixels, 1080 wide: .hc-k gives them --u for that width (the overlays over
+   the Home, the coach and the popups, stay on the 1074 of the rest). The head is the frame's top, placed as the frame has it (its height,
+   --hh, is down to the streak's foot); the card, Turn on notifications and the rest follow it down the page, each with its gap above it.
+   The blue strip under the phone's status bar stays put and the page scrolls under it; the tabs (a picture, a tap area on each quarter)
+   keep 75 of room under them, as .hm-tabs does, and a taller home indicator adds the rest in white. ---------- */
+.screen.home .hc-k { --u: calc(100cqw / 1080); }
+.hm-btn.f { position: absolute; }   /* a thing you can press, placed with Figma's numbers */
 .screen.home.hc .hc-scroll { padding-bottom: 0; }
 .hc-status { flex: none; height: var(--safe-t); background: var(--p-blue-550); }
-.hc-top, .hc-tabs { position: relative; flex: none; }
-.hc-top img, .hc-rest, .hc-tabs img { width: 100%; height: auto; }
-.screen.home.hc .hm-invite { margin: 0 auto; }
-.hc-hit { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+.hc-head { position: relative; height: calc(var(--hh) * var(--u)); }
+.hc-head > img { pointer-events: none; }
+.hc-pic img, .hc-menu img { width: 100%; height: 100%; }
+.hc-rest, .hc-shortcut, .hc-shortcut img, .hc-tabs img { width: 100%; height: auto; }
+/* the card under the head: 122 under the streak (Shortcut to big money! has 69 of room above its card in the picture), the Referral's
+   banner 105 under it, as in "Current UI/Home screen"; Turn on notifications 21 under the card */
+.hc-head + .hc-card, .hc-head + .ob-sec { margin-top: calc(122 * 100cqw / 1080); }
+.hc-head + .hc-shortcut { margin-top: calc(53 * 100cqw / 1080); }
+.screen.home .hc-head + .hm-invite { margin-top: calc(105 * var(--u)); }
+.hm-invite + .hc-card { margin-top: calc(22 * var(--u)); }
+.hc-card { position: relative; padding-left: calc(20 * var(--u)); }
+.hc-alerts { position: relative; height: calc(116 * var(--u)); margin: calc(21 * var(--u)) 0 0 calc(22 * var(--u)); }
+.hc-card + .hc-rest, .hc-alerts + .hc-rest { margin-top: calc(4 * 100cqw / 1080); }
+/* the top card (Current UI/Top card): grey, the pill and the green Cash out on it; with the first cash out's bar under it, its foot is
+   square */
+.hc-top { border-radius: calc(46 * var(--u)); background: var(--p-grey-50); color: var(--p-navy-700); }
+.hc-top.bar { border-radius: calc(46 * var(--u)) calc(46 * var(--u)) 0 0; }
+.hc-top .hc-under { font-weight: 500; }
+.hc-pill { border-radius: calc(70 * var(--u)); background: var(--p-grey-100); opacity: .8; box-shadow: inset 0 calc(1 * var(--u)) calc(6.6 * var(--u)) var(--p-alpha-black-25); }
+.hc-arrow { fill: var(--p-green-450); }
+.hc-time { color: var(--p-green-450); }
+.hc-coins { display: flex; align-items: center; justify-content: center; gap: calc(17 * var(--u)); }
+.hc-num { font-size: calc(var(--fs) * var(--u)); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hc-coins img { flex: none; width: calc(71 * var(--u)); height: calc(98 * var(--u)); }
+.hc-cash { border-radius: calc(46 * var(--u)); background: linear-gradient(195deg, var(--p-green-100), var(--p-green-200));
+  box-shadow: 0 calc(4 * var(--u)) calc(6.2 * var(--u)) var(--p-alpha-navy-350-50); }
+.hc-menu { border-radius: calc(16 * var(--u)); }
+.hc-hit { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .hc-hit:focus-visible { outline: 2px solid var(--p-blue-550); outline-offset: 2px; }
-.hc-cash { left: calc(660 * var(--u)); top: calc(265 * var(--u)); width: calc(380 * var(--u)); height: calc(145 * var(--u)); border-radius: calc(40 * var(--u)); }
-.hc-cash:active { background: var(--p-alpha-white-40); }
-.hc-tabs { background: var(--p-white); padding-bottom: max(0px, var(--safe-b) - 75 * var(--u)); }
-.hc-tabs .hc-hit { top: 0; bottom: 0; left: calc(var(--i) * 20%); width: 20%; }
+.hc-tabs { position: relative; flex: none; background: var(--p-white); padding-bottom: max(0px, var(--safe-b) - 75 * var(--u)); }
+.hc-tabs .hc-hit { top: 0; bottom: 0; left: calc(var(--i) * 25%); width: 25%; }

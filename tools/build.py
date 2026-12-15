@@ -292,7 +292,7 @@ FLOW_KINDS = {'onboarding': ('coach', 'popup', 'motion', 'card', 'wait'),
 # where a state of the onboarding puts the web app (its "at"), as app/src/core/onboarding.js reads it
 FLOW_AT = {'step': ('intro', 'coach'), 'status': ('next', 'go', 'claim', 'claimed'), 'card': ('complete', 'offer', 'on'),
            'popup': ('reward', 'double', 'time'), 'wait': ('store', 'ad'), 'play': ('reward', 'claim')}
-FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'doubled', 'coins', 'cash', 'converted', 'left'),   # {n} {game} {time} {cash} {converted} {left} are the app's; the build fills the rest
+FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'minutes', 'doubled', 'coins', 'cash', 'converted', 'left', 'goal', 'coin', 'bills'),   # {n} {game} {time} {cash} {converted} {left} {goal} are the app's, {coin} and {bills} its pictures; the build fills the rest
              'cashout': ('amount', 'convert', 'wait', 'goal', 'left')}     # all the app's: the balance, the Home's Convert in time, the clock, the first cash out's minimum and what is left to it
 
 

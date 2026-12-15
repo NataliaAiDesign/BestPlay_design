@@ -110,13 +110,39 @@
     ],
     "complete": 4,
     "fly": 10,
-    "reward": {
-      "text": "Real cash, straight into your balance!"
+    "card": {
+      "about": "The card on the Home as the app looks today (Figma \"Home - First cash out current\", the frame \"homescreen\" 49154): Get your first $5, its time left (as drawn), the cash so far and the three tasks, all of them in sight; then Mission complete, the bonus, alone. tasks are the rows' words (**words** bold), games the game each one opens in the App Store (none: the welcome bonus's reward). lines are the coach's over a task (the first and the second have one).",
+      "title": "Get your first",
+      "goal": "$5",
+      "time": "03d : 32h",
+      "tasks": [
+        "Collect the welcome bonus",
+        "Win 1 regular level",
+        "Play **10 levels** in **Kitchen Ninja**"
+      ],
+      "games": [
+        null,
+        "Domino",
+        "Kitchen Ninja"
+      ],
+            "go": "Go!",
+      "claim": "Claim!",
+      "claimed": "Claimed!",
+      "lines": [
+        "First task: Claim your reward!",
+        "Now start your second task!"
+      ]
     },
-    "coach": "Reach **$10** to unlock your first **CASH OUT!**",
+    "reward": {
+      "text": "Real cash, straight into your balance!",
+      "title": "Welcome Reward",
+      "action": "Claim Now!"
+    },
+    "coach": "Reach **$10** to unlock your first **CASH OUT**",
     "next": "Tap to go NEXT >",
     "bar": {
       "title": "First cash out",
+      "current": "First Cash Out",
       "ready": "Ready!",
       "action": "Cash out"
     },
@@ -124,8 +150,8 @@
       "amount": 0.5,
       "card": "Turn on alerts",
       "title": "Earn More With Notifications",
-      "note": "Users who enable notifications earn 20% more on average.",
-      "action": "Turn on & Get {cash}",
+      "note": "Users who enable notifications earn 20% more on average",
+      "action": "Get {cash}",
       "close": "Close",
       "system": {
         "title": "Allow BestPlay to send you notifications?",
@@ -137,13 +163,42 @@
         "text": "Notifications are off for BestPlay. Turn them on in your phone’s settings to get your reward:",
         "action": "Open Settings",
         "wait": "Opening Settings…"
-      }
+      },
+      "eyebrow": "Earn more with",
+      "word": "Notifications",
+      "line": "Turn on notifications"
     },
     "unlocked": {
-      "title": "CONGRATS!",
+      "title": "Congrats",
       "text": "Your first cash out is ready!",
-      "action": "Cash Out Now!",
-      "dismiss": "Tap to continue"
+      "action": "Cash Out Now!"
+    },
+    "sheet": {
+      "about": "The sheet the first cash out opens (Figma \"Home - First cash out current\": Well done! 50453 at $10, Oh no! 52903 under it): the fox, the hero with the cash, then what to do. {cash} the balance, {left} what is left to $10, {goal} $10, {time} the time to the next conversion.",
+      "done": {
+        "eyebrow": "Well done!",
+        "sub": "Earned and ready to cashout.",
+        "history": "History",
+        "primary": "Cashout",
+        "secondary": "Keep playing"
+      },
+      "short": {
+        "eyebrow": "Oh no!",
+        "left": "{left} more to unlock your first cash out",
+        "play": "Play now to earn more coins!",
+        "primary": "Back to Home"
+      },
+      "info": "Your {coin} will turn into {bills} in **{time}.** The more you collect, the higher the cash."
+    },
+    "push": {
+      "about": "The phone's notifications (Figma \"Home - First cash out current\", PUSH NOTIFICATIONS): they slide down over the app at the moment they would come. Tasks after a task pays (the cash so far of the card's $5, and how many tasks are left), Goal when the cash gets near $10 (the bar to $10), Gift as the phone shows it on a locked screen. {cash} the cash, {goal} the goal, {n} the tasks left (`last` when one is). The time on Expanded is the phone's own.",
+      "app": "BestPlay",
+      "now": "Now",
+      "collected": "{cash} /{goal} Collected",
+      "gift": "{cash}/{goal} Collected",
+      "line": "Just {n} more tasks to collect your first {goal}!",
+      "last": "Just 1 more task to collect your first {goal}!",
+      "near": 8
     },
     "convert": {
       "coins": 17500,

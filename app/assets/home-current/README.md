@@ -1,12 +1,18 @@
 # The Home as the app looks today
 
-Pictures of the Figma component `Current UI/Home screen` (page "Engage · Referral flow", section "Referral components"), drawn by
-`app/src/screens/home-current.js` when the debug menu's **Home design** is **Current UI**. They are re-encoded as WebP from the masters in
-`tools/assets/home-current/`, exported from the frame at 1074 wide (its own width). The Referral banner is not in them: the app puts the
-live `InviteBanner` between `top` and `rest`, where the frame has `Referral/Home banner`.
+Pictures of the Home as players have it today (Figma page "Home - First cash out current", the frames `homescreen` 49154 and 38588;
+`Current UI/Home screen`), drawn by `app/src/screens/home-current.js`: the only Home the app shows for now. The parts a player changes
+are live (the top card, the first cash out's bar, the card, Turn on alerts, the Referral's banner); the rest is these pictures, exported
+from the frame at its own width (1080, the long ones at 1074) and re-encoded as WebP from the masters in `tools/assets/home-current/`.
+They are pictures (shaded art), not vectors, and carry no tokens.
 
-| File | What it is |
+| File | Where it is used |
 |---|---|
-| `top.webp` | the frame from its top to the banner (y 0 to 978): the top strip and Double Your Coins |
-| `rest.webp` | the frame under the banner (y 1308 to 7179): from "Shortcut to big money!" to the end of the games |
-| `tabs.webp` | the tab bar (Home, Tasks, Safe, Events, Leaderboard), with the room under it |
+| `head.webp` | the frame's top behind the top card: the blue with the games drawn on it and its wave (1080 x 954; up 116 without the bar) |
+| `menu.webp` | the menu at the top right, which opens the Profile |
+| `double.webp` | Double Your Coins!, under the top card (a button: coming next) |
+| `streak.webp` | the streak, under it (a button: coming next) |
+| `card-fox.webp` | the fox on the cash onboarding's card (`CashCard()` in `app/src/screens/first-cash-ui.js`) |
+| `shortcut.webp` | Shortcut to big money!, the card when there is no onboarding card (a button: coming next) |
+| `rest.webp` | the rest of the page under the card: the Mission Board to the end of the games |
+| `tabs.webp` | the tab bar (Home, Tasks, Cashout, Events), with a tap area on each quarter |

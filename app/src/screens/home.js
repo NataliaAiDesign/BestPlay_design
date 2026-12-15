@@ -1,23 +1,25 @@
-/* The Home, from the Figma design (Home/Screen, which the frames "Home screen" and "Home screen - Convert sooner" are instances of, and
-   Home/Page, the part that scrolls, which "Home screen - full length" is an instance of: Home and HomePage below): coins, the time to the next conversion
+/* The Home. Home() draws the Home as the app looks today (screens/home-current.js: Figma "Home - First cash out current", "Current
+   UI/Home screen"), the only Home for now, with every flow over it: the onboarding's coach and popups (screens/onboarding-ui.js), the
+   first cash out's (screens/first-cash-ui.js), the cash-out sheet (screens/cashout-ui.js), the Cash Roulette and the "who is playing"
+   sheet. NewHome() is our new Home, from the Figma design, hidden for now: kept in code and in the Storybook (Home/Screen), not shown.
+
+   Our new Home (Home/Screen, which the frames "Home screen" and "Home screen - Convert sooner" are instances of, and Home/Page, the part
+   that scrolls, which "Home screen - full length" is an instance of: NewHome and HomePage below): coins, the time to the next conversion
    and Cash out on top; Convert sooner (while boosts are left), the event, the Streak and Double your coins, the 2x coins, Watch & Earn, the
    three tiles, the ad and the games scrolling under them; the tabs at the bottom. home.css says how it is sized, home-cards.js has the
-   parts that scroll, core/home.js what the Home keeps (the boosts, the videos watched, when the Trove was last opened).
-
-   What opens what: the event banner and the Events tab open Events (screens/events.js), the Leaderboard tab the Leaderboard
-   (screens/leaders.js); Cash out opens the cash-out sheet over this Home (core/cashout.js, screens/cashout-ui.js: the Figma page "Home -
-   Cash out"), and its amount is the cash-out's balance, grey at $0.00. Convert sooner's -1h and Watch & Earn's Go! play a rewarded video
-   (Rewarded video over the dim, as in the onboarding): -1h takes an hour off the conversion, Go! fills one more of the ten, and ten open the
-   giftbox. The rest (the Streak, Double your coins, the giftbox) says what is coming next (ui/toast.js) until its screen is built. The tabs
-   are ui/tab-bar.js, shared with Events and the Leaderboard.
+   parts that scroll, core/home.js what the Home keeps (the boosts, the videos watched, when the Trove was last opened). There the event
+   banner and the Events tab open Events, the Leaderboard tab the Leaderboard; Cash out opens the cash-out sheet; Convert sooner's -1h and
+   Watch & Earn's Go! play a rewarded video (-1h takes an hour off the conversion, Go! fills one more of the ten, and ten open the
+   giftbox); the rest says what is coming next (ui/toast.js).
 
    When the app opens, a sheet over the Home asks who is playing (core/player.js): a first-time player gets the onboarding (core/onboarding.js:
-   its missions card, then its 2x coins, sits under the Streak and Double your coins, and its coach marks and popups come over this Home),
-   a first-time player of the cash version gets it paying cash, with the first cash out's bar under the top strip, the Turn on alerts card
-   under the missions card and their popups (core/first-cash.js, screens/first-cash-ui.js), and a player of a week gets none of it (no 2x
-   coins either: it is the onboarding's), and gets Convert sooner instead. Closing the sheet without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another screen goes there).
-   The same two are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's browser the sheet also has an Install
-   button under the two players (ui/install-block.js), because Chrome often does not show its own install popup. */
+   its card on the Home, its coach marks and popups over it), a first-time player of the cash version gets it paying cash, with the first
+   cash out's bar under the top card, Turn on alerts under the card and their popups (core/first-cash.js, screens/first-cash-ui.js), and a
+   player of a week gets none of it (no 2x coins either: it is the onboarding's), and gets the Referral's banner instead. Closing the sheet
+   without choosing keeps whoever played last. It asks once a launch, and only when the app opened on Home (a link straight into another
+   screen goes there). The same players are in the debug dashboard ("Start from", homeFeature below) for switching later. In a phone's
+   browser the sheet also has an Install button under the players (ui/install-block.js), because Chrome often does not show its own
+   install popup. */
 import { html, useState, useRef, useEffect } from "../../vendor/htm-preact.js";
 import { SCENARIOS, player, startAs } from "../core/player.js";
 import { embed } from "../core/embed.js";
@@ -42,24 +44,13 @@ import { home, BOOSTS, VIDEOS } from "../core/home.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { WaitLine } from "../ui/onboarding-parts.js";
 
-// the debug dashboard's "Start from": the same two players as in the sheet, with the chosen one lit; and the Home's own states: Convert
-// sooner with its boosts or gone (the two Figma frames) and Watch & Earn empty, as designed and full (three states of progress). main.js
-// calls it once.
+// the debug dashboard's "Start from": the same players as in the sheet, with the chosen one lit. (Convert sooner and Watch & Earn are on
+// the new Home, hidden for now: their states are in the Storybook.) main.js calls it once.
 export function homeFeature(nav) {
-  const group = () => {
-    debug.set("scenarios", { title: "Start from", scope: ["/"], items: Object.entries(SCENARIOS).map(([id, s]) => ({
-      label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
-    const st = home.state;
-    debug.set("home-sooner", { title: "Convert sooner", scope: ["/"], items: [
-      { label: `${BOOSTS} boosts left`, pick: st.boosts === BOOSTS, run: () => home.setBoosts(BOOSTS) },
-      { label: "1 boost left", pick: st.boosts === 1, run: () => home.setBoosts(1) },
-      { label: "None left (no strip)", pick: st.boosts === 0, run: () => home.setBoosts(0) }] });
-    debug.set("home-watch", { title: "Watch & Earn", scope: ["/"], items: [0, 6, VIDEOS].map((n) => (
-      { label: `${n}/${VIDEOS}`, pick: st.watched === n, run: () => home.setWatched(n) })) });
-  };
+  const group = () => debug.set("scenarios", { title: "Start from", scope: ["/"], items: Object.entries(SCENARIOS).map(([id, s]) => ({
+    label: s.name, pick: player.scenario === id, run: () => startAs(nav, id) })) });
   group();
   player.subscribe(group);
-  home.subscribe(group);
 }
 
 const openedOnHome = !location.hash || location.hash === "#/" || location.hash === "#";
@@ -128,40 +119,53 @@ export function HomePage({ nav, sooner = 0, invite = null, alerts = null, boost 
     <${Offer} onOpen=${soon("Unique Deals")} />`;
 }
 
-/** the Home screen: ours (NewHome), or the app as it is today with the Referral's banner (CurrentHome in home-current.js), as the debug
-    menu's "Home design" says (home.state.ui). The current UI is the Referral's test, so only a player of a week has it, and on the
-    website only the Referral flow: the choice is kept on the device, and every other flow (the onboarding, the Treasure Trove, the Help)
-    plays on our Home, whatever was picked there. */
-const currentUi = () => home.state.ui === "current" && player.scenario === "week" && (!embed || embed.flow === "referral");
-export function Home(props) {
-  useStore(home); useStore(player);
-  return currentUi() ? html`<${CurrentHome} nav=${props.nav} />` : html`<${NewHome} ...${props} />`;
+/** the Home screen, for now the app as it looks today (CurrentHome in home-current.js): every flow plays on it. Our new Home (NewHome below,
+    Figma "Home/Screen") is kept and not shown; the Storybook still draws it. ask: put up the "who is playing" sheet when the app opened
+    on Home (off in the Storybook) */
+export function Home({ nav, ask = true }) {
+  const start = useStart(nav, ask), b = useBalances(), scroller = useRef(null);
+  return html`<section class="screen home hc">
+    <${CurrentHome} nav=${nav} scroller=${scroller} coins=${b.coins} cash=${b.cash} zero=${b.zero} invite=${html`<${InviteBanner} nav=${nav} />`} />
+    <${OnboardingLayer} scroller=${scroller} />
+    <${FirstCashLayer} />
+    ${b.ad && html`<div class="ob-layer"><${WaitLine} line=${FLOW.video.title} /></div>`}
+    <${CashoutLayer} />
+    <${RouletteLayer} />
+    ${start}
+  </section>`;
 }
 
-/** our Home (Figma "Home/Screen"): the top strip, HomePage scrolling under it, the tabs; ask: put up the "who is playing" sheet
-    when the app opened on Home (off in the Storybook) */
-function NewHome({ nav, ask = true }) {
+// the "who is playing" sheet, once a launch when the app opened on Home: what to draw for it, or nothing
+function useStart(nav, ask) {
   // "" (not asking), "in" (the sheet is up), "out" (on its way down)
   const [sheet, setSheet] = useState(() => { if (!ask || embed || !openedOnHome || asked) return ""; asked = true; return "in"; });
-  const scroller = useRef(null);
   const close = () => { setSheet("out"); setTimeout(() => setSheet(""), 500); };
   const dismiss = () => { close(); startAs(nav, player.scenario || "week"); };   // closed without choosing: the same player as last time
-  // the balances. Coins: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own
-  // number and count up as coins land), plus what the Cash Roulette has paid (core/roulette.js). Cash: one wallet, the cash-out's
-  // (core/cashout.js), which the Cash out sheet pays out and the Referral's claims and the Roulette's $2 add to; a first-time player's
-  // starts with the onboarding's amount (become() in core/player.js).
+  return sheet ? html`<${StartSheet} nav=${nav} state=${sheet} close=${close} dismiss=${dismiss} />` : null;
+}
+
+// the balances. Coins: the onboarding's for a first-time player, the Referral's for a player of a week (both start from the Home's own
+// number and count up as coins land), plus what the Cash Roulette has paid (core/roulette.js). Cash: one wallet, the cash-out's
+// (core/cashout.js), which the Cash out sheet pays out and the Referral's claims and the Roulette's $2 add to; a first-time player's
+// starts with the onboarding's amount (become() in core/player.js).
+function useBalances() {
   const ob = useOnboarding(), rf = useReferral(), co = useCashout(), rl = useRoulette();
   useStore(home);
-  const hs = home.state, week = !ob;   // a player of a week: Convert sooner; a first-time player has the onboarding's card
-  const boost = !!ob && ob.card === "on";   // the onboarding's 2x coins: the tiles and the ad wear its badge while it runs (Figma D7, D8)
   const own = ob ? ob.coins : rf ? rf.coins : null, total = (own == null ? 5900378 : own) + rl.coins;
   // the balance counts up when coins land, once they get there; a new run starts at its own number at once
   const shown = useCount(total, { ms: 800, delay: 700, up: true, run: ob ? ob.id : rf ? rf.id : 0 });
-  const balance = co.balance;
-  const coins = fmt.coins(shown == null ? total : shown), amount = fmt.cash(balance);
+  return { ob, coins: fmt.coins(shown == null ? total : shown), cash: fmt.cash(co.balance), zero: !(co.balance > 0), ad: !!home.state.ad };
+}
+
+/** our new Home (Figma "Home/Screen"): the top strip, HomePage scrolling under it, the tabs. Hidden for now (Home above draws the app as
+    it looks today); the Storybook's Home/Screen draws it. ask: put up the "who is playing" sheet when the app opened on Home */
+export function NewHome({ nav, ask = true }) {
+  const start = useStart(nav, ask), b = useBalances(), scroller = useRef(null);
+  const hs = home.state, ob = b.ob, week = !ob;   // a player of a week: Convert sooner; a first-time player has the onboarding's card
+  const boost = !!ob && ob.card === "on";   // the onboarding's 2x coins: the tiles and the ad wear its badge while it runs (Figma D7, D8)
 
   return html`<section class="screen home">
-    <${TopStrip} coins=${coins} cash=${amount} zero=${!(balance > 0)} boosted=${hs.boosted} onCash=${() => cashout.open()} below=${html`<${FirstCashRow} />`} />
+    <${TopStrip} coins=${b.coins} cash=${b.cash} zero=${b.zero} boosted=${hs.boosted} onCash=${() => cashout.open()} below=${html`<${FirstCashRow} />`} />
 
     <div class="hm-scroll" ref=${scroller}>
       <${HomePage} nav=${nav} sooner=${week ? hs.boosts : 0} invite=${html`<${InviteBanner} nav=${nav} />`} alerts=${html`<${AlertsRow} />`} boost=${boost} />
@@ -174,6 +178,6 @@ function NewHome({ nav, ask = true }) {
     ${hs.ad && html`<div class="ob-layer"><${WaitLine} line=${FLOW.video.title} /></div>`}
     <${CashoutLayer} />
     <${RouletteLayer} />
-    ${sheet && html`<${StartSheet} nav=${nav} state=${sheet} close=${close} dismiss=${dismiss} />`}
+    ${start}
   </section>`;
 }

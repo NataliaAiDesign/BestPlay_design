@@ -122,11 +122,12 @@ export const CoachLine = ({ line, intro = false, top = 0 }) => html`<p class=${"
 export const Hand = ({ x = 0, y = 0 }) => html`<img class="ob-hand" style=${`left:calc(${x} * var(--u));top:calc(${y} * var(--u))`} src=${A("hand.webp")} alt="" />`;
 
 /** the dim over the Home (Figma "Onboarding/Dim", alpha/black 90%) with one place lit, the card (x, y, w, h, on a screen W wide and H
-    tall): what is dim cannot be pressed (four blocks round the hole). shut: all of it dim, for the 1, 2, 3 (the big card goes over it) */
-export function Dim({ x = 0, y = 0, w = 0, h = 0, W = 1074, H = 2394, shut = false }) {
+    tall): what is dim cannot be pressed (four blocks round the hole). shut: all of it dim, for the 1, 2, 3 (the big card goes over it).
+    r: the corners of the place lit, when they are not the card's 46 (a task on the cash onboarding's card: 32) */
+export function Dim({ x = 0, y = 0, w = 0, h = 0, W = 1074, H = 2394, shut = false, r = null }) {
   const box = (x, y, w, h) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u));width:calc(${w} * var(--u));height:calc(${h} * var(--u))`;
   const block = (x, y, w, h) => html`<div class="ob-block" style=${box(x, y, w, h)}></div>`;
-  return html`<div class=${"ob-hole" + (shut ? " shut" : "")} style=${box(x, y, w, h)}></div>
+  return html`<div class=${"ob-hole" + (shut ? " shut" : "")} style=${box(x, y, w, h) + (r == null ? "" : `;border-radius:calc(${r} * var(--u))`)}></div>
     ${shut ? html`<div class="ob-block all"></div>` : html`${block(0, 0, W, y)}${block(0, y + h, W, H - y - h)}${block(0, y, x, h)}${block(x + w, y, W - x - w, h)}`}`;
 }
 

@@ -17,11 +17,27 @@ export function rectOf(sel) {
   return { x: b.left, y: b.top, w: b.width, h: b.height };
 }
 
+/* where a target will be once it is in sight: on the Home as it looks today the balance, Cash out and the first cash out's bar scroll with
+   the page, so when the page has gone down past one, it goes back up to it as the coins set off, and they fly to where it will be */
+function inSight(target) {
+  const b = target.getBoundingClientRect(), sc = target.closest(".hm-scroll");
+  if (!sc) return b;
+  const r = sc.getBoundingClientRect(), pad = r.height * .05;
+  let to = sc.scrollTop;
+  if (b.top < r.top) to = sc.scrollTop - (r.top - b.top) - pad;
+  else if (b.bottom > r.bottom) to = sc.scrollTop + (b.bottom - r.bottom) + pad;
+  to = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, to));
+  const dy = sc.scrollTop - to;
+  if (!dy) return b;
+  sc.scrollTo({ top: to, behavior: "smooth" });
+  return { left: b.left, top: b.top + dy, width: b.width, height: b.height };
+}
+
 export function flyTo(from, to, n = 12, src = COIN) {
   const target = typeof to === "string" ? document.querySelector(to) : to, layers = document.getElementById("layers");
   const reduce = reducedMotion();
   if (!from || !target || !layers || reduce) return new Promise((r) => setTimeout(r, reduce ? 300 : 0));
-  const dest = target.getBoundingClientRect(), host = document.getElementById("overlay");
+  const dest = inSight(target), host = document.getElementById("overlay");
   const w = 30 * (Math.min(layers.getBoundingClientRect().width, 560) / 393);   // the prototype's coin is 30 px on its 393 px screen (the Home is at most 560 wide)
   const sx = from.x + from.w / 2 - w / 2, sy = from.y + from.h / 2 - w / 2, tx = dest.left + dest.width / 2 - w / 2, ty = dest.top + dest.height / 2 - w / 2;
   for (let i = 0; i < n; i++) {

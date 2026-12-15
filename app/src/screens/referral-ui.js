@@ -14,7 +14,6 @@ import { reducedMotion } from "../core/platform.js";
 import { rectOf, flyTo } from "../ui/fly.js";
 import { TopStrip } from "./home-cards.js";
 import { useStore } from "../core/store.js";
-import { home } from "../core/home.js";
 
 hooks.rect = rectOf;
 hooks.flyTo = flyTo;
@@ -640,17 +639,13 @@ export function referralFeature(nav) {
   const act = (id) => { const to = referral.sim(id); if (to) goTo(nav, to); };
   let mine = false;   // is the "Suggested next" on the dashboard the referral's?
   const refresh = () => {
-    if (!live()) { debug.remove("referral"); debug.remove("referral-act"); debug.remove("referral-codes"); debug.remove("referral-home"); }
+    if (!live()) { debug.remove("referral"); debug.remove("referral-act"); debug.remove("referral-codes"); }
     else {
       const now = referral.state.scn, hint = referral.hint(where());
       debug.set("referral", { title: "Referral", scope: SCOPE, items: SCENARIOS.map((x) => ({ label: x.label, pick: now === x.id, run: () => start(x.id) })) });
       debug.set("referral-act", { title: "Referral: make it happen", scope: SCOPE, items: Object.keys(LABEL).map((id) => ({
         label: LABEL[id], pick: !!hint && hint.pick === id, run: () => act(id) })) });
       debug.set("referral-codes", { title: "Referral: try a code", scope: SCOPE, items: CODES.map(([label, code]) => ({ label, run: () => referral.tryCode(code, where()) })) });
-      // which Home the banner is on: ours, or the app as players have it today (screens/home-current.js); only while the Referral is on,
-      // as the Home shows the current UI only then (Home in screens/home.js)
-      debug.set("referral-home", { title: "Home design", scope: SCOPE, items: [["new", "New design"], ["current", "Current UI"]].map(([v, label]) => ({
-        label, pick: home.state.ui === v, run: () => { home.setUi(v); if (placeOf(nav) !== "home") goTo(nav, "/"); } })) });
     }
     const h = live() && SCOPE.includes(nav.route && nav.route.pattern) ? referral.hint(where()) : null;
     if (h) { mine = true; debug.suggest(h.text, h.label, h.pick ? () => act(h.pick) : null, "referral"); }
@@ -658,7 +653,6 @@ export function referralFeature(nav) {
   };
   referral.subscribe(refresh);
   player.subscribe(refresh);
-  home.subscribe(refresh);
   nav.subscribe(refresh);
   refresh();
   // a player of a week who comes back (the choice is kept) or opens a link straight onto one of the pages has the program running

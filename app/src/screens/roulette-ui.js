@@ -171,7 +171,7 @@ const prizeWords = (sec) => (sec.prize === "cash" ? "$" + sec.amount : sec.prize
 function pay(sec, from, spinsLanded) {
   const at = rectOf(from);
   if (sec.prize === "coins") return fly(at, Math.min(14, 6 + Math.round(sec.amount / 125)));
-  if (sec.prize === "cash") return flyTo(at, ".hm-cash", 6, "assets/home/cash.webp");
+  if (sec.prize === "cash") return flyTo(at, '[data-home="cash"]', 6, "assets/home/cash.webp");
   return flyTo(at, ".rl-spins", sec.amount * 2, "assets/roulette/hub.webp").then(spinsLanded);
 }
 

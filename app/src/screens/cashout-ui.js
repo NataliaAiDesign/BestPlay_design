@@ -89,7 +89,7 @@ function cashoutStory() {
     if (s.cashing) return null;
     if (!s.view) {
       if (opened) return "done";
-      const b = q(".hm-cash"); if (b) opened = true;
+      const b = q('[data-home="cash"]'); if (b) opened = true;
       return b;
     }
     if (s.view === "history") return q(".cox.on .co-back");
