@@ -12,7 +12,7 @@ var VERSION = "dev";                    // stamped
 var SHELL = ["./"];                     // stamped: the app's own files, as paths from this file
 var CACHE = "bestplay-native", FONTS = "bestplay-fonts";
 var TIMEOUT = 4000;
-var scope = new URL("./", self.location).pathname;   // "/design-system/app/" on Pages
+var scope = new URL("./", self.location).pathname;   // "/BestPlay_design/app/" on Pages
 
 // The cache key of a request: its path, without the query (the website frames the app as index.html?flow=referral&scenario=invite) or the
 // hash, and the app's own index.html is the same page as the folder.

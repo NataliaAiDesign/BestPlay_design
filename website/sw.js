@@ -15,7 +15,7 @@ var PROTOTYPES = ["prototype/webapp.html"];   // stamped: the pages under protot
 var CACHE = "bestplay-app", FONTS = "bestplay-fonts";
 var SHELL = ["./"];
 var TIMEOUT = 4000;
-var scope = new URL("./", self.location).pathname;   // "/design-system/" on Pages, "/" on a server's root
+var scope = new URL("./", self.location).pathname;   // "/BestPlay_design/" on Pages, "/" on a server's root
 
 // The cache key of a request: its path, without the query (the web-app page opens as webapp.html?flow=referral&play=auto) or the hash, and
 // the site's own index.html is the same page as the folder.

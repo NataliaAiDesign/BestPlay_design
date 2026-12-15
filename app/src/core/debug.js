@@ -54,7 +54,7 @@ function opened() {
   if (isIOS) return "Opened from the home screen. An iPhone keeps its status bar (see-through, over the app): this is as full screen as it gets.";
   return "Opened from the home screen, but not full screen: this install is from before the app went full screen, or the app opened " +
     "inside the website's app (BestPlay Flows). Remove BestPlay from the home screen (and BestPlay Flows, if it is there), then install " +
-    "it again from natalivm.github.io/design-system/app/.";
+    "it again from nataliaaidesign.github.io/BestPlay_design/app/.";
 }
 
 // which build is running (the app updates itself, see core/update.js: there is nothing to press), and how it was opened
