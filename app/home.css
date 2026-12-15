@@ -100,13 +100,18 @@
 .screen.home.hc .hc-scroll { padding-bottom: 0; }
 .hc-status { flex: none; height: var(--safe-t); background: var(--p-blue-550); }
 /* the head stays at the top as the page scrolls under it, and folds as it goes: --hp, 0 to 1 over the first --fold of the scroll
-   (CurrentHome sets it). The picture, the big Double Your Coins and the streak go up with the page (.hc-up), and those two fade; the small
-   Double Your Coins comes in its place; the top card and the bar fold to their Size Small (fold() in their places). Only what shows of it
-   takes taps (the picture, under the rest, takes those that land on it), the page under the rest of its box gets them; what has faded
-   out is inert (CurrentHome) */
+   (CurrentHome sets it). The blue with its wave, the big Double Your Coins and the streak go up with the page (.hc-up), and those two
+   fade; the small Double Your Coins comes in its place; the top card and the bar fold to their Size Small (fold() in their places). Only
+   what shows of it takes taps (the blue, under the rest, takes those that land on it), the page under the rest of its box gets them,
+   under the wave's curve too; what has faded out is inert (CurrentHome) */
 .hc-head { position: sticky; top: 0; z-index: 2; height: calc(var(--hh) * var(--u)); pointer-events: none; }
 .hc-head > * { pointer-events: auto; }
 .hc-up { translate: 0 calc(var(--fold) * var(--hp, 0) * -1 * var(--u)); }   /* translate: a press still scales them */
+/* the blue with its wave (HeadWave): the page shows under the wave's curve and takes the taps there; the blue does not */
+.hc-head > .hc-wave, .hc-head > .hc-pattern { pointer-events: none; }
+.hc-wave path { pointer-events: visiblePainted; }
+.hc-wave .blue { fill: var(--p-blue-550); }
+.hc-wave .deep { fill: var(--p-blue-650); }
 .hc-full { opacity: calc(1 - var(--hp, 0) * 2); }
 .hc-full.streak { opacity: calc(1 - var(--hp, 0) * 1.6); }
 .hc-small { opacity: calc(var(--hp, 0) * 2 - 1); }
@@ -114,7 +119,7 @@
 .hc-rest, .hc-shortcut, .hc-shortcut img, .hc-tabs img { width: 100%; height: auto; }
 /* the card under the head: 122 under the streak (Shortcut to big money! has 69 of room above its card in the picture), the Referral's
    banner 105 under it, as in "Current UI/Home screen"; Turn on notifications 21 under the card */
-.hc-head + .hc-card, .hc-head + .ob-sec { margin-top: calc(122 * 100cqw / 1080); }
+.hc-head + .hc-card { margin-top: calc(122 * 100cqw / 1080); }
 .hc-head + .hc-shortcut { margin-top: calc(53 * 100cqw / 1080); }
 .screen.home .hc-head + .hm-invite { margin-top: calc(105 * var(--u)); }
 .hm-invite + .hc-card { margin-top: calc(22 * var(--u)); }

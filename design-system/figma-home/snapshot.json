@@ -1639,7 +1639,7 @@
     },
     "Onboarding/Card": {
       "id": "31830:5442", "size": [1038, 342],
-      "code": "Card() in app/src/ui/onboarding-parts.js; .ob-card in app/onboarding.css",
+      "code": "not in the code: the coin onboarding is in Figma only (the card the app shows is Current UI/Cash card, CashCard() in app/src/screens/first-cash-ui.js)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1038, 342]}
@@ -1647,7 +1647,7 @@
     },
     "Onboarding/Dots": {
       "id": "31830:5443", "size": [223, 57],
-      "code": "Dots() in app/src/ui/onboarding-parts.js; .ob-dots in app/onboarding.css (the 1, 2, 3's: .ob-dots.big); the check app/assets/onboarding/check.webp",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {"Task 1": false, "Task 2": false, "Task 3": false},
       "layers": [
         {"k": "shape", "name": "Dot 1", "fill": "var:purple/800 #440792", "stroke": "var:purple/600 #6b0ce5", "weight": 4.5, "radius": 0, "box": [0, 0, 57, 57]},
@@ -1657,7 +1657,7 @@
     },
     "Onboarding/Video icon": {
       "id": "31830:5461", "size": [56.1, 36.6],
-      "code": "VideoIcon() in app/src/ui/onboarding-parts.js; .ob-vid in app/onboarding.css",
+      "code": "VideoIcon() in app/src/ui/onboarding-parts.js, on the cash card's Claim! when it plays a video first (CashTask() in app/src/screens/first-cash-ui.js), the first cash out's popups and the Cash Roulette's button; .ob-vid in app/onboarding.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [0, 0, 56.1, 36.6]}
@@ -1665,7 +1665,7 @@
     },
     "Onboarding/Coin": {
       "id": "31830:5470", "size": [63.5, 94.6],
-      "code": "the Home's coin, app/assets/home/top-coin.png, in Coins() in app/src/ui/onboarding-parts.js",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 16.9, 63.5, 63.5]},
@@ -1677,7 +1677,7 @@
     },
     "Onboarding/Pill": {
       "id": "31831:5505", "size": [648, 102],
-      "code": "Pill() in app/src/ui/onboarding-parts.js (plain, or with time: the clock and the time); .ob-pill, .ob-pill.timed, .ob-clock, .ob-time in app/onboarding.css; the clock is ClockIcon (app/src/ui/screen-head.js); the boost's clock counts down (hms in app/src/core/clock.js)",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {"Time": "15 min", "Show time": true},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 51, "box": [0, 0, 648, 102]},
@@ -1688,14 +1688,14 @@
     },
     "Onboarding/Hand": {
       "id": "31830:5473", "size": [257, 257],
-      "code": "Hand({x, y}) in app/src/ui/onboarding-parts.js, shown by Coach(); .ob-hand in app/onboarding.css; app/assets/onboarding/hand.webp",
+      "code": "Hand({x, y}) in app/src/ui/onboarding-parts.js, shown by CashCoach() and TourCoach() in app/src/screens/onboarding-ui.js; .ob-hand in app/onboarding.css; app/assets/onboarding/hand.webp",
       "props": {},
       "layers": [
       ]
     },
     "Onboarding/Dim": {
       "id": "31830:5474", "size": [1074, 2394],
-      "code": "Dim({x, y, w, h, shut}) in app/src/ui/onboarding-parts.js (.ob-hole, .ob-block), shown by Coach(); the waits are on the same dim (.ob-wait); var(--p-alpha-black-90) in app/onboarding.css",
+      "code": "Dim({x, y, w, h, r}) in app/src/ui/onboarding-parts.js (.ob-hole, .ob-block), shown by CashCoach(), TourCoach() and BarCoach() in app/src/screens/onboarding-ui.js; the waits are on the same dim (.ob-wait); var(--p-alpha-black-90) in app/onboarding.css",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]}
@@ -1703,7 +1703,7 @@
     },
     "Onboarding/Task icon/Welcome": {
       "id": "31830:5475", "size": [187, 187],
-      "code": "TaskIcon({kind: \"pile\"}) in app/src/ui/onboarding-parts.js, on TaskRow(); .ob-icon in app/onboarding.css; app/assets/onboarding/task-pile.webp, on .ob-icon.pile",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 38, "box": [0, 0, 187, 187]}
@@ -1711,14 +1711,14 @@
     },
     "Onboarding/Task icon/Domino": {
       "id": "31830:5477", "size": [187, 187],
-      "code": "TaskIcon({kind: \"domino\"}) in app/src/ui/onboarding-parts.js, on TaskRow(); .ob-icon in app/onboarding.css; app/assets/onboarding/game-domino.webp",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {},
       "layers": [
       ]
     },
     "Onboarding/Task icon/WaterSort": {
       "id": "31830:5479", "size": [187, 187],
-      "code": "TaskIcon({kind: \"watersort\"}) in app/src/ui/onboarding-parts.js, on TaskRow(); .ob-icon in app/onboarding.css; app/assets/onboarding/game-watersort.webp",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {},
       "layers": [
       ]
@@ -1779,7 +1779,7 @@
     },
     "Onboarding/Coins": {
       "id": "31831:5484", "size": [239.5, 94.6],
-      "code": "Coins() in app/src/ui/onboarding-parts.js; .ob-coins, .ob-num in app/onboarding.css (one format: the number, then the coin; Icon = Onboarding/Cash, the cash onboarding's: the bills in the coin's place, Coins() with cash, .ob-coins.cash)",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {"Amount": "1000", "Icon": "31830:5470"},
       "layers": [
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [0, 9.3, 152, 76]},
@@ -1793,7 +1793,7 @@
     },
     "Onboarding/Starburst / Kind=Word": {
       "id": "31831:5520", "size": [300, 290],
-      "code": "Starburst() in app/src/ui/onboarding-parts.js (kind \"word\": Boost!, It’s ON; w and fs for the Boost card's Size=Thin: 205 wide, the word on Baloo 48); .ob-star in app/onboarding.css",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {"Word": "Boost!"},
       "layers": [
         {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [32.5, 78.9, 235, 132.3]}
@@ -1801,7 +1801,7 @@
     },
     "Onboarding/Starburst / Kind=2x coins": {
       "id": "31929:7988", "size": [176, 170.1],
-      "code": "not in the code: the new Home is in Figma only (the badge of its Tasks and Roulette tiles and its ad; Kind=Word is Starburst() in app/src/ui/onboarding-parts.js)",
+      "code": "not in the code: the new Home and the coin onboarding are in Figma only (the badge of the new Home's Tasks and Roulette tiles and its ad)",
       "props": {"Word": "Boost!"},
       "layers": [
         {"k": "text", "name": "2x", "chars": "2x", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [25, 38, 63, 94]},
@@ -1815,7 +1815,7 @@
     },
     "Onboarding/2X coins": {
       "id": "31831:5524", "size": [293, 113],
-      "code": "TwoX() in app/src/ui/onboarding-parts.js; .ob-2x in app/onboarding.css",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {},
       "layers": [
         {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [0, 0, 81, 113]},
@@ -1824,7 +1824,7 @@
     },
     "Onboarding/Task row": {
       "id": "31832:5461", "size": [1009, 215],
-      "code": "TaskRow() in app/src/screens/onboarding-ui.js; .ob-row, .ob-panel, .ob-claimed in app/onboarding.css; the words are missions in design-system/onboarding-flow.json",
+      "code": "not in the code: the coin onboarding is in Figma only (the cash card's task is Current UI/Cash task, CashTask() in app/src/screens/first-cash-ui.js)",
       "props": {"Title": "Collect the welcome bonus", "Game": "in Domino", "Game line": false, "Icon": "31830:5475", "Claimed": false},
       "layers": [
         {"k": "shape", "name": "Panel", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1009, 215]},
@@ -1844,7 +1844,7 @@
     },
     "Onboarding/Tasks card": {
       "id": "31832:5482", "size": [1038, 342],
-      "code": "TasksCard() in app/src/screens/onboarding-ui.js",
+      "code": "not in the code: the coin onboarding is in Figma only (the card the app shows is Current UI/Cash card, CashCard() in app/src/screens/first-cash-ui.js)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 342]},
@@ -1871,7 +1871,7 @@
     },
     "Onboarding/Mission complete": {
       "id": "31832:5512", "size": [1038, 273],
-      "code": "CompleteCard() in app/src/screens/onboarding-ui.js; .ob-card.done in app/onboarding.css; app/assets/onboarding/fox-done.webp",
+      "code": "not in the code: the coin onboarding is in Figma only (the cash card's Mission complete is CashTask() in app/src/screens/first-cash-ui.js; once it is claimed the card goes)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 273]},
@@ -1900,7 +1900,7 @@
     },
     "Onboarding/Intro card": {
       "id": "31832:5551", "size": [1038, 354],
-      "code": "IntroCard() in app/src/screens/onboarding-ui.js; .ob-intro, .ob-intro-bg in app/onboarding.css; app/assets/onboarding/fox-intro.webp",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Background", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:purple/600 #6b0ce5 100]", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1038, 354]},
@@ -1912,7 +1912,7 @@
     },
     "Onboarding/Boost card / Size=Full": {
       "id": "31833:5535", "size": [1038, 342],
-      "code": "BoostCard() in app/src/screens/onboarding-ui.js (the offer and It’s ON, from the onboarding's state; folded, while the Home is scrolled down, it is Size=Thin; the onboarding's only, a player of a week has no 2x coins); .ob-card.boost, .ob-card.novideo, .ob-novideo in app/onboarding.css; app/assets/onboarding/fox-boost.webp. Art off and No video on: NoWifi() where the fox was, and the line (Message) in white",
+      "code": "not in the code: the coin onboarding is in Figma only: the cash onboarding has no 2x coins",
       "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…", "Time": "00:15:25"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 342]},
@@ -1934,7 +1934,7 @@
     },
     "Onboarding/Boost card / Size=Thin": {
       "id": "32002:9373", "size": [1038, 121],
-      "code": "Folded (the Home scrolled down, s.compact; frames D8 and A3): BoostCard() in app/src/screens/onboarding-ui.js moves its parts to the thin bar's places (.ob-card.small, .ob-mv). .ob-thin-time in app/onboarding.css; the starburst is Starburst() at w 205.24, its word on Baloo 48 (fs), cut at the bar's edges (in the variant's Clip; overflow: hidden); Time is the boost's clock (the onboarding's s.left); No video on: NoWifi(), the line (Message) and Connecting… (Short message) on the pill",
+      "code": "not in the code: the coin onboarding is in Figma only: the cash onboarding has no 2x coins",
       "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…", "Time": "00:15:25"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 121]},
@@ -1947,7 +1947,7 @@
     },
     "Onboarding/Coach line": {
       "id": "31833:5588", "size": [549, 66],
-      "code": "CoachLine({line}) in app/src/ui/onboarding-parts.js, shown by Coach() in app/src/screens/onboarding-ui.js; .ob-line in app/onboarding.css; the words are coach in design-system/onboarding-flow.json (**words** are the accent)",
+      "code": "CoachLine({line, tour, top}) in app/src/ui/onboarding-parts.js, shown by CashCoach(), TourCoach() and BarCoach() in app/src/screens/onboarding-ui.js; .ob-line (.tour, em.gold) in app/onboarding.css; the words are cash.card.lines, cash.tour and cash.coach in design-system/onboarding-flow.json (**words** are the accent)",
       "props": {"Accent": true, "Accent text": "Great job!", "Line": "Now Task 2"},
       "layers": [
         {"k": "text", "name": "Accent", "chars": "Great job!", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:green/150 #78f293", "box": [0, 0, 255, 66]},
@@ -1956,7 +1956,7 @@
     },
     "Onboarding/Intro line": {
       "id": "31833:5591", "size": [680, 152],
-      "code": "CoachLine({line, intro: true}) in app/src/ui/onboarding-parts.js, during the 1, 2, 3 in Coach(); .ob-line.intro in app/onboarding.css",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {},
       "layers": [
         {"k": "text", "name": "Line", "chars": "Complete your TASKS to earn BIG!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "mixed", "box": [0, 0, 680, 152]}
@@ -1972,7 +1972,7 @@
     },
     "Onboarding/Welcome reward": {
       "id": "31834:5604", "size": [1074, 2394],
-      "code": "Reward() in app/src/screens/onboarding-ui.js; .ob-pop in app/onboarding.css; the Coin pile (app/assets/onboarding/coin-pile.webp) and app/assets/onboarding/reward-sparks.webp; Pile = Onboarding/Cash pile and its Text, the cash onboarding's (Reward() with s.cash)",
+      "code": "not in the code: the coin onboarding is in Figma only (the cash onboarding's welcome reward is CashReward() in app/src/screens/onboarding-ui.js, the first cash out's popup CashPopup() with kind Welcome)",
       "props": {"Amount": "+1000 Coins", "Pile": "31928:7988", "Text": "Start playing to earn even more!"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
@@ -1988,21 +1988,21 @@
     },
     "Onboarding/Flying coins": {
       "id": "31834:5622", "size": [435, 733],
-      "code": "the app flies its own coins: fly() in app/src/ui/fly.js",
+      "code": "the app flies its own coins and bills: flyTo() and fly() in app/src/ui/fly.js; the bills are bill1 and bill2 (BILLS, app/assets/first-cash/), on every cash flight",
       "props": {},
       "layers": [
       ]
     },
     "Onboarding/Coin pile": {
       "id": "31928:7988", "size": [881, 496],
-      "code": "a picture: app/assets/onboarding/coin-pile.webp (the coins and their shadow, transparent), in Reward() and DoubleOffer() in app/src/screens/onboarding-ui.js",
+      "code": "a picture: app/assets/onboarding/coin-pile.webp (the coins and their shadow, transparent), in the Referral's ClaimPopup() (app/src/screens/referral-ui.js)",
       "props": {},
       "layers": [
       ]
     },
     "Onboarding/No wifi": {
       "id": "31930:8044", "size": [120, 104],
-      "code": "NoWifi() in app/src/ui/onboarding-parts.js, in BoostCard() when no video is ready; .ob-wifi in app/onboarding.css",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Wave 3", "fill": "", "stroke": "var:white #ffffff", "weight": 12, "radius": 0, "box": [6.3, 16, 107.5, 22.3]},
@@ -2015,7 +2015,7 @@
     },
     "Onboarding/Countdown": {
       "id": "31931:8073", "size": [166, 166],
-      "code": "Countdown() in app/src/ui/onboarding-parts.js, on GET NOW! in DoubleOffer(); .ob-count in app/onboarding.css; the seconds are FLOW.double.time.seconds",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {"Seconds": "7"},
       "layers": [
         {"k": "shape", "name": "Track", "fill": "var:navy/200 #0c23cf", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 166, 166]},
@@ -2025,7 +2025,7 @@
     },
     "Onboarding/Double offer / Offer=Coins": {
       "id": "31932:8073", "size": [1074, 2394],
-      "code": "DoubleOffer() in app/src/screens/onboarding-ui.js (kind \"double\": Offer=Coins, \"time\": Offer=Time; Doubled is twice Amount, Was and Now the flow's boost length and twice it); .ob-pop.offer, .ob-offer-card, .ob-doubled, .ob-for, .ob-x, .ob-keep in app/onboarding.css; the words are FLOW.double (design-system/onboarding-flow.json)",
+      "code": "not in the code: the coin onboarding is in Figma only: the cash onboarding has no 2x offer",
       "props": {"Amount": "+1000", "Doubled": "+2000", "Was": "15 min", "Now": "30 min"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
@@ -2052,7 +2052,7 @@
     },
     "Onboarding/Double offer / Offer=Time": {
       "id": "31938:8090", "size": [1074, 2394],
-      "code": "DoubleOffer() in app/src/screens/onboarding-ui.js (kind \"double\": Offer=Coins, \"time\": Offer=Time; Doubled is twice Amount, Was and Now the flow's boost length and twice it); .ob-pop.offer, .ob-offer-card, .ob-doubled, .ob-for, .ob-x, .ob-keep in app/onboarding.css; the words are FLOW.double (design-system/onboarding-flow.json)",
+      "code": "not in the code: the coin onboarding is in Figma only: the cash onboarding has no 2x offer",
       "props": {"Amount": "+1000", "Doubled": "+2000", "Was": "15 min", "Now": "30 min"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
@@ -3695,14 +3695,14 @@
     },
     "Onboarding/Cash": {
       "id": "32319:5797", "size": [63.5, 94.6],
-      "code": "a picture: app/assets/home/cash.webp in the coin's footprint, in Coins() with cash on (app/src/ui/onboarding-parts.js); .ob-coins.cash img in app/onboarding.css",
+      "code": "not in the code: the coin onboarding is in Figma only (the bills that fly are bill1 and bill2, BILLS in app/src/ui/fly.js)",
       "props": {},
       "layers": [
       ]
     },
     "Onboarding/Cash pile": {
       "id": "32319:5799", "size": [881, 496],
-      "code": "CashPile() in app/src/ui/onboarding-parts.js (six of app/assets/home/cash.webp, turned), in Reward() with s.cash; .ob-cash-pile in app/onboarding.css",
+      "code": "not in the code: the coin onboarding is in Figma only",
       "props": {},
       "layers": [
       ]

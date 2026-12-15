@@ -833,7 +833,7 @@ main { padding-top: 28px; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="#onboarding">BestPlay Design System</a>
+    <a class="brand" href="#firstcash">BestPlay Design System</a>
     <nav class="mainnav" id="mainnav" aria-label="Sections"></nav>
     <span class="bar-sp"></span>
     <a class="cta" id="figma-link" href="#" target="_blank" rel="noopener">Open in Figma</a>
@@ -951,7 +951,6 @@ main { padding-top: 28px; }
 <div class="protos" id="protos">
   <h1 class="vh">Flows</h1>
   <nav class="sublist" aria-label="Flows">
-    <a href="#onboarding" data-sub="onboarding">Onboarding</a>
     <a href="#firstcash" data-sub="firstcash">First cash out</a>
     <a href="#cashout" data-sub="cashout">Cash out</a>
     <a href="#referral" data-sub="referral">Referral</a>
@@ -959,24 +958,15 @@ main { padding-top: 28px; }
     <a href="#help" data-sub="help">Help</a>
   </nav>
   <div class="protos-main">
-<!-- The onboarding, the first cash out, the cash out, the referral program, the Treasure Trove and the Help are the web app itself (app/), framed in a phone with the app's own debug
+<!-- The onboarding with the first cash out, the cash out, the referral program, the Treasure Trove and the Help are the web app itself (app/), framed in a phone with the app's own debug
      menu and Play beside it: prototype/webapp.html?flow=<id> (tools/src/webapp.html). A section frames the flow it is named after
      (data-page="referral": ?flow=referral); tools/build.py checks it. Only the flow picked in the list is shown, and only its frame
      is in the page: the script below takes the others out (runFlows). -->
-<section class="page proto-sec" data-page="onboarding" data-label="Onboarding flow" hidden>
-  <article class="panel proto-panel">
-    <div class="proto-head">
-      <h2>Onboarding</h2>
-      <p class="desc">The web app itself. A new player's first session: the terms, the coach marks, the welcome reward, then the three missions and the 2x coins offer.</p>
-    </div>
-    <iframe class="proto-frame" title="Onboarding in the web app" src="prototype/webapp.html?flow=onboarding" loading="lazy"></iframe>
-  </article>
-</section>
 <section class="page proto-sec" data-page="firstcash" data-label="First cash out flow" hidden>
   <article class="panel proto-panel">
     <div class="proto-head">
       <h2>First cash out</h2>
-      <p class="desc">The web app itself. The onboarding in cash, for a new player: the welcome reward of $0.50 flying to a bar under the top strip, the coach on the bar (Reach $10 to unlock your first cash out), the ask for notifications (+$0.50, then the phone’s own ask), the tasks of Get your $5! paying cash, the Turn on alerts card while notifications are off, the Home’s coins converting into cash, CONGRATS! at $10, and the first cash out, after which the bar is gone. Under $10 the Cash out sheet says how far there is to go.</p>
+      <p class="desc">The web app itself. The onboarding, paying real cash, for a new player: a tour of the Home’s head, the welcome reward of $0.50 flying as bills to the bar under the top card and to the card’s own $5 bar, the coach on the bar (Reach $10 to unlock your first cash out), the ask for notifications (+$0.50, then the phone’s own ask), the tasks of Get your first $5 paying cash, then Mission complete, after which the card is gone; the Turn on alerts card while notifications are off, the Home’s coins converting into cash, CONGRATS! at $10, and the first cash out, after which the bar is gone. Under $10 the sheet says how far there is to go.</p>
     </div>
     <iframe class="proto-frame" title="The first cash out in the web app" src="prototype/webapp.html?flow=firstcash" loading="lazy"></iframe>
   </article>
@@ -1956,12 +1946,12 @@ main { padding-top: 28px; }
   var pages = [].slice.call(document.querySelectorAll(".page"));
   /* components and foundations are parked: still in the page, but not here, so they have no tab. */
   /* No prototype chain: a hash like #constructor or #toString must not find a property of Object and show a blank page. */
-  var TAB = Object.assign(Object.create(null), { onboarding: "flows", cashout: "flows", referral: "flows" });
+  var TAB = Object.assign(Object.create(null), { firstcash: "flows", cashout: "flows", referral: "flows" });
   /* A flow added the documented way (a .proto-sec in #protos, a line in its list) joins the Flows tab
      without a line above; without this its #hash fell back to the first flow. */
   pages.forEach(function (p) { if (p.classList.contains("proto-sec")) TAB[p.getAttribute("data-page")] = "flows"; });
   /* The nav is the Flows tab, then each other page that is its own tab, in document order. Flow
-     sub-pages (onboarding, cashout, referral) share the "flows" tab and are listed by the .sublist
+     sub-pages (firstcash, cashout, referral) share the "flows" tab and are listed by the .sublist
      inside it, so they are skipped here. The tab itself is the first of them (PROTO). */
   var PROTO = document.querySelector("#protos .sublist a").getAttribute("data-sub");
   var NAV = [{ id: PROTO, label: "Flows" }].concat(
@@ -1990,7 +1980,7 @@ main { padding-top: 28px; }
   var protos = document.getElementById("protos");
   /* Only the flow picked in the list runs. Each flow is the web app in a frame, and a frame shares this page's history: with every
      flow on the page, six apps ran at once and a Back in one could step onto this page's own entry (the page jumped to the top, to
-     the onboarding) or another flow's. A flow that is not picked has no frame: taking it out ends its app and its history entries.
+     the first flow) or another flow's. A flow that is not picked has no frame: taking it out ends its app and its history entries.
      Picked again, its frame goes back in and the flow starts afresh. */
   var flows = [].map.call(protos.querySelectorAll(".proto-sec"), function (sec) {
     var f = sec.querySelector(".proto-frame");

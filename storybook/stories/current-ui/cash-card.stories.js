@@ -16,7 +16,9 @@ export default {
     ...docs(
       "The card of the cash onboarding on the Home as the app looks today (\"Home - First cash out current\", the frame homescreen 49154, " +
         "at 20, 997): the fox, the time left, Get your first $5 and the cash so far on its bar, then the three tasks (Current UI/Cash task), " +
-        "all of them in sight; once they are claimed, Mission complete alone. Only the task the onboarding is on can be pressed.",
+        "all of them in sight; once they are claimed, Mission complete alone, and once that is claimed the card goes (Shortcut to big " +
+        "money! is in its place). Only the task the onboarding is on can be pressed. The bills it pays fly to the top bar and to its own " +
+        "bar.",
       ["Current UI/Cash card", "Current UI/Cash task"],
     ),
   },
@@ -27,7 +29,7 @@ export default {
   args: { state: "few", video: false },
   render: ({ state, video }) => {
     onboarding.setNoAd(!video);
-    const s = { cash: true, busy: false, step: null, ...STATES[state], m: [...STATES[state].m] };
+    const s = { busy: false, step: null, ...STATES[state], m: [...STATES[state].m] };
     return html`<section class="hc-k hc-card"><${CashCard} s=${s} /></section>`;
   },
 };

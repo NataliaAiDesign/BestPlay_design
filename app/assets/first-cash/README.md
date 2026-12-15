@@ -1,7 +1,7 @@
 # The first cash out's artwork
 
 The pictures of the first cash out as the app shows it now (Figma page "Home - First cash out current"), drawn by
-`app/src/screens/first-cash-ui.js`, exported from the frames at their Figma size and re-encoded as WebP from the masters in
+`app/src/screens/first-cash-ui.js` (the bills that fly: `app/src/ui/fly.js`), exported from the frames at their Figma size and re-encoded as WebP from the masters in
 `tools/assets/first-cash/`. They are pictures (shaded art), not vectors, and carry no tokens.
 
 | File | Where it is used |
@@ -13,5 +13,6 @@ The pictures of the first cash out as the app shows it now (Figma page "Home - F
 | `sheet-fox-done.webp`, `sheet-fox-ohno.webp` | the fox over the first cash out's sheet: Well done! and Oh no! (`FirstCashSheet()`) |
 | `sheet-pattern.webp` | the pattern at the foot of the sheet |
 | `games.webp` | the four games under Play now to earn more coins! on Oh no! |
-| `push-logo.webp` | the app's icon on the phone's notifications (`CashPush()`) |
+| `bill1.webp`, `bill2.webp` | the bills that fly, one and then the other (Figma `bill1` and `bill2`): every cash flight in the app, the onboarding's to the bar under the top card and to the card's own bar, the Referral's, the Treasure Trove's and the Cash Roulette's (`BILLS` in `app/src/ui/fly.js`), and the bills in the tour's coins turning into cash |
+| `push-logo.webp` | the app's icon on the phone's notifications (`CashPush()`, shown from the debug menu only) |
 | `push-art.webp` | the fox with the cash on the notification's purple card |
