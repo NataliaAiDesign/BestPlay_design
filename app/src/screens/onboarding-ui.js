@@ -237,6 +237,8 @@ const TOUR = [
 ];
 function TourCoach({ s, scroller }) {
   const T = TOUR[Math.min(s.tour, TOUR.length - 1)], g = useLit(T.sel, scroller, [s.tour]), left = useRemaining("convert", 60);
+  // a step whose place is not on this Home is skipped (our new Home, hidden, has the coins but not the pill or Double Your Coins)
+  useEffect(() => { if (!document.querySelector(T.sel)) onboarding.tourNext(); }, [s.tour]);
   if (!g) return null;
   const line = fill(FLOW.cash.tour.lines[s.tour], { time: hm(left) });
   return html`<${TapNext} H=${g.H} onTap=${() => onboarding.tourNext()}>
