@@ -106,7 +106,6 @@ export function Header({ kind = "Hub", title = "Referral\nprogram", eyebrow = "I
 
 // Referral/Segments: 7 parts of Referral/Progress bar, each "done" (Fill), "ready" (Ready, a reward to claim) or anything else (Track)
 export const Segments = ({ states }) => html`<div class="rf-seg" aria-hidden="true">${states.map((st, i) => html`<i key=${i} class=${st === "done" ? "on" : st === "ready" ? "rd" : ""}></i>`)}</div>`;
-const segs = (p, list) => html`<${Segments} states=${list.map((_, i) => stateOf(p, i, list))} />`;
 
 // Referral/Progress bar as the Pass card places it: the Track at its full length, the Fill as long as the progress (pct, 0 to 100)
 export const ProgressBar = ({ pct }) => html`<div class="rf-bar" aria-hidden="true"><i style=${"width:" + pct + "%"}></i></div>`;
@@ -197,7 +196,7 @@ export const PassCard = ({ kind = "Friend", n = 1, tone = "Default", name = "Fri
 // the Info row under a Pass card once all 7 are done (the cash out's InfoRow, with its bulb)
 export const InfoRow = ({ children }) => html`<div class="rf-info-row"><span class="tile"><img src="assets/cashout/tip-bulb.png" alt="" /></span><p>${children}</p></div>`;
 
-/* Referral/Home banner, on the Home between the streak row and the 2x coins. Four faces (Kind): Invite, the invitation; Friends, friends
+/* Referral/Home banner, on the Home under Double Your Coins and the streak, over the card. Four faces (Kind): Invite, the invitation; Friends, friends
    who are playing; Claim, a reward to claim (the red Count in the corner); Welcome, the welcome bonus of a friend's code. It sits on the
    Home, so its pieces are placed in the Home's units with Figma's numbers. */
 const BANNER = { Invite: "hero", Friends: "friends", Claim: "ready", Welcome: "gift" };

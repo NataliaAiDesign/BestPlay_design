@@ -1,7 +1,7 @@
 import { html } from "../../../app/vendor/htm-preact.js";
 import { Note } from "../../../app/src/screens/referral-ui.js";
 import { docs } from "../figma.js";
-import { page, layer, PAGE } from "./rf.js";
+import { page, PAGE } from "./rf.js";
 
 const STREAK = "Streak reset: your friend missed a day. The streak targets start again from day 1.";
 

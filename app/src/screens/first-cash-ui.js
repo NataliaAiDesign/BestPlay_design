@@ -12,7 +12,7 @@
    Over the Home (FirstCashLayer): Earn more with Notifications (NotifyPopup), the phone's own ask (SystemAsk), Attention! when the phone
    will not ask again, the phone's settings opening, Congrats when the first cash out is ready (CashPopup, which also draws the
    onboarding's Welcome Reward in cash), the first cash out's sheet (FirstCashSheet: Well done! from $10, Oh no! under it, in SheetHost)
-   and the phone's notifications sliding down over all of it (CashPush, in PushHost).
+   and the phone's notifications sliding down over all of it (CashPush, in PushHost), only from the debug menu.
 
    Everything is in the Home's own system (home.css): Figma pixels times --u, placed with at(), the type scale and the shared palette. The
    popups are the onboarding's (.ob-pop: the dim, the body that fits the screen, the pop in); their own look is app/first-cash.css. The
@@ -28,7 +28,7 @@ import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { press } from "../ui/kit.js";
 import { rectOf, flyTo, BILLS } from "../ui/fly.js";
-import { A, H, at, fold, CloseIcon, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
+import { H, at, fold, CloseIcon, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useFit, useShown, onboardingStory } from "./onboarding-ui.js";
 import { whole } from "./cashout-ui.js";
@@ -62,7 +62,7 @@ export const RewardChip = ({ x, y, amount, fc }) => html`<span class="f fc-chip"
 /** what a popup pays, with the bills right after it (the cash popup's gold, the notifications popup's blue): the two in one row across
     the card, centred, so the bills keep their place by the words however wide they are (Figma: 25 after the text, 1.27 times as
     tall as the figures, centred on them; app/first-cash.css). cls: the amount's look; fc: its data-fc */
-const Amount = ({ y, cls, fc, children }) => html`<p class="t fc-amount" style=${at(59, y, 956, 176, 100)} data-fc=${fc}>
+const Amount = ({ y, cls, fc, children }) => html`<p class="t fc-amount" style=${at(59, y, 956, 176, 140)} data-fc=${fc}>
   <span class=${cls}>${children}</span><img class="fc-amount-bills" src=${FC("bills.webp")} alt="" />
 </p>`;
 
@@ -302,8 +302,8 @@ function useSheetFit() {
 
 /* ---------- the phone's notifications (Figma "Home - First cash out current", PUSH NOTIFICATIONS) ----------
    Figma "First cash out/Push", Layout = Expanded (after a claim of the card pays: the card's cash so far of its $5, the claims left, its
-   bar), Compact (the cash nears $10: the bar to the first cash out), Gift (as a locked phone shows it: the line alone). They slide down
-   over the app; a tap puts one away. Drawn 1481 Figma pixels wide, as the design, scaled to the screen less 2 x 19 */
+   bar), Compact (the cash nears $10: the bar to the first cash out), Gift (as a locked phone shows it: the line alone). The debug menu
+   slides them down over the app (the run itself sends none); a tap puts one away. Drawn 1481 Figma pixels wide, as the design, scaled to the screen less 2 x 19 */
 export function CashPush({ layout = "Expanded", cash = "$0.30", goal = "$5.00", line = "", done = 0.06, time = "11:08 AM", on = true, onTap }) {
   const P = CASH.push, title = fill(layout === "Gift" ? P.gift : P.collected, { cash, goal }), d = Math.max(0, Math.min(1, done));
   const label = "Notification: " + title + (layout === "Expanded" ? ". " + line : "");
@@ -374,7 +374,7 @@ function SheetHost({ s }) {
     time=${hm(remaining("convert"))} live=${live} onCashOut=${() => firstCash.sheetCashOut()} onHistory=${() => firstCash.sheetHistory()} onClose=${() => firstCash.closeSheet()} />`;
 }
 
-/** the phone's notification as the run says (core/first-cash.js, push): the card's cash so far after a claim, the cash near $10 */
+/** the phone's notification the debug menu put up (core/first-cash.js, push): the card's cash so far after a claim, the cash near $10 */
 function PushHost({ s }) {
   const [p, live] = useLinger(s.push);
   if (!p) return null;

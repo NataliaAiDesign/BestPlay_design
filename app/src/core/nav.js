@@ -105,11 +105,11 @@ export function createNav(layersEl, routes) {
   const edge = document.getElementById("edge") || Object.assign(document.createElement("div"), { id: "edge" });
   if (!edge.parentNode) layersEl.parentNode.appendChild(edge);
   function edgeSwipe() {
-    let x0 = 0, y0 = 0, dx = 0, on = false, top, below;
+    let x0 = 0, dx = 0, on = false, top, below;
     const w = () => layersEl.clientWidth;
     edge.addEventListener("touchstart", (e) => {
       if (layers.length < 2) return;
-      const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; on = true;
+      x0 = e.touches[0].clientX; dx = 0; on = true;
       top = layers[layers.length - 1].el; below = layers[layers.length - 2].el; top.classList.add("drag"); below.classList.add("drag");
     }, { passive: true });
     edge.addEventListener("touchmove", (e) => {

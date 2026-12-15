@@ -1,8 +1,7 @@
 import { html } from "../../../app/vendor/htm-preact.js";
 import { FoundCard } from "../../../app/src/screens/help-ui.js";
 import { docs } from "../figma.js";
-import { HP } from "./hp.js";
-import { ICONS } from "./hp.js";
+import { HP, ICONS } from "./hp.js";
 
 export default {
   title: "Help/Found card",

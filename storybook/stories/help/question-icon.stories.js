@@ -1,8 +1,7 @@
 import { html } from "../../../app/vendor/htm-preact.js";
 import { QuestionIcon } from "../../../app/src/screens/help-ui.js";
 import { docs } from "../figma.js";
-import { HP } from "./hp.js";
-import { ICONS } from "./hp.js";
+import { HP, ICONS } from "./hp.js";
 
 const NAME = { review: "Review", accounts: "Accounts", phone: "Phone", face: "Face", coins: "Coins", provider: "Provider", games: "Games", amazon: "Amazon",
   legit: "Legit", details: "Details", hotdeals: "Hot Deals", referral: "Referral" };

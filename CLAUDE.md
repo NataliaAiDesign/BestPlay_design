@@ -58,8 +58,8 @@ rendered by the exported function the screen itself draws it with, never a copy 
   (the Profile, the Help home, the questions and answers, the chat with Besty): white, with its cards, notes and Besty's bubbles
   in the light blue `blue/50`. It is a service of its own, apart from the other popups, and the surveys will use its look too.
 - Every text layer uses a text style from the library. The styles are named font / weight / size, not by feature, and there are
-  only these: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`, `60`, `72`, `100` for titles
-  and emphasis; `Baloo/Regular/48`, `52`, `60`, `72`, `100` for the big Baloo titles and numbers; `Pixelify/Bold/28`. Plus Jakarta Sans
+  only these: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`, `60`, `72`, `100`, `140` for
+  titles and emphasis (140: what the first cash out's popups pay); `Baloo/Regular/48`, `52`, `60`, `72`, `100` for the big Baloo titles and numbers; `Pixelify/Bold/28`. Plus Jakarta Sans
   comes in Medium (500) and Bold (700) only; no Regular, SemiBold, ExtraBold or italic, and no Nunito. QUARTZO is gone from the file.
 - **No new font sizes.** A text takes the nearest size of its weight, never one in between or a new one (a bold text under 32 becomes
   Medium 28; a tie goes to the smaller size; a bold run inside a Medium 42 sentence is Bold 42). Every time a feature is added or

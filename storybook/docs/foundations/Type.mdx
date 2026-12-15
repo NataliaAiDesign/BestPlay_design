@@ -1,33 +1,38 @@
 import { Meta, Typeset } from "@storybook/addon-docs/blocks";
 
-export const SCALE = [28, 36, 42, 48, 52, 60, 72, 82, 100];
+export const MEDIUM = [28, 36, 42, 48];
+export const BOLD = [36, 42, 48, 52, 60, 72, 100, 140];
+export const BALOO = [48, 52, 60, 72, 100];
 
 <Meta title="Foundations/Type" />
 
 # Type
 
-One scale of nine sizes, in Figma pixels: **28, 36, 42, 48, 52, 60, 72, 82, 100**. Every text uses one of them, through a text style of
-the library; a new text takes the nearest, never a size in between. Line height auto, no letter spacing. The samples below are drawn at
-Figma's size (1:1); on a phone the screen is drawn at about 0.38 of it.
+Every text uses a text style of the library. The styles are named font / weight / size, in Figma pixels (the screens are 1080 wide),
+not by feature, and there are eighteen: the ones below, and `Pixelify/Bold/28`. A new text takes the nearest size of its weight, never a
+size in between or a new one. Line height auto, no letter spacing. The samples are drawn at Figma's size (1:1); on a phone the screen is
+drawn at about 0.36 of it.
 
-In the app a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS. `python3 tools/figma_home_sync.py check`
-fails on a size off the scale, in Figma and in the app.
+In the app a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on its weight's scale; on the 393-point
+screens (the cash out) the type tokens of `design-system/tokens.json`, each naming its style. `python3 tools/figma_home_sync.py check`
+fails on a size off its weight's scale, in Figma and in the app. A text too long for its box steps down its own scale (`app/src/core/fit.js`).
 
 ## Plus Jakarta Sans Medium (500): running text
 
-Styles `Text/<size> Medium`.
+Styles `Jakarta/Medium/28`, `36`, `42`, `48`.
 
-<Typeset fontSizes={SCALE} fontWeight={500} fontFamily='"Plus Jakarta Sans", system-ui, sans-serif' sampleText="Play 1 level" />
+<Typeset fontSizes={MEDIUM} fontWeight={500} fontFamily='"Plus Jakarta Sans", system-ui, sans-serif' sampleText="Play 1 level" />
 
-## Plus Jakarta Sans Bold (700): emphasis
+## Plus Jakarta Sans Bold (700): titles and emphasis
 
-Styles `Text/<size> Bold`. No Regular, SemiBold, ExtraBold or italic.
+Styles `Jakarta/Bold/36`, `42`, `48`, `52`, `60`, `72`, `100`, `140` (140: what the first cash out's popups pay). No Regular, SemiBold,
+ExtraBold or italic.
 
-<Typeset fontSizes={SCALE} fontWeight={700} fontFamily='"Plus Jakarta Sans", system-ui, sans-serif' sampleText="Claim! 1000" />
+<Typeset fontSizes={BOLD} fontWeight={700} fontFamily='"Plus Jakarta Sans", system-ui, sans-serif' sampleText="Claim! $0.50" />
 
-## Baloo: titles and big numbers
+## Baloo: the big titles and numbers
 
-Styles `Display/<size>`, at the large end of the scale. The app draws Baloo with Baloo 2 ExtraBold; the screen title adds its stroke and
+Styles `Baloo/Regular/48`, `52`, `60`, `72`, `100`. The app draws Baloo with Baloo 2 ExtraBold; the screen title adds its stroke and
 shadow in CSS (Shared/Screen title).
 
-<Typeset fontSizes={[52, 60, 72, 82, 100]} fontWeight={800} fontFamily='"Baloo 2", "Baloo", system-ui, sans-serif' sampleText="2X COINS · It’s ON" />
+<Typeset fontSizes={BALOO} fontWeight={800} fontFamily='"Baloo 2", "Baloo", system-ui, sans-serif' sampleText="WELCOME REWARD" />

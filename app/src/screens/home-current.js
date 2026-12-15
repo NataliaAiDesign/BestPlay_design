@@ -1,25 +1,26 @@
 /* The Home as the app looks today (Figma "Home - First cash out current", the frames "homescreen" 49154 and 38588; "Current UI/Home
    screen"): the app's only Home (our new Home, "Home/Screen", is in Figma only), and every flow plays here: the onboarding and the
-   first cash out, the Cash out, the Referral, the Treasure Trove (through the Events tab) and the Help (through the menu).
+   first cash out, the Cash out, the Referral, the Treasure Trove (through the Events tab) and the Help (through the Profile tab).
 
    Top to bottom, as the frame has it, in its own Figma pixels (1080 wide: .hc-k gives these parts --u for that width, app/home.css):
      - the head: the blue with its wave (HeadWave: Figma "wave", its three layers drawn here) and the games drawn on it (the pattern, a
-       picture), the menu (to the Profile), the top card (TopCard: the coins, the time to the next conversion, Cash out), the first cash
-       out's bar under it for the first-time player (CurrentCashBar, screens/first-cash-ui.js), Double Your Coins and the streak
+       picture), the top card (TopCard: the coins, the time to the next conversion, Cash out), the first cash out's bar under it for the first-time player (CurrentCashBar, screens/first-cash-ui.js), Double Your Coins and the streak
        (pictures). Without the bar the two move up by its height and the blue with them, so its wave stays 79 under the streak
      - the card, 122 under the streak: the onboarding's (CashCard, screens/first-cash-ui.js) until its $5 is collected, or else Shortcut
        to big money! (a picture); the Referral's banner (InviteBanner, screens/referral-ui.js) above it while a friend flow is on
      - Turn on notifications (CurrentAlerts, screens/first-cash-ui.js) while the first-time player has notifications off
      - the rest of the page, the Mission Board to the games (a picture)
-   The tabs (a picture: Home, Tasks, Cashout, Events) stay at the foot, with a tap area on each quarter, and a blue strip under the
-   phone's status bar stays at the top as the page scrolls under it. The head stays at the top too, under the strip, and folds as the
-   page scrolls (the frame "homescreen" 48551): see CurrentHome.
+   The tabs (Figma "BOTTOM MENU": Home, Tasks, Cashout, Events, Profile; TabBar in ui/tab-bar.js) stay at the foot, and a blue strip
+   under the phone's status bar stays at the top as the page scrolls under it. The head stays at the top too, under the strip, and folds
+   as the page scrolls (the frame "homescreen" 48551): see CurrentHome.
 
    The parts that are not live are pictures exported from the frame (app/assets/home-current/, masters in tools/assets/home-current/):
    this UI is not built from our library. What a player can change is live: the coins, the cash, the time, the bar, the card. */
 import { html, useRef, useEffect } from "../../vendor/htm-preact.js";
 import { press } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
+import { TabBar } from "../ui/tab-bar.js";
+import { reducedMotion } from "../core/platform.js";
 import { useRemaining, hm } from "../core/clock.js";
 import { at, fold } from "../ui/onboarding-parts.js";
 import { useOnboarding } from "./onboarding-ui.js";
@@ -68,7 +69,7 @@ function Card() {
   const o = useOnboarding(), f = useFirstCash();
   if (o && o.card && !firstCash.ready && !(f && f.paid)) return html`<section class="hc-k hc-card" aria-label="Your tasks"><${CashCard} s=${o} /></section>`;
   return html`<button class="hm-btn hc-pic hc-shortcut" aria-label="Shortcut to big money!" onClick=${press(soon("Shortcut to big money!"))}>
-    <img src=${A("shortcut.webp")} alt="" loading="lazy" />
+    <img src=${A("shortcut.webp")} width="1074" height="404" alt="" loading="lazy" decoding="async" />
   </button>`;
 }
 
@@ -85,9 +86,6 @@ export const HeadWave = ({ dy = 0 }) => html`
   </svg>
   <img class="f hc-pattern hc-up" style=${at(-8, -10 + dy, 1095, 813)} src=${A("pattern.webp")} alt="" draggable="false" />`;
 
-// the four tabs of the picture, a quarter of its width each
-const TABS = [["home", "Home"], ["tasks", "Tasks"], ["cashout", "Cashout"], ["events", "Events"]];
-
 const FOLD = 325;   // how far the page scrolls while the head folds: the streak's foot (875) up to the small Double Your Coins' (550)
 
 /** the Home's parts, in the Home's screen (Home in screens/home.js, which adds the layers over it): the status strip, the page that
@@ -95,22 +93,22 @@ const FOLD = 325;   // how far the page scrolls while the head folds: the streak
     zero: no cash yet; invite: the Referral's banner, or nothing. The head stays at the top as the page scrolls under it, and folds as
     it goes (--hp, 0 to 1 over the first FOLD of the scroll): the top card and the bar to their Size Small, Double Your Coins and the
     streak go up with the page and fade, the small Double Your Coins comes, and the blue with its wave goes up with the page to sit under
-    it; the page goes on scrolling under the wave */
+    it; the page goes on scrolling under the wave. A scroll the player lets go of with the head half folded ends open or folded,
+    whichever is nearer, as a phone's large title does (only the player's own: the coach's and the flying bills' scrolls stop where
+    they stop) */
 export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite = null }) {
   const f = useFirstCash(), o = useOnboarding(), head = useRef(null);
   const lit = !!o && o.step === "tour" && o.tour === 1;   // the tour's coins turning into cash: the pill in gold
   const bar = !!f && !f.paid, dy = bar ? 0 : -BAR;   // without the bar the double, the streak and the picture move up
-  const top = () => scroller.current && scroller.current.scrollTo({ top: 0, behavior: "smooth" });
+  const glide = (top) => scroller.current && scroller.current.scrollTo({ top, behavior: reducedMotion() ? "auto" : "smooth" });
   const openCash = () => firstCash.openCash();   // the run's sheet before the first cash out, else the Cash out sheet
-  const tab = (id) => () => (id === "home" ? top() : id === "cashout" ? openCash() : nav.go("/" + id));
   useEffect(() => {
     const sc = scroller.current, hd = head.current;
     if (!sc || !hd) return;
-    let raf = 0, was = null;
+    let raf = 0, was = null, fold = 0, user = false, held = false, input = 0, idle = 0;
     const set = () => {
       raf = 0;
-      const u = hd.offsetWidth / 1080, hp = u ? Math.max(0, Math.min(1, sc.scrollTop / (FOLD * u))) : 0;
-      const min = hp > 0.5;
+      const hp = fold ? Math.max(0, Math.min(1, sc.scrollTop / fold)) : 0, min = hp > 0.5;
       hd.style.setProperty("--hp", hp.toFixed(4));
       // what has faded out takes no tap, no focus and is not read out: the big Double Your Coins and the streak folded, the small one open
       if (min !== was) {
@@ -119,11 +117,33 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
         hd.querySelectorAll(":scope > .hc-small").forEach((b) => (b.inert = !min));
       }
     };
-    const on = () => { if (!raf) raf = requestAnimationFrame(set); };
-    sc.addEventListener("scroll", on, { passive: true });
-    addEventListener("resize", on);
-    set();
-    return () => { sc.removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); };
+    const size = () => { fold = (FOLD * hd.offsetWidth) / 1080; set(); };   // the fold in the screen's own pixels
+    // the scroll has ended, the finger off: if the player scrolled it (a finger on the page, a wheel, a key) and the head is half
+    // folded, the head goes on to the nearer end. A scroll the app made (the coach's, the flying bills') stays where it stops
+    const settle = () => {
+      if (held) return;
+      const mine = user;
+      user = false;
+      const y = sc.scrollTop;
+      if (mine && y > 1 && y < fold - 1) glide(y < fold / 2 ? 0 : fold);
+    };
+    // the end of a scroll: scrollend where the browser has it, and else (and as a backstop) a short pause in its scroll events
+    const wait = () => { clearTimeout(idle); idle = setTimeout(settle, 140); };
+    const on = () => {
+      if (held || performance.now() - input < 300) user = true;
+      if (!raf) raf = requestAnimationFrame(set);
+      if (user) wait();
+    };
+    const evs = [["scroll", on], ["scrollend", settle],
+      ["touchstart", () => { held = true; }], ["touchend", () => { held = false; if (user) wait(); }], ["touchcancel", () => { held = false; if (user) wait(); }],
+      ["wheel", () => { input = performance.now(); }], ["keydown", () => { input = performance.now(); }]];
+    evs.forEach(([e, f]) => sc.addEventListener(e, f, { passive: true }));
+    addEventListener("resize", size);
+    size();
+    return () => {
+      evs.forEach(([e, f]) => sc.removeEventListener(e, f));
+      removeEventListener("resize", size); cancelAnimationFrame(raf); clearTimeout(idle);
+    };
   }, []);
   return html`
     <div class="hc-status"></div>
@@ -139,20 +159,13 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
         <button class="f hm-btn hc-pic hc-small" style=${at(42, 415 + dy, 995, 135)} aria-label="Double Your Coins!" onClick=${press(soon("Double Your Coins"))}>
           <img src=${A("double-small.webp")} alt="" />
         </button>
-        <button class="f hm-btn hc-menu" style=${at(903, 56, 109, 73)} aria-label="Menu" data-home="menu" onClick=${press(() => nav.go("/profile"))}>
-          <img src=${A("menu.webp")} alt="" />
-        </button>
         <${TopCard} coins=${coins} cash=${cash} zero=${zero} bar=${bar} lit=${lit} onCash=${openCash} />
         <${CurrentCashBar} y=${323} />
       </header>
       ${invite}
       <${Card} />
       <${CurrentAlerts} />
-      <img class="hc-rest" src=${A("rest.webp")} alt="" loading="lazy" />
+      <img class="hc-rest" src=${A("rest.webp")} width="1074" height="5424" alt="" loading="lazy" decoding="async" />
     </div>
-    <nav class="hc-tabs" aria-label="Main">
-      <img src=${A("tabs.webp")} alt="" />
-      ${TABS.map(([id, label], i) => html`<button class="hc-hit" key=${id} style=${"--i:" + i} data-tab=${id} aria-label=${label}
-        aria-current=${id === "home" ? "page" : null} onClick=${press(tab(id))}></button>`)}
-    </nav>`;
+    <${TabBar} nav=${nav} on="home" bar="home" onTop=${() => glide(0)} run=${{ cashout: openCash }} />`;
 }

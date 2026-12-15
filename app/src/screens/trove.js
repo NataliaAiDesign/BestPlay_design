@@ -262,7 +262,7 @@ export const PreviousRewards = ({ x = 0, y = 0, onOpen = noop }) => html`<button
    331, 65 from the left; the Emerald Box's 540 (40 above it); the
    strip's 274; the games' 3970 (the first card 56 down, one card to the next 568: 506 tall, 62 apart); See previous rewards' 365 (its
    pill 122 down) */
-const HEAD = 735, BLOCK = 331, BOX_ROW = 540, STRIP = 274, CARD_TOP = 56, CARD_STEP = 568, PREV = 365;
+const HEAD = 735, BLOCK = 331, STRIP = 274, CARD_TOP = 56, CARD_STEP = 568, PREV = 365;
 const GAMES_H = CARD_TOP + CARD_STEP * (GAMES.length - 1) + 506;
 export function pageRows(qualified) {
   const block = HEAD, box = HEAD + (qualified ? BLOCK : 0) + 40, strip = box + 500, games = strip + STRIP, prev = games + GAMES_H;

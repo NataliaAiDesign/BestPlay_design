@@ -100,6 +100,7 @@ h1, h2, h3, p { margin: 0; }
 [data-fit="52"] { --fs: 52 !important; font-size: calc(52 * var(--u)) !important; }
 [data-fit="60"] { --fs: 60 !important; font-size: calc(60 * var(--u)) !important; }
 [data-fit="72"] { --fs: 72 !important; font-size: calc(72 * var(--u)) !important; }
+[data-fit="100"] { --fs: 100 !important; font-size: calc(100 * var(--u)) !important; }
 
 /* ---------- the debug dashboard: the "i" at the bottom left, above the Home's tab bar and its Home icon, on every screen; its menu opens above it ----------
    --hu is one Figma pixel of the Home (home.css, which is 1074 wide and at most 560 px), --dbg-y the height of the Home's tab bar: 2 + 10 + 141.64
