@@ -51,6 +51,7 @@ import { onboarding } from "../core/onboarding.js";
 import { referral } from "../core/referral.js";
 import { reducedMotion } from "../core/platform.js";
 import { Row } from "./leaders.js";
+import { onTop } from "../core/nav.js";
 
 const A = (f) => "assets/trove/" + f;
 const noop = () => {};
@@ -526,7 +527,7 @@ export function troveFeature(nav) {
    (screens/home-current.js), which has no event banner: the way to the event is its Events tab and the August card there, and the way
    back to the Home, Back and then Events' Home tab. */
 function troveStory(nav, end) {
-  const q = (sel) => document.querySelector(".layer.on " + sel);   // on the page on top, not the one sliding away under it
+  const q = onTop;
   const top = (sel) => document.querySelector(sel);                 // the popups' layer, over every page
   const pattern = () => (nav.route && nav.route.pattern) || "";
   const run = trove.state.run;
@@ -537,7 +538,7 @@ function troveStory(nav, end) {
   let homeward = false;   // on the way back to the Home (Events is between it and the event)
   // to the event from the Home: the Events tab, then the August card; on Events on the way back, its Home tab
   const toEvent = (p) => {
-    if (p === "/") { homeward = false; return q('.hc-tabs [data-tab="events"]'); }
+    if (p === "/") { homeward = false; return q('.hm-tabs [data-tab="events"]'); }
     if (p === "/events") return homeward ? q('.hm-tabs .tab[data-tab="home"]') : q(".ev-art.aug");
     return q(".scr-back");
   };

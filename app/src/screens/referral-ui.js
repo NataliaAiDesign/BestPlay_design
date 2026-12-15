@@ -14,6 +14,7 @@ import { reducedMotion } from "../core/platform.js";
 import { rectOf, flyTo } from "../ui/fly.js";
 import { TopCard } from "./home-current.js";
 import { useStore } from "../core/store.js";
+import { onTop, topLayer } from "../core/nav.js";
 
 hooks.rect = rectOf;
 hooks.flyTo = flyTo;
@@ -555,7 +556,7 @@ function Push({ s, nav }) {
    (a friend joins, a week passes) Play makes happen itself with act(id), the debug menu's own, after a pause so the screen before it can be
    seen; the toast says what happened. nav says which page is on top. */
 function referralStory(nav, act) {
-  const q = (sel) => document.querySelector(".layer.on " + sel) || null;   // on the page on top, not the one sliding away under it
+  const q = onTop;
   const top = (sel) => document.querySelector(sel);                       // the layer over every page: the popups, the sheet, the push
   let atCh = -1, at = 0, read = 0;
   const fire = (c, id) => {
@@ -565,7 +566,7 @@ function referralStory(nav, act) {
     at = now; act(id); return null;
   };
   const route = () => placeOf(nav);
-  const friendBtn = (n) => [...document.querySelectorAll(".layer.on .rf-fr")].find((b) => b.querySelector(".rf-av").textContent === String(n)) || null;
+  const friendBtn = (n) => { const l = topLayer(); return (l && [...l.querySelectorAll(".rf-fr")].find((b) => b.querySelector(".rf-av").textContent === String(n))) || null; };
   return () => {
     const s = referral.state;
     if (!s) return "done";

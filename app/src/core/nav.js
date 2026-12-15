@@ -24,6 +24,11 @@ function compile(pattern) {
   return { re: new RegExp("^" + re + "$"), names };
 }
 
+/** the screen in front: the last layer on (the one under it stays on, to slide back to; one leaving is no longer on) */
+export const topLayer = () => [...document.querySelectorAll(".layer.on")].pop() || null;
+/** what sel finds on the screen in front */
+export const onTop = (sel) => { const l = topLayer(); return l ? l.querySelector(sel) : null; };
+
 export function createNav(layersEl, routes) {
   const table = routes.map((r) => ({ ...r, ...compile(r.pattern) }));
   const layers = [];   // [{ path, route, params, el }], bottom first

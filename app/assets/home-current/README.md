@@ -2,7 +2,7 @@
 
 Pictures of the Home as players have it today (Figma page "Home - First cash out current", the frames `homescreen` 49154 and 38588;
 `Current UI/Home screen`), drawn by `app/src/screens/home-current.js`: the only Home the app shows for now. The parts a player changes
-are live (the top card, the first cash out's bar, the card, Turn on alerts, the Referral's banner, and the tabs: Figma `BOTTOM MENU`,
+are live (the top card, the first cash out's bar, the card, Turn on alerts, the Referral's banner, and the tabs: the app's one bar,
 `TabBar` in `app/src/ui/tab-bar.js` with its icons in `app/assets/home/`); the rest is these pictures, exported
 from the frame at its own width (1080, the long ones at 1074) and re-encoded as WebP from the masters in `tools/assets/home-current/`.
 They are pictures (shaded art), not vectors, and carry no tokens.

@@ -10,8 +10,8 @@
        to big money! (a picture); the Referral's banner (InviteBanner, screens/referral-ui.js) above it while a friend flow is on
      - Turn on notifications (CurrentAlerts, screens/first-cash-ui.js) while the first-time player has notifications off
      - the rest of the page, the Mission Board to the games (a picture)
-   The tabs (Figma "BOTTOM MENU": Home, Tasks, Cashout, Events, Profile; TabBar in ui/tab-bar.js) stay at the foot, and a blue strip
-   under the phone's status bar stays at the top as the page scrolls under it. The head stays at the top too, under the strip, and folds
+   The tabs (TabBar in ui/tab-bar.js, the same bar as Events', the Leaderboard's and the Profile's: Home, Cashout, Events, Leaderboard,
+   Profile) stay at the foot, and a blue strip under the phone's status bar stays at the top as the page scrolls under it. The head stays at the top too, under the strip, and folds
    as the page scrolls (the frame "homescreen" 48551): see CurrentHome.
 
    The parts that are not live are pictures exported from the frame (app/assets/home-current/, masters in tools/assets/home-current/):
@@ -167,5 +167,5 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
       <${CurrentAlerts} />
       <img class="hc-rest" src=${A("rest.webp")} width="1074" height="5424" alt="" loading="lazy" decoding="async" />
     </div>
-    <${TabBar} nav=${nav} on="home" bar="home" onTop=${() => glide(0)} run=${{ cashout: openCash }} />`;
+    <${TabBar} nav=${nav} on="home" onTop=${() => glide(0)} />`;
 }

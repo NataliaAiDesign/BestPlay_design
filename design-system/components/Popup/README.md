@@ -2,7 +2,7 @@
 
 The one frame for every centered pop-up: offers, rewards, summaries and confirmations. The cash-out sheet slides up from the bottom and is a separate component (`CashoutSheet`); it does not follow these rules.
 
-Styles: `tools/src/popup.css` (copied into `design-system/components/onboarding.css` by `tools/build.py`). Colours come from tokens. RewardCard is built on it. The app's popups (`app/referral.css`) started from it and are the app's own now: a change here does not need to be made there.
+Code: `tools/src/popup.src.js` and `tools/src/popup.css`, built into `design-system/components/popup.js` and `.css` by `tools/build.py` for the website's Components page. Colours come from tokens. The app's popups (`app/referral.css`) started from it and are the app's own now: a change here does not need to be made there.
 
 ## Fixed for every pop-up
 
@@ -10,7 +10,7 @@ Styles: `tools/src/popup.css` (copied into `design-system/components/onboarding.
 |---|---|
 | Width | Screen width minus 24pt each side (345pt on a 393pt screen) |
 | Corners | 26pt |
-| Backdrop | `scrim-strong`, `rgba(8, 10, 28, 0.84)`, over the whole screen. The coach mark dims with the same token |
+| Backdrop | `scrim-strong`, `rgba(8, 10, 28, 0.84)`, over the whole screen |
 | Entrance | Scale 0.7 → 1 and rise 30pt, 500ms, bouncy easing; backdrop fades in 300ms |
 | Body padding | 24pt top, 20pt sides and bottom |
 | Slot order | Header art → title → body → one main button |
@@ -25,7 +25,7 @@ Styles: `tools/src/popup.css` (copied into `design-system/components/onboarding.
 ## Free per feature
 
 - **Header**: colour or gradient (`--pp-head`), an illustration or logo, an optional curved bottom edge (`data-curve`).
-- **Art above the card**: anything in `.pp-over` may poke out past the top edge (the coins on the reward pop-ups).
+- **Art above the card**: anything in `.pp-over` may poke out past the top edge.
 - **Effects**: rays, particles and confetti, behind the card or inside the header. Keep them slow and soft.
 - **Card colour**: `--pp-bg`. For a dark card set `data-card="dark"` (the `card="dark"` prop): text turns white and, without a `--pp-bg`, the card uses the `overlay` token. Cards stay light in the app's dark mode unless you ask for a dark card.
 - **Body content**: a timer, a coin pile, an amount, a short list. It goes between the title and the button.
@@ -51,5 +51,4 @@ Buttons are flat: one solid colour, no gradient, no drop shadow. The label is wh
 
 ## Where it is used
 
-- Onboarding: Welcome reward, Congrats, 2x boost offer.
 - Referral: "How it works", "Code accepted!" (the welcome coins) and the milestone recap.

@@ -37,16 +37,19 @@
 .hm-scroll::-webkit-scrollbar { display: none; }
 .hm-sec { position: relative; margin: calc(23 * var(--u)) auto 0; }
 
-/* ---------- the tabs at the bottom (ui/tab-bar.js), the same on Events, the Leaderboard and the Profile: they keep the Home's 1074 px,
-   whatever the screen's own width in Figma is. The icons are masks in the tab's colour, grey, or blue for the screen you are on, placed
-   from the tab's middle (TabBar); the Home's own bar is .hc-tabs, at the end ---------- */
-.hm-tabs { --u: calc(100cqw / 1074); flex: none; display: flex; justify-content: space-between; align-items: flex-start; padding: calc(10 * var(--u)) calc(86.4 * var(--u)) max(var(--safe-b), calc(75 * var(--u))); border-top: calc(2 * var(--u)) solid var(--p-blue-100); background: var(--p-white); }
-.tab { position: relative; flex: none; width: calc(94 * var(--u)); height: calc(141.64 * var(--u)); color: var(--p-grey-500); }
-.tab:nth-child(1), .tab:nth-child(4) { width: calc(92.16 * var(--u)); }
+/* ---------- the tabs at the bottom (ui/tab-bar.js): one bar on the Home, Events, the Leaderboard and the Profile, the Home's as the app
+   looks today (Figma "BOTTOM MENU": its line, the icons 51.84 under its top, 45.56 over its foot, a taller home indicator adding the rest
+   in white). Each tab is an equal part of the bar between 30.5 at its sides, so the first and the last sit where Figma's bars have them,
+   and its tap area is the bar's height. The icons are masks in the tab's colour, grey, or blue for the screen you are on, placed from the
+   tab's middle (TabBar); Events has its dot (Figma's #DB4D29, orange/450 in the palette). The bar keeps the Home's 1074 px, whatever the
+   screen's own width in Figma is ---------- */
+.hm-tabs { --u: calc(100cqw / 1074); flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: calc(49.84 * var(--u)) calc(30.5 * var(--u)) calc(45.56 * var(--u) + max(0px, var(--safe-b) - 75 * var(--u))); border-top: calc(2 * var(--u)) solid var(--p-blue-100); background: var(--p-white); }
+.tab { position: relative; height: calc(141.64 * var(--u)); color: var(--p-grey-500); }
 .tab i { position: absolute; background: currentColor; -webkit-mask: no-repeat center / 100% 100%; mask: no-repeat center / 100% 100%; }
-.tab::after { content: ""; position: absolute; inset: 0 calc(-87 * var(--u)); }   /* the label ("Leaderboard") is wider than the icon's box: the tab is a quarter of the bar, as wide as its text needs */
+.tab::after { content: ""; position: absolute; inset: calc(-51.84 * var(--u)) 0 calc(-45.56 * var(--u)); }
 .tab span { position: absolute; left: 50%; top: calc(80.64 * var(--u)); transform: translateX(-50%); font-size: calc(28 * var(--u)); line-height: calc(60.48 * var(--u)); font-weight: 500; white-space: nowrap; }
 .tab.on { color: var(--p-blue-550); }
+.tab .dot { position: absolute; left: calc(50% + 34.4 * var(--u)); top: calc(-4.32 * var(--u)); width: calc(29 * var(--u)); height: calc(29 * var(--u)); border-radius: 50%; background: var(--p-orange-450); }
 
 /* ---------- who is playing: a sheet over the Home when the app opens ---------- */
 .sheet-wrap { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
@@ -94,8 +97,8 @@
    app's only Home. Its parts are in that frame's own Figma pixels, 1080 wide: .hc-k gives them --u for that width (the overlays over
    the Home, the coach and the popups, stay on the 1074 of the rest). The head is the frame's top, placed as the frame has it (its height,
    --hh, is down to the streak's foot); the card, Turn on notifications and the rest follow it down the page, each with its gap above it.
-   The blue strip under the phone's status bar stays put and the page scrolls under it; the tabs (TabBar, ui/tab-bar.js, .hc-tabs
-   below) stay at the foot. ---------- */
+   The blue strip under the phone's status bar stays put and the page scrolls under it; the tabs (TabBar, ui/tab-bar.js, .hm-tabs
+   above) stay at the foot. ---------- */
 .screen.home .hc-k { --u: calc(100cqw / 1080); }
 .hm-btn.f { position: absolute; }   /* a thing you can press, placed with Figma's numbers */
 .screen.home.hc .hc-scroll { padding-bottom: 0; }
@@ -150,10 +153,3 @@
 .hc-coins img { flex: none; width: calc(71 * var(--u)); height: calc(98 * var(--u)); }
 .hc-cash { border-radius: calc(46 * var(--u)); background: linear-gradient(195deg, var(--p-green-100), var(--p-green-200));
   box-shadow: 0 calc(4 * var(--u)) calc(6.2 * var(--u)) var(--p-alpha-navy-350-50); }
-/* the Home's tabs (TabBar's bar="home", Figma "BOTTOM MENU"): five on the bar's 1080, no line over them, the tabs 51.84 under its top
-   and 45.56 over its foot, a taller home indicator adding the rest in white; every tab 92.16 wide and its tap area the bar's height and
-   half the gap to the next on each side. Events has its dot (Figma's #DB4D29, orange/450 in the palette) */
-.hm-tabs.hc-tabs { --u: calc(100cqw / 1080); border-top: 0; padding: calc(51.84 * var(--u)) calc(86.4 * var(--u)) calc(45.56 * var(--u) + max(0px, var(--safe-b) - 75 * var(--u))); }
-.hc-tabs .tab { width: calc(92.16 * var(--u)); }
-.hc-tabs .tab::after { inset: calc(-51.84 * var(--u)) calc(-55.8 * var(--u)) calc(-45.56 * var(--u)); }
-.hc-tabs .dot { position: absolute; left: calc(50% + 34.4 * var(--u)); top: calc(-4.32 * var(--u)); width: calc(29 * var(--u)); height: calc(29 * var(--u)); border-radius: 50%; background: var(--p-orange-450); }
