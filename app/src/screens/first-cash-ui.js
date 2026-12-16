@@ -9,8 +9,8 @@
      - the cash onboarding's card (CashCard, "Current UI/Cash card", with its tasks: CashTask, "Current UI/Cash task")
      - Turn on alerts under the card (AlertsBar, "Current UI/Alerts bar", in CurrentAlerts) while notifications are off
 
-   Over the Home (FirstCashLayer): Earn more with Notifications (NotifyPopup), the phone's own ask (SystemAsk), Attention! when the phone
-   will not ask again, the phone's settings opening, Congrats when the first cash out is ready (CashPopup, which also draws the
+   Over the Home (FirstCashLayer): Earn more with Notifications (NotifyPopup), the phone's own ask (SystemAsk), the phone's settings opening
+   when it will not ask again (WaitLine), Congrats when the first cash out is ready (CashPopup, which also draws the
    onboarding's Welcome Reward in cash), the first cash out's sheet (FirstCashSheet: Well done! from $10, Oh no! under it, in SheetHost)
    and the phone's notifications sliding down over all of it (CashPush, in PushHost), only from the debug menu.
 
@@ -19,7 +19,7 @@
    words and amounts are FLOW.cash (design-system/onboarding-flow.json). */
 import { html, useRef, useState, useEffect, useLayoutEffect } from "../../vendor/htm-preact.js";
 import { firstCash, hooks, CASH, GOAL, progressOf, toGo } from "../core/first-cash.js";
-import { hooks as obHooks, onboarding, TASKS, payOf, rich, cardCash } from "../core/onboarding.js";
+import { hooks as obHooks, onboarding, SET, SETS, setOf, payOf, rich, cardCash } from "../core/onboarding.js";
 import { remaining, hm } from "../core/clock.js";
 import { cashout } from "../core/cashout.js";
 import { player, become, startAs } from "../core/player.js";
@@ -28,7 +28,7 @@ import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { press } from "../ui/kit.js";
 import { rectOf, flyTo, BILLS } from "../ui/fly.js";
-import { H, at, fold, CloseIcon, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
+import { H, at, fold, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useFit, useShown, onboardingStory } from "./onboarding-ui.js";
 import { whole } from "./cashout-ui.js";
@@ -56,9 +56,6 @@ export const Bell = ({ x, y, w = 84, look = "phone" }) => html`<svg class=${"f f
   <path class="clap" d="M9.4 19.4h5.2a2.6 2.6 0 0 1-5.2 0z" />
 </svg>`;
 
-/** what a notifications ask pays (Figma "First cash out/Reward chip", Size Big), on Attention!; amount: the words, "+$0.50" */
-export const RewardChip = ({ x, y, amount, fc }) => html`<span class="f fc-chip" style=${at(x, y, 300, 110)} data-fc=${fc}><span class="t c" style=${at(0, 21, 300, null, 52)}>${amount}</span></span>`;
-
 /** what a popup pays, with the bills right after it (the cash popup's gold, the notifications popup's blue): the two in one row across
     the card, centred, so the bills keep their place by the words however wide they are (Figma: 25 after the text, 1.27 times as
     tall as the figures, centred on them; app/first-cash.css). cls: the amount's look; fc: its data-fc */
@@ -68,7 +65,7 @@ const Amount = ({ y, cls, fc, children }) => html`<p class="t fc-amount" style=$
 
 /** Earn more with Notifications (Figma "First cash out/Notifications popup", the frame 46207 on "Home - First cash out current"): the fox
     with the phone over the green and blue head of the white card, what it pays (the bills by it), why (the bulb's note), Turn on
-    notifications with the phone's bell, and Get $0.50. No X: the dim round it is the way out (a tap off the card, onClose). Placed in a
+    notifications with the phone's bell, and Get $0.50 (the phone's ask, or its settings once it was told no). No X: the dim round it is the way out (a tap off the card, onClose). Placed in a
     body 1790 Figma pixels tall, from the fox's top (the frame's y 311) */
 export function NotifyPopup({ amount = "$0.50", live = true, off = false, onTurnOn, onClose }) {
   const W = CASH.alerts, on = useShown(), k = useFit(1790);
@@ -107,24 +104,6 @@ export function SystemAsk({ live = true, off = false, onAllow, onDeny }) {
       <p class="t c fc-sys-title" style=${at(179, 170, 716, null, 48)}>${W.title}</p>
       <button class="f fc-sys-btn fc-allow" style=${at(179, 420, 716, 130)} disabled=${off} onClick=${press(onAllow)}><span class="t c" style=${at(0, 37, 716, null, 42)}>${W.allow}</span></button>
       <button class="f fc-sys-btn" style=${at(179, 575, 716, 130)} disabled=${off} onClick=${press(onDeny)}><span class="t c" style=${at(0, 37, 716, null, 42)}>${W.deny}</span></button>
-    </div>
-  </div>`;
-}
-
-/** Attention! (Figma "First cash out/Attention"): the phone was told no, so it will not ask again; the way is its settings. The reward
-    line says what turning them on pays. Open Settings and the X */
-export function Attention({ amount = "$0.50", live = true, off = false, onSettings, onClose }) {
-  const W = CASH.alerts.attention, on = useShown(), k = useFit(1000);
-  return html`<div class=${"ob-pop fc-pop" + (on && live ? " on" : "")} role="dialog" aria-modal="true" aria-label=${W.title}>
-    <div class="ob-pop-body" style=${`--k:${k};--bh:1000`}>
-      <span class="f fc-card" style=${at(59, 0, 956, 1000)} data-fc="attention"></span>
-      <button class="f ob-x fc-x" style=${at(925, 35, 62, 62)} aria-label=${CASH.alerts.close} disabled=${off} onClick=${press(onClose)}><${CloseIcon} /></button>
-      <h2 class="t c fc-warn" style=${at(59, 70, 956, null, 100)}>${W.title}</h2>
-      <p class="t c fc-text" style=${at(139, 260, 796, null, 42)}>${W.text}</p>
-      <${RewardChip} x=${387} y=${520} amount=${"+" + amount} />
-      <button class=${"f ob-btn pop-btn go fc-settings" + (off ? "" : " hint")} style=${at(129, 740, 817, 160)} disabled=${off} onClick=${press(onSettings)}>
-        <span class="lbl">${W.action}</span>
-      </button>
     </div>
   </div>`;
 }
@@ -194,13 +173,15 @@ const words = (str) => rich(str).map(([t, b]) => (b ? html`<b>${t}</b>` : t));
 
 /** a task on the card (Figma "Current UI/Cash task"): what it pays on its light green panel, what to do, and Go! (blue) or Claim! (green,
     with the video tag when it plays one first); Claimed (Claimed! over the green veil) once claimed. Only the task the onboarding is on
-    can be pressed. i: the task, or null for Mission complete (the bonus); y: where on the card; lit: the coach is on it */
-export function CashTask({ s, i, y, lit }) {
+    can be pressed. i: the task, or null for Mission complete (the bonus); y: where on the card; lit: the coach is on it; k: its row,
+    when its set is coming in (null when it is not) */
+export function CashTask({ s, i, y, lit, k = null }) {
   const C = CASH.card, bonus = i == null, st = bonus ? "claim" : s.m[i];
   const done = st === "claimed", claim = st === "claim", now = bonus || i === s.t;
   const ad = claim && onboarding.videoReady, hint = claim && now && !s.busy;
   const press_ = () => (bonus ? onboarding.claimComplete() : onboarding.pressTask());
-  return html`<div class=${"f fc-task" + (done ? " done" : "")} style=${at(36, y, 964, 140)} data-ob=${lit ? "lit" : null}>
+  return html`<div class=${"f fc-task" + (done ? " done" : "") + (k != null ? " in" : "")} style=${at(36, y, 964, 140) + (k != null ? `;--row:${k}` : "")}
+      data-ob=${lit ? "lit" : null}>
     <span class="f fc-task-panel" style=${at(0, 0, 190, 140)}></span>
     <span class="t c mid fc-task-pay" style=${at(0, 0, 190, 140, 60)} data-fly=${bonus ? "complete" : "task" + i}>${fmt.cash(payOf(bonus ? null : i))}</span>
     <span class="t mid fc-task-what" style=${at(224, 0, 470, 140, 42)}><span>${words(bonus ? C.complete : C.tasks[i])}</span></span>
@@ -215,11 +196,13 @@ export function CashTask({ s, i, y, lit }) {
 }
 
 /** the card of the onboarding (Figma "Current UI/Cash card", in "homescreen" 49154 at 20, 997): the fox, the time left, Get your first
-    $5 and the cash so far on its bar (the bills of a claim fly to its end too, data-fc="card-bar"), then the three tasks (CashTask), all
-    of them in sight; once they are claimed, Mission complete alone. Once that is claimed the card goes. s: the onboarding's state */
+    $5 and the cash so far on its bar (the bills of a claim fly to its end too, data-fc="card-bar"), then the set of three tasks the
+    onboarding is on (CashTask), all of them in sight; once they are claimed the next set comes in (its rows slide in), and after the last
+    set Mission complete alone. Once that is claimed the card goes. s: the onboarding's state */
 export function CashCard({ s }) {
   const C = CASH.card, { paid, total } = cardCash(s), bonus = s.card === "complete";
-  const rows = bonus ? [null] : TASKS, h = 344 + rows.length * 157 + 35, fw = Math.max(43, 338 * Math.min(1, paid / total));
+  const rows = bonus ? [null] : setOf(s), h = 344 + rows.length * 157 + 35, fw = Math.max(43, 338 * Math.min(1, paid / total));
+  const coming = !bonus && s.t % SET === 0 && s.m[s.t] === "next";   // a new set is coming in
   const lit = s.step === "coach" && !bonus ? s.t : -1;
   return html`<div class="fc-ccard" style=${`--ch:${h}`} data-ob="card">
     <span class="f fc-ccard-head" style=${at(0, 0, 1038, 326)}></span>
@@ -234,7 +217,7 @@ export function CashCard({ s }) {
     <span class="f fc-ccard-fill" style=${at(462, 238, fw, 43)}></span>
     <span class="f fc-tip" style=${at(462 + fw - 43, 238, 43, 43)} data-fc="card-bar"></span>
     <span class="t c mid fc-ccard-paid" style=${at(820, 222, 160, 60, 42)}>${fmt.cash(paid)}</span>
-    ${rows.map((i, k) => html`<${CashTask} key=${i == null ? "bonus" : i} s=${s} i=${i} y=${361 + 157 * k} lit=${i === lit} />`)}
+    ${rows.map((i, k) => html`<${CashTask} key=${i == null ? "bonus" : i} s=${s} i=${i} y=${361 + 157 * k} lit=${i === lit} k=${coming ? k : null} />`)}
   </div>`;
 }
 
@@ -386,7 +369,7 @@ function PushHost({ s }) {
     line=${fill(card.left === 1 ? P.last : P.line, { n: card.left, goal: whole(card.total) })} time=${time} on=${live} onTap=${() => firstCash.hidePush()} /></div>`;
 }
 
-/** the layer over the Home: the ask, the phone's ask, Attention!, the settings opening, Congrats, the first cash out's sheet, and the
+/** the layer over the Home: the ask, the phone's ask, the settings opening, Congrats, the first cash out's sheet, and the
     phone's notifications over all of it */
 export function FirstCashLayer() {
   const s = useFirstCash(), c = cashout.state, amount = fmt.cash(CASH.alerts.amount);
@@ -395,9 +378,8 @@ export function FirstCashLayer() {
   return html`<div class="ob-layer fc-layer">
     ${kind === "notify" && html`<${NotifyPopup} amount=${amount} off=${off} onTurnOn=${() => firstCash.turnOn()} onClose=${() => firstCash.close()} />`}
     ${kind === "system" && html`<${SystemAsk} off=${off} onAllow=${() => firstCash.allow()} onDeny=${() => firstCash.deny()} />`}
-    ${kind === "attention" && html`<${Attention} amount=${amount} off=${off} onSettings=${() => firstCash.openSettings()} onClose=${() => firstCash.close()} />`}
     ${kind === "congrats" && html`<${CashPopup} amount=${fmt.cash(c.balance)} onAction=${() => firstCash.cashOutNow()} onContinue=${() => firstCash.dismiss()} />`}
-    ${s.wait === "settings" && html`<${WaitLine} line=${CASH.alerts.attention.wait} />`}
+    ${s.wait === "settings" && html`<${WaitLine} line=${CASH.alerts.settings} />`}
     <${SheetHost} s=${s} />
     <${PushHost} s=${s} />
   </div>`;
@@ -405,7 +387,7 @@ export function FirstCashLayer() {
 
 /* ---------- Play on the website: what a player taps next ----------
    The onboarding's own story (screens/onboarding-ui.js), and this run's: the tour of the head, the card lit and the coach (a tap
-   anywhere), the card's Go! and Claim!, Turn on notifications' Get $0.50, Allow, Open Settings, Cash Out Now!, the sheet's Cashout, and
+   anywhere), the card's Go! and Claim!, Turn on notifications' Get $0.50, Allow, Cash Out Now!, the sheet's Cashout, and
    on the Cash out sheet Done. Under $10, once the card is done with, the bar once: the Oh no! sheet, read a moment, and Back to Home.
    "done" once the first cash out is made. */
 function firstCashStory() {
@@ -426,7 +408,6 @@ function firstCashStory() {
     if (s.busy || s.wait) return null;
     if (s.popup === "notify") return q(".fc-pop.on .fc-turn");
     if (s.popup === "system") return q(".fc-pop.on .fc-allow");
-    if (s.popup === "attention") return q(".fc-pop.on .fc-settings");
     if (s.popup === "congrats") return q(".fc-pop.on .fc-cashnow");
     const o = onboarding.state;
     if (o && o.step) return q(".ob-tap");   // the tour, the card lit, the coach on a task, the coach on the bar: a tap anywhere
@@ -444,7 +425,8 @@ function firstCashStory() {
    "First cash out" in the debug dashboard: be the first-time player at a point of the bar (FLOW.cash.scenarios: none done, a few
    done, nearly there, ready, after the first cash out). While that player plays, four more: the notifications as they would be (not
    asked yet, off: the Turn on alerts bar, on), "make it happen": the Home's coins converting in 3 s (the bar moves) and the app opening
-   again (Congrats again while the first cash out waits), the phone's notifications, each shown now (the flow sends none by itself), and
+   again (Congrats again while the first cash out waits), the phone's notifications, each shown now (the flow sends none by itself), the
+   card's tasks (the start of each set, or Mission complete, with the cash of the tasks before it, while the card is there), and
    "No ad available": no rewarded video loads (as when the ad network has none), so the video icons go and every Claim claims at once. What it returns is how the web-app page runs it (core/embed.js, ?flow=firstcash).
    main.js calls it once. */
 export function firstCashFeature(nav) {
@@ -452,7 +434,7 @@ export function firstCashFeature(nav) {
     const s = firstCash.state, mine = player.scenario === "first" && !!s;
     debug.set("firstcash", { title: "First cash out", scope: ["/"], items: Object.entries(CASH.scenarios).map(([id, sc]) => ({
       label: sc.name, pick: mine && s.scenario === id, run: () => startAs(nav, "first", id) })) });
-    if (!mine) { ["firstcash-alerts", "firstcash-try", "firstcash-push", "firstcash-ads"].forEach((g) => debug.remove(g)); return; }
+    if (!mine) { ["firstcash-alerts", "firstcash-try", "firstcash-push", "firstcash-sets", "firstcash-ads"].forEach((g) => debug.remove(g)); return; }
     debug.set("firstcash-alerts", { title: "First cash out: notifications", scope: ["/"], items: [
       { label: "Not asked yet", pick: s.notif === "ask", run: () => firstCash.setNotif("ask") },
       { label: "Off (Turn on alerts)", pick: s.notif === "off", run: () => firstCash.setNotif("off") },
@@ -464,6 +446,11 @@ export function firstCashFeature(nav) {
       { label: "After a task (expanded)", run: () => firstCash.showPush("tasks") },
       { label: "Near $10 (compact)", run: () => firstCash.showPush("goal") },
       { label: "Locked phone", run: () => firstCash.showPush("gift") }] });
+    const o = onboarding.state, on = (k) => o && (k >= SETS ? o.card === "complete" : o.card === "tasks" && Math.floor(o.t / SET) === k);
+    if (o && o.card) debug.set("firstcash-sets", { title: "Onboarding: the card's tasks", scope: ["/"], items: [
+      ...Array.from({ length: SETS }, (_, k) => ({ label: `Set ${k + 1}`, pick: on(k), run: () => onboarding.jump(k) })),
+      { label: "Mission complete", pick: on(SETS), run: () => onboarding.jump(SETS) }] });
+    else debug.remove("firstcash-sets");
     debug.set("firstcash-ads", { title: "Onboarding: rewarded video", scope: ["/"], items: [
       { label: "No ad available", pick: onboarding.noAd, run: () => onboarding.setNoAd(!onboarding.noAd) }] });
   };

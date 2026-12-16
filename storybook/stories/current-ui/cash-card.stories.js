@@ -1,13 +1,15 @@
 import { html } from "../../../app/vendor/htm-preact.js";
 import { CashCard } from "../../../app/src/screens/first-cash-ui.js";
-import { onboarding } from "../../../app/src/core/onboarding.js";
+import { onboarding, TASKS, SET } from "../../../app/src/core/onboarding.js";
 import { docs } from "../figma.js";
 
-// the card's state, as the onboarding keeps it (core/onboarding.js): the task it is on (t) and where each task is (m)
+// the card's state, as the onboarding keeps it (core/onboarding.js): the task it is on (t) and where each task is (m). A few done: the
+// second set, its first task played (Claim!); all done: every set claimed, Mission complete
+const upTo = (n, st = "go") => TASKS.map((i) => (i < n ? "claimed" : i === n ? st : "go"));
 const STATES = {
-  none: { card: "tasks", t: 0, m: ["go", "go", "go"] },
-  few: { card: "tasks", t: 1, m: ["claimed", "claim", "go"] },
-  all: { card: "complete", t: 2, m: ["claimed", "claimed", "claimed"] },
+  none: { card: "tasks", t: 0, m: upTo(0) },
+  few: { card: "tasks", t: SET, m: upTo(SET, "claim") },
+  all: { card: "complete", t: TASKS.length - 1, m: upTo(TASKS.length) },
 };
 
 export default {
@@ -15,9 +17,9 @@ export default {
   parameters: {
     ...docs(
       "The card of the cash onboarding on the Home as the app looks today (\"Home - First cash out current\", the frame homescreen 49154, " +
-        "at 20, 997): the fox, the time left, Get your first $5 and the cash so far on its bar, then the three tasks (Current UI/Cash task), " +
-        "all of them in sight; once they are claimed, Mission complete alone, and once that is claimed the card goes (Shortcut to big " +
-        "money! is in its place). Only the task the onboarding is on can be pressed. The bills it pays fly to the top bar and to its own " +
+        "at 20, 997): the fox, the time left, Get your first $5 and the cash so far on its bar, then a set of three tasks (Current UI/Cash task), " +
+        "all of them in sight; once they are claimed the next set slides in, and after the last set Mission complete alone; once that " +
+        "is claimed the card goes (Shortcut to big money! is in its place). A few done is the second set. Only the task the onboarding is on can be pressed. The bills it pays fly to the top bar and to its own " +
         "bar.",
       ["Current UI/Cash card", "Current UI/Cash task"],
     ),

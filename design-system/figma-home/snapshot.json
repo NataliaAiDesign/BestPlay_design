@@ -46,9 +46,11 @@
     "green/100": {"hex": "#8eff6f", "css": "--p-green-100"},
     "green/150": {"hex": "#78f293", "css": "--p-green-150"},
     "green/200": {"hex": "#11d933", "css": "--p-green-200"},
+    "green/250": {"hex": "#60e029", "css": "--p-green-250"},
     "green/300": {"hex": "#77c826", "css": "--p-green-300"},
     "green/400": {"hex": "#35af64", "css": "--p-green-400"},
     "green/450": {"hex": "#04ae32", "css": "--p-green-450"},
+    "green/500": {"hex": "#0c9971", "css": "--p-green-500"},
     "green/600": {"hex": "#0a7439", "css": "--p-green-600"},
     "green/800": {"hex": "#00390c", "css": "--p-green-800"},
     "yellow/50": {"hex": "#fff3a1", "css": "--p-yellow-50"},
@@ -3772,7 +3774,7 @@
     },
     "First cash out/Reward chip / Size=Big": {
       "id": "32315:18", "size": [300, 110],
-      "code": "RewardChip() in app/src/screens/first-cash-ui.js, in NotifyPopup() and Attention(); .fc-chip in app/first-cash.css. Size=Card (the new Home's alerts card) is in Figma only",
+      "code": "Not drawn any more: it was on Attention! (Size=Big), which the app no longer shows. Size=Card (the new Home's alerts card) is in Figma only",
       "props": {"Amount": "+$0.50"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 300, 110]},
@@ -3868,7 +3870,7 @@
     },
     "First cash out/Attention": {
       "id": "32316:40", "size": [1074, 1000],
-      "code": "Attention() in app/src/screens/first-cash-ui.js; .fc-card, .fc-warn, .fc-text, .fc-settings in app/first-cash.css",
+      "code": "Not drawn any more: once the phone was told no, Get $0.50 opens its settings straight away (turnOn() in app/src/core/first-cash.js, the wait line Opening Settings…)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Card", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 70, "box": [59, 0, 956, 1000]},

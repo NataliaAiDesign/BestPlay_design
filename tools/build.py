@@ -310,12 +310,13 @@ ONBOARDING_AT = ('start', 'done')   # where a scenario of the first cash out sta
 
 def _onboarding_checks(f, bad, byid):
     """The onboarding's own (it has no states: the first cash out's scenarios start it): a cash amount for each task, the card's words for
-    each, the goal the card's $5 stays under, and where each scenario starts the onboarding (ONBOARDING_AT)."""
+    each, its sets of tasks, the goal the card's $5 stays under, and where each scenario starts the onboarding (ONBOARDING_AT)."""
     C = f['cash']
     card, n = C['card'], len(C['card']['tasks'])
     if not n or len(card['games']) != n: bad('cash.card: a game (or null) for each of the %d tasks' % n)
     if card['games'][0] is not None or not all(card['games'][1:]): bad('cash.card.games: the welcome bonus (the first) opens its reward, every task after it a game')
     if len(card['lines']) > n: bad('cash.card.lines: a coach line for a task at most')
+    if not isinstance(card['set'], int) or card['set'] < 1 or n % card['set']: bad('cash.card.set: the tasks come in sets of %s, so their number (%d) is a whole number of sets' % (card['set'], n))
     if len(C['missions']) != n or min(C['missions']) <= 0: bad('cash.missions: one amount above 0 for each of the %d tasks' % n)
     if C['complete'] <= 0 or C['fly'] <= 0 or C['alerts']['amount'] <= 0 or C['convert']['coins'] <= 0 or C['convert']['cash'] <= 0: bad('cash: complete, fly, alerts.amount and convert are above 0')
     if sum(C['missions']) + C['complete'] + C['alerts']['amount'] >= C['goal']: bad('cash: the onboarding alone reaches the goal ($%s)' % C['goal'])
@@ -338,7 +339,7 @@ def cashout_key(at, sc):
     if v == 'success': return 'success'
     if v == 'history': return 'history:' + ('paid' if sc['paid'] else 'none')
     if at.get('cashing'): return 'sheet:cashing'
-    mode = ('limit' if sc['limit'] else 'earned') if sc['balance'] > 0 else 'pending' if sc['wait'] > 0 else 'empty'
+    mode = ('limit' if sc['limit'] else 'earned') if sc['balance'] > 0 else 'pending' if sc['wait'] else 'empty'
     return 'sheet:' + mode
 
 
@@ -348,11 +349,11 @@ def _cashout_checks(f, bad, byid):
     for k, sc in f['scenarios'].items():
         where = 'scenario "%s"' % k
         if not sc.get('name'): bad('%s needs a name' % where)
-        if sc['balance'] < 0 or sc['wait'] < 0: bad('%s: balance and wait are 0 or more' % where)
+        if sc['balance'] < 0: bad('%s: balance is 0 or more' % where)
+        if not isinstance(sc['wait'], bool): bad('%s: wait is true or false (waiting on the Home\'s Converts in, which has the time)' % where)
         if not isinstance(sc['limit'], bool): bad('%s: limit is true or false' % where)
         if sc['limit'] and not sc['balance']: bad('%s: at the cap with nothing to cash out' % where)
         if sc['paid'] is not None and sc['paid'] <= 0: bad('%s: paid is null or the amount of the payout just made' % where)
-        if sc['wait'] > f['timers']['wait']: bad('%s: wait is longer than timers.wait (%d s)' % (where, f['timers']['wait']))
     if tuple(f['sheets']) != CASHOUT_SHEETS: bad('sheets must be %s, in that order' % ', '.join(CASHOUT_SHEETS))
     for k, sh in f['sheets'].items():
         for field in ('eyebrow', 'amount', 'primary'):

@@ -4,8 +4,8 @@ export const FLOW = {
  "version": 3,
  "id": "onboarding",
  "name": "Onboarding",
- "summary": "A new player's first minutes on the Home, paying real cash: a tour of the Home's head, the card lit, the welcome reward with its bills flying to the bars, the coach on the first cash out's bar and the ask for notifications, two games to play, then Mission complete; once its $5 is collected the card goes. A bar on the Home fills up to the first cash out, $10.",
- "about": "The onboarding flow, once: its words and amounts. tools/build.py turns it into app/src/core/onboarding-flow.js, which the web app reads; it is generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in the app. In a string, **words** are bold (the green accent on the coach lines) and *words* the gold one; the app fills in the {braces}. store is the line over the dim while a game opens in the App Store ({game}), video.title the one while a rewarded video plays (the Treasure Trove and the Cash Roulette show it too). Everything else is cash: the onboarding's tasks and the first cash out.",
+ "summary": "A new player's first minutes on the Home, paying real cash: a tour of the Home's head, the card lit, the welcome reward with its bills flying to the bars, the coach on the first cash out's bar and the ask for notifications, then sets of three tasks (other games to play, boosters to use), one set after another, then Mission complete; once it is claimed the card's $5 is collected and the card goes. A bar on the Home fills up to the first cash out, $10.",
+ "about": "The onboarding flow, once: its words and amounts. tools/build.py turns it into app/src/core/onboarding-flow.js, which the web app reads; it is generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in the app. In a string, **words** are bold (the green accent on the coach lines) and *words* the gold one; the app fills in the {braces}. store is the line over the dim while a game opens in the App Store ({game}), open the one while a game the player already has opens, video.title the one while a rewarded video plays (the Treasure Trove and the Cash Roulette show it too). Everything else is cash: the onboarding's tasks and the first cash out.",
  "figma": {
   "fileKey": "xx3Wl01iiG5MWSoqtC0vz8",
   "file": "test",
@@ -13,35 +13,55 @@ export const FLOW = {
   "pageNode": "32518:34576"
  },
  "store": "Opening {game} in the App Store…",
+ "open": "Opening {game}…",
  "video": {
   "title": "Rewarded video"
  },
  "cash": {
-  "about": "The onboarding, from the product brief \"Min cashout progress bar\" and its prototype: the first-time player (core/player.js) gets the tutorial with its rewards in cash, a bar on the Home to the first cash out (goal, in dollars), a coach step on it, the notifications ask, the Turn on alerts card and the popup when the first cash out is ready (core/first-cash.js, screens/first-cash-ui.js). Amounts are dollars. missions are the three tasks' cash (the prototype's round 1); complete is Mission complete's, which stands for the prototype's rounds 2 and 3 (placeholders there), so the card pays $5 in all; once it is claimed the card goes. fly is how many bills fly for a claim. coins is the coin balance the player starts with. convert is the prototype's one conversion (17,500 coins for $0.65), the rate the Home's coins turn into cash at. The app fills in {cash} (an amount), {converted} (coins) and {left} (what is left to the goal). scenarios start the player at a point of the bar: at is where the onboarding is (start: the tour of the head, then the card; done: the card's $5 collected, no card), balance the cash, notif the notifications (ask, off, on), paid the first cash out made.",
+  "about": "The onboarding, from the product brief \"Min cashout progress bar\" and its prototype: the first-time player (core/player.js) gets the tutorial with its rewards in cash, a bar on the Home to the first cash out (goal, in dollars), a coach step on it, the notifications ask, the Turn on alerts card and the popup when the first cash out is ready (core/first-cash.js, screens/first-cash-ui.js). Amounts are dollars. missions are the tasks' cash, a set of three to a line (the prototype's round 1, then two more sets); complete is Mission complete's, once every set is claimed, so the card pays $5 in all; once it is claimed the card goes. fly is how many bills fly for a claim. coins is the coin balance the player starts with. convert is the prototype's one conversion (17,500 coins for $0.65), the rate the Home's coins turn into cash at. The app fills in {cash} (an amount), {converted} (coins) and {left} (what is left to the goal). scenarios start the player at a point of the bar: at is where the onboarding is (start: the tour of the head, then the card; done: the card's $5 collected, no card), balance the cash, notif the notifications (ask, off, on), paid the first cash out made.",
   "goal": 10,
   "coins": 0,
   "missions": [
    0.5,
    0.3,
-   0.2
+   0.2,
+   0.4,
+   0.5,
+   0.6,
+   0.4,
+   0.5,
+   0.6
   ],
-  "complete": 4,
+  "complete": 1,
   "fly": 10,
   "card": {
-   "about": "The card on the Home as the app looks today (Figma \"Home - First cash out current\", the frame \"homescreen\" 49154): Get your first $5, its time left (as drawn), the cash so far and the three tasks, all of them in sight; then Mission complete (complete), the bonus, alone; once it is claimed the card goes. tasks are the rows' words (**words** bold), games the game each one opens in the App Store (none: the welcome bonus's reward). lines are the coach's over a task (the first and the second have one).",
+   "about": "The card on the Home as the app looks today (Figma \"Home - First cash out current\", the frame \"homescreen\" 49154): Get your first $5, its time left (as drawn), the cash so far and the tasks, in sets of three (set): a set is all in sight, and once its three are claimed the next set comes in, until every set is; then Mission complete (complete), the bonus, alone; once it is claimed the card goes. tasks are the rows' words (**words** bold), games the game each one opens (none: the welcome bonus's reward), in the App Store the first time, the game itself when an earlier task opened it. lines are the coach's over a task (the first and the second have one).",
    "title": "Get your first",
    "goal": "$5",
    "time": "03d : 32h",
    "tasks": [
     "Collect the welcome bonus",
     "Win 1 regular level",
-    "Play **10 levels** in **Kitchen Ninja**"
+    "Play **10 levels** in **Kitchen Ninja**",
+    "Play **5 levels** in **Yatzy**",
+    "Use **1 booster** in **Kitchen Ninja**",
+    "Win **3 levels** in **Water Sort Puzzle**",
+    "Play **5 levels** in **Spades Stars**",
+    "Use **2 boosters** in **Domino**",
+    "Win **5 levels** in **Ball Sort Puzzle**"
    ],
    "games": [
     null,
     "Domino",
-    "Kitchen Ninja"
+    "Kitchen Ninja",
+    "Yatzy",
+    "Kitchen Ninja",
+    "Water Sort Puzzle",
+    "Spades Stars",
+    "Domino",
+    "Ball Sort Puzzle"
    ],
+   "set": 3,
    "complete": "Mission complete",
    "go": "Go!",
    "claim": "Claim!",
@@ -78,18 +98,12 @@ export const FLOW = {
    "title": "Earn More With Notifications",
    "note": "Users who enable notifications earn 20% more on average",
    "action": "Get {cash}",
-   "close": "Close",
    "system": {
     "title": "Allow BestPlay to send you notifications?",
     "allow": "Allow",
     "deny": "Don’t allow"
    },
-   "attention": {
-    "title": "Attention!",
-    "text": "Notifications are off for BestPlay. Turn them on in your phone’s settings to get your reward:",
-    "action": "Open Settings",
-    "wait": "Opening Settings…"
-   },
+   "settings": "Opening Settings…",
    "eyebrow": "Earn more with",
    "word": "Notifications",
    "line": "Turn on notifications"

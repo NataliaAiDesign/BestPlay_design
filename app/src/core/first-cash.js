@@ -1,7 +1,7 @@
 /* The first cash out, for the first-time player (core/player.js), whose onboarding pays cash: the product brief "Min cashout
    progress bar", as the Figma page "Home - First cash out current" draws it. A new player earns real cash from the first minute and sees
    a bar on the Home filling up to the first cash out, $10. It is a small state machine; the screens (screens/first-cash-ui.js: the bar
-   under the top card, Turn on alerts, the notifications popup and the phone's own ask, Attention!, Congrats, the first cash out's sheet
+   under the top card, Turn on alerts, the notifications popup and the phone's own ask, Congrats, the first cash out's sheet
    and the phone's notifications) only draw what it says and call its actions. The onboarding pays its rewards in cash
    (core/onboarding.js); the balance is the one wallet's (core/cashout.js), which this run gives the first cash out's
    minimum: on the Home the bar, Cash out and the Cashout tab open this run's sheet (Oh no! under it), the Cash out sheet once the first
@@ -11,9 +11,9 @@
    notif:   the phone's notifications: "ask" (never asked), "off" (said no, or closed the ask), "on"
    asked:   the ask has come once (the onboarding's, after the coach on the bar): from then the Turn on alerts card is on the Home while
             notif is not "on"
-   popup:   null | "notify" (Earn More With Notifications) | "system" (the phone's Allow / Don't allow) | "attention" (off: the phone will not
-            ask again, so the way is its settings) | "congrats" (the first cash out is ready)
-   wait:    null | "settings" (the phone's settings opening)
+   popup:   null | "notify" (Earn More With Notifications) | "system" (the phone's Allow / Don't allow) | "congrats" (the first
+            cash out is ready)
+   wait:    null | "settings" (the phone's settings opening: off, the phone will not ask again, so Get $0.50 goes there)
    sheet:   the first cash out's own sheet is up (Well done! from $10, Oh no! under it): the bar, Cash out and the Cashout tab open it
    push:    null | { kind, id }: the phone's notification sliding down over the app, only from the debug menu (the flow sends none by
             itself): "tasks" (the card's cash so far of its $5, the claims left), "goal" (the bar to $10), "gift" the same as a locked
@@ -58,8 +58,8 @@ async function land(s, from, amount, n = CASH.fly) {
 }
 
 /* The ask for notifications: Earn More With Notifications (+$0.50). Turn on: the phone asks (Allow: the cash lands, from the popup; Don't
-   allow: no cash, and from then the card stays on the Home), or once the phone has been told no it will not ask again, so Attention!
-   sends the player to its settings (they come back with notifications on). The X: no cash. It is answered with true when the cash has
+   allow: no cash, and from then the card stays on the Home), or once the phone has been told no it will not ask again, so Get $0.50
+   opens its settings straight away (the player turns them on there and comes back, and the cash lands). The X: no cash. It is answered with true when the cash has
    landed. The onboarding asks once (after the coach on the bar) and goes on to Task 2 whatever the answer; the card asks again. */
 function ask(s, from) {
   if (s.answer) return s.answer.promise;
@@ -82,6 +82,12 @@ async function grant(s, from) {
   s.popup = null; s.wait = null; emit();
   if (!(await land(s, from, CASH.alerts.amount))) return;
   settle(s, true);
+}
+// the phone was told no before, so it will not ask again: its settings open, the player turns notifications on there and comes back
+async function settings(s, from) {
+  s.busy = true; s.popup = null; s.wait = "settings"; emit();
+  await sleep(T.settings); if (!alive(s)) return;
+  grant(s, from);
 }
 
 // the first cash out is ready: its popup, when nothing else is up (the onboarding's popups and coach, this run's own)
@@ -169,26 +175,18 @@ export const firstCash = {
 
   // the ask: the onboarding's (after the coach on the bar) and the Turn on alerts card's
   ask(from = "card") { const s = S; if (!s || s.paid || s.notif === "on" || s.popup) return Promise.resolve(false); return ask(s, from); },
-  /** Turn on & Get $0.50: the phone asks, or Attention! when it was told no before */
+  /** Get $0.50: the phone asks, or, when it was told no before, its settings open */
   turnOn() {
     const s = S; if (!s || s.popup !== "notify" || s.busy) return;
-    if (s.notif === "off") { s.popup = "attention"; emit(); return; }
+    if (s.notif === "off") { settings(s, hooks.rect('[data-fc="notify"]')); return; }
     s.busy = true; s.popup = null; emit();
     sleep(T.system).then(() => { if (alive(s) && s.answer) { s.popup = "system"; s.busy = false; emit(); } });
   },
   /** the phone's ask: Allow (the cash lands) or Don't allow (no cash; the card stays) */
   allow() { const s = S; if (s && s.popup === "system" && !s.busy) grant(s, hooks.rect('[data-fc="system"]')); },
   deny() { const s = S; if (s && s.popup === "system") { s.notif = "off"; settle(s, false); } },
-  /** Attention!'s Open Settings: the phone's settings open, the player turns notifications on and comes back, and the cash lands */
-  async openSettings() {
-    const s = S; if (!s || s.popup !== "attention" || s.busy) return;
-    const from = hooks.rect('[data-fc="attention"]');
-    s.busy = true; s.popup = null; s.wait = "settings"; emit();
-    await sleep(T.settings); if (!alive(s)) return;
-    grant(s, from);
-  },
-  /** the X on the ask or on Attention!: no cash */
-  close() { const s = S; if (s && (s.popup === "notify" || s.popup === "attention") && !s.busy) settle(s, false); },
+  /** a tap off the ask: no cash */
+  close() { const s = S; if (s && s.popup === "notify" && !s.busy) settle(s, false); },
 
   /** the first cash out is ready: Cash Out Now! opens its sheet (Well done!); a tap off the card, the Home */
   cashOutNow() { const s = S; if (!s || s.popup !== "congrats") return; s.popup = null; s.sheet = true; emit(); },

@@ -11,15 +11,17 @@
    balance:  dollars to cash out (0 or more)          limit:  at the cap (the sheet says so in red)
    min:      the first cash out's minimum, 0 for none: under it the sheet is the "locked" one, which says how far there is to go and has
              no Cash out (the cash onboarding's player, core/first-cash.js); the first payout clears it
-   waitEnds: when the stars have converted again, after a payout (a time, 0 when not waiting)
+   waitLap:  after a payout, the lap of the Home's Converts in (core/clock.js, "convert") the stars are converting on, null when not
+             waiting: the sheet's clock is that countdown, so it and the Home always say the same time, and the wait is over when it runs out
    paid:     the payout just made, or null            view:   null (the Home) | "sheet" | "history" | "success"
    cashing:  the payout is on its way (the button spins) */
 import { toast } from "../ui/toast.js";
 import { FLOW } from "./cashout-flow.js";
 import { createStore } from "./store.js";
+import { lap, remaining } from "./clock.js";
 
 const two = (n) => String(n).padStart(2, "0");
-/** 11643 -> "3:14:03", the clock on the converting sheet */
+/** 8715 -> "2:25:15", the clock on the converting sheet */
 export function clock(secs) {
   const s = Math.max(0, Math.floor(secs));
   return s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s % 3600 / 60))}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`;
@@ -35,8 +37,8 @@ const store = createStore(), emit = store.emit;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const alive = (s) => S === s;
 
-/** seconds until the stars have converted again (0 when not waiting) */
-export const waitLeft = (s, now = Date.now()) => (s.waitEnds ? Math.max(0, Math.ceil((s.waitEnds - now) / 1000)) : 0);
+/** seconds until the stars have converted again, the Home's Converts in (0 when not waiting) */
+export const waitLeft = (s, now = Date.now()) => (s.waitLap != null && lap("convert", now) === s.waitLap ? remaining("convert", now) : 0);
 
 /** which sheet: "earned" | "limit" | "locked" | "empty" | "pending" | "success". Money wins over the clock: a player who earned again can
     cash out. Under the first cash out's minimum it is "locked", money or not. */
@@ -62,13 +64,15 @@ function key(s) {
 function fresh(scenario) {
   const sc = FLOW.scenarios[scenario];
   if (!sc) throw new Error(`cashout: no scenario "${scenario}" in cashout-flow.json`);
-  return { id: ++runs, scenario, balance: sc.balance, limit: sc.limit, min: 0, waitEnds: sc.wait ? Date.now() + sc.wait * 1000 : 0, paid: sc.paid, view: null, cashing: false };
+  return { id: ++runs, scenario, balance: sc.balance, limit: sc.limit, min: 0, waitLap: sc.wait ? lap("convert") : null, paid: sc.paid, view: null, cashing: false };
 }
 
-// when the clock runs out the converting sheet becomes the empty one: say so then, not every second (the sheet keeps its own clock)
+// when the clock runs out the converting sheet becomes the empty one: say so then, not every second (the sheet keeps its own clock);
+// a lap ends a second after 0:00, and sooner if the Home's countdown is shifted, so look again then
 function watchWait(s) {
-  const left = waitLeft(s);
-  if (left > 0) setTimeout(() => { if (alive(s)) { emit(); watchWait(s); } }, left * 1000 + 50);
+  if (s.waitLap == null) return;
+  if (lap("convert") !== s.waitLap) { s.waitLap = null; emit(); return; }
+  setTimeout(() => { if (alive(s)) watchWait(s); }, Math.min(waitLeft(s) + 1, 60) * 1000 + 50);
 }
 
 async function pay(s, ms) {
@@ -76,7 +80,7 @@ async function pay(s, ms) {
   await sleep(ms);
   if (!alive(s) || !s.cashing) return;
   s.paid = s.balance; s.balance = 0; s.limit = false; s.min = 0; s.cashing = false;
-  s.waitEnds = Date.now() + FLOW.timers.wait * 1000; watchWait(s);
+  s.waitLap = lap("convert"); watchWait(s);
   s.view = "success"; emit();
 }
 

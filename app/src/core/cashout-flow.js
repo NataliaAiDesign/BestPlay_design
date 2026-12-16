@@ -5,7 +5,7 @@ export const FLOW = {
  "id": "cashout",
  "name": "Cash out",
  "summary": "Turning rewards into money: the Cash out button on the Home, one sheet that says where the player stands, the History of payouts, and the sheet that says the money is on its way.",
- "about": "The cash-out flow, once. Copy, amounts, the history rows, the timers, the scenarios and the order of the states, as the Figma page Home - Cash out draws them (the page is the source of truth: change a frame there, then here). tools/build.py turns it into app/src/core/cashout-flow.js, which the web app reads; it is generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in the app. In a string, **words** are bold. {amount} is the balance as money ($2.81), {convert} the Home's Convert in time as a phrase (3h 45m) and {wait} the clock until the stars have converted (3:14:03); the app fills them in. Amounts are dollars, timers seconds.",
+ "about": "The cash-out flow, once. Copy, amounts, the history rows, the timers, the scenarios and the order of the states, as the Figma page Home - Cash out draws them (the page is the source of truth: change a frame there, then here). tools/build.py turns it into app/src/core/cashout-flow.js, which the web app reads; it is generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in the app. In a string, **words** are bold. {amount} is the balance as money ($2.81), {convert} the Home's Converts in time as a phrase (3h 45m) and {wait} the same countdown as a clock (2:25:15), until the stars have converted: one timer, the Home's (app/src/core/clock.js, \"convert\"), so the sheet and the Home never differ; the app fills them in. Amounts are dollars, timers seconds.",
  "figma": {
   "fileKey": "xx3Wl01iiG5MWSoqtC0vz8",
   "file": "test",
@@ -101,7 +101,6 @@ export const FLOW = {
   ]
  },
  "timers": {
-  "wait": 14400,
   "payoutMs": 1200
  },
  "toasts": {
@@ -113,28 +112,28 @@ export const FLOW = {
    "name": "Money to cash out",
    "balance": 2.81,
    "limit": false,
-   "wait": 0,
+   "wait": false,
    "paid": null
   },
   "limit": {
    "name": "At the cap",
    "balance": 2.81,
    "limit": true,
-   "wait": 0,
+   "wait": false,
    "paid": null
   },
   "empty": {
    "name": "Nothing earned yet",
    "balance": 0,
    "limit": false,
-   "wait": 0,
+   "wait": false,
    "paid": null
   },
   "waiting": {
    "name": "Just cashed out",
    "balance": 0,
    "limit": false,
-   "wait": 11643,
+   "wait": true,
    "paid": 2.81
   }
  },
@@ -318,7 +317,7 @@ export const FLOW = {
    "id": "S5",
    "name": "Stars converting",
    "kind": "sheet",
-   "what": "Right after a payout: a clock counts down, every second, until the stars have turned into the next reward.",
+   "what": "Right after a payout: a clock counts down, every second, until the stars have turned into the next reward. It is the Home's Converts in, the same time to the second.",
    "figma": "31630:2288",
    "web": true,
    "at": {

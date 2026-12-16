@@ -143,7 +143,7 @@ export function InfoRow({ text }) {
   </div>`;
 }
 
-/** Countdown, Size = Card: the time left (Time text, "3:14:03") under its caption; left is the same in seconds. The converting sheet's
+/** Countdown, Size = Card: the time left (Time text, "2:25:15", the Home's Converts in) under its caption; left is the same in seconds. The converting sheet's
     hero. (Size = Inline, the clock alone in a line, is not drawn by the app.) */
 export function Countdown({ caption, time, left }) {
   return html`<div class="co-count co-count-card" role="timer" aria-label=${caption + " " + time}>
@@ -193,7 +193,8 @@ export const InlineMessage = ({ tone = "info", icon = tone === "danger" ? "alert
     Empty (nothing yet: Play games), Locked (under the first cash out's minimum, the cash onboarding's player: Almost there!, the amount
     out of the minimum, goal, and how much is left, toGo, with the lock; Play games) or Success (the money on its way: Done, its one
     button); limit: the cap's message (Figma's Limit message), on Earned. The words are the flow's (FLOW.sheets[state], Locked's
-    FLOW.first); amount, time and left, and convert (the Home's "Convert in", "3h 45m") are given. cashing: Cash out spins and the rest
+    FLOW.first); amount, time and left, and convert (the Home's "Converts in", "3h 45m") are given: the clock and convert are one
+    countdown, the Home's. cashing: Cash out spins and the rest
     does not answer. */
 export function CashoutSheet({ state, limit = false, amount, time, left, convert, goal = "$10", toGo = "", cashing = false, onHistory = nop, onPrimary = nop, onSecondary = nop }) {
   const locked = state === "locked", sh = locked ? FLOW.first.sheet : FLOW.sheets[state];
@@ -224,7 +225,7 @@ export function HistorySheet({ paid = null, onBack = nop }) {
 function Sheet({ s }) {
   const m = mode(s), success = s.view === "success";
   const convert = useRemaining("convert", 60);   // "3h 45m" in the info row follows the Home's Convert in, by the minute
-  const now = useNow(m === "pending"), left = waitLeft(s, now);   // the converting clock, every second
+  const now = useNow(m === "pending"), left = waitLeft(s, now);   // the converting clock, every second: the same countdown
   return html`<${CashoutSheet} state=${m === "limit" ? "earned" : m} limit=${m === "limit"} amount=${fmt.cash(success ? s.paid || 0 : s.balance)}
     time=${clock(left)} left=${left} convert=${hm(convert)} goal=${whole(s.min)} toGo=${fmt.cash(Math.max(0, s.min - s.balance))} cashing=${s.cashing}
     onHistory=${() => cashout.history()} onPrimary=${success ? () => cashout.done() : m === "earned" || m === "limit" ? () => cashout.cashOut() : () => cashout.playGames()}
