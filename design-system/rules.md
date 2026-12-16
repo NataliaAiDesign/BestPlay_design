@@ -47,7 +47,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   scrolls and a screen component holds it under them (`Home/Page` in `Home/Screen`): "Home screen" and
   "Home screen - Convert sooner" are `Home/Screen` instances, "Home screen - full length" a `Home/Page` instance, and so is every
   other frame that shows the Home (the Home under the Cash Roulette), never a copy of its parts. The Referral's Home frames show the
-  Home as the app looks today: `Current UI/Home screen` (in "Referral components"), with `Referral/Home banner` nested and exposed.
+  Home as the app looks today: `Current UI/Home screen` (in "First cash out current · components" on "Home - First cash out current"), with `Referral/Home banner` nested and exposed.
   For now the app shows only the Home as it looks today (`CurrentHome()` in `app/src/screens/home-current.js`, drawn from "Home -
   First cash out current", its parts `Current UI/...`), and every flow plays on it; our new Home (`Home/Screen`) is in
   Figma only: it is not in the code or the Storybook.

@@ -9,7 +9,8 @@ export default {
       "The first cash out's progress bar on the Home as the app looks today, two parts: Part=Track at its full length and Part=Fill (the " +
         "green, lit along its top) as long as the cash so far, never shorter than it is tall. On Bar: in the first cash out's bar (purple " +
         "track with its border; the bills fly to the end of the fill). On Sheet: on the Oh no! sheet's hero (teal track, the fill inside " +
-        "it by 2).",
+        "it by 2). On Push: in the first cash out's push (First cash out/Push, drawn by CashPush). Placed at a step on the bar and the " +
+        "sheet as Current UI/Cash progress.",
       "Current UI/Progress bar",
     ),
     stage: { w: 920, h: 114 },

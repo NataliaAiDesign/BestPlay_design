@@ -38,7 +38,7 @@ rendered by the exported function the screen itself draws it with, never a copy 
   a top strip and tabs stay put over the scroll, the page is what scrolls and a screen component holds it under them (`Home/Page` in
   `Home/Screen`); every frame that shows that screen (the Home screens, the Home
   under the Cash Roulette) is an instance of it, never a copy of its parts. The Referral's Home frames show the Home as the app looks
-  today: `Current UI/Home screen` (in "Referral components"), with `Referral/Home banner` nested and exposed for its `Kind`.
+  today: `Current UI/Home screen` (in "First cash out current · components" on "Home - First cash out current"), with `Referral/Home banner` nested and exposed for its `Kind`.
   For now the app shows only the Home as it looks today (`CurrentHome()` in `app/src/screens/home-current.js`, drawn from "Home -
   First cash out current", its parts `Current UI/...`), and every flow plays on it; our new Home (`Home/Screen`) is in
   Figma only: it is not in the code or the Storybook.

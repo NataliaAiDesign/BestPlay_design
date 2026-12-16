@@ -9,7 +9,7 @@ export default {
     ...docs(
       "The coach's line over the dim, above the lit task, on Jakarta/Bold/52: the accent in green when Accent is on, then the line. " +
         "The words are the flow's (design-system/onboarding-flow.json): over the first and the second task (cash.card.lines), on the " +
-        "first cash out's bar (cash.coach). Tour: the tour of the Home's head before the first task (the frames Coins1, cash.tour), " +
+        "first cash out's bar (cash.coach). Tour: the tour of the Home's head before the first task (Tutorial 1 to 3 on \"Home - First cash out current\", cash.tour), " +
         "on Jakarta/Bold/72, the gold words in gold, the green in green.",
       "Onboarding/Coach line",
     ),

@@ -35,7 +35,7 @@ export const FLOW = {
   "complete": 1,
   "fly": 10,
   "card": {
-   "about": "The card on the Home as the app looks today (Figma \"Home - First cash out current\", the frame \"homescreen\" 49154): Get your first $5, its time left (as drawn), the cash so far and the tasks, in sets of three (set): a set is all in sight, and once its three are claimed the next set comes in, until every set is; then Mission complete (complete), the bonus, alone; once it is claimed the card goes. tasks are the rows' words (**words** bold), games the game each one opens (none: the welcome bonus's reward), in the App Store the first time, the game itself when an earlier task opened it. lines are the coach's over a task (the first and the second have one).",
+   "about": "The card on the Home as the app looks today (Figma \"Current UI/Cash card\", on \"Home - First cash out current\"): Get your first $5, its time left (as drawn), the cash so far and the tasks, in sets of three (set): a set is all in sight, and once its three are claimed the next set comes in, until every set is; then Mission complete (complete), the bonus, alone; once it is claimed the card goes. tasks are the rows' words (**words** bold), games the game each one opens (none: the welcome bonus's reward), in the App Store the first time, the game itself when an earlier task opened it. lines are the coach's over a task (the first and the second have one).",
    "title": "Get your first",
    "goal": "$5",
    "time": "03d : 32h",
@@ -77,7 +77,7 @@ export const FLOW = {
    "action": "Claim Now!"
   },
   "tour": {
-   "about": "Before the card, the coach shows the head of the Home, one part at a time (Figma \"Home - First cash out current\", TUTORIAL, the three frames \"Coins1\" before the first task): the coins (the hand on them), the coins turning into cash (the pill lit in gold, coins flying into it and bills out of it to Cash out, the hand on Cash out), Double Your Coins. A tap anywhere goes on (Tap to go NEXT), then the card lit. **words** are the green accent, *words* the gold one; the app fills in {time}, the time to the next conversion, and breaks the line at \\n.",
+   "about": "Before the card, the coach shows the head of the Home, one part at a time (Figma \"Home - First cash out current\", Tutorial, the frames 1 to 3 before the first task): the coins (the hand on them), the coins turning into cash (the pill lit in gold, coins flying into it and bills out of it to Cash out, the hand on Cash out), Double Your Coins. A tap anywhere goes on (Tap to go NEXT), then the card lit. **words** are the green accent, *words* the gold one; the app fills in {time}, the time to the next conversion, and breaks the line at \\n.",
    "lines": [
     "Collect Game Coins!",
     "In *{time}* your coins will\nturn into **MONEY**",
@@ -114,7 +114,7 @@ export const FLOW = {
    "action": "Cash Out Now!"
   },
   "sheet": {
-   "about": "The sheet the first cash out opens (Figma \"Home - First cash out current\": Well done! 50453 at $10, Oh no! 52903 under it): the fox, the hero with the cash, then what to do. {cash} the balance, {left} what is left to $10, {goal} $10, {time} the time to the next conversion.",
+   "about": "The sheet the first cash out opens (Figma \"First cash out/Sheet\" on \"Home - First cash out current\": Well done! at $10, Oh no! under it): the fox, the hero with the cash, then what to do. {cash} the balance, {left} what is left to $10, {goal} $10, {time} the time to the next conversion.",
    "done": {
     "eyebrow": "Well done!",
     "sub": "Earned and ready to cashout.",

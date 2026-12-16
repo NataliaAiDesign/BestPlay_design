@@ -6,29 +6,28 @@ export default {
   title: "Current UI/First cash out bar",
   parameters: {
     ...docs(
-      "The bar to the first cash out on the Home as the app looks today, under the top card (\"Home - First cash out current\", the frame " +
-        "homescreen 49154, at 21, 323): First Cash Out, its progress bar (Current UI/Progress bar, On Bar) with the %, and the $10 in gold. " +
-        "It fills with every cash gain, the bills flying to the end of the fill. State Ready (the cash has reached $10): the cash on the " +
-        "bar, full, and it calls for the tap. Pressed, it opens the first cash out's sheet (First cash out/Sheet). Gone once the first " +
-        "cash out is made. Size Small (the frame homescreen 48551): the head folded as the page scrolls, 993 wide, the bar shorter and " +
-        "the $10 smaller.",
-      ["Current UI/First cash out bar", "Current UI/Progress bar"],
+      "The bar to the first cash out on the Home as the app looks today (\"Home - First cash out current\", on Current UI/Home screen " +
+        "at 21, 323): First Cash Out, its progress (Current UI/Cash progress, exposed as Progress: Done, and its Count, the %) and the $10 " +
+        "in gold (Goal). It fills with every cash gain, the bills flying to the end of the fill. At Done 100 the cash has reached $10: " +
+        "the Count is the cash, and the bar calls for the tap. Pressed, it opens the first cash out's sheet (First cash out/Sheet). Gone " +
+        "once the first cash out is made. Size Small (the Home screen's Head Folded): the head folded as the page scrolls, 993 wide, the " +
+        "progress shorter and the $10 smaller.",
+      ["Current UI/First cash out bar", "Current UI/Cash progress"],
     ),
     stage: { w: 1074, h: 116 },
   },
   argTypes: {
-    state: { name: "State", control: "inline-radio", options: ["Progress", "Ready"] },
-    pct: { name: "Percent", control: { type: "range", min: 0, max: 99 }, if: { arg: "state", eq: "Progress" } },
-    amount: { name: "Cash", control: "text", if: { arg: "state", eq: "Ready" } },
-    goal: { name: "Goal", control: "text" },
     size: { name: "Size", control: "inline-radio", options: ["Full", "Small"], description: "Small: the head folded as the page scrolls" },
+    goal: { name: "Goal", control: "text" },
+    done: { name: "Done", control: { type: "range", min: 0, max: 100 }, description: "Progress: the cash so far, in % of the goal" },
+    count: { name: "Count", control: "text", description: "Progress: the %, or the cash once Done is 100" },
   },
-  args: { state: "Progress", pct: 41, amount: "$10.15", goal: "$10", size: "Full" },
-  render: ({ state, pct, amount, goal, size }) => html`<div class="hc-k sb-k" style=${`--hp:${size === "Small" ? 1 : 0}`}><${CashBar} x=${0} y=${0}
-    small=${[0, 0]} ready=${state === "Ready"} pct=${pct + "%"} done=${pct / 100} amount=${amount} goal=${goal} onOpen=${() => {}} /></div>`,
+  args: { size: "Full", goal: "$10", done: 41, count: "41%" },
+  render: ({ size, goal, done, count }) => html`<div class="hc-k sb-k" style=${`--hp:${size === "Small" ? 1 : 0}`}><${CashBar} x=${0} y=${0}
+    small=${[0, 0]} ready=${done >= 100} pct=${count} done=${done / 100} amount=${count} goal=${goal} onOpen=${() => {}} /></div>`,
 };
 
-export const Start = { name: "None done", args: { pct: 0 } };
-export const Few = { name: "A few done", args: { pct: 41 } };
-export const Ready = { args: { state: "Ready" } };
-export const Small = { args: { pct: 41, size: "Small" } };
+export const Start = { name: "None done", args: { done: 0, count: "0%" } };
+export const Few = { name: "A few done" };
+export const Ready = { args: { done: 100, count: "$10.15" } };
+export const Small = { args: { size: "Small" } };

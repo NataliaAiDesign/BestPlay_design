@@ -63,7 +63,7 @@ const Amount = ({ y, cls, fc, children }) => html`<p class="t fc-amount" style=$
   <span class=${cls}>${children}</span><img class="fc-amount-bills" src=${FC("bills.webp")} alt="" />
 </p>`;
 
-/** Earn more with Notifications (Figma "First cash out/Notifications popup", the frame 46207 on "Home - First cash out current"): the fox
+/** Earn more with Notifications (Figma "Current UI/Notifications popup", on "Home - First cash out current": Tutorial · 9 and Progress · Earn more with Notifications): the fox
     with the phone over the green and blue head of the white card, what it pays (the bills by it), why (the bulb's note), Turn on
     notifications with the phone's bell, and Get $0.50 (the phone's ask, or its settings once it was told no). No X: the dim round it is the way out (a tap off the card, onClose). Placed in a
     body 1790 Figma pixels tall, from the fox's top (the frame's y 311) */
@@ -108,7 +108,7 @@ export function SystemAsk({ live = true, off = false, onAllow, onDeny }) {
   </div>`;
 }
 
-/** the cash popup (Figma "First cash out/Cash popup", the frames "Congrats_cash" 42618 and 44418): the light rays, the fox on the bills
+/** the cash popup (Figma "First cash out/Cash popup", Title, Amount and Line: Tutorial · 6 Welcome Reward and Progress · CONGRATS): the light rays, the fox on the bills
     over the purple card, the title, the amount in gold with the bills by it, a line and the green button. Kind Welcome: the onboarding's
     welcome reward in cash (Welcome Reward, +$0.50 counting up, Claim Now!, a video first when one is ready: ad); Kind Congrats: the first
     cash out is ready (Congrats, the balance, Cash Out Now!; a tap off the card goes back to the Home). A body 1766 Figma pixels tall, from
@@ -139,7 +139,8 @@ export function CashPopup({ kind = "Congrats", amount = "$10.15", live = true, o
 export const Bulb = ({ x, y }) => html`<span class="f fc-bulb" style=${at(x, y, 115, 115)}><img class="f" style=${at(29, 19, 57, 89)} src="assets/cashout/tip-bulb.png" alt="" /></span>`;
 
 /** the first cash out's progress bar on the Home as it is today (Figma "Current UI/Progress bar", Part=Track and Part=Fill): the Track at
-    its full length, the Fill (the green, lit along its top) as long as the cash so far, never shorter than it is tall. On Bar (the bar on
+    its full length, the Fill (the green, lit along its top) as long as the cash so far, never shorter than it is tall; in Figma, placed on the bar and the
+    sheet as "Current UI/Cash progress" (Size Full, Small, Sheet; Done 0 to 100 by 5; Count), a Fill nested in an instance not being resizable there. On Bar (the bar on
     the Home: the bills fly to the Fill's end, data-fc="bar") or Sheet (the Oh no! sheet's, the Fill inside the Track by 2). to: [x, w],
     where it goes and how long it is in the head folded (the bar's Size=Small: it folds with --hp) */
 export const CashProgress = ({ x, y, w, h, done, on = "Bar", to = null }) => {
@@ -153,9 +154,9 @@ export const CashProgress = ({ x, y, w, h, done, on = "Bar", to = null }) => {
     ${bar ? html`<span class="f fc-tip" style=${place(2)} data-fc="bar"></span>` : null}`;
 };
 
-/** the bar to the first cash out under the top card (Figma "Current UI/First cash out bar", in the frame "homescreen" 49154 at 21, 323):
+/** the bar to the first cash out under the top card (Figma "Current UI/First cash out bar", on "Current UI/Home screen" at 21, 323; its progress "Current UI/Cash progress"):
     First Cash Out, the progress bar with the % (the cash, once ready: State Ready) and the $10 in gold. Pressed, it opens the first cash
-    out's sheet. x, y: where it is on the Home. Size Small (the frame "homescreen" 48551, the head folded as the page scrolls): 993 wide,
+    out's sheet. x, y: where it is on the Home. Size Small (Head=Folded of the Home screen, the head folded as the page scrolls): 993 wide,
     under the small top card, its parts closer; it folds there with --hp (0 Full, 1 Small) from where it is to small: [x, y] */
 export function CashBar({ x = 21, y = 323, small = [40, 291], ready = false, pct = "0%", done = 0, amount = "$0.00", goal = "$10", bump = 0, onOpen }) {
   const B = CASH.bar;
@@ -195,13 +196,24 @@ export function CashTask({ s, i, y, lit, k = null }) {
   </div>`;
 }
 
-/** the card of the onboarding (Figma "Current UI/Cash card", in "homescreen" 49154 at 20, 997): the fox, the time left, Get your first
+/** the card's bar (Figma "Current UI/Card progress", Done 0 to 100 by 10: the Track and the Fill of "Current UI/Card bar"): the Fill as
+    long as the cash so far of the card's $5 (done, 0 to 1), never shorter than it is tall; the bills of a claim fly to its end
+    (data-fc="card-bar"). x, y: where it is on the card */
+export const CardProgress = ({ x = 462, y = 238, done = 0 }) => {
+  const fw = Math.max(43, 338 * Math.min(1, done));
+  return html`
+    <span class="f fc-ccard-track" style=${at(x, y, 338, 43)}></span>
+    <span class="f fc-ccard-fill" style=${at(x, y, fw, 43)}></span>
+    <span class="f fc-tip" style=${at(x + fw - 43, y, 43, 43)} data-fc="card-bar"></span>`;
+};
+
+/** the card of the onboarding (Figma "Current UI/Cash card", on "Current UI/Home screen" at 20, 997; its bar "Current UI/Card progress"): the fox, the time left, Get your first
     $5 and the cash so far on its bar (the bills of a claim fly to its end too, data-fc="card-bar"), then the set of three tasks the
     onboarding is on (CashTask), all of them in sight; once they are claimed the next set comes in (its rows slide in), and after the last
     set Mission complete alone. Once that is claimed the card goes. s: the onboarding's state */
 export function CashCard({ s }) {
   const C = CASH.card, { paid, total } = cardCash(s), bonus = s.card === "complete";
-  const rows = bonus ? [null] : setOf(s), h = 344 + rows.length * 157 + 35, fw = Math.max(43, 338 * Math.min(1, paid / total));
+  const rows = bonus ? [null] : setOf(s), h = 344 + rows.length * 157 + 35;
   const coming = !bonus && s.t % SET === 0 && s.m[s.t] === "next";   // a new set is coming in
   const lit = s.step === "coach" && !bonus ? s.t : -1;
   return html`<div class="fc-ccard" style=${`--ch:${h}`} data-ob="card">
@@ -213,15 +225,13 @@ export function CashCard({ s }) {
     <svg class="f fc-ccard-fold" style=${at(943.5, 34, 59, 47.6)} viewBox="0 0 59 47.6" aria-hidden="true"><path d="M24.5 2.7C26.87-.9 32.14-.9 34.51 2.7L58.01 38.3C60.64 42.29 57.78 47.61 53 47.61H6.01C1.23 47.61-1.63 42.29 1 38.3Z" /></svg>
     <h3 class="t c mid fc-ccard-title" style=${at(437, 131, 400, 80, 52)}>${C.title}</h3>
     <span class="t c mid fc-gold" style=${at(804, 115, 140, 90, 72)}>${C.goal}</span>
-    <span class="f fc-ccard-track" style=${at(462, 238, 338, 43)}></span>
-    <span class="f fc-ccard-fill" style=${at(462, 238, fw, 43)}></span>
-    <span class="f fc-tip" style=${at(462 + fw - 43, 238, 43, 43)} data-fc="card-bar"></span>
+    <${CardProgress} done=${paid / total} />
     <span class="t c mid fc-ccard-paid" style=${at(820, 222, 160, 60, 42)}>${fmt.cash(paid)}</span>
     ${rows.map((i, k) => html`<${CashTask} key=${i == null ? "bonus" : i} s=${s} i=${i} y=${361 + 157 * k} lit=${i === lit} k=${coming ? k : null} />`)}
   </div>`;
 }
 
-/** Turn on alerts on the Home as it is today (Figma "Current UI/Alerts bar", in "homescreen" 38588 under the card): the bell, the words
+/** Turn on alerts on the Home as it is today (Figma "Current UI/Alerts bar", on "Current UI/Home screen", Alerts on, under the card): the bell, the words
     and what it pays; pressed, the ask */
 export function AlertsBar({ amount = "+$0.50", onOpen }) {
   return html`<button class="hm-btn fc-abar" data-fc="alerts" aria-label=${`${CASH.alerts.card}: ${amount}`} onClick=${press(onOpen)}>
@@ -231,7 +241,7 @@ export function AlertsBar({ amount = "+$0.50", onOpen }) {
   </button>`;
 }
 
-/* ---------- the first cash out's sheet (Figma "Home - First cash out current": Well done! 50453, Oh no! 52903) ----------
+/* ---------- the first cash out's sheet (Figma "First cash out/Sheet", State Well done and Oh no: Progress · Well done! and Oh no! on "Home - First cash out current") ----------
    It comes up from the bottom over the dimmed Home: the fox over its top, the hero (the cash, in green from $10 as Well done!, in navy
    under it as Oh no! with the bar and what is left), the line about the coins turning into cash, and what to do. Placed in the frame's own
    Figma pixels (1074 wide, 2394 tall), anchored at the bottom: on a shorter screen it is drawn smaller, whole; the light sheet behind it

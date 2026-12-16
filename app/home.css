@@ -93,7 +93,7 @@
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 #overlay > .toast { pointer-events: none; }   /* "#overlay > *" turns taps on for the layer; a message, shown or not, must never catch one */
 
-/* ---------- the Home as the app looks today (screens/home-current.js, Figma "Home - First cash out current", "homescreen" 49154): the
+/* ---------- the Home as the app looks today (screens/home-current.js, Figma "Home - First cash out current", "Current UI/Home screen"): the
    app's only Home. Its parts are in that frame's own Figma pixels, 1080 wide: .hc-k gives them --u for that width (the overlays over
    the Home, the coach and the popups, stay on the 1074 of the rest). The head is the frame's top, placed as the frame has it (its height,
    --hh, is down to the streak's foot); the card, Turn on notifications and the rest follow it down the page, each with its gap above it.

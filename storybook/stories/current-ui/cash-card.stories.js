@@ -16,12 +16,12 @@ export default {
   title: "Current UI/Cash card",
   parameters: {
     ...docs(
-      "The card of the cash onboarding on the Home as the app looks today (\"Home - First cash out current\", the frame homescreen 49154, " +
-        "at 20, 997): the fox, the time left, Get your first $5 and the cash so far on its bar, then a set of three tasks (Current UI/Cash task), " +
+      "The card of the cash onboarding on the Home as the app looks today (\"Home - First cash out current\", on Current UI/Home " +
+        "screen at 20, 997): the fox, the time left, Get your first $5 and the cash so far on its bar (Current UI/Card progress), then a set of three tasks (Current UI/Cash task), " +
         "all of them in sight; once they are claimed the next set slides in, and after the last set Mission complete alone; once that " +
         "is claimed the card goes (Shortcut to big money! is in its place). A few done is the second set. Only the task the onboarding is on can be pressed. The bills it pays fly to the top bar and to its own " +
         "bar.",
-      ["Current UI/Cash card", "Current UI/Cash task"],
+      ["Current UI/Cash card", "Current UI/Cash task", "Current UI/Task button"],
     ),
   },
   argTypes: {
