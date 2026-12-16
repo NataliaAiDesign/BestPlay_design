@@ -17,7 +17,7 @@ export default {
   parameters: {
     ...docs(
       "The card of the cash onboarding on the Home as the app looks today (\"Home - First cash out current\", on Current UI/Home " +
-        "screen at 20, 997): the fox, the time left, Get your first $5 and the cash so far on its bar (Current UI/Card progress), then a set of three tasks (Current UI/Cash task), " +
+        "screen at 20, 997): the fox, the time left, Get your first $5 and the cash so far on its bar (Current UI/Progress bar, On Card), then a set of three tasks (Current UI/Cash task), " +
         "all of them in sight; once they are claimed the next set slides in, and after the last set Mission complete alone; once that " +
         "is claimed the card goes (Shortcut to big money! is in its place). A few done is the second set. Only the task the onboarding is on can be pressed. The bills it pays fly to the top bar and to its own " +
         "bar.",

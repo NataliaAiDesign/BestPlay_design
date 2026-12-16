@@ -10,9 +10,9 @@ export default {
         "and Oh no!). It comes up from the bottom over the dimmed Home: the fox over its top, the hero with the cash, the line about the " +
         "coins turning into cash in the time to the next conversion, and what to do. State Well done (the cash has reached $10): the hero " +
         "in green, Earned and ready to cashout, History, Keep playing and Cashout (the Cash out sheet). State Oh no (under $10): the hero " +
-        "in navy with the progress bar (Current UI/Cash progress, Size Sheet) and what is left, the games to play and Back to Home. On a " +
+        "in navy with the progress bar (Current UI/Progress bar, On Sheet, its Count on it) and what is left, the games to play and Back to Home. On a " +
         "screen shorter than the design it is drawn smaller, whole.",
-      ["First cash out/Sheet", "Current UI/Cash progress"],
+      ["First cash out/Sheet", "Current UI/Progress bar"],
     ),
     frame: "screen",
   },

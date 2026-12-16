@@ -138,9 +138,9 @@ export function CashPopup({ kind = "Congrats", amount = "$10.15", live = true, o
 /** the bulb on its green disc (the tips' mark: the notifications popup's note, the sheet's line about the coins), 115 across */
 export const Bulb = ({ x, y }) => html`<span class="f fc-bulb" style=${at(x, y, 115, 115)}><img class="f" style=${at(29, 19, 57, 89)} src="assets/cashout/tip-bulb.png" alt="" /></span>`;
 
-/** the first cash out's progress bar on the Home as it is today (Figma "Current UI/Progress bar", Part=Track and Part=Fill): the Track at
-    its full length, the Fill (the green, lit along its top) as long as the cash so far, never shorter than it is tall; in Figma, placed on the bar and the
-    sheet as "Current UI/Cash progress" (Size Full, Small, Sheet; Done 0 to 100 by 5; Count), a Fill nested in an instance not being resizable there. On Bar (the bar on
+/** the first cash out's progress bar on the Home as it is today (Figma "Current UI/Progress bar", Part=Track and Part=Fill, On Bar or
+    Sheet): the Track at its full length, the Fill (the green, lit along its top) as long as the cash so far, never shorter than it is tall
+    (Figma's screens show it at one length: the real progress is drawn here). On Bar (the bar on
     the Home: the bills fly to the Fill's end, data-fc="bar") or Sheet (the Oh no! sheet's, the Fill inside the Track by 2). to: [x, w],
     where it goes and how long it is in the head folded (the bar's Size=Small: it folds with --hp) */
 export const CashProgress = ({ x, y, w, h, done, on = "Bar", to = null }) => {
@@ -154,7 +154,7 @@ export const CashProgress = ({ x, y, w, h, done, on = "Bar", to = null }) => {
     ${bar ? html`<span class="f fc-tip" style=${place(2)} data-fc="bar"></span>` : null}`;
 };
 
-/** the bar to the first cash out under the top card (Figma "Current UI/First cash out bar", on "Current UI/Home screen" at 21, 323; its progress "Current UI/Cash progress"):
+/** the bar to the first cash out under the top card (Figma "Current UI/First cash out bar", on "Current UI/Home screen" at 21, 323; its progress "Current UI/Progress bar" On Bar):
     First Cash Out, the progress bar with the % (the cash, once ready: State Ready) and the $10 in gold. Pressed, it opens the first cash
     out's sheet. x, y: where it is on the Home. Size Small (Head=Folded of the Home screen, the head folded as the page scrolls): 993 wide,
     under the small top card, its parts closer; it folds there with --hp (0 Full, 1 Small) from where it is to small: [x, y] */
@@ -196,7 +196,7 @@ export function CashTask({ s, i, y, lit, k = null }) {
   </div>`;
 }
 
-/** the card's bar (Figma "Current UI/Card progress", Done 0 to 100 by 10: the Track and the Fill of "Current UI/Card bar"): the Fill as
+/** the card's bar (Figma "Current UI/Progress bar" On Card, its Track and Fill; the screens show it at its start): the Fill as
     long as the cash so far of the card's $5 (done, 0 to 1), never shorter than it is tall; the bills of a claim fly to its end
     (data-fc="card-bar"). x, y: where it is on the card */
 export const CardProgress = ({ x = 462, y = 238, done = 0 }) => {
@@ -207,7 +207,7 @@ export const CardProgress = ({ x = 462, y = 238, done = 0 }) => {
     <span class="f fc-tip" style=${at(x + fw - 43, y, 43, 43)} data-fc="card-bar"></span>`;
 };
 
-/** the card of the onboarding (Figma "Current UI/Cash card", on "Current UI/Home screen" at 20, 997; its bar "Current UI/Card progress"): the fox, the time left, Get your first
+/** the card of the onboarding (Figma "Current UI/Cash card", on "Current UI/Home screen" at 20, 997; its bar "Current UI/Progress bar" On Card): the fox, the time left, Get your first
     $5 and the cash so far on its bar (the bills of a claim fly to its end too, data-fc="card-bar"), then the set of three tasks the
     onboarding is on (CashTask), all of them in sight; once they are claimed the next set comes in (its rows slide in), and after the last
     set Mission complete alone. Once that is claimed the card goes. s: the onboarding's state */
