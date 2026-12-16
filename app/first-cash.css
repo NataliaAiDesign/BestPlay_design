@@ -1,6 +1,6 @@
 /* The first cash out (screens/first-cash-ui.js, logic in core/first-cash.js), on the Home as the app looks today (Figma "Home - First cash
    out current"): the bar under the top card, the cash onboarding's card and its tasks, Turn on notifications, the popups over the Home
-   (Earn more with Notifications, the phone's own ask, Attention!, the cash popup: Welcome Reward and Congrats), the first cash out's sheet
+   (Earn more with Notifications, the phone's own ask, the cash popup: Welcome Reward and Congrats), the first cash out's sheet
    and the phone's notifications. It is in the Home's own system (home.css): Figma pixels times --u, the type scale (Plus Jakarta Sans
    Medium and Bold, Baloo for the big words) and the colours of the shared palette (palette.css, --p-...). The popups are the onboarding's
    .ob-pop (onboarding.css: the dim, the body that fits the screen, the pop in). */
@@ -8,9 +8,7 @@
 /* the bills fly to the end of the bar's fill (a place, not drawn); cash has landed: a glow round the bar, once each time */
 .fc-tip { pointer-events: none; }
 .fc-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: fc-glow .9s ease-out both; }
-/* what turning notifications on pays (First cash out/Reward chip) and the bell of the ask (First cash out/Bell) */
-.fc-chip { border-radius: 999px; background: var(--p-yellow-200); box-shadow: 0 calc(6 * var(--u)) 0 var(--p-amber-400); }
-.fc-chip .t { font-weight: 700; color: var(--p-navy-350); }
+/* the bell of the ask (First cash out/Bell) */
 .fc-bell { overflow: visible; }
 .fc-bell .body, .fc-bell .clap { fill: var(--p-blue-550); }   /* Look Phone */
 
@@ -19,10 +17,6 @@
 .fc-pop .t { font-weight: 700; }
 .fc-card { border-radius: calc(70 * var(--u)); background: var(--p-white); }
 .fc-art { pointer-events: none; animation: ob-pop .5s .1s cubic-bezier(.34, 1.56, .64, 1) both; }
-.fc-x svg { fill: var(--p-navy-350); }
-.fc-pop .fc-text { white-space: normal; line-height: 1.26; font-weight: 500; color: var(--p-navy-350); }
-.fc-pop .fc-warn { font: 800 calc(100 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-red-500); }
-.fc-pop .fc-settings { font-size: calc(52 * var(--u)); }
 /* the phone's own ask: its look, not ours (a light card, the bell in blue, two wide buttons) */
 .fc-sys { border-radius: calc(56 * var(--u)); background: var(--p-blue-50); }
 .fc-pop .fc-sys-title { white-space: normal; line-height: 1.26; font-weight: 500; color: var(--p-navy-350); }
@@ -103,6 +97,9 @@
 .fc-task-btn .ob-vid { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
 .fc-task-veil { box-sizing: border-box; border: calc(5 * var(--u)) solid var(--p-green-150); border-radius: calc(32 * var(--u)); background: var(--p-green-800); opacity: .74; }
 .fc-task-claimed { color: var(--p-green-100); animation: ob-pop .4s cubic-bezier(.34, 1.56, .64, 1) both; }
+/* the next set of tasks comes in: its rows slide in from the right, one after another */
+.fc-task.in { animation: fc-task-in .45s calc(var(--row) * 90ms) cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes fc-task-in { from { opacity: 0; transform: translateX(calc(80 * var(--u))); } }
 
 /* Turn on notifications, under the card: blue, the white bell, what it pays on the orange chip */
 .hm-btn.fc-abar { width: calc(1038 * var(--u)); height: calc(116 * var(--u)); border-radius: calc(46 * var(--u)); color: var(--p-white);
@@ -124,10 +121,10 @@
 .fc-sheet-pattern, .fc-sheet-body .fc-art { pointer-events: none; }
 .fc-grab { border-radius: calc(10 * var(--u)); background: var(--p-grey-100); }
 .fc-hero { border-radius: calc(75 * var(--u)); background: var(--p-purple-900); }
-.fc-hero.done { background: linear-gradient(16.7deg, var(--p-green-600) 50%, var(--p-green-200)); }
+.fc-hero.done { background: linear-gradient(16.7deg, var(--p-green-500) 50.6%, var(--p-green-250) 109.3%); }   /* Figma's stops, 30 % and 89 % of its line */
 .fc-sheet-w { font-weight: 500; color: var(--p-white); }
 .fc-sheet-cash { color: var(--p-white); font-variant-numeric: tabular-nums; }
-.fc-history { display: block; padding: 0; border: 0; border-radius: calc(51 * var(--u)); background: var(--p-green-600); color: var(--p-white); cursor: pointer; }
+.fc-history { display: block; padding: 0; border: 0; border-radius: calc(51 * var(--u)); background: var(--p-green-500); color: var(--p-white); cursor: pointer; }
 .fc-history .t { font-weight: 500; }
 .fc-history svg { fill: none; stroke: var(--p-white); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .fc-history:active { filter: brightness(.95); }
@@ -167,5 +164,5 @@
 @keyframes fc-ring { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(14deg); } 88% { transform: rotate(-12deg); } 92% { transform: rotate(8deg); } 96% { transform: rotate(-4deg); } }
 @media (prefers-reduced-motion: reduce) {
   .fc-cfill, .fc-ccard-fill, .fc-sheet-dim, .fc-sheet-bg, .fc-sheet-body, .fc-push { transition: none; }
-  .fc-glow, .fc-cbar.ready, .fc-abar .fc-bell, .fc-art, .fc-task-claimed { animation: none !important; }
+  .fc-glow, .fc-cbar.ready, .fc-abar .fc-bell, .fc-art, .fc-task-claimed, .fc-task.in { animation: none !important; }
 }

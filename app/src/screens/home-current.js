@@ -1,5 +1,5 @@
-/* The Home as the app looks today (Figma "Home - First cash out current", the frames "homescreen" 49154 and 38588; "Current UI/Home
-   screen"): the app's only Home (our new Home, "Home/Screen", is in Figma only), and every flow plays here: the onboarding and the
+/* The Home as the app looks today (Figma "Home - First cash out current", "Current UI/Home screen": the
+   frames of its section "Home screen"): the app's only Home (our new Home, "Home/Screen", is in Figma only), and every flow plays here: the onboarding and the
    first cash out, the Cash out, the Referral, the Treasure Trove (through the Events tab) and the Help (through the Profile tab).
 
    Top to bottom, as the frame has it, in its own Figma pixels (1080 wide: .hc-k gives these parts --u for that width, app/home.css):
@@ -12,7 +12,7 @@
      - the rest of the page, the Mission Board to the games (a picture)
    The tabs (TabBar in ui/tab-bar.js, the same bar as Events', the Leaderboard's and the Profile's: Home, Cashout, Events, Leaderboard,
    Profile) stay at the foot, and a blue strip under the phone's status bar stays at the top as the page scrolls under it. The head stays at the top too, under the strip, and folds
-   as the page scrolls (the frame "homescreen" 48551): see CurrentHome.
+   as the page scrolls (Head=Folded, the frame "Home · Scrolled · the head folded"): see CurrentHome.
 
    The parts that are not live are pictures exported from the frame (app/assets/home-current/, masters in tools/assets/home-current/):
    this UI is not built from our library. What a player can change is live: the coins, the cash, the time, the bar, the card. */
@@ -30,12 +30,12 @@ import { firstCash } from "../core/first-cash.js";
 const A = (f) => "assets/home-current/" + f;
 const BAR = 116;   // the first cash out's bar, under the top card: what the parts under it move down by
 
-/** the top card (Figma "Current UI/Top card", the frame "cash out" in "homescreen" 49154 at 21, 154): the coins with the coin, Game coins;
+/** the top card (Figma "Current UI/Top card", on "Current UI/Home screen" at 21, 154): the coins with the coin, Game coins;
     the time to the next conversion, Converts in, on the grey pill with the green arrow; Cash out, the cash on the green button. bar: the
     first cash out's bar is under it (its foot is square, the bar takes the corners). still: drawn only, nothing to press or for the
     coach to point at (the Storybook; the Referral's Cash landed draws one over its dim); mark: names Cash out for the coins that fly
     to it (data-rf). Size Small (the
-    frame "homescreen" 48551, the head folded as the page scrolls): 993 wide, the pill and the button lower, the words under the numbers
+    Home screen's Head=Folded, the head folded as the page scrolls): 993 wide, the pill and the button lower, the words under the numbers
     gone; it folds there with --hp (0 Full, 1 Small), the card staying where it is. lit: the onboarding's tour has the coins turning into
     cash lit, the pill in gold. Its two halves are the tour's places to light: the coins, and the pill with Cash out */
 export function TopCard({ coins = "236,378", cash = "$99,99", zero = false, bar = false, lit = false, still = false, mark = null, onCash }) {

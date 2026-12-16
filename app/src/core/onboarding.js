@@ -4,10 +4,11 @@
    the Home are OnboardingLayer (screens/onboarding-ui.js). A run starts with onboarding.start(at) and ends with stop() (a player of a week
    has none). Everything that waits checks that its run is still the current one, so starting again cancels the old.
 
-   card:    "tasks" | "complete" | null     the card on the Home: the three tasks, all in sight, then Mission complete alone; null once
-                                            Mission complete is claimed, the card's $5 collected: the card goes
-   t, m[i]: the task the run is on, and where each is: "next" (it has just come in), "go" (Go!), "claim" (played: Claim!, with a video),
-            "claimed" (Claimed!)
+   card:    "tasks" | "complete" | null     the card on the Home: the tasks in sets of three (FLOW.cash.card.set), a set all in sight,
+                                            the next set once its three are claimed; then Mission complete alone; null once Mission
+                                            complete is claimed, the card's $5 collected: the card goes
+   t, m[i]: the task the run is on (its set is the one on the card, setOf), and where each is: "next" (it has just come in; the first
+            of a set: the whole set is coming in), "go" (Go!), "claim" (played: Claim!, with a video), "claimed" (Claimed!)
    step:    null | "tour" (first: the dim with a part of the Home's head lit, a line, Tap to go NEXT; tour: which of the three,
             FLOW.cash.tour.lines) | "intro" (the card lit until a tap) | "coach" (the task lit, its line, the hand on its button: the first
             and the second task have one) | "bar" (after the welcome reward: the first cash out's bar lit and a line)
@@ -31,8 +32,11 @@ export function rich(str) {
 }
 
 const CASH = FLOW.cash;
-/** the card's tasks, by number (0: the welcome bonus) */
+/** the card's tasks, by number (0: the welcome bonus), and how many come in at once: a set */
 export const TASKS = CASH.card.tasks.map((_, i) => i);
+export const SET = CASH.card.set, SETS = TASKS.length / SET;
+/** the set the run is on: the tasks on the card */
+export const setOf = (s) => { const k = Math.floor(s.t / SET) * SET; return TASKS.slice(k, k + SET); };
 
 let S = null;                       // this run
 let runs = 0;
@@ -81,7 +85,8 @@ async function video(s) {
   if (alive(s)) { s.wait = null; emit(); } await sleep(250);
 }
 
-// a task is claimed: Claimed!, then the next comes in (after the welcome reward, the coach on the bar and the ask first)
+// a task is claimed: Claimed!, then the next comes in (after the welcome reward, the coach on the bar and the ask first); after the last of
+// a set the next set comes in, after the last set Mission complete
 async function claimed(s, i) {
   s.busy = true; s.m[i] = "claimed"; emit();
   await sleep(T.claimed); if (!alive(s)) return;
@@ -99,7 +104,7 @@ async function barCoach(s) {
   await hooks.alerts();
   return alive(s);
 }
-// the next task comes in, then Go! (with the coach when it has a line)
+// the next task comes in, then Go! (with the coach when it has a line); the first of a set brings the set
 async function arrive(s, i) {
   s.busy = true; s.t = i; s.m[i] = "next"; emit();
   await sleep(T.next); if (!alive(s)) return;
@@ -150,6 +155,17 @@ export const onboarding = {
   get noAd() { return noAd; },
   setNoAd(on) { noAd = !!on; emit(); },
   get videoReady() { return videoReady(); },
+
+  /** the debug menu's: the card at the start of a set (0, 1, 2: its tasks, the sets before it claimed) or at Mission complete (SETS), the
+      cash of the tasks claimed so far in the wallet, as if played */
+  jump(k) {
+    const s = S; if (!s || !s.card || s.busy || s.popup || s.wait || s.flying) return;
+    const before = cardCash(s).paid, first = Math.min(k, SETS) * SET;
+    s.step = null; s.next = null;
+    s.card = k >= SETS ? "complete" : "tasks"; s.t = Math.min(first, TASKS.length - 1);
+    s.m = TASKS.map((i) => (i < first ? "claimed" : "go"));
+    cashout.credit(cardCash(s).paid - before); emit();
+  },
 
   /** Start a run. at: "start" (the tour of the head, then the card lit and the first task) or "done" (the card's $5 collected: no card);
       coins: the coin balance it starts with (none: the flow's) */

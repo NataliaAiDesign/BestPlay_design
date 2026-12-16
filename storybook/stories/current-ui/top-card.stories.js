@@ -6,18 +6,18 @@ export default {
   title: "Current UI/Top card",
   parameters: {
     ...docs(
-      "The top of the Home as the app looks today (\"Home - First cash out current\", the frame homescreen 49154, at 21, 154 of its 1080): " +
+      "The top of the Home as the app looks today (\"Home - First cash out current\", on Current UI/Home screen at 21, 154 of its 1080): " +
         "the game coins, Converts in with the time to the next conversion on the grey pill, and Cash out with the cash on the green. With " +
-        "the first cash out's bar under it (Bar), its foot is square. Size Small (the frame homescreen 48551): the head folded as the page " +
+        "the first cash out's bar under it (Bar), its foot is square. Size Small (the Home screen's Head Folded): the head folded as the page " +
         "scrolls, the card 993 wide at 40, the pill and Cash out lower, the words under the numbers gone. Lit: the onboarding's tour on " +
-        "the coins turning into cash, the pill in gold (the frames Coins1). Shown here on the Home's head (its blue, the wave and the " +
+        "the coins turning into cash, the pill in gold (Tutorial · 2). Shown here on the Home's head (its blue, the wave and the " +
         "pattern: HeadWave), as the app draws it.",
       "Current UI/Top card",
     ),
     stage: { w: 1074, h: 210 },
   },
   argTypes: {
-    coins: { name: "Game coins", control: "text" },
+    coins: { name: "Coins", control: "text" },
     cash: { name: "Cash", control: "text" },
     zero: { name: "Zero", control: "boolean" },
     bar: { name: "Bar", control: "boolean", description: "The first cash out's bar is under it" },

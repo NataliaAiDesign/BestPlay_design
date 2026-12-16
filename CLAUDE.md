@@ -1,7 +1,7 @@
 # Working rules for this repo
 
-The app (`app/`) is built from the Figma file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the onboarding and the
-Cash Roulette on their own pages, "Home - Onboarding" and "Home - Roulette", the Profile and the Help on "Home - Help", the first cash out on "Home - First cash out", and as the app shows it now on "Home - First cash out current"). When building screens from it, or writing them back to Figma, follow these rules. They are also in `design-system/figma-home/README.md` ("Figma rules"), and in
+The app (`app/`) is built from the Figma file `xx3Wl01iiG5MWSoqtC0vz8`, page "Home · Components and screen" (the Cash
+Roulette on its own page, "Home - Roulette", the Profile and the Help on "Home - Help", the new first cash out on "Home - First cash out new", and the onboarding and the first cash out as the app shows them now on "Home - First cash out current"). When building screens from it, or writing them back to Figma, follow these rules. They are also in `design-system/figma-home/README.md` ("Figma rules"), and in
 `design-system/rules.md` with the app's rules and the steps for a new component (the Storybook's Rules page, `storybook/`): keep them in
 step. A new or changed component gets its story in `storybook/stories/` (title = the Figma name, controls = its Figma properties),
 rendered by the exported function the screen itself draws it with, never a copy of its markup.
@@ -38,7 +38,7 @@ rendered by the exported function the screen itself draws it with, never a copy 
   a top strip and tabs stay put over the scroll, the page is what scrolls and a screen component holds it under them (`Home/Page` in
   `Home/Screen`); every frame that shows that screen (the Home screens, the Home
   under the Cash Roulette) is an instance of it, never a copy of its parts. The Referral's Home frames show the Home as the app looks
-  today: `Current UI/Home screen` (in "Referral components"), with `Referral/Home banner` nested and exposed for its `Kind`.
+  today: `Current UI/Home screen` (in "First cash out current · components" on "Home - First cash out current"), with `Referral/Home banner` nested and exposed for its `Kind`.
   For now the app shows only the Home as it looks today (`CurrentHome()` in `app/src/screens/home-current.js`, drawn from "Home -
   First cash out current", its parts `Current UI/...`), and every flow plays on it; our new Home (`Home/Screen`) is in
   Figma only: it is not in the code or the Storybook.

@@ -1,9 +1,9 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', 'Treasure Trove flow components' and 'Onboarding components', page 'Home - Roulette', section 'Roulette components', page 'Engage · Referral flow', section 'Referral components', page 'Home - Help', section 'Help components', and page 'Home - First cash out', section 'First cash out components', held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page or screen component (Trove/Page, Home/Page, Home/Screen, Help/Profile page, Help/Profile screen, Help/Home page, Help/All questions page) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', 'Treasure Trove flow components', page 'Home - Roulette', section 'Roulette components', page 'Engage · Referral flow', section 'Referral components', page 'Home - Help', section 'Help components', page 'Home - First cash out new', section 'First cash out components', and page 'Home - First cash out current', section 'First cash out current · components', held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page or screen component (Trove/Page, Home/Page, Home/Screen, Help/Profile page, Help/Profile screen, Help/Home page, Help/All questions page) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
-  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Treasure Trove flow components": "32188:10306", "Onboarding components": "31830:5441", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3", "First cash out components": "32315:3"},
+  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Treasure Trove flow components": "32188:10306", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3", "First cash out components": "32315:3", "First cash out current · components": "32539:3900"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
-  "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events screen (in the Events and Leaderboard section, beside the Leaderboard)": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 15 Event ended, with 8a and 8b after 8; the page frames are instances of Trove/Page, the popups instances of Trove/Popup over Home/Screen or Trove/Page)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32351:10823", "32350:10359", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463", "32286:15780"], "Tasks screens (none, 2 of 5, all done; on the page itself, under the Events, Treasure Trove, Tasks and Money Safe components)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10; on the page itself, under the Tasks screens)": ["31714:3618", "31714:3842", "31714:4178"], "Onboarding screens (the flow's states, I1 to A3, frames named by state, in a row under the Onboarding components)": ["31803:12823", "31920:111952"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states and the keyboard open)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293", "32297:2194"], "First cash out screens (page 'Home - First cash out' 32315:2, section 'First cash out screens' over the components: C0 None done $0.00 to C15 After the first cash out, copies of the onboarding's frames with the bar under the top strip, the amounts in cash; C8 and C14 the Cash out sheet over them, CashoutSheet Locked and Earned)": ["32321:24", "32321:357", "32321:598", "32321:829", "32321:1068", "32321:1300", "32321:1525", "32321:1786", "32329:2491", "32329:2546", "32321:2024", "32329:2770", "32321:2260", "32321:2474", "32329:3008", "32329:3048"]},
+  "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events screen (in the Events and Leaderboard section, beside the Leaderboard)": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 15 Event ended, with 8a and 8b after 8; the page frames are instances of Trove/Page, the popups instances of Trove/Popup over Home/Screen or Trove/Page)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32351:10823", "32350:10359", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463", "32286:15780"], "Tasks screens (none, 2 of 5, all done; on the page itself, under the Events, Treasure Trove, Tasks and Money Safe components)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10; on the page itself, under the Tasks screens)": ["31714:3618", "31714:3842", "31714:4178"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states and the keyboard open)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293", "32297:2194"], "First cash out current screens (page 'Home - First cash out current' 32518:34576, sections 'Home screen' 32561:24384, 'Tutorial' 32561:24383, 'Progress' 32562:29038 and 'Push notifications' 32562:34801 over the components: the Home's states, the onboarding's 17 steps, the progress to the first cash out, the three pushes; each frame an instance of Current UI/Home screen with the overlays' instances over it)": ["32560:5118", "32560:6216", "32560:7166", "32560:8113", "32560:9054", "32560:9986", "32561:10427", "32561:12355", "32561:14259", "32561:16141", "32561:17556", "32561:18914", "32561:19669", "32561:20427", "32561:22324", "32561:23358", "32562:22939", "32562:24341", "32562:25087", "32562:25836", "32562:26579", "32562:27322", "32562:28081", "32562:29039", "32562:30005", "32562:30952", "32562:31928", "32562:32871", "32562:33830", "32562:34802", "32562:35753", "32562:36701"], "First cash out screens (page 'Home - First cash out new' 32315:2, section 'First cash out screens' over the components: C0 None done $0.00 to C15 After the first cash out, copies of the onboarding's frames with the bar under the top strip, the amounts in cash; C8 and C14 the Cash out sheet over them, CashoutSheet Locked and Earned)": ["32321:24", "32321:357", "32321:598", "32321:829", "32321:1068", "32321:1300", "32321:1525", "32321:1786", "32329:2491", "32329:2546", "32321:2024", "32329:2770", "32321:2260", "32321:2474", "32329:3008", "32329:3048"]},
   "palette": {
     "white": {"hex": "#ffffff", "css": "--p-white"},
     "black": {"hex": "#000000", "css": "--p-black"},
@@ -46,9 +46,11 @@
     "green/100": {"hex": "#8eff6f", "css": "--p-green-100"},
     "green/150": {"hex": "#78f293", "css": "--p-green-150"},
     "green/200": {"hex": "#11d933", "css": "--p-green-200"},
+    "green/250": {"hex": "#60e029", "css": "--p-green-250"},
     "green/300": {"hex": "#77c826", "css": "--p-green-300"},
     "green/400": {"hex": "#35af64", "css": "--p-green-400"},
     "green/450": {"hex": "#04ae32", "css": "--p-green-450"},
+    "green/500": {"hex": "#0c9971", "css": "--p-green-500"},
     "green/600": {"hex": "#0a7439", "css": "--p-green-600"},
     "green/800": {"hex": "#00390c", "css": "--p-green-800"},
     "yellow/50": {"hex": "#fff3a1", "css": "--p-yellow-50"},
@@ -1654,7 +1656,7 @@
     },
     "Onboarding/Card": {
       "id": "31830:5442", "size": [1038, 342],
-      "code": "not in the code: the coin onboarding is in Figma only (the card the app shows is Current UI/Cash card, CashCard() in app/src/screens/first-cash-ui.js)",
+      "code": "not in the code: the new first cash out is in Figma only (the card the app shows is Current UI/Cash card, CashCard() in app/src/screens/first-cash-ui.js)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:purple/600 #6b0ce5", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1038, 342]}
@@ -1662,7 +1664,7 @@
     },
     "Onboarding/Dots": {
       "id": "31830:5443", "size": [223, 57],
-      "code": "not in the code: the coin onboarding is in Figma only",
+      "code": "not in the code: the new first cash out is in Figma only",
       "props": {"Task 1": false, "Task 2": false, "Task 3": false},
       "layers": [
         {"k": "shape", "name": "Dot 1", "fill": "var:purple/800 #440792", "stroke": "var:purple/600 #6b0ce5", "weight": 4.5, "radius": 0, "box": [0, 0, 57, 57]},
@@ -1680,7 +1682,7 @@
     },
     "Onboarding/Coin": {
       "id": "31830:5470", "size": [63.5, 94.6],
-      "code": "not in the code: the coin onboarding is in Figma only",
+      "code": "not in the code: the new first cash out is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 16.9, 63.5, 63.5]},
@@ -1692,7 +1694,7 @@
     },
     "Onboarding/Pill": {
       "id": "31831:5505", "size": [648, 102],
-      "code": "not in the code: the coin onboarding is in Figma only",
+      "code": "not in the code: the new first cash out is in Figma only",
       "props": {"Time": "15 min", "Show time": true},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 51, "box": [0, 0, 648, 102]},
@@ -1718,24 +1720,10 @@
     },
     "Onboarding/Task icon/Welcome": {
       "id": "31830:5475", "size": [187, 187],
-      "code": "not in the code: the coin onboarding is in Figma only",
+      "code": "not in the code: the new first cash out is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 38, "box": [0, 0, 187, 187]}
-      ]
-    },
-    "Onboarding/Task icon/Domino": {
-      "id": "31830:5477", "size": [187, 187],
-      "code": "not in the code: the coin onboarding is in Figma only",
-      "props": {},
-      "layers": [
-      ]
-    },
-    "Onboarding/Task icon/WaterSort": {
-      "id": "31830:5479", "size": [187, 187],
-      "code": "not in the code: the coin onboarding is in Figma only",
-      "props": {},
-      "layers": [
       ]
     },
     "Onboarding/Button / Tone=Go, Size=Card": {
@@ -1794,7 +1782,7 @@
     },
     "Onboarding/Coins": {
       "id": "31831:5484", "size": [239.5, 94.6],
-      "code": "not in the code: the coin onboarding is in Figma only",
+      "code": "not in the code: the new first cash out is in Figma only",
       "props": {"Amount": "1000", "Icon": "31830:5470"},
       "layers": [
         {"k": "text", "name": "Amount", "chars": "1000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [0, 9.3, 152, 76]},
@@ -1808,7 +1796,7 @@
     },
     "Onboarding/Starburst / Kind=Word": {
       "id": "31831:5520", "size": [300, 290],
-      "code": "not in the code: the coin onboarding is in Figma only",
+      "code": "not in the code: the new first cash out is in Figma only",
       "props": {"Word": "Boost!"},
       "layers": [
         {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [32.5, 78.9, 235, 132.3]}
@@ -1816,7 +1804,7 @@
     },
     "Onboarding/Starburst / Kind=2x coins": {
       "id": "31929:7988", "size": [176, 170.1],
-      "code": "not in the code: the new Home and the coin onboarding are in Figma only (the badge of the new Home's Tasks and Roulette tiles and its ad)",
+      "code": "not in the code: the new Home and the new first cash out are in Figma only (the badge of the new Home's Tasks and Roulette tiles and its ad)",
       "props": {"Word": "Boost!"},
       "layers": [
         {"k": "text", "name": "2x", "chars": "2x", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [25, 38, 63, 94]},
@@ -1830,7 +1818,7 @@
     },
     "Onboarding/2X coins": {
       "id": "31831:5524", "size": [293, 113],
-      "code": "not in the code: the coin onboarding is in Figma only",
+      "code": "not in the code: the new first cash out is in Figma only",
       "props": {},
       "layers": [
         {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [0, 0, 81, 113]},
@@ -1839,7 +1827,7 @@
     },
     "Onboarding/Task row": {
       "id": "31832:5461", "size": [1009, 215],
-      "code": "not in the code: the coin onboarding is in Figma only (the cash card's task is Current UI/Cash task, CashTask() in app/src/screens/first-cash-ui.js)",
+      "code": "not in the code: the new first cash out is in Figma only (the cash card's task is Current UI/Cash task, CashTask() in app/src/screens/first-cash-ui.js)",
       "props": {"Title": "Collect the welcome bonus", "Game": "in Domino", "Game line": false, "Icon": "31830:5475", "Claimed": false},
       "layers": [
         {"k": "shape", "name": "Panel", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1009, 215]},
@@ -1859,7 +1847,7 @@
     },
     "Onboarding/Tasks card": {
       "id": "31832:5482", "size": [1038, 342],
-      "code": "not in the code: the coin onboarding is in Figma only (the card the app shows is Current UI/Cash card, CashCard() in app/src/screens/first-cash-ui.js)",
+      "code": "not in the code: the new first cash out is in Figma only (the card the app shows is Current UI/Cash card, CashCard() in app/src/screens/first-cash-ui.js)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 342]},
@@ -1886,7 +1874,7 @@
     },
     "Onboarding/Mission complete": {
       "id": "31832:5512", "size": [1038, 273],
-      "code": "not in the code: the coin onboarding is in Figma only (the cash card's Mission complete is CashTask() in app/src/screens/first-cash-ui.js; once it is claimed the card goes)",
+      "code": "not in the code: the new first cash out is in Figma only (the cash card's Mission complete is CashTask() in app/src/screens/first-cash-ui.js; once it is claimed the card goes)",
       "props": {},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 273]},
@@ -1913,21 +1901,9 @@
         {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [894.9, 172.2, 56.1, 36.6]}
       ]
     },
-    "Onboarding/Intro card": {
-      "id": "31832:5551", "size": [1038, 354],
-      "code": "not in the code: the coin onboarding is in Figma only",
-      "props": {},
-      "layers": [
-        {"k": "shape", "name": "Background", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:purple/600 #6b0ce5 100]", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1038, 354]},
-        {"k": "instance", "name": "Dots", "main": "Onboarding/Dots", "props": {"Task 3": false, "Task 2": false, "Task 1": false}, "box": [437, 107, 520.3, 133]},
-        {"k": "shape", "name": "Dot 1", "fill": "var:purple/800 #440792", "stroke": "var:purple/600 #6b0ce5", "weight": 10.500000953674316, "radius": 0, "box": [437, 107, 133, 133]},
-        {"k": "shape", "name": "Dot 2", "fill": "var:purple/800 #440792", "stroke": "var:purple/600 #6b0ce5", "weight": 10.500000953674316, "radius": 0, "box": [630.7, 107, 133, 133]},
-        {"k": "shape", "name": "Dot 3", "fill": "var:purple/800 #440792", "stroke": "var:purple/600 #6b0ce5", "weight": 10.500000953674316, "radius": 0, "box": [824.3, 107, 133, 133]}
-      ]
-    },
     "Onboarding/Boost card / Size=Full": {
       "id": "31833:5535", "size": [1038, 342],
-      "code": "not in the code: the coin onboarding is in Figma only: the cash onboarding has no 2x coins",
+      "code": "not in the code: the new first cash out is in Figma only: the cash onboarding has no 2x coins",
       "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…", "Time": "00:15:25"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 342]},
@@ -1949,7 +1925,7 @@
     },
     "Onboarding/Boost card / Size=Thin": {
       "id": "32002:9373", "size": [1038, 121],
-      "code": "not in the code: the coin onboarding is in Figma only: the cash onboarding has no 2x coins",
+      "code": "not in the code: the new first cash out is in Figma only: the cash onboarding has no 2x coins",
       "props": {"Length": true, "Claim": true, "Clock": false, "No video": false, "Message": "Video is not ready, check your connection.", "Art": true, "Short message": "Connecting…", "Time": "00:15:25"},
       "layers": [
         {"k": "instance", "name": "Card", "main": "Onboarding/Card", "props": {}, "box": [0, 0, 1038, 121]},
@@ -1969,14 +1945,6 @@
         {"k": "text", "name": "Line", "chars": "Now Task 2", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [269, 0, 280, 66]}
       ]
     },
-    "Onboarding/Intro line": {
-      "id": "31833:5591", "size": [680, 152],
-      "code": "not in the code: the coin onboarding is in Figma only",
-      "props": {},
-      "layers": [
-        {"k": "text", "name": "Line", "chars": "Complete your TASKS to earn BIG!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "mixed", "box": [0, 0, 680, 152]}
-      ]
-    },
     "Onboarding/Wait line": {
       "id": "31833:5593", "size": [900, 66],
       "code": "WaitLine({line}) in app/src/ui/onboarding-parts.js, shown by Wait() in app/src/screens/onboarding-ui.js and by the Cash Roulette's spin by video (RouletteLayer in app/src/screens/roulette-ui.js); .ob-wait in app/onboarding.css",
@@ -1987,7 +1955,7 @@
     },
     "Onboarding/Welcome reward": {
       "id": "31834:5604", "size": [1074, 2394],
-      "code": "not in the code: the coin onboarding is in Figma only (the cash onboarding's welcome reward is CashReward() in app/src/screens/onboarding-ui.js, the first cash out's popup CashPopup() with kind Welcome)",
+      "code": "not in the code: the new first cash out is in Figma only (the cash onboarding's welcome reward is CashReward() in app/src/screens/onboarding-ui.js, the first cash out's popup CashPopup() with kind Welcome)",
       "props": {"Amount": "+1000 Coins", "Pile": "31928:7988", "Text": "Start playing to earn even more!"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
@@ -2001,13 +1969,6 @@
         {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [667.4, 1897.7, 96.2, 62.7]}
       ]
     },
-    "Onboarding/Flying coins": {
-      "id": "31834:5622", "size": [435, 733],
-      "code": "the app flies its own coins and bills: flyTo() and fly() in app/src/ui/fly.js; the bills are bill1 and bill2 (BILLS, app/assets/first-cash/), on every cash flight",
-      "props": {},
-      "layers": [
-      ]
-    },
     "Onboarding/Coin pile": {
       "id": "31928:7988", "size": [881, 496],
       "code": "a picture: app/assets/onboarding/coin-pile.webp (the coins and their shadow, transparent), in the Referral's ClaimPopup() (app/src/screens/referral-ui.js)",
@@ -2017,7 +1978,7 @@
     },
     "Onboarding/No wifi": {
       "id": "31930:8044", "size": [120, 104],
-      "code": "not in the code: the coin onboarding is in Figma only",
+      "code": "not in the code: the new first cash out is in Figma only",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Wave 3", "fill": "", "stroke": "var:white #ffffff", "weight": 12, "radius": 0, "box": [6.3, 16, 107.5, 22.3]},
@@ -2026,76 +1987,6 @@
         {"k": "shape", "name": "Dot", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [52, 83, 16, 16]},
         {"k": "shape", "name": "Cut", "fill": "", "stroke": "var:purple/600 #6b0ce5", "weight": 26, "radius": 0, "box": [18, 8, 82, 88]},
         {"k": "shape", "name": "Slash", "fill": "", "stroke": "var:white #ffffff", "weight": 12, "radius": 0, "box": [18, 8, 82, 88]}
-      ]
-    },
-    "Onboarding/Countdown": {
-      "id": "31931:8073", "size": [166, 166],
-      "code": "not in the code: the coin onboarding is in Figma only",
-      "props": {"Seconds": "7"},
-      "layers": [
-        {"k": "shape", "name": "Track", "fill": "var:navy/200 #0c23cf", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 166, 166]},
-        {"k": "shape", "name": "Time left", "fill": "var:cyan/350 #08d8fd", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 166, 166]},
-        {"k": "text", "name": "Seconds", "chars": "7", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:cyan/350 #08d8fd", "box": [0, 0, 166, 166]}
-      ]
-    },
-    "Onboarding/Double offer / Offer=Coins": {
-      "id": "31932:8073", "size": [1074, 2394],
-      "code": "not in the code: the coin onboarding is in Figma only: the cash onboarding has no 2x offer",
-      "props": {"Amount": "+1000", "Doubled": "+2000", "Was": "15 min", "Now": "30 min"},
-      "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
-        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0c23cf 100]", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
-        {"k": "text", "name": "Title", "chars": "Double Coins", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [59, 758, 956, 126]},
-        {"k": "instance", "name": "Close", "main": "icon_close", "props": {}, "box": [920, 722, 62, 62]},
-        {"k": "shape", "name": "Rectangle 5966", "fill": "var:black #000000", "stroke": "", "weight": 0, "radius": 27, "box": [920, 722, 62, 62]},
-        {"k": "shape", "name": "Rectangle 5967", "fill": "var:black #000000", "stroke": "", "weight": 0, "radius": 27, "box": [920, 722, 62, 62]},
-        {"k": "instance", "name": "Coin pile", "main": "Onboarding/Coin pile", "props": {}, "box": [96, 952, 881, 496]},
-        {"k": "text", "name": "Amount", "chars": "+1000", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [59, 1483, 956, 126]},
-        {"k": "text", "name": "Doubled amount", "chars": "+2000", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "GLINEAR[var:yellow/200 #ffcb10 16, var:yellow/100 #ffed26 48, var:yellow/200 #ffcb10 84]", "box": [299, 1645.8, 339, 126]},
-        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [670, 1630, 105.8, 157.7]},
-        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [670, 1658.2, 105.8, 105.8]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [681.8, 1670, 80.4, 80.4]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [684.1, 1672.3, 79.3, 79.3]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 100, "fill": "var:amber/400 #ea7e00", "box": [699.5, 1630, 49, 157]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [696.8, 1630, 49, 157]},
-        {"k": "instance", "name": "Button", "main": "Tone=Go, Size=Popup", "props": {"Video": true, "Label": "GET DOUBLE", "Tone": "Go", "Size": "Popup"}, "box": [129, 1832, 817, 184]},
-        {"k": "text", "name": "Label", "chars": "GET DOUBLE", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [290.4, 1886, 378, 76]},
-        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [688.4, 1892.7, 96.2, 62.7]},
-        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [688.4, 1892.7, 96.2, 62.7]},
-        {"k": "text", "name": "Claim", "chars": "Claim", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [59, 2161, 956, 76]}
-      ]
-    },
-    "Onboarding/Double offer / Offer=Time": {
-      "id": "31938:8090", "size": [1074, 2394],
-      "code": "not in the code: the coin onboarding is in Figma only: the cash onboarding has no 2x offer",
-      "props": {"Amount": "+1000", "Doubled": "+2000", "Was": "15 min", "Now": "30 min"},
-      "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 90% #000000@90", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
-        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0c23cf 100]", "stroke": "", "weight": 0, "radius": 70, "box": [59, 687, 956, 1406]},
-        {"k": "text", "name": "Title", "chars": "Double Time", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [59, 758, 956, 126]},
-        {"k": "instance", "name": "Close", "main": "icon_close", "props": {}, "box": [920, 722, 62, 62]},
-        {"k": "shape", "name": "Rectangle 5966", "fill": "var:black #000000", "stroke": "", "weight": 0, "radius": 27, "box": [920, 722, 62, 62]},
-        {"k": "shape", "name": "Rectangle 5967", "fill": "var:black #000000", "stroke": "", "weight": 0, "radius": 27, "box": [920, 722, 62, 62]},
-        {"k": "instance", "name": "Coin pile", "main": "Onboarding/Coin pile", "props": {}, "box": [96, 952, 881, 496]},
-        {"k": "instance", "name": "Button", "main": "Tone=Go, Size=Popup", "props": {"Video": true, "Label": "GET NOW!", "Tone": "Go", "Size": "Popup"}, "box": [129, 1832, 817, 184]},
-        {"k": "text", "name": "Label", "chars": "GET NOW!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [409.4, 1886, 307, 76]},
-        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [736.4, 1892.7, 96.2, 62.7]},
-        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 15.02933120727539, "box": [736.4, 1892.7, 96.2, 62.7]},
-        {"k": "text", "name": "Claim", "chars": "Claim", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [59, 2161, 956, 76]},
-        {"k": "instance", "name": "Onboarding/Starburst", "main": "Kind=Word", "props": {"Word": "Boost!", "Kind": "Word"}, "box": [667, 1189, 300, 290]},
-        {"k": "text", "name": "Word", "chars": "Boost!", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [699.5, 1267.9, 235, 132.3]},
-        {"k": "instance", "name": "Onboarding/2X coins", "main": "Onboarding/2X coins", "props": {}, "box": [334, 1525, 406.9, 157]},
-        {"k": "text", "name": "2X", "chars": "2X", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:yellow/100 #ffed26 0, var:amber/200 #faa83e 100]", "box": [334, 1525, 113, 157]},
-        {"k": "text", "name": "COINS", "chars": "COINS", "font": "Baloo Regular", "size": 100, "fill": "var:white #ffffff", "box": [460.9, 1525, 280, 157]},
-        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [184, 1687, 81, 81]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [194.1, 1697.1, 60.8, 60.8]},
-        {"k": "text", "name": "For", "chars": "For", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:white #ffffff", "box": [285, 1682, 116, 91]},
-        {"k": "text", "name": "Was", "chars": "15 min", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:green/150 #78f293", "box": [421, 1682, 214, 91]},
-        {"k": "text", "name": "Now", "chars": "30 min", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:white #ffffff", "box": [655, 1682, 236, 91]},
-        {"k": "instance", "name": "Onboarding/Countdown", "main": "Onboarding/Countdown", "props": {"Seconds": "7"}, "box": [149, 1843, 166, 166]},
-        {"k": "shape", "name": "Track", "fill": "var:navy/200 #0c23cf", "stroke": "", "weight": 0, "radius": 0, "box": [149, 1843, 166, 166]},
-        {"k": "shape", "name": "Time left", "fill": "var:cyan/350 #08d8fd", "stroke": "", "weight": 0, "radius": 0, "box": [149, 1843, 166, 166]},
-        {"k": "text", "name": "Seconds", "chars": "7", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:cyan/350 #08d8fd", "box": [149, 1843, 166, 166]}
       ]
     },
     "Roulette/Wedge / Colour=Orange": {
@@ -3715,14 +3606,14 @@
     },
     "Onboarding/Cash": {
       "id": "32319:5797", "size": [63.5, 94.6],
-      "code": "not in the code: the coin onboarding is in Figma only (the bills that fly are bill1 and bill2, BILLS in app/src/ui/fly.js)",
+      "code": "not in the code: the new first cash out is in Figma only (the bills that fly are bill1 and bill2, BILLS in app/src/ui/fly.js)",
       "props": {},
       "layers": [
       ]
     },
     "Onboarding/Cash pile": {
       "id": "32319:5799", "size": [881, 496],
-      "code": "not in the code: the coin onboarding is in Figma only",
+      "code": "not in the code: the new first cash out is in Figma only",
       "props": {},
       "layers": [
       ]
@@ -3772,7 +3663,7 @@
     },
     "First cash out/Reward chip / Size=Big": {
       "id": "32315:18", "size": [300, 110],
-      "code": "RewardChip() in app/src/screens/first-cash-ui.js, in NotifyPopup() and Attention(); .fc-chip in app/first-cash.css. Size=Card (the new Home's alerts card) is in Figma only",
+      "code": "Not drawn any more: it was on Attention! (Size=Big), which the app no longer shows. Size=Card (the new Home's alerts card) is in Figma only",
       "props": {"Amount": "+$0.50"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 300, 110]},
@@ -3834,7 +3725,7 @@
     },
     "First cash out/Notifications popup": {
       "id": "32316:5", "size": [1074, 1450],
-      "code": "NotifyPopup() in app/src/screens/first-cash-ui.js, drawn now as the frame 46207 of \"Home - First cash out current\" (no X: a tap off the card closes it), on the onboarding's .ob-pop (app/onboarding.css); .fc-card, .fc-head, .fc-pop-title, .fc-notify-amount, .fc-note-box, .fc-note, .fc-turn in app/first-cash.css",
+      "code": "Not in the code: the new Home is in Figma only (its popup has an X); the app draws Current UI/Notifications popup (NotifyPopup() in app/src/screens/first-cash-ui.js)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Card", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 70, "box": [59, 400, 956, 1030]},
@@ -3868,7 +3759,7 @@
     },
     "First cash out/Attention": {
       "id": "32316:40", "size": [1074, 1000],
-      "code": "Attention() in app/src/screens/first-cash-ui.js; .fc-card, .fc-warn, .fc-text, .fc-settings in app/first-cash.css",
+      "code": "Not drawn any more: once the phone was told no, Get $0.50 opens its settings straight away (turnOn() in app/src/core/first-cash.js, the wait line Opening Settings…)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "Card", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 70, "box": [59, 0, 956, 1000]},
@@ -3885,7 +3776,7 @@
     },
     "First cash out/Unlocked popup": {
       "id": "32316:57", "size": [1074, 1400],
-      "code": "Not drawn any more: CONGRATS! is CashPopup() (Kind Congrats) in app/src/screens/first-cash-ui.js, the frames Congrats_cash 42618 and 44418 of \"Home - First cash out current\"; .fc-cpop, .fc-gold in app/first-cash.css",
+      "code": "Not drawn any more: CONGRATS! is CashPopup() (First cash out/Cash popup with Title CONGRATS, on \"Home - First cash out current\") in app/src/screens/first-cash-ui.js",
       "props": {"Amount": "$10.15"},
       "layers": [
         {"k": "shape", "name": "Card", "fill": "GLINEAR[var:blue/550 #1364ff 0, var:navy/200 #0c23cf 100]", "stroke": "var:cyan/150 #6bfaff", "weight": 8, "radius": 70, "box": [119, 430, 836, 820]},
@@ -3904,6 +3795,438 @@
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:navy/700 #171b20", "stroke": "", "weight": 0, "radius": 999, "box": [0, 0, 965, 160]},
         {"k": "text", "name": "Line", "chars": "17,500 coins became +$0.65! Only $4.35 to your first cash out", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [44, 27, 877, 106]}
+      ]
+    },
+    "Current UI/Top card / Size=Full": {
+      "id": "32543:3966", "size": [1038, 170],
+      "code": "TopCard() in app/src/screens/home-current.js (coins, cash, bar, lit; Size from the head's --hp); .hc-top, .hc-pill, .hc-coins, .hc-cash, .hc-top.lit in app/home.css",
+      "props": {"Coins": "236,378", "Time": "2h 25", "Cash": "$0.00", "Bar": false, "Lit": false},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1038, 170]},
+        {"k": "shape", "name": "Pill", "fill": "var:grey/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 70, "box": [409, 8, 204, 153]},
+        {"k": "shape", "name": "Rectangle 7561", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 0, "box": [481, 22.6, 50.1, 14.5]},
+        {"k": "text", "name": "Time", "chars": "2h 25", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:green/450 #04ae32", "box": [412, 42, 200, 50]},
+        {"k": "text", "name": "Converts in", "chars": "Converts in", "font": "Plus Jakarta Sans Medium", "size": 28, "fill": "var:navy/350 #053183", "box": [385, 85, 254, 56]},
+        {"k": "text", "name": "Coins", "chars": "236,378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [78, 29.5, 207, 66]},
+        {"k": "text", "name": "Game coins", "chars": "Game coins", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:navy/350 #053183", "box": [76, 99, 254, 56]},
+        {"k": "text", "name": "Cash", "chars": "$0.00", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [713, 28, 241, 69]},
+        {"k": "text", "name": "Cash out", "chars": "Cash out", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:navy/350 #053183", "box": [733, 99, 202, 55]}
+      ]
+    },
+    "Current UI/Top card / Size=Small": {
+      "id": "32543:3996", "size": [993, 137],
+      "code": "TopCard() in app/src/screens/home-current.js (coins, cash, bar, lit; Size from the head's --hp); .hc-top, .hc-pill, .hc-coins, .hc-cash, .hc-top.lit in app/home.css",
+      "props": {"Coins": "236,378", "Time": "2h 25", "Cash": "$0.00", "Bar": false, "Lit": false},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 993, 137]},
+        {"k": "shape", "name": "Pill", "fill": "var:grey/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 70, "box": [389, 8, 204, 115]},
+        {"k": "shape", "name": "Rectangle 7561", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 0, "box": [461, 22.6, 50.1, 14.5]},
+        {"k": "text", "name": "Time", "chars": "2h 25", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:green/450 #04ae32", "box": [392, 42, 200, 50]},
+        {"k": "text", "name": "Coins", "chars": "236,378", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [58, 29.5, 207, 66]},
+        {"k": "text", "name": "Cash", "chars": "$0.00", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [688, 31, 223, 49]}
+      ]
+    },
+    "Current UI/Home screen / Head=Open": {
+      "id": "32545:3959", "size": [1080, 2400],
+      "code": "CurrentHome() in app/src/screens/home-current.js, drawn by Home(): the head (the top card, the first cash out's bar, Double Your Coins and the streak; Head=Folded: as the page scrolls, folded over its first 325), the invite banner, the cash onboarding's card or Shortcut to big money, Turn on alerts, the rest of the page and the tab bar; .hc-* in app/home.css",
+      "props": {"First cash out": false, "Referral banner": false, "Cash card": false, "Shortcut": true, "Alerts": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
+        {"k": "instance", "name": "Top card", "main": "Size=Full", "props": {"Lit": false, "Bar": false, "Cash": "$0.00", "Time": "2h 25", "Coins": "236,378", "Size": "Full"}, "box": [21, 154, 1038, 170]},
+        {"k": "instance", "name": "Double coins", "main": "TARGET PROGRESS BAR", "props": {}, "box": [18, 336, 1038, 195]},
+        {"k": "instance", "name": "Streak", "main": "slota", "props": {}, "box": [5, 531, 1051, 228]},
+        {"k": "instance", "name": "Shortcut to big money", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [18, 881, 1038, 335]},
+        {"k": "instance", "name": "Style_1", "main": "Property 1=Variant2", "props": {"Property 1": "Variant2"}, "box": [18.5, 2342, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Hyper", "props": {"Property 1": "Hyper"}, "box": [17.5, 2719.6, 1038, 141.4]},
+        {"k": "instance", "name": "YTZ_1050x525", "main": "YTZ_1050x525", "props": {}, "box": [18, 2901, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [18, 3278.6, 1038, 141.4]},
+        {"k": "instance", "name": "WSP_1050x525", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [18, 3460, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}, "box": [18, 3837.6, 1038, 141.4]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [18, 4399.7, 1038, 141.4]},
+        {"k": "instance", "name": "Style_1", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [18.5, 4584, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}, "box": [17.5, 4961.6, 1038, 141.4]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [18, 5520.6, 1038, 141.4]},
+        {"k": "instance", "name": "YTZ_1050x525", "main": "YTZ_1050x525", "props": {}, "box": [18, 5702, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [18, 6079.7, 1038, 141.4]},
+        {"k": "instance", "name": "offerwall", "main": "offerwall", "props": {}, "box": [18, 6292, 1038, 281.1]},
+        {"k": "instance", "name": "Tab bar", "main": "Current=Home", "props": {"Cashout label": "Cashout", "Profile label": "Profile", "Leaderboard label": "Leaderboard", "Events label": "Events", "Home label": "Home", "Current": "Home"}, "box": [0, 2161, 1080, 239]}
+      ]
+    },
+    "Current UI/Home screen / Head=Folded": {
+      "id": "32545:4866", "size": [1080, 2400],
+      "code": "CurrentHome() in app/src/screens/home-current.js, drawn by Home(): the head (the top card, the first cash out's bar, Double Your Coins and the streak; Head=Folded: as the page scrolls, folded over its first 325), the invite banner, the cash onboarding's card or Shortcut to big money, Turn on alerts, the rest of the page and the tab bar; .hc-* in app/home.css",
+      "props": {"First cash out": false, "Referral banner": false, "Cash card": false, "Shortcut": true, "Alerts": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
+        {"k": "instance", "name": "Top card", "main": "Size=Small", "props": {"Lit": false, "Bar": false, "Cash": "$0.00", "Time": "2h 25", "Coins": "236,378", "Size": "Small"}, "box": [40, 154, 993, 137]},
+        {"k": "instance", "name": "Shortcut to big money", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [18, 556, 1038, 335]},
+        {"k": "instance", "name": "Style_1", "main": "Property 1=Variant2", "props": {"Property 1": "Variant2"}, "box": [18.5, 2017, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Hyper", "props": {"Property 1": "Hyper"}, "box": [17.5, 2394.6, 1038, 141.4]},
+        {"k": "instance", "name": "YTZ_1050x525", "main": "YTZ_1050x525", "props": {}, "box": [18, 2576, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [18, 2953.6, 1038, 141.4]},
+        {"k": "instance", "name": "WSP_1050x525", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [18, 3135, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}, "box": [18, 3512.6, 1038, 141.4]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [18, 4074.7, 1038, 141.4]},
+        {"k": "instance", "name": "Style_1", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [18.5, 4259, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Slow", "props": {"Property 1": "Slow"}, "box": [17.5, 4636.6, 1038, 141.4]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [18, 5195.6, 1038, 141.4]},
+        {"k": "instance", "name": "YTZ_1050x525", "main": "YTZ_1050x525", "props": {}, "box": [18, 5377, 1038, 519]},
+        {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [18, 5754.6, 1038, 141.4]},
+        {"k": "instance", "name": "offerwall", "main": "offerwall", "props": {}, "box": [18, 5967, 1038, 281.1]},
+        {"k": "instance", "name": "Tab bar", "main": "Current=Home", "props": {"Cashout label": "Cashout", "Profile label": "Profile", "Leaderboard label": "Leaderboard", "Events label": "Events", "Home label": "Home", "Current": "Home"}, "box": [0, 2161, 1080, 239]}
+      ]
+    },
+    "First cash out/Bulb": {
+      "id": "32547:5078", "size": [115, 115],
+      "code": "Bulb() in app/src/screens/first-cash-ui.js; .fc-bulb in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Disc", "fill": "var:green/600 #0a7439", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 115, 115]}
+      ]
+    },
+    "Current UI/Notifications popup": {
+      "id": "32547:5081", "size": [1074, 1790],
+      "code": "NotifyPopup() in app/src/screens/first-cash-ui.js, in FirstCashLayer() over the dim (Onboarding/Dim); .fc-card, .fc-notify-amount in app/first-cash.css",
+      "props": {"Amount": "+$0.50", "Action": "Get $0.50"},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 70, "box": [60, 384, 956, 1406]},
+        {"k": "shape", "name": "Head", "fill": "GLINEAR[var:green/150 #8eff6f 12.5, var:blue/550 #1364ff 100]", "stroke": "", "weight": 0, "radius": 0, "box": [60, 384, 956, 290]},
+        {"k": "text", "name": "Eyebrow", "chars": "Earn more with", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:green/200 #11d933", "box": [60, 768, 956, 84]},
+        {"k": "text", "name": "Word", "chars": "Notifications", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:blue/550 #1364ff", "box": [60, 852, 956, 84]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 140, "fill": "var:blue/550 #1364ff", "box": [175.4, 994, 521, 176]},
+        {"k": "shape", "name": "Note box", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 46, "box": [129, 1228, 817, 170]},
+        {"k": "instance", "name": "First cash out/Bulb", "main": "First cash out/Bulb", "props": {}, "box": [161, 1255, 115, 115]},
+        {"k": "shape", "name": "Disc", "fill": "var:green/600 #0a7439", "stroke": "", "weight": 0, "radius": 0, "box": [161, 1255, 115, 115]},
+        {"k": "text", "name": "Note", "chars": "Users who enable notifications earn 20% more on average", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [308, 1255, 624, 115]},
+        {"k": "instance", "name": "Bell", "main": "Look=Phone", "props": {"Look": "Phone"}, "box": [196, 1420, 80, 80]},
+        {"k": "shape", "name": "Body", "fill": "var:blue/650 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [207.8, 1427.3, 56.3, 53.7]},
+        {"k": "shape", "name": "Clap", "fill": "var:blue/650 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [227.3, 1484.7, 17.3, 8.7]},
+        {"k": "text", "name": "Turn on", "chars": "Turn on notifications", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [196, 1410, 780, 100]},
+        {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 1551, 817, 184]},
+        {"k": "text", "name": "Action", "chars": "Get $0.50", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 1551, 817, 184]}
+      ]
+    },
+    "First cash out/Cash popup": {
+      "id": "32547:6955", "size": [1074, 1766],
+      "code": "CashPopup() in app/src/screens/first-cash-ui.js (kind Welcome: the onboarding's Welcome Reward, CashReward() in app/src/screens/onboarding-ui.js, its video first when one is ready; kind Congrats: CONGRATS, Cash Out Now!); .fc-cpop, .fc-gold in app/first-cash.css",
+      "props": {"Title": "WELCOME REWARD", "Amount": "+$0.50", "Line": "Real cash, straight into your balance!"},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": 70, "box": [59, 360, 956, 1406]},
+        {"k": "text", "name": "Title", "chars": "WELCOME REWARD", "font": "Baloo Regular", "size": 100, "fill": "var:white #ffffff", "box": [59, 750, 956, 142]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 140, "fill": "GLINEAR[var:yellow/200 #ffcb10 25, var:yellow/100 #ffed26 54, var:yellow/200 #ffcb10 86]", "box": [175.3, 970, 521, 176]},
+        {"k": "text", "name": "Line", "chars": "Real cash, straight into your balance!", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [139, 1211, 803, 138]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Claim Now!", "Tone": "Claim", "Size": "Popup"}, "box": [132, 1497, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Claim Now!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [372.5, 1551, 336, 76]}
+      ]
+    },
+    "First cash out/Sheet / State=Well done": {
+      "id": "32548:5081", "size": [1074, 2394],
+      "props": {"Cash": "$10.00", "Time": "2h 25m.", "Left": "$5.90 more to unlock your first cash out", "Count": "$4.10 / $10"},
+      "layers": [
+        {"k": "shape", "name": "Dim", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "shape", "name": "Sheet", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 653, 1074, 1741]},
+        {"k": "shape", "name": "Grab", "fill": "var:grey/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 10, "box": [455, 692, 165, 19]},
+        {"k": "shape", "name": "Hero", "fill": "GLINEAR[var:green/500 #0c9971 30, var:green/250 #60e029 88.9]", "stroke": "", "weight": 0, "radius": 75, "box": [23, 783, 1029, 651]},
+        {"k": "text", "name": "Eyebrow", "chars": "Well done!", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [23, 885, 1029, 65]},
+        {"k": "text", "name": "Cash", "chars": "$10.00", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [23, 1040, 1029, 106]},
+        {"k": "text", "name": "Sub", "chars": "Earned and ready to cashout.", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [23, 1254, 1029, 65]},
+        {"k": "shape", "name": "Icon", "fill": "", "stroke": "var:white #ffffff", "weight": 3, "radius": 0, "box": [428, 1488, 31, 35]},
+        {"k": "text", "name": "Label", "chars": "History", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:white #ffffff", "box": [496, 1481, 160, 57]},
+        {"k": "shape", "name": "Info box", "fill": "var:grey/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 46, "box": [26, 1633, 1026, 212]},
+        {"k": "instance", "name": "First cash out/Bulb", "main": "First cash out/Bulb", "props": {}, "box": [78, 1681, 115, 115]},
+        {"k": "shape", "name": "Disc", "fill": "var:green/600 #0a7439", "stroke": "", "weight": 0, "radius": 0, "box": [78, 1681, 115, 115]},
+        {"k": "text", "name": "Your", "chars": "Your", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1684, 90, 53]},
+        {"k": "text", "name": "will turn into", "chars": "will turn into", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [367.4, 1684, 238, 53]},
+        {"k": "text", "name": "in", "chars": "in", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [681.6, 1684, 35, 53]},
+        {"k": "text", "name": "Time", "chars": "2h 25m.", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [727.6, 1684, 163, 53]},
+        {"k": "text", "name": "The", "chars": "The", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [901.6, 1684, 73, 53]},
+        {"k": "text", "name": "more you collect, the higher the cash.", "chars": "more you collect, the higher the cash.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1741, 747, 53]},
+        {"k": "text", "name": "Keep playing", "chars": "Keep playing", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [237, 1945, 600, 100]},
+        {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
+        {"k": "text", "name": "Action", "chars": "Cashout", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
+      ],
+      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js, in SheetHost() (ready: Well done; else Oh no! with its progress, CashProgress() on Sheet); .fc-sheet-*, .fc-hero in app/first-cash.css"
+    },
+    "First cash out/Sheet / State=Oh no": {
+      "id": "32548:5112", "size": [1074, 2394],
+      "props": {"Cash": "$10.00", "Time": "2h 25m.", "Left": "$5.90 more to unlock your first cash out", "Count": "$4.10 / $10"},
+      "layers": [
+        {"k": "shape", "name": "Dim", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "shape", "name": "Sheet", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 653, 1074, 1741]},
+        {"k": "shape", "name": "Grab", "fill": "var:grey/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 10, "box": [455, 692, 165, 19]},
+        {"k": "shape", "name": "Hero", "fill": "var:purple/900 #0d1b3a", "stroke": "", "weight": 0, "radius": 75, "box": [23, 783, 1029, 651]},
+        {"k": "text", "name": "Eyebrow", "chars": "Oh no!", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [23, 885, 1029, 65]},
+        {"k": "text", "name": "Cash", "chars": "$10.00", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [23, 1040, 1029, 106]},
+        {"k": "instance", "name": "Track", "main": "Part=Track, On=Sheet", "props": {"Part": "Track", "On": "Sheet"}, "box": [98, 1191, 878, 74]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill, On=Sheet", "props": {"Part": "Fill", "On": "Sheet"}, "box": [100, 1193, 349.6, 70]},
+        {"k": "text", "name": "Count", "chars": "$4.10 / $10", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [98, 1191, 878, 74]},
+        {"k": "text", "name": "Left", "chars": "$5.90 more to unlock your first cash out", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [23, 1301, 1029, 57]},
+        {"k": "shape", "name": "Info box", "fill": "var:grey/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 46, "box": [23, 1473, 1029, 523]},
+        {"k": "instance", "name": "First cash out/Bulb", "main": "First cash out/Bulb", "props": {}, "box": [78, 1521, 115, 115]},
+        {"k": "shape", "name": "Disc", "fill": "var:green/600 #0a7439", "stroke": "", "weight": 0, "radius": 0, "box": [78, 1521, 115, 115]},
+        {"k": "text", "name": "Your", "chars": "Your", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1524, 90, 53]},
+        {"k": "text", "name": "will turn into", "chars": "will turn into", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [367.4, 1524, 238, 53]},
+        {"k": "text", "name": "in", "chars": "in", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [681.6, 1524, 35, 53]},
+        {"k": "text", "name": "Time", "chars": "2h 25m.", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [727.6, 1524, 163, 53]},
+        {"k": "text", "name": "The", "chars": "The", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [901.6, 1524, 73, 53]},
+        {"k": "text", "name": "more you collect, the higher the cash.", "chars": "more you collect, the higher the cash.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1581, 747, 53]},
+        {"k": "text", "name": "Play", "chars": "Play now to earn more coins!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [23, 1695, 1029, 57]},
+        {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
+        {"k": "text", "name": "Action", "chars": "Back to Home", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
+      ],
+      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js, in SheetHost() (ready: Well done; else Oh no! with its progress, CashProgress() on Sheet); .fc-sheet-*, .fc-hero in app/first-cash.css"
+    },
+    "First cash out/Push / Layout=Expanded": {
+      "id": "32548:5144", "size": [1481, 612],
+      "code": "CashPush() in app/src/screens/first-cash-ui.js, in PushHost(): the debug menu slides them down (the run sends none); .fc-push in app/first-cash.css",
+      "props": {"Title": "$0.30 /$5.00 Collected", "Line": "Just 8 more tasks to collect your first $5.00!", "Time": "11:08 AM"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 140, "box": [0, 0, 1481, 612]},
+        {"k": "text", "name": "App", "chars": "BestPlay", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [290, 42, 192, 57]},
+        {"k": "text", "name": "Time", "chars": "11:08 AM", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [514, 45, 178, 53]},
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/600 #6b0ce5 0, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": 42, "box": [291, 114, 1117, 435]},
+        {"k": "text", "name": "Title", "chars": "$0.30 /$5.00 Collected", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [519, 133, 761, 137]},
+        {"k": "text", "name": "Line", "chars": "Just 8 more tasks to collect your first $5.00!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [519, 263, 656, 100]},
+        {"k": "instance", "name": "Track", "main": "Part=Track, On=Push", "props": {"Part": "Track", "On": "Push"}, "box": [514, 417, 673, 73]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill, On=Push", "props": {"Part": "Fill", "On": "Push"}, "box": [516, 421, 65, 65]}
+      ]
+    },
+    "First cash out/Push / Layout=Compact": {
+      "id": "32548:5154", "size": [1481, 290],
+      "code": "CashPush() in app/src/screens/first-cash-ui.js, in PushHost(): the debug menu slides them down (the run sends none); .fc-push in app/first-cash.css",
+      "props": {"Title": "$0.30 /$5.00 Collected", "Line": "Just 8 more tasks to collect your first $5.00!", "Time": "11:08 AM"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 146, "box": [0, 0, 1481, 290]},
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/600 #6b0ce5 0, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": 129, "box": [294, 64, 1012, 162]},
+        {"k": "text", "name": "Title", "chars": "$0.30 /$5.00 Collected", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [486, 48, 761, 137]},
+        {"k": "instance", "name": "Track", "main": "Part=Track, On=Push", "props": {"Part": "Track", "On": "Push"}, "box": [476, 156, 727, 45]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill, On=Push", "props": {"Part": "Fill", "On": "Push"}, "box": [482, 160, 679.3, 37]}
+      ]
+    },
+    "First cash out/Push / Layout=Gift": {
+      "id": "32548:5161", "size": [1481, 290],
+      "code": "CashPush() in app/src/screens/first-cash-ui.js, in PushHost(): the debug menu slides them down (the run sends none); .fc-push in app/first-cash.css",
+      "props": {"Title": "$0.30 /$5.00 Collected", "Line": "Just 8 more tasks to collect your first $5.00!", "Time": "11:08 AM"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:alpha/white 40% #ffffff@40", "stroke": "", "weight": 0, "radius": 96, "box": [0, 0, 1481, 290]},
+        {"k": "text", "name": "Title", "chars": "$0.30 /$5.00 Collected", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [303, 115, 1020, 68]},
+        {"k": "text", "name": "Now", "chars": "Now", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [1271, 76, 160, 70]}
+      ]
+    },
+    "First cash out/Coins to cash": {
+      "id": "32560:5098", "size": [579, 198],
+      "code": "CoinsToCash() in app/src/screens/onboarding-ui.js: the tour's second step, the coins and the bills as arcs, over and over; .ob-arc in app/onboarding.css",
+      "props": {},
+      "layers": [
+      ]
+    },
+    "First cash out/Bell / Look=White": {
+      "id": "32541:14741", "size": [84, 84],
+      "code": "Bell() with look \"white\" in app/src/screens/first-cash-ui.js, on AlertsBar(); .fc-bell.white in app/first-cash.css",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Body", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [12.4, 7.7, 59.2, 56.4]},
+        {"k": "shape", "name": "Clap", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [32.9, 67.9, 18.2, 9.1]}
+      ]
+    },
+    "Current UI/Task button / Tone=Go": {
+      "id": "32539:3901", "size": [227, 102],
+      "code": "CashTask()'s button in app/src/screens/first-cash-ui.js; .fc-task-btn, .fc-task-btn.go in app/first-cash.css",
+      "props": {"Label": "Go!", "Video": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [75, 24.5, 77, 53]}
+      ]
+    },
+    "Current UI/Task button / Tone=Claim": {
+      "id": "32539:3908", "size": [227, 102],
+      "code": "CashTask()'s button in app/src/screens/first-cash-ui.js; .fc-task-btn, .fc-task-btn.go in app/first-cash.css",
+      "props": {"Label": "Go!", "Video": false},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #11d933", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [75, 24.5, 77, 53]}
+      ]
+    },
+    "Current UI/Cash task": {
+      "id": "32539:3916", "size": [964, 140],
+      "code": "CashTask() in app/src/screens/first-cash-ui.js (Go!, Claim! with the video, Claimed; Mission complete); .fc-task, .fc-task-* in app/first-cash.css",
+      "props": {"Pay": "$0.50", "Task": "Collect the welcome bonus", "Claimed": false, "Button": true},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 32, "box": [0, 0, 964, 140]},
+        {"k": "shape", "name": "Panel", "fill": "var:cyan/200 #bce8e7", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 190, 140]},
+        {"k": "text", "name": "Pay", "chars": "$0.50", "font": "Baloo Regular", "size": 60, "fill": "var:green/400 #04ae32", "box": [0, 0, 190, 140]},
+        {"k": "text", "name": "Task", "chars": "Collect the welcome bonus", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:black #000000", "box": [224, 0, 470, 140]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go", "props": {"Video": false, "Label": "Go!", "Tone": "Go"}, "box": [713, 20, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [788, 44.5, 77, 53]}
+      ]
+    },
+    "Current UI/Cash card / Kind=Tasks": {
+      "id": "32539:3930", "size": [1038, 850],
+      "props": {"Time": "03d : 32h", "Paid": "$0.00"},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/500 #a640fc 24, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1038, 850]},
+        {"k": "shape", "name": "Head", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 1038, 326]},
+        {"k": "shape", "name": "Pill", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 52, "box": [502, 28, 331, 65]},
+        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [505, 28, 65, 65]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [513.1, 36.1, 48.8, 48.8]},
+        {"k": "text", "name": "Time", "chars": "03d : 32h", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:yellow/100 #ffed26", "box": [574, 28, 247, 65]},
+        {"k": "text", "name": "Title", "chars": "Get your first", "font": "Baloo Regular", "size": 52, "fill": "var:white #ffffff", "box": [437, 131, 400, 80]},
+        {"k": "text", "name": "Goal", "chars": "$5", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "GLINEAR[var:yellow/200 #ffcb10 16, var:yellow/100 #ffed26 48, var:yellow/200 #ffcb10 84]", "box": [804, 115, 140, 90]},
+        {"k": "instance", "name": "Track", "main": "Part=Track, On=Card", "props": {"Part": "Track", "On": "Card"}, "box": [462, 238, 338, 43]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill, On=Card", "props": {"Part": "Fill", "On": "Card"}, "box": [462, 238, 43, 43]},
+        {"k": "text", "name": "Paid", "chars": "$0.00", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [820, 222, 160, 60]},
+        {"k": "instance", "name": "Task 1", "main": "Current UI/Cash task", "props": {"Button": true, "Task": "Collect the welcome bonus", "Claimed": false, "Pay": "$0.50"}, "box": [36, 361, 964, 140]},
+        {"k": "shape", "name": "Card", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 32, "box": [36, 361, 964, 140]},
+        {"k": "shape", "name": "Panel", "fill": "var:cyan/200 #bce8e7", "stroke": "", "weight": 0, "radius": "mixed", "box": [36, 361, 190, 140]},
+        {"k": "text", "name": "Pay", "chars": "$0.50", "font": "Baloo Regular", "size": 60, "fill": "var:green/400 #04ae32", "box": [36, 361, 190, 140]},
+        {"k": "text", "name": "Task", "chars": "Collect the welcome bonus", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:black #000000", "box": [260, 361, 470, 140]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go", "props": {"Video": false, "Label": "Go!", "Tone": "Go"}, "box": [749, 381, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [824, 405.5, 77, 53]},
+        {"k": "instance", "name": "Task 2", "main": "Current UI/Cash task", "props": {"Button": true, "Task": "Collect the welcome bonus", "Claimed": false, "Pay": "$0.50"}, "box": [36, 518, 964, 140]},
+        {"k": "shape", "name": "Card", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 32, "box": [36, 518, 964, 140]},
+        {"k": "shape", "name": "Panel", "fill": "var:cyan/200 #bce8e7", "stroke": "", "weight": 0, "radius": "mixed", "box": [36, 518, 190, 140]},
+        {"k": "text", "name": "Pay", "chars": "$0.50", "font": "Baloo Regular", "size": 60, "fill": "var:green/400 #04ae32", "box": [36, 518, 190, 140]},
+        {"k": "text", "name": "Task", "chars": "Collect the welcome bonus", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:black #000000", "box": [260, 518, 470, 140]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go", "props": {"Video": false, "Label": "Go!", "Tone": "Go"}, "box": [749, 538, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [824, 562.5, 77, 53]},
+        {"k": "instance", "name": "Task 3", "main": "Current UI/Cash task", "props": {"Button": true, "Task": "Collect the welcome bonus", "Claimed": false, "Pay": "$0.50"}, "box": [36, 675, 964, 140]},
+        {"k": "shape", "name": "Card", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 32, "box": [36, 675, 964, 140]},
+        {"k": "shape", "name": "Panel", "fill": "var:cyan/200 #bce8e7", "stroke": "", "weight": 0, "radius": "mixed", "box": [36, 675, 190, 140]},
+        {"k": "text", "name": "Pay", "chars": "$0.50", "font": "Baloo Regular", "size": 60, "fill": "var:green/400 #04ae32", "box": [36, 675, 190, 140]},
+        {"k": "text", "name": "Task", "chars": "Collect the welcome bonus", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:black #000000", "box": [260, 675, 470, 140]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go", "props": {"Video": false, "Label": "Go!", "Tone": "Go"}, "box": [749, 695, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [824, 719.5, 77, 53]}
+      ],
+      "code": "CashCard() in app/src/screens/first-cash-ui.js (s: the onboarding's state; Kind Tasks: the set of three it is on, Kind Mission complete: the bonus alone); .fc-ccard, .fc-ccard-* in app/first-cash.css"
+    },
+    "Current UI/Cash card / Kind=Mission complete": {
+      "id": "32539:3974", "size": [1038, 536],
+      "props": {"Time": "03d : 32h", "Paid": "$0.00"},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "GLINEAR[var:purple/500 #a640fc 24, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1038, 536]},
+        {"k": "shape", "name": "Head", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 1038, 326]},
+        {"k": "shape", "name": "Pill", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 52, "box": [502, 28, 331, 65]},
+        {"k": "instance", "name": "Clock", "main": "icon_time_left", "props": {}, "box": [505, 28, 65, 65]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [513.1, 36.1, 48.8, 48.8]},
+        {"k": "text", "name": "Time", "chars": "03d : 32h", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:yellow/100 #ffed26", "box": [574, 28, 247, 65]},
+        {"k": "text", "name": "Title", "chars": "Get your first", "font": "Baloo Regular", "size": 52, "fill": "var:white #ffffff", "box": [437, 131, 400, 80]},
+        {"k": "text", "name": "Goal", "chars": "$5", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "GLINEAR[var:yellow/200 #ffcb10 16, var:yellow/100 #ffed26 48, var:yellow/200 #ffcb10 84]", "box": [804, 115, 140, 90]},
+        {"k": "instance", "name": "Track", "main": "Part=Track, On=Card", "props": {"Part": "Track", "On": "Card"}, "box": [462, 238, 338, 43]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill, On=Card", "props": {"Part": "Fill", "On": "Card"}, "box": [462, 238, 43, 43]},
+        {"k": "text", "name": "Paid", "chars": "$0.00", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [820, 222, 160, 60]},
+        {"k": "instance", "name": "Mission complete", "main": "Current UI/Cash task", "props": {"Button": true, "Task": "Mission complete", "Claimed": false, "Pay": "$1.00"}, "box": [36, 361, 964, 140]},
+        {"k": "shape", "name": "Card", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 32, "box": [36, 361, 964, 140]},
+        {"k": "shape", "name": "Panel", "fill": "var:cyan/200 #bce8e7", "stroke": "", "weight": 0, "radius": "mixed", "box": [36, 361, 190, 140]},
+        {"k": "text", "name": "Pay", "chars": "$1.00", "font": "Baloo Regular", "size": 60, "fill": "var:green/400 #04ae32", "box": [36, 361, 190, 140]},
+        {"k": "text", "name": "Task", "chars": "Mission complete", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:black #000000", "box": [260, 361, 470, 140]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim", "props": {"Video": true, "Label": "Claim!", "Tone": "Claim"}, "box": [749, 381, 227, 102]},
+        {"k": "text", "name": "Label", "chars": "Claim!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [761.9, 405.5, 133, 53]},
+        {"k": "instance", "name": "Video icon", "main": "Onboarding/Video icon", "props": {}, "box": [906.9, 413.7, 56.1, 36.6]},
+        {"k": "shape", "name": "Rectangle 7301", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 8.767109870910645, "box": [906.9, 413.7, 56.1, 36.6]}
+      ],
+      "code": "CashCard() in app/src/screens/first-cash-ui.js (s: the onboarding's state; Kind Tasks: the set of three it is on, Kind Mission complete: the bonus alone); .fc-ccard, .fc-ccard-* in app/first-cash.css"
+    },
+    "Current UI/Progress bar / Part=Track, On=Bar": {
+      "id": "32543:3948", "size": [461, 53],
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:purple/900 #0d1b3a", "stroke": "var:purple/600 #6b0ce5", "weight": 4, "radius": 41, "box": [0, 0, 461, 53]}
+      ],
+      "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
+    },
+    "Current UI/Progress bar / Part=Fill, On=Bar": {
+      "id": "32543:3949", "size": [230.5, 53],
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:green/100 #8eff6f 0, var:green/300 #11d933 100]", "stroke": "", "weight": 0, "radius": 41, "box": [0, 0, 230.5, 53]}
+      ],
+      "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
+    },
+    "Current UI/Progress bar / Part=Track, On=Sheet": {
+      "id": "32543:3950", "size": [878, 74],
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:teal/700 #0a5345", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 878, 74]}
+      ],
+      "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
+    },
+    "Current UI/Progress bar / Part=Fill, On=Sheet": {
+      "id": "32543:3951", "size": [437, 70],
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:green/100 #8eff6f 0, var:green/300 #11d933 100]", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 437, 70]}
+      ],
+      "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
+    },
+    "Current UI/Progress bar / Part=Track, On=Push": {
+      "id": "32547:5076", "size": [673, 73],
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:purple/900 #0d1b3a", "stroke": "", "weight": 0, "radius": 49, "box": [0, 0, 673, 73]}
+      ],
+      "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
+    },
+    "Current UI/Progress bar / Part=Fill, On=Push": {
+      "id": "32547:5077", "size": [336, 65],
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 49, "box": [0, 0, 336, 65]}
+      ],
+      "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
+    },
+    "Current UI/Progress bar / Part=Track, On=Card": {
+      "id": "32539:3927", "size": [338, 43],
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 338, 43]}
+      ],
+      "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
+    },
+    "Current UI/Progress bar / Part=Fill, On=Card": {
+      "id": "32539:3928", "size": [338, 43],
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 338, 43]}
+      ],
+      "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
+    },
+    "Current UI/First cash out bar / Size=Full": {
+      "id": "32543:3953", "size": [1038, 116],
+      "props": {"Goal": "$10", "Count": "50%"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 1038, 116]},
+        {"k": "text", "name": "Title", "chars": "First Cash Out", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [48, 30, 300, 53]},
+        {"k": "instance", "name": "Track", "main": "Part=Track, On=Bar", "props": {"Part": "Track", "On": "Bar"}, "box": [367, 30, 461, 53]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill, On=Bar", "props": {"Part": "Fill", "On": "Bar"}, "box": [367, 30, 230.5, 53]},
+        {"k": "text", "name": "Count", "chars": "50%", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [503.7, 30, 236, 53]},
+        {"k": "text", "name": "Goal", "chars": "$10", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "GLINEAR[var:yellow/200 #ffcb10 25, var:yellow/100 #ffed26 54, var:yellow/200 #ffcb10 86]", "box": [857, 3, 141, 91]}
+      ],
+      "code": "CashBar() in app/src/screens/first-cash-ui.js, in CurrentCashBar() (Size from the head's --hp; its progress: CashProgress()); .fc-cbar in app/first-cash.css"
+    },
+    "Current UI/First cash out bar / Size=Small": {
+      "id": "32543:3959", "size": [993, 116],
+      "props": {"Goal": "$10", "Count": "50%"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:purple/500 #a640fc 0, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 993, 116]},
+        {"k": "text", "name": "Title", "chars": "First Cash Out", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [46, 30, 300, 53]},
+        {"k": "instance", "name": "Track", "main": "Part=Track, On=Bar", "props": {"Part": "Track", "On": "Bar"}, "box": [376, 30, 383, 53]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill, On=Bar", "props": {"Part": "Fill", "On": "Bar"}, "box": [376, 30, 191.5, 53]},
+        {"k": "text", "name": "Count", "chars": "50%", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [449.5, 30, 236, 53]},
+        {"k": "text", "name": "Goal", "chars": "$10", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "GLINEAR[var:yellow/200 #ffcb10 25, var:yellow/100 #ffed26 54, var:yellow/200 #ffcb10 86]", "box": [816.5, 3, 141, 91]}
+      ],
+      "code": "CashBar() in app/src/screens/first-cash-ui.js, in CurrentCashBar() (Size from the head's --hp; its progress: CashProgress()); .fc-cbar in app/first-cash.css"
+    },
+    "Current UI/Alerts bar": {
+      "id": "32543:4023", "size": [1038, 116],
+      "code": "AlertsBar() in app/src/screens/first-cash-ui.js, in CurrentAlerts(); .fc-abar in app/first-cash.css (its bell: Bell() with look white)",
+      "props": {"Amount": "+$0.50"},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:cyan/450 #05b8fa 0, var:blue/400 #5487de 100]", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 1038, 116]},
+        {"k": "instance", "name": "Bell", "main": "Look=White", "props": {"Look": "White"}, "box": [44, 18, 80, 80]},
+        {"k": "shape", "name": "Body", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [55.8, 25.3, 56.3, 53.7]},
+        {"k": "shape", "name": "Clap", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [75.3, 82.7, 17.3, 8.7]},
+        {"k": "text", "name": "Title", "chars": "Turn on alerts", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [162, 0, 560, 116]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [749, 15, 227, 85]}
       ]
     }
   }

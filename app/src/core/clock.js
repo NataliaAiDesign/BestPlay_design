@@ -6,7 +6,8 @@
    so there is always one running. One interval serves them all, and it stops while the page is hidden; each countdown works its text out from
    the clock, so nothing drifts. <Countdown id="convert" /> is the text of one; useRemaining() is for what has to know the time left.
    shift("convert", secs) takes time off one (the first cash out's coins turning into cash, core/first-cash.js); at 00:00:00 it starts
-   again from its full time, as always.
+   again from its full time, as always. "convert" is the one time the stars take to turn into cash: the Home's Converts in and the
+   cash-out sheet's Your stars convert in (core/cashout.js) both read it, so they never differ.
 
    A countdown to a moment runs out once and stays at 00:00:00: the Roulette's, until the free spins come back (core/roulette.js).
    It takes the moment (ms, as Date.now()) in place of the id: <Countdown at=${back} />, useRemaining(back). */
@@ -26,6 +27,13 @@ const ahead = {};   // seconds taken off a countdown (shift)
 export function remaining(which, now = Date.now()) {
   const total = START[which], elapsed = Math.floor((now - t0) / 1000) + (ahead[which] || 0);
   return total - (elapsed % (total + 1));
+}
+
+/** how many times a countdown has run out since the app opened (a shift counts): something that waits for it to run out next keeps
+    the lap it started on (the cash-out sheet after a payout, core/cashout.js) */
+export function lap(which, now = Date.now()) {
+  const total = START[which], elapsed = Math.floor((now - t0) / 1000) + (ahead[which] || 0);
+  return Math.floor(elapsed / (total + 1));
 }
 
 /** seconds left until a moment (ms, as Date.now()), never under 0 */

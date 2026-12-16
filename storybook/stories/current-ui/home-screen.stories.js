@@ -19,7 +19,7 @@ export default {
   parameters: {
     ...docs(
       "The Home as the app looks today, the app's only Home (our new one, Home/Screen, is in Figma only): \"Home - First cash out current\", " +
-        "the frames homescreen 49154 and 38588. The blue strip, then the page scrolling under it: the head (the top card, Current UI/Top " +
+        "its section Home screen (None done, A few done, Nearly there, Ready, After the first cash out; Scrolled, Head Folded). The blue strip, then the page scrolling under it: the head (the top card, Current UI/Top " +
         "card, with the first cash out's bar under it while there is one, then Double Your Coins and the streak), the Referral's banner " +
         "for a player of a week, the card (the onboarding's, Current UI/Cash card, until its $5 is collected; or else Shortcut to big " +
         "money!), Turn on alerts while it is wanted, and the rest of the page; the tabs at the foot (Shared/Tab bar: Home, Cashout, " +

@@ -65,9 +65,6 @@
 .ob-pop.on .ob-pop-body { transform: scale(var(--k, 1)); }
 .ob-pop .t { font-weight: 700; color: var(--p-white); }
 .ob-pop .pop-btn { gap: calc(20 * var(--u)); border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); }
-/* the close mark (the popups' x) */
-.ob-x { display: block; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ob-x svg { display: block; width: 100%; height: 100%; fill: var(--p-white); }
 
 /* ---------- the waits: the App Store opening, a video playing ---------- */
 .ob-wait { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: auto; background: var(--p-alpha-black-90); animation: ob-fade .25s ease-out both; }

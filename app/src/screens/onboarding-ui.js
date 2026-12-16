@@ -1,9 +1,9 @@
 /* What the onboarding looks like on the real Home (the logic is core/onboarding.js), as the Figma page "Home - First cash out current"
-   draws it. Its card is CashCard in screens/first-cash-ui.js (Get your first $5, the three tasks all in sight, then Mission complete); here
+   draws it. Its card is CashCard in screens/first-cash-ui.js (Get your first $5, its tasks in sets of three, then Mission complete); here
    is the layer over the Home (OnboardingLayer): the tour of the Home's head first (TourCoach: the coins, the coins turning into cash,
    Double Your Coins, each lit with its line), the coach on the card (CashCoach: the card lit, then the first and the second task lit with
    their line and the hand; a tap anywhere goes on), the welcome reward (CashPopup's Welcome, screens/first-cash-ui.js), the coach on the
-   first cash out's bar after it (BarCoach), and the waits for the App Store and a video. The bar itself and its popups are
+   first cash out's bar after it (BarCoach), and the waits for the App Store (or the game, when an earlier task opened it) and a video. The bar itself and its popups are
    screens/first-cash-ui.js.
 
    Everything is in the Home's own system (home.css): Figma pixels times --u, placed with the numbers Figma gives, the type scale and the
@@ -103,8 +103,8 @@ const TapNext = ({ H, onTap, children }) => html`<div class="ob-tap" role="butto
   <${NextLine} y=${H - 330} line=${FLOW.cash.next} />
 </div>`;
 
-/** the tour of the Home's head, before the card (Figma "Home - First cash out current", TUTORIAL, the three frames
-    "Coins1"): the coins lit, the hand on them (Collect Game Coins!); the pill and Cash out lit, the pill in gold, coins flying into it and
+/** the tour of the Home's head, before the card (Figma "Home - First cash out current", the section Tutorial,
+    frames 1 to 3): the coins lit, the hand on them (Collect Game Coins!); the pill and Cash out lit, the pill in gold, coins flying into it and
     bills out of it to Cash out, the hand on Cash out (In {time} your coins will turn into MONEY); Double Your Coins lit (Reach your
     Target!). The line under what is lit, Tap to go NEXT at the foot; a tap anywhere goes on (tourNext), the last to the card lit. line: its
     foot under what is lit, hand: the hand's top left from it, in Figma pixels as the frames have them */
@@ -136,7 +136,7 @@ function middle(sel) {
 }
 
 /** the coins turning into cash, over and over (the tour's second part): two coins arc from the balance's coin into the pill, three bills
-    out of it to Cash out (Figma: the coins and the bills on their way, in the frame "Coins1" 4681). Measured as it is drawn: TourCoach
+    out of it to Cash out (Figma "First cash out/Coins to cash", in the frame "Tutorial · 2 Your coins turn into money"). Measured as it is drawn: TourCoach
     draws it anew (its key) when the screen changes size */
 function CoinsToCash() {
   const coin = middle('[data-fly="balance"]'), pill = middle('[data-coach="convert"]'), cash = middle('[data-home="cash"]');
@@ -199,8 +199,8 @@ export function useShown() {
 
 /* ---------- the waits: the game opening in the App Store, a rewarded video (a line over the dim) ---------- */
 function Wait({ s }) {
-  const store = s.wait === "store", game = FLOW.cash.card.games[s.t];
-  return html`<${WaitLine} line=${store ? fill(FLOW.store, { game: game || "" }) : FLOW.video.title} />`;
+  const G = FLOW.cash.card.games, game = G[s.t], had = G.slice(0, s.t).includes(game);   // a game an earlier task opened: the game itself
+  return html`<${WaitLine} line=${s.wait === "store" ? fill(had ? FLOW.open : FLOW.store, { game: game || "" }) : FLOW.video.title} />`;
 }
 
 /* ---------- Play on the website: what a player taps next ----------
