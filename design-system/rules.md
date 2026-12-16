@@ -75,20 +75,21 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## Type
 
 - **Every text layer uses a text style** from the library. The styles are named font / weight / size (Figma pixels), not by feature,
-  and there are only these seventeen: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`,
-  `60`, `72`, `100` for titles and emphasis; `Baloo/Regular/48`, `52`, `60`, `72`, `100` for the big Baloo titles and numbers (the app draws
+  and there are only these eighteen: `Jakarta/Medium/28`, `36`, `42`, `48` for running text; `Jakarta/Bold/36`, `42`, `48`, `52`,
+  `60`, `72`, `100`, `140` for titles and emphasis; `Baloo/Regular/48`, `52`, `60`, `72`, `100` for the big Baloo titles and numbers (the app draws
   them with Baloo 2 ExtraBold); `Pixelify/Bold/28`.
 - **Plus Jakarta Sans in two weights only:** Medium (500) and Bold (700). No Regular, SemiBold, ExtraBold or italic, and no Nunito.
   QUARTZO is gone from the file.
 - **No new font sizes.** A text takes the nearest size of its weight, never one in between or a new one (a bold text under 32 becomes
   Medium 28; a tie goes to the smaller size; a bold run inside a Medium 42 sentence is Bold 42). A style is added only when a new
-  design needs one the scale cannot give (Bold 42 and Baloo 48 came with the new Home).
+  design needs one the scale cannot give (Bold 42 and Baloo 48 came with the new Home, Bold 140 with the first cash out's popups: what
+  they pay).
 - **A smaller copy keeps its style:** an instance drawn smaller has its shapes scaled and its words on a smaller style of the scale
   (the Boost card's Size=Thin starburst: 205 of 300 wide, its word on `Baloo/Regular/48`, the size nearest its scaled 49), never a scaled text off the scale.
 - **In the app** a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on its weight's scale; on the
   393-point screens (the cash out) the type tokens of `design-system/tokens.json`, each naming its style.
 - **A text too long for its box steps down its own scale** (a translation's words, above all): Baloo 100 > 72 > 60 > 52 > 48, Jakarta
-  Bold 100 > 72 > ... > 36, Jakarta Medium 48 > 42 > 36 > 28, to the first size that fits, never one in between, and it stops at the
+  Bold 140 > 100 > 72 > ... > 36, Jakarta Medium 48 > 42 > 36 > 28, to the first size that fits, never one in between, and it stops at the
   smallest. One line fits by its width, a text that wraps ends above the next thing placed under it. The app does it on its own
   (`app/src/core/fit.js`, the attribute `data-fit`); every English text of the design fits, so none of them changes.
 - Every time a feature is added or changed, unify its type, in Figma and in the app. `python3 tools/figma_home_sync.py check` fails on

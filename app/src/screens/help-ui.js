@@ -26,6 +26,7 @@ import { embed } from "../core/embed.js";
 import { become } from "../core/player.js";
 import { cashout } from "../core/cashout.js";
 import { InviteBanner } from "./referral-ui.js";
+import { onTop } from "../core/nav.js";
 
 const A = (f) => "assets/help/" + f;
 const noop = () => {};
@@ -488,7 +489,6 @@ const replyTo = (text, step = null) => answer(text, step).lines.map(([text, more
 // an answer's page: a popular question from the Help home, the others from All questions
 const answerAt = (id) => (POPULAR.some((x) => x.id === id) ? "/profile/help/q/" : "/profile/help/all/q/") + id;
 // the page on top (not the one sliding away under it), once it is drawn
-const onTop = (sel) => { const l = [...document.querySelectorAll(".layer.on")].pop(); return l && l.querySelector(sel); };
 const scrollEnd = () => { const el = onTop(".hp-scroll"); if (el) el.scrollTop = el.scrollHeight; };
 
 export function helpFeature(nav) {
@@ -605,7 +605,7 @@ export function helpFeature(nav) {
 const SAY = ["Hi! I haven't received my coins after playing a game.", "Solitaire", "Yes, but my coins are still missing"];
 
 function helpStory(nav) {
-  const q = (sel) => document.querySelector(".layer.on " + sel);   // on the page on top, not the one sliding away under it
+  const q = onTop;
   const waits = {};
   let here = null;           // the path the story is on: its waits start again on each new one
   let read = false;          // an answer has been read: the Help home's next tap is See all questions
@@ -634,7 +634,7 @@ function helpStory(nav) {
       if (/\/chat$/.test(p)) { given = !!s.draft.trim(); from = s.log.length; base = mine(s); }
     }
     if (s.typing) return null;
-    if (p === "/") return q('[data-home="menu"]');   // the Home as it looks today: its menu opens the Profile
+    if (p === "/") return q('.hm-tabs [data-tab="profile"]');   // the Home as it looks today: its Profile tab
     if (p === "/profile") return after("look", 1200) ? q(".hp-pcard.ask") : null;
     if (p === "/profile/help") return read ? (after("back", 900) ? q(".hp-more") : null) : (after("look", 1200) ? q(".hp-q") : null);
     if (/\/q\/[^/]+$/.test(p)) {

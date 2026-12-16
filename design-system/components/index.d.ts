@@ -1,7 +1,7 @@
 /** BestPlay design system components, the website's previews. The cash-out components
  *  are a record: they were detached from design-system/cashout-flow.json and from Figma, and keep the words and look they had then.
  *  The cash out itself is kept in Figma and app/cashout.css.
- *  bundle.js and onboarding.js are plain scripts (not modules): load React 18 first, then they add
+ *  bundle.js and popup.js are plain scripts (not modules): load React 18 first, then they add
  *  every component to `window.Cashout`. */
 import type { CSSProperties, ReactNode } from "react";
 
@@ -123,40 +123,7 @@ export interface CashoutSheetProps {
   onHistory?: () => void;
 }
 
-/* ---------- onboarding ---------- */
-export interface MissionRowProps {
-  title: ReactNode;
-  coins: number;
-  state?: "go" | "progress" | "claim" | "claimed";
-  progress?: number;
-  total?: number;
-  onAction?: () => void;
-}
-export interface MissionCardProps {
-  title?: string;
-  timer?: string;
-  /** Missions done, 0 to 3. */
-  done?: number;
-  finished?: boolean;
-  collapsed?: boolean;
-  children?: ReactNode;
-}
-export interface CoachMarkProps {
-  /** The control the hint points at; it stays lit above the dim. */
-  target: ReactNode;
-  children: ReactNode;
-}
-export interface RewardCardProps {
-  tone?: "welcome" | "congrats" | "boost";
-  title?: string;
-  subtitle?: string;
-  amount?: string;
-  cta?: string;
-  /** Text link under the card; defaults per tone ("Claim 1,500", "Skip"). */
-  dismiss?: string;
-  onAction?: () => void;
-  onDismiss?: () => void;
-}
+/* ---------- popup.js ---------- */
 export interface PopupProps {
   size?: "compact" | "standard" | "hero";
   /** "dark" sets a dark card with white text (default background: the overlay token). */
@@ -197,11 +164,8 @@ export interface CashoutComponents {
   InlineMessage: C<InlineMessageProps>;
   TabBar: C<TabBarProps>;
   CashoutSheet: C<CashoutSheetProps>;
-  MissionRow: C<MissionRowProps>;
-  MissionCard: C<MissionCardProps>;
-  CoachMark: C<CoachMarkProps>;
-  RewardCard: C<RewardCardProps>;
-  Popup: C<PopupProps> & { art: Record<string, string> };
+  /** art: the pictures the Components page's demos put in a pop-up (pile, the Hero demo's coin pile). */
+  Popup: C<PopupProps> & { art: { pile: string } };
   AdTag: C<{}>;
   /** Docs helpers. */
   Copy: C<{ label?: string; code: string }>;

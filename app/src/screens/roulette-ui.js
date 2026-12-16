@@ -41,7 +41,7 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3.4);
 function turn(from, to, onFrame) {
   const total = WIND.ms + SPIN.ms + SETTLE.ms;
   return new Promise((done) => {
-    let t0 = 0, raf = 0;
+    let t0 = 0;
     const step = (ts) => {
       t0 = t0 || ts;
       const t = ts - t0;
@@ -50,9 +50,9 @@ function turn(from, to, onFrame) {
       else if (t < WIND.ms + SPIN.ms) a = from + WIND.deg + (to + SETTLE.deg - from - WIND.deg) * easeOut((t - WIND.ms) / SPIN.ms);
       else a = to + SETTLE.deg * (1 - easeInOut(Math.min(1, (t - WIND.ms - SPIN.ms) / SETTLE.ms)));
       onFrame(a);
-      if (t < total) raf = requestAnimationFrame(step); else done();
+      if (t < total) requestAnimationFrame(step); else done();
     };
-    raf = requestAnimationFrame(step);
+    requestAnimationFrame(step);
   });
 }
 

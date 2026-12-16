@@ -1,7 +1,7 @@
 import { html } from "../../../app/vendor/htm-preact.js";
 import { SectionTitle } from "../../../app/src/screens/referral-ui.js";
 import { docs } from "../figma.js";
-import { page, layer, PAGE } from "./rf.js";
+import { page, PAGE } from "./rf.js";
 
 export default {
   title: "Referral/Section title",

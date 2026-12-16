@@ -1,7 +1,7 @@
 import { html } from "../../../app/vendor/htm-preact.js";
 import { Segments } from "../../../app/src/screens/referral-ui.js";
 import { docs } from "../figma.js";
-import { page, layer, PAGE } from "./rf.js";
+import { page, PAGE } from "./rf.js";
 
 const states = (done, ready) => Array.from({ length: 7 }, (_, i) => (i < done ? "done" : i < done + ready ? "ready" : ""));
 

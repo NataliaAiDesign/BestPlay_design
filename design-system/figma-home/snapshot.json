@@ -344,7 +344,7 @@
     },
     "Tab bar / Current=Home": {
       "id": "31666:2538", "size": [1080, 229],
-      "code": "not in the code: the new Home is in Figma only (the Home as it looks today has its own tabs, .hc-tabs in CurrentHome(), app/src/screens/home-current.js). TabBar in app/src/ui/tab-bar.js draws the other Currents; .hm-tabs, .tab in app/home.css; icons app/assets/home/tab-*.svg, drawn in var(--p-blue-550) for the current tab and var(--p-grey-500) for the rest",
+      "code": "TabBar in app/src/ui/tab-bar.js with on=\"home\" (CurrentHome() in app/src/screens/home-current.js): the app has one bar, the look of the Home's BOTTOM MENU with Home, Cashout, Events, Leaderboard, Profile, on the Home, Events, the Leaderboard and the Profile. TabBar draws the other Currents too; .hm-tabs, .tab in app/home.css; icons app/assets/home/tab-*.svg, drawn in var(--p-blue-550) for the current tab and var(--p-grey-500) for the rest",
       "props": {"Tab 1 label": "Home", "Tab 2 label": "Events", "Tab 3 label": "Leaderboard", "Tab 4 label": "Profile"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:white #ffffff", "stroke": "var:blue/100 #dfe5f2", "radius": 0, "box": [0, 0, 1080, 229]},

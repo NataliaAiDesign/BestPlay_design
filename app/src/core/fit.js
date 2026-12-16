@@ -1,5 +1,5 @@
 /* A text that does not fit its box takes the next smaller size of its own scale, never a size in between (the type scale of
-   design-system/rules.md): Baloo 100 > 72 > 60 > 52 > 48, Jakarta Bold 100 > 72 > 60 > 52 > 48 > 42 > 36, Jakarta Medium 48 > 42 > 36 > 28.
+   design-system/rules.md): Baloo 100 > 72 > 60 > 52 > 48, Jakarta Bold 140 > 100 > 72 > 60 > 52 > 48 > 42 > 36, Jakarta Medium 48 > 42 > 36 > 28.
    It stops at the smallest of its scale. This is for words longer than the design's, a translation's above all (the debug menu's Language).
 
    The boxes are the placed texts, .t (one line: it fits when it is no wider than its box; a text that wraps, with no height of its own:
@@ -9,7 +9,7 @@
    The smaller size is the attribute data-fit, set here and read by app/styles.css ([data-fit="72"] and the rest): the app's own style
    attributes stay the app's. A text is looked at again when its words change, when its box is drawn or resized, and when a font has
    loaded. */
-const SCALE = { baloo: [48, 52, 60, 72, 100], bold: [36, 42, 48, 52, 60, 72, 100], medium: [28, 36, 42, 48] };
+const SCALE = { baloo: [48, 52, 60, 72, 100], bold: [36, 42, 48, 52, 60, 72, 100, 140], medium: [28, 36, 42, 48] };
 const BOX = ".t, .f";
 const units = new WeakMap();   // a parent -> its --u in px, measured once
 const seen = new WeakMap();    // a box -> what it was fitted for (words, width, height), so a box is not measured again for nothing
