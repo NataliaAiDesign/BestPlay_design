@@ -30,7 +30,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   and its emerald bar `Trove/Emerald bar`, used by the Home event banner, the Events August card and the Trove header (the bar also on
   the event's popups; `TroveTitle` in `app/src/ui/trove-title.js`, `EmeraldBar` in `app/src/ui/emerald-bar.js`); the share block is
   `Trove/Share block` on the Trove page, Keep Going! and You won! (`ShareBlock` in `app/src/screens/trove.js`), moved to fit each,
-  never redrawn; the tab bar is one set for the Home, Events and the Leaderboard. A property of the shared part stays on it (the banner's `Time` is on its `Trove/Title`), not copied onto the big one.
+  never redrawn; the tab bar is one set for the Home, Events, the Leaderboard and the Profile. A property of the shared part stays on it (the banner's `Time` is on its `Trove/Title`), not copied onto the big one.
 
 ## Figma: screens and states
 
