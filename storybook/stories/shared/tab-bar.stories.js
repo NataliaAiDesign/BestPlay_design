@@ -8,10 +8,9 @@ const nav = { go() {}, back() {}, replace() {}, home() {} };
 export default {
   title: "Shared/Tab bar",
   parameters: docs(
-    "The tabs at the bottom of the Home, Events, the Leaderboard and the Profile: one bar for the four, the look of the Home's BOTTOM " +
-      "MENU (\"Home - First cash out current\") with Home, Cashout, Events (with its dot), Leaderboard and Profile. The tab of the screen " +
-      "you are on is blue, the others grey; the icons are masks drawn in the tab's colour. Cashout is no screen: it opens the cash out " +
-      "over the Home. Neither Figma bar has these five tabs yet (Tab bar has no Cashout, BOTTOM MENU has Tasks and no Leaderboard).",
+    "The tabs at the bottom of the Home, Events, the Leaderboard and the Profile: one bar for the four, the look of the Home's bar " +
+      "today, with Home, Cashout, Events (with its dot), Leaderboard and Profile. The tab of the screen you are on is blue, the others " +
+      "grey; the icons are masks drawn in the tab's colour. Cashout is no screen: it opens the cash out over the Home, so it is never Current.",
     "Tab bar",
   ),
   argTypes: {

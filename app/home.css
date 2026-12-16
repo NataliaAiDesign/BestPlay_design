@@ -37,11 +37,11 @@
 .hm-scroll::-webkit-scrollbar { display: none; }
 .hm-sec { position: relative; margin: calc(23 * var(--u)) auto 0; }
 
-/* ---------- the tabs at the bottom (ui/tab-bar.js): one bar on the Home, Events, the Leaderboard and the Profile, the Home's as the app
-   looks today (Figma "BOTTOM MENU": its line, the icons 51.84 under its top, 45.56 over its foot, a taller home indicator adding the rest
-   in white). Each tab is an equal part of the bar between 30.5 at its sides, so the first and the last sit where Figma's bars have them,
+/* ---------- the tabs at the bottom (ui/tab-bar.js): one bar on the Home, Events, the Leaderboard and the Profile, Figma's "Tab bar",
+   the look of the Home's bar today: its line, the icons 51.84 under its top, 45.56 over its foot, a taller home indicator adding the rest
+   in white. Each tab is an equal part of the bar between 30.5 at its sides, so the first and the last sit where Figma's bar has them,
    and its tap area is the bar's height. The icons are masks in the tab's colour, grey, or blue for the screen you are on, placed from the
-   tab's middle (TabBar); Events has its dot (Figma's #DB4D29, orange/450 in the palette). The bar keeps the Home's 1074 px, whatever the
+   tab's middle (TabBar); Events has its dot (orange/450). The bar keeps the Home's 1074 px, whatever the
    screen's own width in Figma is ---------- */
 .hm-tabs { --u: calc(100cqw / 1074); flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: calc(49.84 * var(--u)) calc(30.5 * var(--u)) calc(45.56 * var(--u) + max(0px, var(--safe-b) - 75 * var(--u))); border-top: calc(2 * var(--u)) solid var(--p-blue-100); background: var(--p-white); }
 .tab { position: relative; height: calc(141.64 * var(--u)); color: var(--p-grey-500); }

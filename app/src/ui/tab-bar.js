@@ -1,5 +1,5 @@
-/* The tabs at the bottom of the Home, Events, the Leaderboard and the Profile: one bar on the four (home.css, .hm-tabs and .tab), the
-   Home's as the app looks today (Figma "BOTTOM MENU" on "Home - First cash out current") with the Leaderboard in it and no Tasks: Home,
+/* The tabs at the bottom of the Home, Events, the Leaderboard and the Profile: one bar on the four (home.css, .hm-tabs and .tab), Figma's
+   "Tab bar" (its Current is `on`), the look of the Home's bar today with the Leaderboard in it and no Tasks: Home,
    Cashout, Events (with its dot), Leaderboard, Profile. Each tab is its icon, in the tab's colour, over its label, and the tab of the
    screen you are on is blue.
 
