@@ -51,4 +51,4 @@ Buttons are flat: one solid colour, no gradient, no drop shadow. The label is wh
 
 ## Where it is used
 
-- Referral: "How it works", "Code accepted!" (the welcome coins) and the milestone recap.
+- Referral: "How it works" and "Code accepted!" (the welcome coins). A milestone reached is a sheet from the foot (Referral/Milestone sheet), not a popup.

@@ -264,13 +264,15 @@ export const referral = {
     const m = FR[i];
     f.done[i] = true; s.claim = { amount: m.cash }; s.did.claim = true;
     const after = nextTarget(f, FR);   // what is next, once this one is done
-    const recap = { k: "Milestone " + (i + 1) + " reached!", amt: m.cash, at: m.at, next: after > -1 ? { t: FR[after].t, v: FR[after].cash } : null };
+    // the Milestone sheet: whose and which milestone, what it paid, the 7 as a path (this one "now") and the next reward
+    const steps = FR.map((x, j) => (j === i ? "now" : f.done[j] ? "done" : stateOf(f, j, FR) === "ready" ? "ready" : "locked"));
+    const recap = { n: f.n, i, amt: m.cash, at: m.at, steps, next: after > -1 ? { t: FR[after].t, v: FR[after].cash } : null };
     emit();
     await sleep(reducedMotion() ? 60 : 250);
     if (!alive(s)) return;
     s.recap = recap; s.busy = false; emit();
   },
-  /** "Awesome!" on the recap: the cash flies to the cash balance in the top bar and the amount counts up there */
+  /** "Collect" on the recap (the Milestone sheet): the cash flies to the cash balance in the top bar and the amount counts up there */
   async recapGo(from) {
     const s = S; if (!s || s.busy || !s.recap) return;
     s.busy = true;
@@ -284,6 +286,15 @@ export const referral = {
     await hooks.flyTo(from, '[data-rf="cfCash"]', 8, BILLS);
     if (!alive(s)) return;
     cashout.credit(amt); s.cf.cash = cashout.state.balance; s.cf.plus = true; s.busy = false; emit();
+  },
+  /** "Invite more friends" on the recap: the reward goes to the cash balance at once (the toast says so) and the share menu opens. It is
+      called straight from the tap, as share() has to be. */
+  recapInvite() {
+    const s = S; if (!s || s.busy || !s.recap) return;
+    const amt = s.claim.amount;
+    s.recap = null; cashout.credit(amt); emit();
+    toast("+" + fmt.cash(amt) + " added to your cash balance");
+    referral.share();
   },
   cfDone() { const s = S; if (!s || s.busy || !s.cf) return; s.cf = null; emit(); },
   /** a welcome gift: the coins fly to the balance on the page and it counts up */
