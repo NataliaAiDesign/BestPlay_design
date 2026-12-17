@@ -4,7 +4,7 @@
    the story Play taps through (referralStory). It is the Figma section "Referral components" and the screens "Referral screens" (page
    "Engage · Referral flow"), drawn as the Home is: Figma pixels times --u, the shared palette, the text styles (referral.css has every
    style). Each part says which Figma component it is. */
-import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
+import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/htm-preact.js";
 import { referral, hooks, SCENARIOS, LABEL, CODES, FR, ME, MY_CODE, FRIEND_CODE, LINK, SHARE, SHARE_TITLE, MSG, stateOf, nDone, readyOf, nextTarget, readyCash, readyCount, earnedCash, earnedCoins, ago, frStatus, frRank, bannerKind } from "../core/referral.js";
 import { fmt } from "../core/format.js";
 import { debug } from "../core/debug.js";
@@ -19,7 +19,7 @@ import { onTop, topLayer } from "../core/nav.js";
 hooks.rect = rectOf;
 hooks.flyTo = flyTo;
 
-const R = (f) => "assets/referral/" + f, H = (f) => "assets/home/" + f, O = (f) => "assets/onboarding/" + f;
+const R = (f) => "assets/referral/" + f, H = (f) => "assets/home/" + f, O = (f) => "assets/onboarding/" + f, F = (f) => "assets/first-cash/" + f;
 const COIN = H("top-coin.png");   // Onboarding/Coin, the Home's coin
 // which of the program's places is on top: "home", "hub" (the invite hub), "pass" (a friend's page) or "welcome" (the welcome bonus), as
 // referral.hint and tryCode take it. The routes are main.js's.
@@ -72,6 +72,7 @@ const I = {
   gift: html`<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b" x="3.5" y="10" width="17" height="10.5" rx="1.8" /><rect class="b" x="2.5" y="7" width="19" height="4" rx="1.4" /><path class="r" d="M12 7v13.5" /><path class="r" d="M12 7c-1-3.2-5.2-3.4-5.2-1s3.6 2.2 5.2 1Zm0 0c1-3.2 5.2-3.4 5.2-1s-3.6 2.2-5.2 1Z" /></svg>`,
   warn: html`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.4v.1" /></svg>`,
   link: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" /></svg>`,
+  flag: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V4M7 5h11l-2 4 2 4H7" /></svg>`,
 };
 
 /* ---------- the parts: one per Figma component of "Referral components", drawn from its properties ----------
@@ -216,23 +217,67 @@ export function HomeBanner({ kind = "Invite", eyebrow = "Invite a friend, get", 
   </button>`;
 }
 
-// Referral/Claim popup: the title, the onboarding's Coin pile (PILE), the amount, what it was for, Next reward (Show next reward: { t, v })
-// and one button (Onboarding/Button Tone=Claim, Size=Popup)
+// Referral/Claim popup: a friend's code accepted. The title, the onboarding's Coin pile (PILE), the amount, what it was for and one button
+// (Onboarding/Button Tone=Claim, Size=Popup). A milestone reached is the Milestone sheet.
 const PILE = O("coin-pile.webp");   // Onboarding/Coin pile, the welcome reward's
-export const ClaimPopup = ({ title = "Milestone 3 reached!", amount = "+$0.50", message = "Your friend earned $2.\nYour reward went straight to your Money Balance.", next = null, button = "Awesome!", disabled = false, onButton = noop, pileMark }) => html`<div class="pp rf-pop">
+export const ClaimPopup = ({ title = "Code accepted!", amount = "+200,000", message = "Keep playing to open 7 gifts, 2,000,000 coins in all.", button = "See my rewards", disabled = false, onButton = noop, pileMark }) => html`<div class="pp rf-pop">
   <h2 class="pp-title">${title}</h2>
   <img class="pile" data-rf=${pileMark} src=${PILE} alt="" />
   <div class="pp-amount">${amount}</div>
   <p class="pp-text">${lines(message)}</p>
-  ${next && html`<div class="next"><div><small>Next reward</small><span>${next.t}</span></div><b>${next.v}</b></div>`}
   <button class="pp-btn" disabled=${disabled} onClick=${press(onButton)}>${button}</button>
+</div>`;
+
+// Referral/Path step (State = Done, Now, Ready, Locked): a milestone of the Milestone path, its Badge (Now is Done's check, ringed: the
+// milestone just reached) and its reward under it (Reward; Now's in green)
+const STEP = { done: "Done", now: "Done", ready: "Ready", locked: "Locked" };
+export const PathStep = ({ n, state = "locked", reward }) => html`<div class=${"rf-step " + state}>
+  <${Badge} n=${n} state=${STEP[state]} /><span class="rw">${reward}</span>
+</div>`;
+
+// Referral/Milestone path: the 7 milestones of a friend, a Path step each (steps: [{ state, reward }]), joined by the Progress bar's parts:
+// Part = Fill up to a milestone reached, Ready up to one to claim, Track after
+const PART = { done: "fill", now: "fill", ready: "ready", locked: "" };
+export const MilestonePath = ({ steps }) => html`<div class="rf-path" aria-hidden="true">
+  ${steps.slice(1).map((st, i) => html`<i class=${"bar " + PART[st.state]} style=${"--i:" + i}></i>`)}
+  ${steps.map((st, i) => html`<${PathStep} n=${i + 1} state=${st.state} reward=${st.reward} />`)}
+</div>`;
+
+// a milestone's reward as the path says it: the coins short (25K), the cash without empty cents ($3), the one just reached with its plus
+const cashShort = (v) => fmt.cash(v).replace(/\.00$/, "");
+export const stepReward = (m, now) => (m.coins ? fmt.short(m.coins) : (now ? "+" : "") + cashShort(m.cash));
+const PATH3 = ["done", "done", "now", "locked", "locked", "locked", "locked"].map((st, i) => ({ state: st, reward: stepReward(FR[i], st === "now") }));
+
+// Referral/Milestone sheet: a friend reached a milestone. Up from the foot: the fox duo and the bills over a white sheet (as on the first
+// cash out's Well done!), the reward card (Milestone, Amount with the cash, Friend), the Milestone path, Next reward (Show next reward),
+// Collect (Onboarding/Button Tone=Claim, Size=Popup) and Invite more friends (Show invite)
+export const MilestoneSheet = ({ milestone = "Milestone 3 of 7 reached", amount = "+$0.50", friend = "Friend #1 earned $2 since joining", steps = PATH3,
+  next = { t: "Friend #1 earns $3", v: "+$1.50" }, button = "Collect $0.50", invite = "Invite more friends", showInvite = true, disabled = false, k = 1,
+  onButton = noop, onInvite = noop, cardRef }) => html`<div class="rf-msheet" tabindex="-1" ref=${cardRef} style=${k < 1 ? "--k:" + k : null}>
+  <div class="art" aria-hidden="true">
+    <img class="rays" src=${F("rays.webp")} alt="" />
+    <img class="duo" src=${R("fox-duo.webp")} alt="" />
+    <img class="bill b1" src=${F("bill1.webp")} alt="" /><img class="bill b2" src=${F("bill2.webp")} alt="" /><img class="bill b3" src=${F("bill1.webp")} alt="" />
+  </div>
+  <div class="pane">
+    <span class="grab"></span>
+    <div class="hero">
+      <p>${milestone}</p>
+      <div class="amt"><b>${amount}</b><img src=${H("cash.webp")} alt="" /></div>
+      <p>${friend}</p>
+    </div>
+    <${MilestonePath} steps=${steps} />
+    ${next && html`<div class="next"><span class="ic">${I.flag}</span><div class="tx"><small>Next reward</small><b>${next.t}</b></div><em>${next.v}</em></div>`}
+    <button class="pp-btn" disabled=${disabled} onClick=${press(onButton)}>${button}</button>
+    ${showInvite && html`<button class="invite" disabled=${disabled} onClick=${press(onInvite)}>${invite}</button>`}
+  </div>
 </div>`;
 
 // Referral/How it works: the white card with the purple head, five rows and Got it
 const HOW = [
   [html`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" /><path d="M5 20c.8-3.6 3.8-5.4 7-5.4s6.2 1.8 7 5.4" /></svg>`, html`<b>One code per player.</b> Share yours; you can use one friend's code too.`],
   [html`<img src=${COIN} alt="" />`, html`<b>Only money earned after joining counts</b> toward your friend's targets.`],
-  [html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V4M7 5h11l-2 4 2 4H7" /></svg>`, html`<b>7 milestones</b> pay up to $20. The last three also need a 7, 14 and 30-day streak.`],
+  [I.flag, html`<b>7 milestones</b> pay up to $20. The last three also need a 7, 14 and 30-day streak.`],
   [html`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.4 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.4-3.6-8.5s1-6.1 3.6-8.5Z" /></svg>`, html`<b>Targets are shown in your</b> local currency.`],
   [html`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>`, html`<b>Cash goes to your Money Balance</b> the moment you claim it.`],
 ];
@@ -492,7 +537,7 @@ function Share({ s }) {
 }
 
 // a popup over the dim
-const Pop = ({ on, label, children, onScrim }) => html`<div class=${"pp-scrim" + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label=${label} onClick=${onScrim}>${children}</div>`;
+const Pop = ({ on, label, children, onScrim, cls = "" }) => html`<div class=${"pp-scrim" + (cls && " " + cls) + (on ? " on" : "")} role="dialog" aria-modal="true" aria-label=${label} onClick=${onScrim}>${children}</div>`;
 
 // the code was accepted: the +200K land on a clean screen and fly to the header's balance
 function Won({ s }) {
@@ -508,14 +553,30 @@ function WonCard({ v, on }) {
   </${Pop}>`;
 }
 
-// a milestone was claimed: what it paid and what comes next (Show next reward)
+// a milestone was claimed: the Milestone sheet, up from the foot. Collect sends the cash to the top bar (Cash landed); Invite more friends
+// puts it in the balance at once and opens the share menu
 function Recap({ s }) {
-  const { v, show, on } = useShown(s && s.recap);
+  const { v, show, on } = useShown(s && s.recap), ref = useFocus(on), k = useFit(ref, show);
   if (!show) return null;
-  return html`<${Pop} on=${on} label="Reward claimed">
-    <${ClaimPopup} title=${v.k} amount=${"+" + fmt.cash(v.amt)} message=${`Your friend earned $${v.at}.\nYour reward went straight to your Money Balance.`}
-      next=${v.next && { t: v.next.t, v: "+" + fmt.cash(v.next.v) }} button="Awesome!" disabled=${!on} onButton=${(e) => referral.recapGo(rectOf(e.currentTarget))} />
+  const steps = v.steps.map((st, i) => ({ state: st, reward: stepReward(FR[i], st === "now") }));
+  return html`<${Pop} on=${on} label=${`Milestone ${v.i + 1} of 7 reached`} cls="rf-mss">
+    <${MilestoneSheet} cardRef=${ref} k=${k} milestone=${`Milestone ${v.i + 1} of 7 reached`} amount=${"+" + fmt.cash(v.amt)}
+      friend=${`Friend #${v.n} earned ${cashShort(v.at)} since joining`} steps=${steps}
+      next=${v.next && { t: v.next.t.replace(/^New friend/, "Friend #" + v.n), v: "+" + fmt.cash(v.next.v) }} button=${"Collect " + fmt.cash(v.amt)}
+      disabled=${!on} onButton=${(e) => referral.recapGo(rectOf(e.currentTarget))} onInvite=${() => referral.recapInvite()} />
   </${Pop}>`;
+}
+// the Milestone sheet is drawn whole: on a layer shorter than it (the art and the sheet, 1931 Figma pixels) it is drawn smaller, from the foot
+const MS_H = 1931;
+function useFit(ref, show) {
+  const [k, setK] = useState(1);
+  useLayoutEffect(() => {
+    if (!show) return;
+    const f = () => { const el = ref.current && ref.current.closest(".rfx"); if (!el) return; const r = el.getBoundingClientRect(); setK(Math.min(1, r.height / (MS_H * Math.min(r.width, 560) / 1080))); };
+    f(); addEventListener("resize", f);
+    return () => removeEventListener("resize", f);
+  }, [show]);
+  return k;
 }
 
 // the cash lands: Cash landed over the dim, the cash flies to its top bar and counts up; a tap anywhere closes it

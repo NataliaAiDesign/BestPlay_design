@@ -2537,7 +2537,7 @@
     },
     "Referral/Progress bar / Part=Track": {
       "id": "32029:3483", "size": [110, 22],
-      "code": "ProgressBar() in app/src/screens/referral-ui.js (the Pass card's Track and Fill, .rf-bar in app/referral.css) and the parts of Segments() (.rf-seg i: Track; .on: Fill; .rd: Ready)",
+      "code": "ProgressBar() in app/src/screens/referral-ui.js (the Pass card's Track and Fill, .rf-bar in app/referral.css), the parts of Segments() (.rf-seg i: Track; .on: Fill; .rd: Ready) and the bars of MilestonePath() (.rf-path .bar: Track; .fill: Fill; .ready: Ready)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 11, "box": [0, 0, 110, 22]}
@@ -2545,7 +2545,7 @@
     },
     "Referral/Progress bar / Part=Fill": {
       "id": "32029:3484", "size": [110, 22],
-      "code": "ProgressBar() in app/src/screens/referral-ui.js (the Pass card's Track and Fill, .rf-bar in app/referral.css) and the parts of Segments() (.rf-seg i: Track; .on: Fill; .rd: Ready)",
+      "code": "ProgressBar() in app/src/screens/referral-ui.js (the Pass card's Track and Fill, .rf-bar in app/referral.css), the parts of Segments() (.rf-seg i: Track; .on: Fill; .rd: Ready) and the bars of MilestonePath() (.rf-path .bar: Track; .fill: Fill; .ready: Ready)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 11, "box": [0, 0, 110, 22]}
@@ -2553,7 +2553,7 @@
     },
     "Referral/Progress bar / Part=Ready": {
       "id": "32029:3485", "size": [110, 22],
-      "code": "ProgressBar() in app/src/screens/referral-ui.js (the Pass card's Track and Fill, .rf-bar in app/referral.css) and the parts of Segments() (.rf-seg i: Track; .on: Fill; .rd: Ready)",
+      "code": "ProgressBar() in app/src/screens/referral-ui.js (the Pass card's Track and Fill, .rf-bar in app/referral.css), the parts of Segments() (.rf-seg i: Track; .on: Fill; .rd: Ready) and the bars of MilestonePath() (.rf-path .bar: Track; .fill: Fill; .ready: Ready)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 11, "box": [0, 0, 110, 22]}
@@ -2834,20 +2834,156 @@
       ]
     },
     "Referral/Claim popup": {
-      "id": "32036:3540", "size": [948.1, 1596.7],
-      "code": "ClaimPopup() in app/src/screens/referral-ui.js, in Won() and Recap(); .rf-pop in app/referral.css; the Coin pile is the onboarding's, app/assets/onboarding/coin-pile.webp",
-      "props": {"Show next reward": true, "Title": "Milestone 3 reached!", "Amount": "+$0.50", "Message": "Your friend earned $2.\nYour reward went straight to your Money Balance."},
+      "id": "32036:3540", "size": [948.1, 1248.8],
+      "code": "ClaimPopup() in app/src/screens/referral-ui.js, in Won() (a code accepted); .rf-pop in app/referral.css; the Coin pile is the onboarding's, app/assets/onboarding/coin-pile.webp",
+      "props": {"Title": "Code accepted!", "Amount": "+200,000", "Message": "Keep playing to open 7 gifts, 2,000,000 coins in all."},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:purple/500 #a640fc 10, var:navy/200 #0c23cf 100]", "stroke": "", "weight": 0, "radius": 71.45038604736328, "box": [0, 0, 948.1, 1596.7]},
-        {"k": "text", "name": "Title", "chars": "Milestone 3 reached!", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [55, 66, 838.2, 252]},
-        {"k": "instance", "name": "Coin pile", "main": "Onboarding/Coin pile", "props": {}, "box": [54.9, 328.9, 838.2, 471.9]},
-        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [55, 811.8, 838.2, 126]},
-        {"k": "text", "name": "Subtitle", "chars": "Your friend earned $2.\nYour reward went straight to your Money Balance.", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [55, 948.8, 838.2, 198]},
-        {"k": "text", "name": "Label", "chars": "NEXT REWARD", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [93.4, 1185.3, 255, 45]},
-        {"k": "text", "name": "Reward", "chars": "New friend earns $3", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [93.4, 1230.3, 346, 45]},
-        {"k": "text", "name": "Amount", "chars": "+$1.50", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:yellow/100 #ffed26", "box": [690.7, 1200.3, 164, 60]},
-        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Awesome!", "Tone": "Claim", "Size": "Popup"}, "box": [65.5, 1357.7, 817, 184]},
-        {"k": "text", "name": "Label", "chars": "Awesome!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [316.5, 1411.7, 315, 76]}
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:purple/500 #a640fc 10, var:navy/200 #0e3eee 100]", "stroke": "", "weight": 0, "radius": 71.45038604736328, "box": [0, 0, 948.1, 1248.8]},
+        {"k": "text", "name": "Title", "chars": "Code accepted!", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [55, 66, 838.2, 126]},
+        {"k": "instance", "name": "Coin pile", "main": "Onboarding/Coin pile", "props": {}, "box": [54.9, 202.9, 838.2, 471.9]},
+        {"k": "text", "name": "Amount", "chars": "+200,000", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [55, 685.8, 838.2, 126]},
+        {"k": "text", "name": "Subtitle", "chars": "Keep playing to open 7 gifts, 2,000,000 coins in all.", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [55, 822.8, 838.2, 132]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "See my rewards", "Tone": "Claim", "Size": "Popup"}, "box": [65.5, 1009.8, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "See my rewards", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [242, 1063.8, 464, 76]}
+      ]
+    },
+    "Referral/Path step / State=Done": {
+      "id": "32603:7188", "size": [146, 178],
+      "code": "PathStep() in app/src/screens/referral-ui.js, its Badge Badge(); .rf-step (.done, .now, .ready, .locked) in app/referral.css",
+      "props": {"Reward": "+$0.50"},
+      "layers": [
+        {"k": "instance", "name": "Badge", "main": "State=Done", "props": {"Number": "3", "State": "Done"}, "box": [26.3, 16, 93.4, 93.4]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.007634162902832, "radius": 0, "box": [58.6, 53.4, 28.9, 20.6]},
+        {"k": "text", "name": "Reward", "chars": "+$0.50", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [0, 131.4, 146, 45]}
+      ]
+    },
+    "Referral/Path step / State=Now": {
+      "id": "32603:7193", "size": [146, 178],
+      "code": "PathStep() in app/src/screens/referral-ui.js, its Badge Badge(); .rf-step (.done, .now, .ready, .locked) in app/referral.css",
+      "props": {"Reward": "+$0.50"},
+      "layers": [
+        {"k": "shape", "name": "Ring", "fill": "var:white #ffffff", "stroke": "var:green/250 #60e029", "weight": 8, "radius": 0, "box": [10.3, 0, 125.4, 125.4]},
+        {"k": "instance", "name": "Badge", "main": "State=Done", "props": {"Number": "3", "State": "Done"}, "box": [26.3, 16, 93.4, 93.4]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.007634162902832, "radius": 0, "box": [58.6, 53.4, 28.9, 20.6]},
+        {"k": "text", "name": "Reward", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:green/500 #0c9971", "box": [0, 131.4, 146, 45]}
+      ]
+    },
+    "Referral/Path step / State=Ready": {
+      "id": "32606:28", "size": [146, 178],
+      "code": "PathStep() in app/src/screens/referral-ui.js, its Badge Badge(); .rf-step (.done, .now, .ready, .locked) in app/referral.css",
+      "props": {"Reward": "+$0.50"},
+      "layers": [
+        {"k": "instance", "name": "Badge", "main": "State=Ready", "props": {"Number": "3", "State": "Ready"}, "box": [26.3, 16, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "3", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [61.5, 40.2, 23, 45]},
+        {"k": "text", "name": "Reward", "chars": "+$0.50", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [0, 131.4, 146, 45]}
+      ]
+    },
+    "Referral/Path step / State=Locked": {
+      "id": "32603:7199", "size": [146, 178],
+      "code": "PathStep() in app/src/screens/referral-ui.js, its Badge Badge(); .rf-step (.done, .now, .ready, .locked) in app/referral.css",
+      "props": {"Reward": "+$0.50"},
+      "layers": [
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "3", "State": "Locked"}, "box": [26.3, 16, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "3", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [61.5, 40.2, 23, 45]},
+        {"k": "text", "name": "Reward", "chars": "+$0.50", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [0, 131.4, 146, 45]}
+      ]
+    },
+    "Referral/Milestone path": {
+      "id": "32603:7204", "size": [1022, 178],
+      "code": "MilestonePath() in app/src/screens/referral-ui.js, the steps' rewards from stepReward(); .rf-path and its .bar (.fill, .ready) in app/referral.css",
+      "props": {},
+      "layers": [
+        {"k": "instance", "name": "Bar 1", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [73, 55.7, 146, 14]},
+        {"k": "instance", "name": "Bar 2", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [219, 55.7, 146, 14]},
+        {"k": "instance", "name": "Bar 3", "main": "Part=Track", "props": {"Part": "Track"}, "box": [365, 55.7, 146, 14]},
+        {"k": "instance", "name": "Bar 4", "main": "Part=Track", "props": {"Part": "Track"}, "box": [511, 55.7, 146, 14]},
+        {"k": "instance", "name": "Bar 5", "main": "Part=Track", "props": {"Part": "Track"}, "box": [657, 55.7, 146, 14]},
+        {"k": "instance", "name": "Bar 6", "main": "Part=Track", "props": {"Part": "Track"}, "box": [803, 55.7, 146, 14]},
+        {"k": "instance", "name": "Step 1", "main": "State=Done", "props": {"Reward": "25K", "State": "Done"}, "box": [0, 0, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Done", "props": {"Number": "1", "State": "Done"}, "box": [26.3, 16, 93.4, 93.4]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.007634162902832, "radius": 0, "box": [58.6, 53.4, 28.9, 20.6]},
+        {"k": "text", "name": "Reward", "chars": "25K", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [0, 131.4, 146, 45]},
+        {"k": "instance", "name": "Step 2", "main": "State=Done", "props": {"Reward": "50K", "State": "Done"}, "box": [146, 0, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Done", "props": {"Number": "2", "State": "Done"}, "box": [172.3, 16, 93.4, 93.4]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.007634162902832, "radius": 0, "box": [204.6, 53.4, 28.9, 20.6]},
+        {"k": "text", "name": "Reward", "chars": "50K", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [146, 131.4, 146, 45]},
+        {"k": "instance", "name": "Step 3", "main": "State=Now", "props": {"Reward": "+$0.50", "State": "Now"}, "box": [292, 0, 146, 178]},
+        {"k": "shape", "name": "Ring", "fill": "var:white #ffffff", "stroke": "var:green/250 #60e029", "weight": 8, "radius": 0, "box": [302.3, 0, 125.4, 125.4]},
+        {"k": "instance", "name": "Badge", "main": "State=Done", "props": {"Number": "3", "State": "Done"}, "box": [318.3, 16, 93.4, 93.4]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.007634162902832, "radius": 0, "box": [350.6, 53.4, 28.9, 20.6]},
+        {"k": "text", "name": "Reward", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:green/500 #0c9971", "box": [292, 131.4, 146, 45]},
+        {"k": "instance", "name": "Step 4", "main": "State=Locked", "props": {"Reward": "$1.50", "State": "Locked"}, "box": [438, 0, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "4", "State": "Locked"}, "box": [464.3, 16, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "4", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [499, 40.2, 24, 45]},
+        {"k": "text", "name": "Reward", "chars": "$1.50", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [438, 131.4, 146, 45]},
+        {"k": "instance", "name": "Step 5", "main": "State=Locked", "props": {"Reward": "$3", "State": "Locked"}, "box": [584, 0, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "5", "State": "Locked"}, "box": [610.3, 16, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "5", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [645.5, 40.2, 23, 45]},
+        {"k": "text", "name": "Reward", "chars": "$3", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [584, 131.4, 146, 45]},
+        {"k": "instance", "name": "Step 6", "main": "State=Locked", "props": {"Reward": "$5", "State": "Locked"}, "box": [730, 0, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "6", "State": "Locked"}, "box": [756.3, 16, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "6", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [792, 40.2, 22, 45]},
+        {"k": "text", "name": "Reward", "chars": "$5", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [730, 131.4, 146, 45]},
+        {"k": "instance", "name": "Step 7", "main": "State=Locked", "props": {"Reward": "$10", "State": "Locked"}, "box": [876, 0, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "7", "State": "Locked"}, "box": [902.3, 16, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "7", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [938.5, 40.2, 21, 45]},
+        {"k": "text", "name": "Reward", "chars": "$10", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [876, 131.4, 146, 45]}
+      ]
+    },
+    "Referral/Milestone sheet": {
+      "id": "32604:7221", "size": [1074, 1931],
+      "code": "MilestoneSheet() in app/src/screens/referral-ui.js, in Recap(); .rf-msheet in app/referral.css; the art is app/assets/referral/fox-duo.webp, with the first cash out's rays.webp, bill1.webp and bill2.webp and the Home's cash.webp",
+      "props": {"Milestone": "Milestone 3 of 7 reached", "Amount": "+$0.50", "Friend": "Friend #1 earned $2 since joining", "Next title": "Friend #1 earns $3", "Next amount": "+$1.50", "Show next reward": true, "Invite": "Invite more friends", "Show invite": true},
+      "layers": [
+        {"k": "shape", "name": "Sheet", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 590, 1074, 1341]},
+        {"k": "shape", "name": "Grab", "fill": "var:grey/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 10, "box": [455, 629, 165, 19]},
+        {"k": "shape", "name": "Hero", "fill": "GLINEAR[var:green/500 #0c9971 30, var:green/250 #60e029 88.9]", "stroke": "", "weight": 0, "radius": 55, "box": [52, 662, 970, 430]},
+        {"k": "text", "name": "Milestone", "chars": "Milestone 3 of 7 reached", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [52, 714, 970, 53]},
+        {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 140, "fill": "var:white #ffffff", "box": [184.5, 780, 521, 176]},
+        {"k": "text", "name": "Friend", "chars": "Friend #1 earned $2 since joining", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [52, 992, 970, 53]},
+        {"k": "instance", "name": "Milestone path", "main": "Referral/Milestone path", "props": {}, "box": [26, 1136, 1022, 178]},
+        {"k": "instance", "name": "Bar 1", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [99, 1191.7, 146, 14]},
+        {"k": "instance", "name": "Bar 2", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [245, 1191.7, 146, 14]},
+        {"k": "instance", "name": "Bar 3", "main": "Part=Track", "props": {"Part": "Track"}, "box": [391, 1191.7, 146, 14]},
+        {"k": "instance", "name": "Bar 4", "main": "Part=Track", "props": {"Part": "Track"}, "box": [537, 1191.7, 146, 14]},
+        {"k": "instance", "name": "Bar 5", "main": "Part=Track", "props": {"Part": "Track"}, "box": [683, 1191.7, 146, 14]},
+        {"k": "instance", "name": "Bar 6", "main": "Part=Track", "props": {"Part": "Track"}, "box": [829, 1191.7, 146, 14]},
+        {"k": "instance", "name": "Step 1", "main": "State=Done", "props": {"Reward": "25K", "State": "Done"}, "box": [26, 1136, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Done", "props": {"Number": "1", "State": "Done"}, "box": [52.3, 1152, 93.4, 93.4]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.007634162902832, "radius": 0, "box": [84.6, 1189.4, 28.9, 20.6]},
+        {"k": "text", "name": "Reward", "chars": "25K", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [26, 1267.4, 146, 45]},
+        {"k": "instance", "name": "Step 2", "main": "State=Done", "props": {"Reward": "50K", "State": "Done"}, "box": [172, 1136, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Done", "props": {"Number": "2", "State": "Done"}, "box": [198.3, 1152, 93.4, 93.4]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.007634162902832, "radius": 0, "box": [230.6, 1189.4, 28.9, 20.6]},
+        {"k": "text", "name": "Reward", "chars": "50K", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [172, 1267.4, 146, 45]},
+        {"k": "instance", "name": "Step 3", "main": "State=Now", "props": {"Reward": "+$0.50", "State": "Now"}, "box": [318, 1136, 146, 178]},
+        {"k": "shape", "name": "Ring", "fill": "var:white #ffffff", "stroke": "var:green/250 #60e029", "weight": 8, "radius": 0, "box": [328.3, 1136, 125.4, 125.4]},
+        {"k": "instance", "name": "Badge", "main": "State=Done", "props": {"Number": "3", "State": "Done"}, "box": [344.3, 1152, 93.4, 93.4]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 7.007634162902832, "radius": 0, "box": [376.6, 1189.4, 28.9, 20.6]},
+        {"k": "text", "name": "Reward", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:green/500 #0c9971", "box": [318, 1267.4, 146, 45]},
+        {"k": "instance", "name": "Step 4", "main": "State=Locked", "props": {"Reward": "$1.50", "State": "Locked"}, "box": [464, 1136, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "4", "State": "Locked"}, "box": [490.3, 1152, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "4", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [525, 1176.2, 24, 45]},
+        {"k": "text", "name": "Reward", "chars": "$1.50", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [464, 1267.4, 146, 45]},
+        {"k": "instance", "name": "Step 5", "main": "State=Locked", "props": {"Reward": "$3", "State": "Locked"}, "box": [610, 1136, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "5", "State": "Locked"}, "box": [636.3, 1152, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "5", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [671.5, 1176.2, 23, 45]},
+        {"k": "text", "name": "Reward", "chars": "$3", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [610, 1267.4, 146, 45]},
+        {"k": "instance", "name": "Step 6", "main": "State=Locked", "props": {"Reward": "$5", "State": "Locked"}, "box": [756, 1136, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "6", "State": "Locked"}, "box": [782.3, 1152, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "6", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [818, 1176.2, 22, 45]},
+        {"k": "text", "name": "Reward", "chars": "$5", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [756, 1267.4, 146, 45]},
+        {"k": "instance", "name": "Step 7", "main": "State=Locked", "props": {"Reward": "$10", "State": "Locked"}, "box": [902, 1136, 146, 178]},
+        {"k": "instance", "name": "Badge", "main": "State=Locked", "props": {"Number": "7", "State": "Locked"}, "box": [928.3, 1152, 93.4, 93.4]},
+        {"k": "text", "name": "Index", "chars": "7", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [964.5, 1176.2, 21, 45]},
+        {"k": "text", "name": "Reward", "chars": "$10", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [902, 1267.4, 146, 45]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:blue/550 #1364ff", "weight": 4.2166666984558105, "radius": 0, "box": [123.4, 1459.7, 21.1, 32.6]},
+        {"k": "text", "name": "Label", "chars": "Next reward", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [208, 1426, 209, 45]},
+        {"k": "text", "name": "Title", "chars": "Friend #1 earns $3", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [208, 1472, 372, 53]},
+        {"k": "text", "name": "Amount", "chars": "+$1.50", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:green/500 #0c9971", "box": [682, 1442, 300, 66]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Popup", "props": {"Video": false, "Label": "Collect $0.50", "Tone": "Claim", "Size": "Popup"}, "box": [128.5, 1600, 817, 184]},
+        {"k": "text", "name": "Label", "chars": "Collect $0.50", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [333, 1654, 408, 76]},
+        {"k": "text", "name": "Invite", "chars": "Invite more friends", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:blue/550 #1364ff", "box": [52, 1820, 970, 60]}
       ]
     },
     "Referral/How it works": {
