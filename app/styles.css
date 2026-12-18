@@ -70,7 +70,7 @@ h1, h2, h3, p { margin: 0; }
 .layer.hide { visibility: hidden; transition: none; }
 .layer.drag { transition: none; }
 .screen { position: absolute; inset: 0; }
-.scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .scroll::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .layer { transition: opacity .2s; transform: none; opacity: 0; }

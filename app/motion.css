@@ -25,8 +25,8 @@
    a size (--mo-sx0, --mo-sy0), a rise from a place (--mo-x0, --mo-y0). Three more moves are theirs:
      mo-bump    gives a little: grows and comes back              a balance as each coin lands (.bump), the debug menu's dot
      mo-twinkle dims a little and comes back (--mo-dim)           the sparks over a prize, Referral's ready dot, the Cash Roulette's lights
-     mo-bell    a bell rings: swings from its top, less each time, then rests (a loop's first 42%)   the first cash out's alerts bell,
-                                                                  the Treasure Trove's Notify me! bell
+     mo-bell    a bell rings: swings from its top, less each time, then rests (a loop's first 42%)   every bell of the app, as its
+                                                                  component's own (First cash out/Bell, Trove/Bell)
    Each moves only what the compositor moves cheaply (translate, scale, rotate, transform, opacity), except Land's glow and Unroll's clip,
    which last under a second; the glows round a box fade a layer in and out rather than redraw a shadow. mo-bump is on transform, so it adds
    to the place and size a part has of its own; mo-in leaves transform alone and ends on the part's own look, so a press or a grow of the

@@ -32,8 +32,11 @@
 .hm-btn:active { transform: scale(.985); filter: brightness(.96); }
 .hm-btn:focus-visible { outline: 2px solid var(--p-blue-550); outline-offset: 2px; }
 
-/* ---------- the scroll ---------- */
-.hm-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: calc(42 * var(--u)); }
+/* ---------- the scroll ----------
+   A page scrolls up and down only, as on the phone: never sideways, even by the few pixels a picture hangs over its edge (the Home's
+   games pattern does), or a sideways swipe on a trackpad slides it, the head with it, and the page shows down the screen's edge. Every
+   page's scroller says so (overflow-x: hidden). */
+.hm-scroll { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: calc(42 * var(--u)); }
 .hm-scroll::-webkit-scrollbar { display: none; }
 .hm-sec { position: relative; margin: calc(23 * var(--u)) auto 0; }
 
@@ -54,7 +57,7 @@
 /* ---------- who is playing: a sheet over the Home when the app opens ---------- */
 .sheet-wrap { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
 .sheet-scrim { position: absolute; inset: 0; background: rgba(11, 20, 50, .5); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
-.sheet { position: relative; max-height: calc(100% - var(--safe-t) - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 18px calc(var(--safe-b) + 18px); border-radius: 28px 28px 0 0; background: #fff; box-shadow: 0 -12px 40px rgba(11, 20, 50, .25); transform: translateY(105%); pointer-events: none; transition: transform .45s var(--push); font-weight: 500; }
+.sheet { position: relative; max-height: calc(100% - var(--safe-t) - 16px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 12px 18px calc(var(--safe-b) + 18px); border-radius: 28px 28px 0 0; background: #fff; box-shadow: 0 -12px 40px rgba(11, 20, 50, .25); transform: translateY(105%); pointer-events: none; transition: transform .45s var(--push); font-weight: 500; }
 .launched .sheet-wrap.in .sheet-scrim { opacity: 1; pointer-events: auto; transition-delay: .1s; }
 .launched .sheet-wrap.in .sheet { transform: none; pointer-events: auto; transition-delay: .1s; }
 .sheet .grab { display: block; width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: #d6ddec; }

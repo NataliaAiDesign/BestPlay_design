@@ -55,7 +55,7 @@ export function useFirstCash() {
 /* ---------- the components, as Figma would name them ---------- */
 
 /** the bell (Figma "First cash out/Bell"): Look Phone (the phone's blue) on the phone's ask and the notifications popup, Look White
-    (look="white") on the alerts bar of the Home */
+    (look="white") on the alerts bar of the Home. It rings wherever it is drawn, as every bell of the app does (mo-bell, first-cash.css) */
 export const Bell = ({ x, y, w = 84, look = "phone" }) => html`<svg class=${"f fc-bell" + (look === "white" ? " white" : "")} style=${at(x, y, w, w)} viewBox="0 0 24 24" aria-hidden="true">
   <path class="body" d="M12 2.2a1.6 1.6 0 0 1 1.6 1.6v.5a6.4 6.4 0 0 1 4.9 6.2v3.7l1.8 2.7a.9.9 0 0 1-.75 1.4H4.45a.9.9 0 0 1-.75-1.4l1.8-2.7v-3.7a6.4 6.4 0 0 1 4.9-6.2v-.5A1.6 1.6 0 0 1 12 2.2z" />
   <path class="clap" d="M9.4 19.4h5.2a2.6 2.6 0 0 1-5.2 0z" />

@@ -12,7 +12,7 @@
 .ld-mult b { font-weight: 700; font-size: calc(60 * var(--u)); }
 
 .ld-body { position: relative; flex: 1; min-height: 0; }
-.ld-list { position: absolute; inset: 0; margin: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(33 * var(--u)) 0 calc(261 * var(--u)) calc(30 * var(--u)); }
+.ld-list { position: absolute; inset: 0; margin: 0; list-style: none; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(33 * var(--u)) 0 calc(261 * var(--u)) calc(30 * var(--u)); }
 .ld-you { position: absolute; left: calc(14 * var(--u)); bottom: calc(5 * var(--u)); width: calc(1052 * var(--u)); height: calc(226 * var(--u)); margin: 0; padding: 0; list-style: none; }
 .ld-you.off { visibility: hidden; }
 /* your row in the list (the app's only; Figma draws the pinned card): the card's size and left edge (14), a little wider than the others

@@ -47,6 +47,7 @@ The same moment plays the same effect on every screen:
     <tr><td>A progress bar steps forward</td><td><b>Bar glow</b> on its Track (<code>{"useUp(value)"}</code>), and its count <b>Roll</b>s</td><td>the first cash out's bar and the card's bar (their % and cash roll), the Cash Roulette's Super Spin bar (n/10 rolls), the Treasure Trove's emerald bar, the Referral's Pass bar, a task's bar, the Money Safe's gems (n/10 rolls)</td></tr>
     <tr><td>Something won lands where it is counted</td><td><b>Roll</b>, then <b>Land</b> in place</td><td>SPINS AVAILABLE as free spins land on it</td></tr>
     <tr><td>A button wants a tap</td><td><b>Highlight</b> (<code>{"mo-highlight"}</code>) until it is pressed</td><td>the onboarding's Claim!, the popups' Claim! and Turn on, the first cash out's bar once it is ready, the Treasure Trove's Open and -1h</td></tr>
+    <tr><td>A bell is on screen</td><td>it rings, <b><code>{"mo-bell"}</code></b>, every 2.6 s</td><td>every bell: the first cash out's on Earn more with Notifications, the phone's ask and the alerts bar; the Treasure Trove's on Notify me!</td></tr>
     <tr><td>A popup comes in</td><td>it grows in as <b>Grow</b> does (from 0.44 across and 0.5 down, 0.5 s)</td><td>the onboarding's and the first cash out's popups, the Treasure Trove's, the Referral's</td></tr>
   </tbody>
 </table>
@@ -92,8 +93,9 @@ job, instead of a keyframe that repeats it:
 - **`mo-bump`**: gives a little, grows and comes back (the balance as each coin lands, the debug menu's dot). It is on `transform`, so it
   adds to the place and size the part has of its own.
 - **`mo-twinkle`**: dims a little and comes back (to 0.55; `--mo-dim` for another, the roulette's lights 0.38).
-- **`mo-bell`**: a bell rings, swinging from its top less each time, then rests (the first cash out's alerts bell and the Treasure
-  Trove's Notify me! bell, both every 2.6 s).
+- **`mo-bell`**: a bell rings, swinging from its top less each time, then rests, every 2.6 s. Every bell of the app rings with it,
+  as its component's own (`First cash out/Bell`: the notifications popup, the phone's ask, the alerts bar; `Trove/Bell` on Notify
+  me!): a new bell is one of them, or takes `mo-bell`.
 
 Where a move starts, and how far a twinkle dims, belong to the element that plays it: a part inside it never takes them over (Claimed pops
 in place inside a task row that slides in).
