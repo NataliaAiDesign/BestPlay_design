@@ -29,8 +29,8 @@
  color: var(--p-white); white-space: nowrap; pointer-events: none;
 }
 .head-title > span { display: block; padding: calc(8 * var(--u)); margin: calc(-8 * var(--u)); }
-.head-title .sh { position: absolute; inset: 0; transform: translateY(calc(4 * var(--u))); color: var(--p-navy-200); -webkit-text-stroke: calc(10 * var(--u)) var(--p-navy-200); }
-/* the stroke: Figma's black over its gradient (navy/200 to cyan/350), which it hides */
+.head-title .sh { position: absolute; inset: 0; transform: translateY(calc(4 * var(--u))); color: var(--p-blue-750); -webkit-text-stroke: calc(10 * var(--u)) var(--p-blue-750); }
+/* the stroke: Figma's black over its gradient (blue/750 to cyan/350), which it hides */
 .head-title .tx { position: relative; -webkit-text-stroke: calc(10 * var(--u)) transparent; background: var(--p-black); -webkit-background-clip: text; background-clip: text; }
 
 /* the band under the header picture (Figma "TARGET PROGRESS BAR"), wider than the screen */
@@ -50,7 +50,7 @@
 .ev-card { position: relative; flex: none; width: calc(1038 * var(--u)); }
 .ev-row { position: relative; height: calc(105 * var(--u)); }
 .ev-row h2.t { font-weight: 700; }
-.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--p-blue-650); color: var(--p-white); }
+.ev-art { position: relative; display: block; width: 100%; height: calc(415 * var(--u)); border-radius: calc(46 * var(--u)); overflow: hidden; background: var(--p-blue-550); color: var(--p-white); }
 .ev-art .t { font-weight: 500; }
 
 /* August, the Treasure Trove: the event banner's pictures (Figma's new Home), its emerald bar (.emb) and its hopping box (.box-hop), in trove.css.

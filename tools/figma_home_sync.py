@@ -3,9 +3,10 @@
 
   python3 tools/figma_home_sync.py diff FRESH.json   what changed in Figma since design-system/figma-home/snapshot.json,
                                                      with the place in the app each change belongs to
-  python3 tools/figma_home_sync.py check             the colours: the palette (Figma "Palette") in app/palette.css, every colour
-                                                     of the components a palette colour (there are no screen colour sets), and no
-                                                     colour names of a screen's own in the app's stylesheets; and
+  python3 tools/figma_home_sync.py check             the colours: the palette (Figma "Palette") in app/palette.css, each colour
+                                                     once (no name that points at a twin), every colour of the components a
+                                                     palette colour with the palette's value (there are no screen colour sets),
+                                                     and no colour names of a screen's own in the app's stylesheets; and
                                                      the type: every text size, in Figma and in the app's screens, one of its
                                                      font and weight's scale (SCALES)
 
@@ -67,6 +68,9 @@ def diff(fresh_path):
             lines.append(f"palette REMOVED   {name} ({a['css']}): take it out of app/palette.css")
         elif a["hex"].lower() != b["hex"].lower():
             lines.append(f"palette CHANGED   {name}: {a['hex']} -> {b['hex']}   set {a['css']} in app/palette.css")
+        if b is not None and b.get("alias"):
+            lines.append(f"palette ALIAS     {name} points at {b['alias']}: one colour, one name. In Figma rebind its layers to "
+                         f"{b['alias']} and delete it; in the app write {fresh['palette'].get(b['alias'], {}).get('css', b['alias'])} for {b['css']}")
     for cname in sorted(set(snap["components"]) | set(fresh["components"])):
         a, b = snap["components"].get(cname), fresh["components"].get(cname)
         if a is None:
@@ -134,6 +138,11 @@ def check():
     for css in sorted(set(defined) - set(by_css)):
         print(f"EXTRA    {css} is in app/palette.css but not in Figma's palette")
         bad += 1
+    # one colour, one name: a palette colour that points at another (an alias, merged into its twin) goes, its layers on the twin
+    for name, v in sorted(palette.items()):
+        if v.get("alias"):
+            print(f"ALIAS    {name} points at {v['alias']}: rebind its layers to {v['alias']} in Figma, delete it, and write the twin in the app")
+            bad += 1
     # the components: every colour a palette colour (var:<palette name> #hex), the stops of a gradient too; none loose, none unknown
     used = 0
     for cname, comp in sorted(snap["components"].items()):
@@ -145,12 +154,16 @@ def check():
                     for stop in stops:
                         if stop in ("IMG", "mixed") or not stop.startswith(("var:", "#")):
                             continue
-                        m = re.match(r"var:(.+?) #", stop)
+                        m = re.match(r"var:(.+?) (#[0-9a-fA-F]{6})", stop)
                         if not m:
                             print(f"LOOSE    {cname}: '{layer['name']}' {key} {stop} is not a palette colour (Figma)")
                             bad += 1
                         elif m.group(1) not in palette:
                             print(f"UNKNOWN  {cname}: '{layer['name']}' {key} wears {m.group(1)}, which is not in the palette")
+                            bad += 1
+                        elif m.group(2).lower() != palette[m.group(1)]["hex"][:7].lower():
+                            # the snapshot agrees with itself: a layer shows its palette colour's value (a paint's own opacity aside)
+                            print(f"STALE    {cname}: '{layer['name']}' {key} has {m.group(1)} as {m.group(2)}, the palette has {palette[m.group(1)]['hex']}")
                             bad += 1
                         else:
                             used += 1

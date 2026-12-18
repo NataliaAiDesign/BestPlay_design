@@ -14,7 +14,7 @@
 :is(.screen.home, .screen.hp) .hm-invite { width: calc(1047 * var(--u)); height: calc(329.8 * var(--u)); margin: calc(22 * var(--u)) 0 0 calc(16 * var(--u)); border-radius: calc(49.5 * var(--u)); overflow: hidden;
   color: var(--p-navy-350); background: linear-gradient(100deg, var(--p-blue-350) 0%, var(--p-cyan-450) 55%, var(--p-cyan-150) 100%); box-shadow: inset 0 0 0 calc(5.5 * var(--u)) var(--p-alpha-white-40); }
 :is(.screen.home, .screen.hp) .hm-invite.ready { color: var(--p-white); background: linear-gradient(196deg, var(--p-teal-600) 0%, var(--p-teal-700) 55%); box-shadow: none; }
-:is(.screen.home, .screen.hp) .hm-invite.gift { color: var(--p-white); background: linear-gradient(180deg, var(--p-purple-500) 10%, var(--p-navy-200) 100%); box-shadow: none; }
+:is(.screen.home, .screen.hp) .hm-invite.gift { color: var(--p-white); background: linear-gradient(180deg, var(--p-purple-500) 10%, var(--p-blue-750) 100%); box-shadow: none; }
 /* a new face pops in from 0.94 and see-through (mo-in, motion.css), on its scale and opacity, so the press (.hm-btn:active, on its transform)
    gives at once, even while it pops */
 :is(.screen.home, .screen.hp) .hm-invite.swap { --mo-sx0: .94; --mo-sy0: .94; --mo-o0: .2; animation: mo-in .45s var(--easing-bouncy) both; }
@@ -83,7 +83,7 @@ button.rf-card:focus-visible { outline: 2px solid var(--p-blue-550); outline-off
 
 /* the bottom button (Onboarding/Button Tone=Go, Size=Popup, 992 x 184) on its grey/50 bar (Figma "Button bar") */
 .rf-dock { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: calc(30 * var(--u)) calc(44 * var(--u)) max(calc(79 * var(--u)), calc(var(--safe-b) + 16px)); background: var(--p-grey-50); }
-.rf-cta { display: block; width: 100%; height: calc(184 * var(--u)); border: 0; border-radius: calc(116 * var(--u)); background: var(--p-blue-650); color: var(--p-white); font: 700 calc(60 * var(--u)) / 1 var(--font-sans); cursor: pointer; transition: transform .14s ease, filter .14s ease; }
+.rf-cta { display: block; width: 100%; height: calc(184 * var(--u)); border: 0; border-radius: calc(116 * var(--u)); background: var(--p-blue-550); color: var(--p-white); font: 700 calc(60 * var(--u)) / 1 var(--font-sans); cursor: pointer; transition: transform .14s ease, filter .14s ease; }
 .rf-cta:active { transform: scale(.98); filter: brightness(.95); }
 .rf-cta:focus-visible { outline: 2px solid var(--p-blue-550); outline-offset: 2px; }
 
@@ -257,7 +257,7 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
 .rf-sheet .act:focus-visible { outline: 2px solid var(--p-blue-550); outline-offset: -2px; }
 .rf-sheet .act svg { width: calc(55 * var(--u)); height: calc(55 * var(--u)); fill: none; stroke: var(--p-navy-350); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* the popups, in the middle of the dim. A code accepted is "Referral/Claim popup" (948.1 wide): purple/500 to navy/200, corners 71.5, the
+/* the popups, in the middle of the dim. A code accepted is "Referral/Claim popup" (948.1 wide): purple/500 to blue/750, corners 71.5, the
    title, the onboarding's coin pile (Onboarding/Coin pile, app/assets/onboarding/coin-pile.webp, 838.2 x 471.9), the amount, what it was
    for and one button (Onboarding/Button Tone=Claim, Size=Popup, 817 x 184). A milestone reached is the Milestone sheet, below. */
 .rfx .pp-scrim { z-index: 50; display: flex; align-items: center; justify-content: center; }
@@ -265,7 +265,7 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
 .rfx .pp-scrim.on .pp { animation: rf-pp-in .5s var(--easing-bouncy) both; }
 @keyframes rf-pp-in { from { transform: scale(.7) translateY(calc(80 * var(--u))); opacity: 0; } to { transform: none; opacity: 1; } }
 .rfx .rf-pop { display: flex; flex-direction: column; align-items: center; gap: calc(11 * var(--u)); box-sizing: border-box; padding: calc(66 * var(--u)) calc(55 * var(--u)) calc(55 * var(--u)); border-radius: calc(71.5 * var(--u)); text-align: center;
-  background: linear-gradient(180deg, var(--p-purple-500) 10%, var(--p-navy-200) 100%); }
+  background: linear-gradient(180deg, var(--p-purple-500) 10%, var(--p-blue-750) 100%); }
 .rfx .rf-pop .pp-title { width: 100%; font: 700 calc(100 * var(--u)) / 1.26 var(--font-sans); color: var(--p-yellow-100); text-wrap: balance; }
 .rfx .rf-pop .pile { width: calc(838.2 * var(--u)); height: calc(471.9 * var(--u)); object-fit: contain; }
 .rfx .pp-scrim.on .rf-pop .pile { --mo-sx0: .6; --mo-sy0: .6; animation: mo-in .6s var(--easing-bouncy) both; }
@@ -299,7 +299,7 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
 .rfx .rf-msheet .pane { position: relative; display: flex; flex-direction: column; align-items: center; box-sizing: border-box;
   padding: calc(39 * var(--u)) calc(52 * var(--u)) max(calc(50.5 * var(--u)), calc(var(--safe-b) + 12px)); border-radius: calc(70 * var(--u)) calc(70 * var(--u)) 0 0;
   background: var(--p-white); color: var(--p-navy-350); text-align: center; }
-.rfx .rf-msheet .grab { width: calc(165 * var(--u)); height: calc(19 * var(--u)); border-radius: calc(10 * var(--u)); background: var(--p-grey-100); }
+.rfx .rf-msheet .grab { width: calc(165 * var(--u)); height: calc(19 * var(--u)); border-radius: calc(10 * var(--u)); background: var(--p-blue-100); }
 .rfx .rf-msheet .hero { box-sizing: border-box; width: calc(970 * var(--u)); margin-top: calc(14 * var(--u)); padding: calc(52 * var(--u)) calc(44 * var(--u)) calc(47 * var(--u));
   border-radius: calc(55 * var(--u)); background: linear-gradient(16.7deg, var(--p-green-500) 50.6%, var(--p-green-250) 109.3%); color: var(--p-white); }
 .rfx .rf-msheet .hero p { font: 500 calc(42 * var(--u)) / 1.26 var(--font-sans); text-wrap: balance; }
@@ -335,7 +335,7 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
 
 /* How it works (Figma "Referral/How it works"): white, the purple head with "Referral program", the title, five lines and Got it */
 .rfx .rf-how { overflow: hidden; border-radius: calc(71.5 * var(--u)); background: var(--p-white); color: var(--p-navy-350); }
-.rfx .rf-how .head { padding: calc(60.5 * var(--u)) calc(55 * var(--u)) calc(71.5 * var(--u)); background: linear-gradient(180deg, var(--p-purple-500), var(--p-navy-200)); color: var(--p-white); text-align: center; font: 700 calc(36 * var(--u)) / 1.26 var(--font-sans); }
+.rfx .rf-how .head { padding: calc(60.5 * var(--u)) calc(55 * var(--u)) calc(71.5 * var(--u)); background: linear-gradient(180deg, var(--p-purple-500), var(--p-blue-750)); color: var(--p-white); text-align: center; font: 700 calc(36 * var(--u)) / 1.26 var(--font-sans); }
 .rfx .rf-how .body { display: flex; flex-direction: column; align-items: center; gap: calc(44 * var(--u)); padding: calc(55 * var(--u)); }
 .rfx .rf-how h2 { align-self: stretch; text-align: center; font: 700 calc(72 * var(--u)) / 1.26 var(--font-sans); }
 .rfx .rf-how .pp-btn { margin-top: 0; }

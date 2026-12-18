@@ -74,7 +74,7 @@ function Card() {
 }
 
 /** the head's blue with its wave (Figma "wave", on "Home - First cash out current"): the blue (wave_1, blue/550) over two of the deeper
-    blue (wave 2 and wave_3, blue/650 at 50% and 45%, turned round), drawn as their shapes, so the page that scrolls under the head goes
+    blue (wave 2 and wave_3, blue/550 at 50% and 45%, turned round), drawn as their shapes, so the page that scrolls under the head goes
     under the wave itself; then the games drawn on the blue (the pattern, a picture: white, faint), from the blue's top. dy: up by the
     bar's height without the bar. Both go up with the page as the head folds (.hc-up). The blue is 1074 wide in Figma: it is drawn the screen's width, so no light line shows at
     its right edge */

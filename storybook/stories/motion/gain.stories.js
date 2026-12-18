@@ -21,7 +21,7 @@ export default {
   title: "Motion/Gain",
   parameters: {
     ...about(
-      "A “+N” for what was just won, in Baloo yellow/200 with an amber/650 outline. Two ways: it **floats** up from where it was won " +
+      "A “+N” for what was just won, in Baloo yellow/200 with an amber/600 outline. Two ways: it **floats** up from where it was won " +
         "and fades (a tap that wins one, a level done), or it pops **into** a figure: beside it, then it slides into it, the figure " +
         "rolls to its new value (Roll) and lands where it is (Land). Drawn over everything, in the app's overlay.",
       "`gain(at, \"+50\")` and `gain(figure, \"+3\", { into: true })` in `app/src/ui/motion.js` (a promise kept when it has slid in: " +

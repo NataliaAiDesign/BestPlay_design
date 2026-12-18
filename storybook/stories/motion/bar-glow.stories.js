@@ -23,7 +23,7 @@ export default {
         "green by default. The fill moves by the bar's own transition (each bar has one); the glow is put on its Track.",
       "`play(track, \"bar-glow\")` in `app/src/ui/motion.js`; `.mo-bar-glow` in `app/motion.css`, the move mo-ring (a layer of glow " +
         "in front of the bar, faded in and out). It uses the bar's `::before`.",
-      "`--mo-glow`, the colour (green/150); `--mo-delay`. 1.2 s on `--easing-smooth`.",
+      "`--mo-glow`, the colour (green/100); `--mo-delay`. 1.2 s on `--easing-smooth`.",
     ),
     stage: { w: 1074, h: 300 },
   },
