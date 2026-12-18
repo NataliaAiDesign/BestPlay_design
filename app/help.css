@@ -56,7 +56,7 @@
 .hp-hero > .hp-shade { top: 0; height: calc(var(--safe-t) + 781 * var(--u)); margin-top: 0; background: linear-gradient(90deg, var(--p-alpha-navy-350-0) 20%, var(--p-alpha-navy-350-40) 50%); }
 .hp-ask { display: grid; place-items: center; color: var(--p-white); }
 .hp-ask .hp-ic { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hp-ask b { position: relative; color: var(--p-blue-650); font: 800 calc(100 * var(--u)) / 1 "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; margin-top: calc(8 * var(--u)); }
+.hp-ask b { position: relative; color: var(--p-blue-550); font: 800 calc(100 * var(--u)) / 1 "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; margin-top: calc(8 * var(--u)); }
 .hp-hero-t { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; line-height: 1.2; }
 .hp-hero-t em { font-style: normal; color: var(--p-yellow-200); }
 h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
@@ -105,18 +105,18 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-phead > .f { margin-top: var(--safe-t); }
 .hp-phead > img.f { top: 0; height: calc(var(--safe-t) + 400 * var(--u)); object-fit: cover; object-position: bottom; margin-top: 0; }
 .hp-avatar { overflow: hidden; border-radius: 50%; background: var(--p-blue-100); }
-.hp-avatar i { border-radius: 50%; background: var(--p-blue-400); }
+.hp-avatar i { border-radius: 50%; background: var(--p-blue-450); }
 .hp-avatar i + i { border-radius: calc(118 * var(--u)); }
 .hp-pbody { display: flex; flex-direction: column; align-items: center; padding-top: calc(13 * var(--u)); }
-/* Help/Money card: 982 x 240, blue/50, Medium 48 blue/650 (blue/400 was 2.9:1 on blue/50; this is 6:1), Bold 100 */
+/* Help/Money card: 982 x 240, blue/50, Medium 48 blue/550 (4.45:1 on blue/50, just under the 4.5:1 text needs: Figma merged blue/650, 6:1, into blue/550), Bold 100 */
 .hp-money { display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(982 * var(--u)); height: calc(240 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-blue-50); }
-.hp-money span { color: var(--p-blue-650); font-size: calc(48 * var(--u)); font-weight: 500; }
+.hp-money span { color: var(--p-blue-550); font-size: calc(48 * var(--u)); font-weight: 500; }
 .hp-money b { font: 700 calc(100 * var(--u)) / 1.1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
 .screen.hp .hp-pbody > .hm-invite { margin: calc(70 * var(--u)) 0 0; }   /* the Referral's banner (referral.css), as on the Home */
-/* Help/Profile card: 982 x 188, 40 apart; the tile 136 x 137 (green/400 for Ask, yellow/200 for Learn) at 40, the words Medium 48 and 42 from 212 */
+/* Help/Profile card: 982 x 188, 40 apart; the tile 136 x 137 (green/450 for Ask, yellow/200 for Learn) at 40, the words Medium 48 and 42 from 212 */
 .hp-pcard { width: calc(982 * var(--u)); min-height: calc(188 * var(--u)); margin-top: calc(40 * var(--u)); padding: calc(26 * var(--u)) calc(48 * var(--u)) calc(26 * var(--u)) calc(40 * var(--u)); gap: calc(36 * var(--u)); text-align: left; }
 .hp-pcard.ask { margin-top: calc(70 * var(--u)); }   /* under the money card, or under the Referral's banner when it is there */
-.hp-ptile { display: grid; place-items: center; flex: none; width: calc(136 * var(--u)); height: calc(137 * var(--u)); border-radius: calc(25 * var(--u)); background: var(--p-green-400); color: var(--p-white); }
+.hp-ptile { display: grid; place-items: center; flex: none; width: calc(136 * var(--u)); height: calc(137 * var(--u)); border-radius: calc(25 * var(--u)); background: var(--p-green-450); color: var(--p-white); }
 .hp-pcard.learn .hp-ptile { background: var(--p-yellow-200); }
 .hp-ptile .hp-ic { width: calc(78 * var(--u)); height: calc(76 * var(--u)); }
 .hp-pt { flex: 1; display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
@@ -126,7 +126,7 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 /* Help/Profile row: Bold 42 and Medium 36 (not 36 and 28: 10 pt on a phone is too small to read), a line under all but the last, the chevron at 976 */
 .hp-rows { align-self: stretch; margin: 0; padding: 0 calc(48 * var(--u)) 0 calc(50 * var(--u)); list-style: none; }
 .hp-row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: calc(137 * var(--u)); padding: calc(20 * var(--u)) 0; text-align: left; }
-.hp-row.line { border-bottom: calc(2 * var(--u)) solid var(--p-grey-100); }
+.hp-row.line { border-bottom: calc(2 * var(--u)) solid var(--p-blue-100); }
 .hp-row > span { display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
 .hp-row b { font-size: calc(42 * var(--u)); font-weight: 700; }
 .hp-row span span { color: var(--p-grey-500); font-size: calc(36 * var(--u)); font-weight: 500; }
@@ -135,18 +135,18 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 
 /* ---------- an answer ---------- */
 /* Help/Answer head: 585 tall, light blue (blue/150 at 15 % to blue/50 at 74 %, Figma's angle), the picture 302 x 292 at 69, 185 with its
-   shadow, the words from 438: Bold 60 navy, Medium 48 blue/650 (blue/450 was 3.2:1 on the light blue; this is 6:1), centred on the picture */
+   shadow, the words from 438: Bold 60 navy, Medium 48 blue/550 (3.1:1 on blue/150 to 4.45:1 on blue/50, under the 4.5:1 text needs: Figma merged blue/650 into blue/550), centred on the picture */
 .hp-ahead { position: relative; min-height: calc(var(--safe-t) + 585 * var(--u)); background: linear-gradient(163.6deg, var(--p-blue-150) 15%, var(--p-blue-50) 74%); }
 .hp-ahead > .f { margin-top: var(--safe-t); filter: drop-shadow(0 calc(10 * var(--u)) calc(20 * var(--u)) var(--p-alpha-black-25)); object-fit: contain; }
 .hp-atx { position: relative; display: flex; flex-direction: column; justify-content: center; gap: calc(26 * var(--u)); min-height: calc(var(--safe-t) + 585 * var(--u)); margin-left: calc(438 * var(--u)); padding: calc(var(--safe-t) + 150 * var(--u)) calc(50 * var(--u)) calc(60 * var(--u)) 0; }
 .hp-atx h1 { margin: 0; font: 700 calc(60 * var(--u)) / 1.2 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
-.hp-atx p { margin: 0; color: var(--p-blue-650); font-size: calc(48 * var(--u)); font-weight: 500; line-height: 1.25; }
+.hp-atx p { margin: 0; color: var(--p-blue-550); font-size: calc(48 * var(--u)); font-weight: 500; line-height: 1.25; }
 .hp-abody { display: flex; flex-direction: column; padding-top: calc(70 * var(--u)); }
 .hp-sec + .hp-sec, .hp-note + .hp-sec { margin-top: calc(60 * var(--u)); }
 /* Help/Step: the circle 69 (blue/550 with its number, Bold 52; green/300 with a tick), the words Medium 42 from 156, a line under */
 .hp-steps { margin: 0 calc(52 * var(--u)) 0 calc(48 * var(--u)); padding: 0; list-style: none; }
 .hp-step { display: flex; align-items: center; gap: calc(26 * var(--u)); min-height: calc(160 * var(--u)); padding: calc(30 * var(--u)) 0 calc(30 * var(--u)) calc(13 * var(--u)); font-size: calc(42 * var(--u)); font-weight: 500; line-height: 1.25; }
-.hp-step.line { border-bottom: calc(2 * var(--u)) solid var(--p-grey-100); }
+.hp-step.line { border-bottom: calc(2 * var(--u)) solid var(--p-blue-100); }
 .hp-dot { display: grid; place-items: center; flex: none; width: calc(69 * var(--u)); height: calc(69 * var(--u)); border-radius: 50%; background: var(--p-blue-550); color: var(--p-white); font: 700 calc(52 * var(--u)) / 1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); }
 .hp-dot.ok { background: var(--p-green-300); }
 .hp-dot svg { width: 100%; height: 100%; fill: none; stroke: var(--p-white); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
@@ -170,8 +170,8 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 @media (prefers-reduced-motion: reduce) { .hp-fb.done img { animation: none; } }
 
 /* ---------- the chat ---------- */
-/* Help/Chat head: 258 tall, blue/650 to blue/750 (cyan/450 to blue/550 left the blue/100 status at 2.9:1; now 5:1 and more); back, Besty 158 across with a 5 px white ring at 161, Bold 60, the dot 25 and Medium 42 */
-.hp-chead { position: relative; flex: none; display: flex; align-items: center; height: calc(var(--safe-t) + 258 * var(--u)); padding: var(--safe-t) calc(40 * var(--u)) 0 calc(28 * var(--u)); background: linear-gradient(172.6deg, var(--p-blue-650), var(--p-blue-750)); color: var(--p-white); }
+/* Help/Chat head: 258 tall, blue/550 to blue/750 (the blue/100 status is 3.9:1 at the top to 5.7:1 at the foot: Figma merged blue/650, which gave 5:1 and more, into blue/550); back, Besty 158 across with a 5 px white ring at 161, Bold 60, the dot 25 and Medium 42 */
+.hp-chead { position: relative; flex: none; display: flex; align-items: center; height: calc(var(--safe-t) + 258 * var(--u)); padding: var(--safe-t) calc(40 * var(--u)) 0 calc(28 * var(--u)); background: linear-gradient(172.6deg, var(--p-blue-550), var(--p-blue-750)); color: var(--p-white); }
 .hp-cback { display: grid; place-items: center; flex: none; width: calc(110 * var(--u)); height: calc(110 * var(--u)); margin-right: calc(23 * var(--u)); color: var(--p-white); }
 .hp-cback svg { width: calc(62 * var(--u)); height: calc(52 * var(--u)); fill: currentColor; }
 .hp-face { display: block; flex: none; width: calc(131 * var(--u)); height: calc(131 * var(--u)); overflow: hidden; border-radius: 50%; background: var(--p-blue-100); }
@@ -182,10 +182,10 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-who span { display: flex; align-items: center; gap: calc(11 * var(--u)); color: var(--p-blue-100); font-size: calc(42 * var(--u)); font-weight: 500; white-space: nowrap; }
 .hp-who i { flex: none; width: calc(25 * var(--u)); height: calc(25 * var(--u)); border-radius: 50%; background: var(--p-green-200); }
 .hp-who .off i { background: var(--p-grey-200); }
-/* the log: TODAY (Medium 42 grey/500 on a grey/100 line: grey/200 was 2:1 on white), the turns 30 apart */
+/* the log: TODAY (Medium 42 grey/500 on a blue/100 line: grey/200 was 2:1 on white), the turns 30 apart */
 .hp-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(40 * var(--u)) calc(50 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u)); }
 .hp-day { display: flex; align-items: center; gap: calc(30 * var(--u)); margin: 0 0 calc(10 * var(--u)); color: var(--p-grey-500); font-size: calc(42 * var(--u)); font-weight: 500; }
-.hp-day::before, .hp-day::after { content: ""; flex: 1; height: calc(2 * var(--u)); background: var(--p-grey-100); }
+.hp-day::before, .hp-day::after { content: ""; flex: 1; height: calc(2 * var(--u)); background: var(--p-blue-100); }
 /* Help/Bubble: Besty's blue/50 with its picture 131 before it, yours blue/125 on the right; 40 round, Medium 42, at most 616 wide */
 .hp-msg { display: flex; align-items: flex-start; gap: calc(40 * var(--u)); --mo-y0: calc(20 * var(--u)); animation: mo-in .3s ease-out both; }
 .hp-msg.you { justify-content: flex-end; }
@@ -201,16 +201,16 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 /* yours, not sent: the words, and under them "Not sent · Tap to try again", Medium 36 red/700 (Medium 28 orange/450 was 10 pt at 2.7:1) */
 .hp-fail { display: flex; flex-direction: column; gap: calc(8 * var(--u)); text-align: left; white-space: pre-wrap; }
 .hp-fail small { color: var(--p-red-700); font-size: calc(36 * var(--u)); font-weight: 500; }
-/* Help/Typing: three dots 19 across, blue/400, 34 apart */
+/* Help/Typing: three dots 19 across, blue/450, 34 apart */
 .hp-bub.typing { flex-direction: row; align-items: center; gap: calc(15 * var(--u)); height: calc(110 * var(--u)); padding: 0 calc(40 * var(--u)); }
-.hp-bub.typing i { width: calc(19 * var(--u)); height: calc(19 * var(--u)); border-radius: 50%; background: var(--p-blue-400); animation: hp-dot 1.2s ease-in-out infinite; }
+.hp-bub.typing i { width: calc(19 * var(--u)); height: calc(19 * var(--u)); border-radius: 50%; background: var(--p-blue-450); animation: hp-dot 1.2s ease-in-out infinite; }
 .hp-bub.typing i:nth-child(2) { animation-delay: .15s; } .hp-bub.typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes hp-dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(calc(-10 * var(--u))); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hp-msg { animation: none; } .hp-bub.typing i { animation: none; opacity: .8; } }
 /* Help/Composer: blue/50, a line on top, the box (a 3 px blue line, Medium 48, up to four lines), send 137 across (blue/550, the arrow white),
    40 under them; and under that the Home bar, the room the phone's home bar needs (75, as the tab bar keeps it, or the bar's own height),
    so send is not where a swipe up closes the app. With the keyboard up (--kb) there is no bar room: the box sits 40 over the keys */
-.hp-comp { flex: none; display: flex; align-items: flex-end; gap: calc(34 * var(--u)); padding: calc(43 * var(--u)) calc(34 * var(--u)) calc(40 * var(--u) + var(--kb, 0px)); border-top: calc(2 * var(--u)) solid var(--p-grey-100); background: var(--p-blue-50); }
+.hp-comp { flex: none; display: flex; align-items: flex-end; gap: calc(34 * var(--u)); padding: calc(43 * var(--u)) calc(34 * var(--u)) calc(40 * var(--u) + var(--kb, 0px)); border-top: calc(2 * var(--u)) solid var(--p-blue-100); background: var(--p-blue-50); }
 .hp-comp.bar { padding-bottom: calc(40 * var(--u) + max(var(--safe-b), 75 * var(--u))); }
 .hp-comp textarea { flex: 1; min-width: 0; min-height: calc(139 * var(--u)); max-height: calc(4 * 60 * var(--u) + 76 * var(--u)); padding: calc(35 * var(--u)) calc(50 * var(--u)); border: calc(3 * var(--u)) solid var(--p-blue-550); border-radius: calc(70 * var(--u)); outline: 0; background: var(--p-white); color: var(--p-navy-350); font: 500 calc(48 * var(--u)) / calc(60 * var(--u)) var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); resize: none; overflow-y: auto; scrollbar-width: none; }
 .hp-comp textarea::placeholder { color: var(--p-grey-500); }

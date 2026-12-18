@@ -22,7 +22,7 @@ export default {
   parameters: {
     ...docs(
       "A short line at the foot of the screen, over everything, for two seconds: the first cash out's coins that became cash (the " +
-        "flow's cash.convert, what is left to $10 in it), and Coming next for a button whose screen is not built yet. White on navy/700, " +
+        "flow's cash.convert, what is left to $10 in it), and Coming next for a button whose screen is not built yet. White on black, " +
         "Jakarta/Bold/42 (the 393-pt subheadline), as wide as its words, two lines at most of the screen's width.",
       "Toast",
     ),

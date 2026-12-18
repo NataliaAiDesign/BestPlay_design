@@ -14,7 +14,7 @@
          opens the page.
        Missed (Oh, no!), when the event ends short of 2000: the sad fox, Qualification Missed, Okay!; with notifications off (Bell) the
          button is Notify me! with the bell on it, which rings.
-       Won (You won!), when it ends past 2000: the title on the card's top in green/400 (its foot a hill), Trove/Prize, the share block,
+       Won (You won!), when it ends past 2000: the title on the card's top in green/450 (its foot a hill), Trove/Prize, the share block,
          Claim!.
      Trove/Popup card (Forest): teal/600, rounded 70; with Forest the forest picture over its top and its hill, turned over, fading into it.
      Trove/Prize: the sack of money tipped in its frame, the prize on a plaque under it and the sparks over it; on You won! and on
@@ -45,7 +45,7 @@ const A = (f) => "assets/trove/" + f;
 const noop = () => {};
 
 /** the popup's card (Figma "Trove/Popup card", 956 x 1406): teal/600; with forest, the forest picture over its top (956 x 871) and its
-    hill, Trove/Header's turned over, from green/400 where the picture ends (744) to the card's teal/600 (1000) */
+    hill, Trove/Header's turned over, from green/450 where the picture ends (744) to the card's teal/600 (1000) */
 export const PopupCard = ({ forest = true, x = 59, y = 0 }) => html`<span class="f tp-card" style=${at(x, y, 956, 1406)}>
   ${forest && html`<${Fragment}>
     <img class="f" style=${at(0, 0, 956, 871)} src=${A("popup-forest.webp")} alt="" />
@@ -72,7 +72,7 @@ export const TrovePrize = ({ prize = "$0.56", x = 124, y = 40, potRef }) => html
   <img class="f tp-sparks" style=${at(101, 32, 645, 569)} src=${A("prize-sparks.webp")} alt="" />
 </span>`;
 
-// You won's head (Figma "Ribbon" > "Mask group"): the card's top in green/400, its foot the card's hill turned over (Figma "bg", the hill
+// You won's head (Figma "Ribbon" > "Mask group"): the card's top in green/450, its foot the card's hill turned over (Figma "bg", the hill
 // of Trove/Popup card mirrored), inside the card's rounded corners; the title is on it
 const HILL = "M0 235.501C0 235.501 52.5 253.001 170.5 255.501C288.5 258.001 438 242.001 469 235.501C500 229.001 659.5 210.001 833 209.001C1006.5 208.001 1080 235.501 1080 235.501L1080 0H0Z";
 const WonHead = () => html`<svg class="f tp-head" style=${at(59, 0, 956, 260)} viewBox="59 0 956 260" aria-hidden="true">

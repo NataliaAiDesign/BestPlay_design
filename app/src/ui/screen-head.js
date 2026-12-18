@@ -3,7 +3,7 @@
    screens are (events.css has their styles).
 
    The title is real text, not a picture: Baloo 2 at 72, its lines 82 apart as Figma's Line 1 and Line 2, white, with Figma's 5 px outside stroke in black
-   and a hard shadow 4 px down in navy/200. The stroke is the text's own outline, painted twice as wide and half hidden under the white
+   and a hard shadow 4 px down in blue/750. The stroke is the text's own outline, painted twice as wide and half hidden under the white
    fill, with the black showing through it (background-clip: text); the shadow is a copy of the text under it. */
 import { html } from "../../vendor/htm-preact.js";
 

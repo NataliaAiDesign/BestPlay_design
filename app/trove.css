@@ -40,11 +40,11 @@
 .tt .t { font-weight: 700; }
 
 /* the header (Figma "Trove/Header"): the forest and the fox with his sack inside the banner's 1080 x 550 (its mask), the green hills over
-   its foot with the leaves (vectors in palette colours: the hills teal/600 at the foot to green/400 at the top, the leaves cyan/700 behind
+   its foot with the leaves (vectors in palette colours: the hills teal/600 at the foot to green/450 at the top, the leaves cyan/700 behind
    them and teal/600 in front), and at their foot Trove/Info: Qualifying Emeralds and the emerald bar, or Grow your share and the share */
 .tt-art { overflow: hidden; }
 .tt-hills .s0 { stop-color: var(--p-teal-600); }
-.tt-hills .s1 { stop-color: var(--p-green-400); }
+.tt-hills .s1 { stop-color: var(--p-green-450); }
 .tt-hills .back path { fill: var(--p-cyan-700); }
 .tt-hills .front path { fill: var(--p-teal-600); }
 
@@ -223,9 +223,9 @@
 .tp-pop.on .tp-body { scale: var(--k, 1); }
 .tp-card-area { position: absolute; inset: 0; }
 /* Trove/Popup card: teal/600, rounded 70, its shadow alpha/navy-350 75%; the forest picture is square and the card rounds it, its hill
-   from green/400 to the card's teal/600 */
+   from green/450 to the card's teal/600 */
 .tp-card { overflow: hidden; border-radius: calc(70 * var(--u)); background: var(--p-teal-600); box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) var(--p-alpha-navy-350-75); }
-.tp-hill .s0 { stop-color: var(--p-green-400); }
+.tp-hill .s0 { stop-color: var(--p-green-450); }
 .tp-hill .s1 { stop-color: var(--p-teal-600); }
 /* the event's top on the card (Top): Trove/Header, 62 to the left so the card shows its middle, in the card's top corners */
 .tp-top { overflow: hidden; border-radius: calc(70 * var(--u)) calc(70 * var(--u)) 0 0; }
@@ -261,8 +261,8 @@
   0%, 42%, 100% { translate: 0 0; }
   4% { translate: -6px 0; } 9% { translate: 6px 0; } 14% { translate: -4px 0; } 19% { translate: 3px 0; } 24% { translate: -2px 0; } 29% { translate: 1px 0; }
 }
-/* You won, all solid (no see-through boxes): the card's top green/400 down to its hill, the title Bold 100 white on it */
-.tp-head path { fill: var(--p-green-400); }
+/* You won, all solid (no see-through boxes): the card's top green/450 down to its hill, the title Bold 100 white on it */
+.tp-head path { fill: var(--p-green-450); }
 /* Trove/Prize: the sack tipped 12.8 degrees in its frame (Pot), the sparks twinkle over it (mo-twinkle, motion.css); the plaque teal/700,
    rimmed 8 in yellow/200 inside, rounded 95, at least 560 wide, 70 each side of the prize */
 .tp-pot { overflow: hidden; }

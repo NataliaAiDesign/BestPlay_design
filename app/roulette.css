@@ -30,7 +30,7 @@
 .rl-wedge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .rl-wedge.orange .fill { fill: var(--p-amber-200); }
 .rl-wedge.red .fill { fill: var(--p-orange-450); }
-.rl-wedge.blue .fill { fill: var(--p-blue-400); }
+.rl-wedge.blue .fill { fill: var(--p-blue-450); }
 .rl-wedge.purple .fill { fill: var(--p-purple-500); }
 .rl-wedge.green .fill { fill: var(--p-green-300); }
 .rl-wedge .edge { fill: var(--p-yellow-200); }

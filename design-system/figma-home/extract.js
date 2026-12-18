@@ -6,8 +6,9 @@
    Trove/Bell, Trove/Prize, Trove/Claim)
    on the page PAGE, "Roulette components" on the page "Home - Roulette",
    "Referral components" on the page "Engage · Referral flow", "Help components" on the page "Home - Help", "First cash out
-   components" on the page "Home - First cash out new" and "First cash out current · components" on the page "Home - First cash out
-   current" (the Home as the app shows it now, Current UI/..., and the first cash out's parts on it) (each section is read on its own page). PALETTE is the collection "Palette", the shared colours, which every layer wears directly
+   components" on the page "Home - First cash out new", and the page "Home - First cash out current" itself, whose components sit
+   loose on it (the Home as the app shows it now, Current UI/..., and the first cash out's parts on it): a page in SECTIONS is read
+   like a section, its top-level components (each section is read on its own page). PALETTE is the collection "Palette", the shared colours, which every layer wears directly
    (there are no screen colour sets): a layer's colour is read as "var:<palette name> #hex". A component set (Tab bar, Events/Card, Leaderboard/Row, Trove/Game card,
    Tasks/Task card, Money Safe/Gem bar, Onboarding/Boost card) is read variant by variant, as "<set> / <variant>". A page or screen component (a
    name ending in "/Page" or "/Screen", or " page" or " screen": Trove/Page, the whole Treasure Trove page that its screen frames are instances of; Home/Page, the
@@ -15,7 +16,7 @@
    page and Help/All questions page; Current UI/Home screen, the Home as the app shows it now, a set by Head) is read as its rows' instances only, each with its
    props and where it sits: what is inside them is read with their own components. The whole result is over the 48 KB a
    use_figma call returns: set ONLY to a pattern of component names to read a part at a time (null reads all). */
-const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', '32188:10306', '31950:617', '31445:911', '32246:3', '32315:3', '32539:3900'];
+const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', '32188:10306', '31950:617', '31445:911', '32246:3', '32315:3', '32518:34576'];
 const PALETTE = 'VariableCollectionId:31729:621';
 const ONLY = null;   // e.g. /^Home\// for the Home's components only
 const page = await figma.getNodeByIdAsync(PAGE);
@@ -24,14 +25,16 @@ const hex = (c, o) => '#' + [c.r, c.g, c.b].map(v => Math.round(v * 255).toStrin
 const r1 = (v) => Math.round(v * 10) / 10;
 const cssOf = (v) => ((v.codeSyntax && v.codeSyntax.WEB) || '').replace(/^var\((.*)\)$/, '$1');
 
-// the palette: Figma name -> value and the CSS custom property it is written as
+// the palette: Figma name -> value and the CSS custom property it is written as. A colour merged into its twin points at it (an
+// alias): it is read with the twin's value and its name ("alias": "navy/600"), so the check asks for it to go (one colour, one name)
 const names = new Map(), palette = {};
 const pal = await figma.variables.getVariableCollectionByIdAsync(PALETTE);
 for (const id of pal.variableIds) {
   const v = await figma.variables.getVariableByIdAsync(id);
   names.set(v.id, v.name);
-  const c = v.valuesByMode[pal.modes[0].modeId];
-  palette[v.name] = { hex: hex(c, c.a), css: cssOf(v) };
+  let c = v.valuesByMode[pal.modes[0].modeId], twin = null;
+  while (c && c.type === 'VARIABLE_ALIAS') { const t = await figma.variables.getVariableByIdAsync(c.id); twin = t.name; c = t.valuesByMode[Object.keys(t.valuesByMode)[0]]; }
+  palette[v.name] = twin ? { hex: hex(c, c.a), css: cssOf(v), alias: twin } : { hex: hex(c, c.a), css: cssOf(v) };
 }
 const paintStr = (p, bound) => {
   if (p.visible === false) return null;
