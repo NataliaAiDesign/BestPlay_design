@@ -9,7 +9,8 @@ export default {
       "The cash popup of \"Home - First cash out current\" (Tutorial · 6 Welcome Reward, Progress · CONGRATS): the light rays, the " +
         "fox on the bills (a picture) over the purple card, the Title, the Amount in gold with the bills by it, a Line and the green " +
         "button. The Amount counts up as the popup comes in: from $0.00, or for Congrats at $10 from the card's $5 " +
-        "(Counts from), the Congrats the player had just before. Welcome: the cash onboarding's welcome " +
+        "(Counts from), the Congrats the player had just before. The button calls for the tap (Highlight) only once the " +
+        "figure has counted and the bills have dropped in. Welcome: the cash onboarding's welcome " +
         "reward (Welcome Reward, +$0.50, Claim Now!, with the video tag " +
         "when a video plays first: Video). Congrats: the first cash out is ready (Congrats, the balance, Cash Out Now!, which opens the " +
         "first cash out's sheet; a tap off the card goes back to the Home). Collected: once Mission complete is claimed and the card " +
