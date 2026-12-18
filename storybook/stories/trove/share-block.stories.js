@@ -9,7 +9,8 @@ export default {
       "Grow your share: the designer's block, one component wherever it is (the Treasure Trove page once the player has qualified, " +
         "Keep Going! and You won!). What all players have collected and what the player has (in yellow), each on its box. On the " +
         "page All Emeralds collected counts up while others collect, and the player's own count counts up as their emeralds land on " +
-        "its small emerald, which sparkles (the app's animation).",
+        "its small emerald, which sparkles (the app's animation). This is Version = Current, the one the app draws; Tiles, Rows and " +
+        "Hero are in Figma to choose from, and the one picked comes here.",
       "Trove/Share block",
     ),
     screen: "tt fig",

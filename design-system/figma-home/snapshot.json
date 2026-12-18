@@ -1297,7 +1297,7 @@
         {"k": "text", "name": "Prize", "chars": "$0.56", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [661, 2, 249, 157]}
       ]
     },
-    "Trove/Share block": {
+    "Trove/Share block / Version=Current": {
       "id": "32228:9874", "size": [853, 331],
       "code": "ShareBlock({all, mine, x, y}) in app/src/screens/trove.js, on Trove/Page (Share on, once qualified), Keep Going! and You won!: the small emerald app/assets/trove/emerald.webp (sparkling: Sparkles, GLINTS.emerald), the boxes .tt-tile (var(--p-alpha-black-25)), the labels .tt-lab (var(--p-cyan-200)) and Mine .tt-mine (var(--p-yellow-100)) in app/trove.css; the emeralds fly to its small emerald once qualified",
       "props": {"All": "22,000,000", "Mine": "3,080"},
@@ -1308,6 +1308,45 @@
         {"k": "text", "name": "All", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [368, 83.5, 485, 53]},
         {"k": "text", "name": "Mine label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [492, 190, 237, 45]},
         {"k": "text", "name": "Mine", "chars": "3,080", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:yellow/100 #ffed26", "box": [500, 249.5, 214, 53]}
+      ]
+    },
+    "Trove/Share block / Version=Tiles": {
+      "id": "32735:10995", "size": [853, 277],
+      "code": "Not in the app yet: one of three versions to choose from in Figma (Version = Tiles, Rows, Hero); the app draws Version = Current (ShareBlock in app/src/screens/trove.js) until one is picked, then that one is drawn there and the others go",
+      "props": {"All": "22,000,000", "Mine": "3,080"},
+      "layers": [
+        {"k": "shape", "name": "All box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 413, 277]},
+        {"k": "shape", "name": "Mine box", "fill": "var:alpha/black 25% #000000@25", "stroke": "var:yellow/200 #ffcb10", "weight": 4, "radius": 36, "box": [440, 0, 413, 277]},
+        {"k": "text", "name": "All label", "chars": "All Emeralds collected", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [0, 192, 413, 45]},
+        {"k": "text", "name": "All", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [0, 108, 413, 76]},
+        {"k": "text", "name": "Mine label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [440, 192, 413, 45]},
+        {"k": "text", "name": "Mine", "chars": "3,080", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [440, 108, 413, 76]}
+      ]
+    },
+    "Trove/Share block / Version=Rows": {
+      "id": "32735:11006", "size": [853, 260],
+      "code": "Not in the app yet: one of three versions to choose from in Figma (Version = Tiles, Rows, Hero); the app draws Version = Current (ShareBlock in app/src/screens/trove.js) until one is picked, then that one is drawn there and the others go",
+      "props": {"All": "22,000,000", "Mine": "3,080"},
+      "layers": [
+        {"k": "shape", "name": "All box", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 853, 260]},
+        {"k": "shape", "name": "Line", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 2, "box": [36, 128, 781, 4]},
+        {"k": "text", "name": "All label", "chars": "All Emeralds collected", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [127, 42, 381, 45]},
+        {"k": "text", "name": "All", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [513, 37.5, 300, 53]},
+        {"k": "text", "name": "Mine label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [127, 174, 381, 45]},
+        {"k": "text", "name": "Mine", "chars": "3,080", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:yellow/100 #ffed26", "box": [513, 169.5, 300, 53]}
+      ]
+    },
+    "Trove/Share block / Version=Hero": {
+      "id": "32735:11017", "size": [853, 299],
+      "code": "Not in the app yet: one of three versions to choose from in Figma (Version = Tiles, Rows, Hero); the app draws Version = Current (ShareBlock in app/src/screens/trove.js) until one is picked, then that one is drawn there and the others go",
+      "props": {"All": "22,000,000", "Mine": "3,080"},
+      "layers": [
+        {"k": "text", "name": "Mine label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [308, 0, 237, 45]},
+        {"k": "text", "name": "Mine", "chars": "3,080", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [357.5, 53, 253, 157]},
+        {"k": "text", "name": "Of", "chars": "of", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [88, 236, 38, 45]},
+        {"k": "text", "name": "All", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [138, 236, 222, 45]},
+        {"k": "text", "name": "All label", "chars": "collected by all players", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [372, 236, 393, 45]},
+        {"k": "shape", "name": "All pill", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 60, "box": [48, 218, 757, 81]}
       ]
     },
     "Trove/Trend / Trend=None": {
