@@ -7,7 +7,7 @@ export default {
   title: "Help/Step",
   parameters: {
     ...docs("A line of a list in an answer: the blue/550 circle with its number (Jakarta Bold 52) for steps to follow, or the green/300 " +
-      "circle with a tick (Check) for things that are so; the words (Medium 42, **bold** where the answer says), a grey/100 line under " +
+      "circle with a tick (Check) for things that are so; the words (Medium 42, **bold** where the answer says), a blue/100 line under " +
       "all but the last.", "Help/Step"),
     ...HP,
   },

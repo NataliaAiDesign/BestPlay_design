@@ -3,15 +3,15 @@
    and the band are Events' (events.css), in this screen's colour; the cards come up as Events' do (.enter). */
 .screen.tk { --u: calc(100cqw / 1080); }
 .screen.tk-tasks { background: var(--p-cyan-350); --s-band: var(--p-blue-550); }
-.screen.tk-safe { background: var(--p-yellow-200); --s-band: var(--p-orange-400); }
+.screen.tk-safe { background: var(--p-yellow-200); --s-band: var(--p-amber-400); }
 .tk-head { position: relative; flex: none; height: calc(551 * var(--u)); }
-.tk-tasks .tk-head { background: var(--p-blue-650); }
+.tk-tasks .tk-head { background: var(--p-blue-550); }
 .tk-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(31 * var(--u));
   padding: calc((var(--first) - 551) * var(--u)) 0 calc(60 * var(--u) + var(--safe-b, 0px)) calc(46 * var(--u)); }
 
 /* a task: Figma "Style_1", tasks/card with a 6 px tasks/card-edge inside and a soft navy shadow */
 .tk-card { position: relative; flex: none; width: calc(986 * var(--u)); height: calc(306 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-grey-50);
-  box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--p-blue-100), 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); color: var(--p-blue-650); }
+  box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--p-blue-100), 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); color: var(--p-blue-550); }
 .tk-icon { border-radius: calc(38 * var(--u)); }
 .tk-card .t { font-weight: 700; }
 .tk-task { --fs: 52; }
@@ -21,14 +21,14 @@
 .tk-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: var(--p-blue-450); }
 .tk-reward { color: var(--p-navy-350); }
 .tk-card .tk-one { font: 800 calc(100 * var(--u)) / calc(100 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-navy-350); }
-.tk-play { position: absolute; border-radius: calc(61 * var(--u)); background: var(--p-blue-650); color: var(--p-white); }
+.tk-play { position: absolute; border-radius: calc(61 * var(--u)); background: var(--p-blue-550); color: var(--p-white); }
 .tk-gem img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .tk-gem img:first-child { top: 5.25%; width: 98.75%; height: 86.8%; }
 
 /* Tasks: +300k on a light pill, and the five dots of the band (done is the cyan one under the tick) */
 .tk-pill { border-radius: calc(52.5 * var(--u)); background: var(--p-grey-50); }
 .tk-head .tk-pill-text { font-weight: 700; color: var(--p-navy-350); }
-.tk-dot { border-radius: 50%; background: var(--p-navy-100); box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--p-black); }
+.tk-dot { border-radius: 50%; background: var(--p-navy-350); box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--p-black); }
 .tk-dot.done { background: var(--p-cyan-150); box-shadow: 0 calc(2.3 * var(--u)) calc(2.3 * var(--u)) var(--p-alpha-navy-350-75); }
 
 /* the Money Safe: 5/10 in the band and the gems' bar */

@@ -76,7 +76,7 @@
 :where(.mo-bar-glow, .mo-highlight, .mo-edge) { position: relative; }
 .mo-bar-glow::before, .mo-highlight::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; }
 .mo-bar-glow::before {
-  box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--mo-glow, var(--p-green-150)), 0 0 calc(40 * var(--u)) calc(10 * var(--u)) color-mix(in srgb, var(--mo-glow, var(--p-green-150)) 75%, transparent);
+  box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--mo-glow, var(--p-green-100)), 0 0 calc(40 * var(--u)) calc(10 * var(--u)) color-mix(in srgb, var(--mo-glow, var(--p-green-100)) 75%, transparent);
   animation: mo-ring 1.2s var(--easing-smooth) var(--mo-delay, 0s) both; }
 .mo-highlight::before {
   box-shadow: 0 0 0 calc(9 * var(--u)) var(--mo-glow, var(--p-yellow-200)), 0 0 calc(54 * var(--u)) calc(12 * var(--u)) color-mix(in srgb, var(--mo-glow, var(--p-yellow-200)) 85%, transparent);
@@ -127,10 +127,10 @@
 
 /* ---------- Gain: "+N" for what was just won (gain() in src/ui/motion.js, in #overlay) ----------
    .mo-float floats up from where it was won and fades; .mo-merge pops beside a figure, then .mo-into slides into it (its size, the
-   figure's). Baloo in yellow/200 with an amber/650 outline outside the letters (a stroke twice as wide, under the fill). */
+   figure's). Baloo in yellow/200 with an amber/600 outline outside the letters (a stroke twice as wide, under the fill). */
 .mo-gain { position: absolute; z-index: 650; pointer-events: none; white-space: nowrap; line-height: 1; transform: translate(-50%, -50%);
   font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; font-size: calc(60 * var(--u));
-  color: var(--p-yellow-200); -webkit-text-stroke: .17em var(--p-amber-650); paint-order: stroke fill; }
+  color: var(--p-yellow-200); -webkit-text-stroke: .17em var(--p-amber-600); paint-order: stroke fill; }
 .mo-gain.mo-float { animation: mo-rise .9s ease-out both; }
 .mo-gain.mo-merge { transform: translate(0, -50%); --mo-sx0: .5; --mo-sy0: .5; animation: mo-in var(--duration-slow) var(--easing-bouncy) both; }
 .mo-gain.mo-into { transform: translate(0, -50%); --mo-sx1: .7; --mo-sy1: .7; animation: mo-out var(--duration-base) var(--easing-smooth) both; }

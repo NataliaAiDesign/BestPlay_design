@@ -7,7 +7,7 @@ export default {
   title: "Help/Profile head",
   parameters: {
     ...docs("The top of the Profile: the blue picture with the game doodles and its wave, and the avatar (336 across, blue/100, the " +
-      "figure blue/400) sitting on the wave.", "Help/Profile head"),
+      "figure blue/450) sitting on the wave.", "Help/Profile head"),
     ...HP,
   },
   render: () => html`<${ProfileHead} />`,
