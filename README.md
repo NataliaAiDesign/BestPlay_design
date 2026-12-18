@@ -117,6 +117,19 @@ The Flows tab has **First cash out** (with the onboarding), **Cash out**, **Refe
 - **A new flow on the page** is three things, all of them about the flow and none about the page: its feature, next to its screens, returning `{ id, name, machine, scenario, setup, story }` (its name, its state machine, the player it needs, its story; `cashoutFeature` in `app/src/screens/cashout-ui.js` is the smallest), listed in `app/src/main.js`; its groups in the debug menu with ids that start with the flow's, set by that feature; and a section on the Flows tab whose frame is `prototype/webapp.html?flow=<id>` (the build checks that a section frames the flow it is named after).
 - **A flow with states is one file**, `design-system/<name>-flow.json` (today `cashout-flow.json`): its copy, amounts, scenarios and a list of states, each with its Figma frame and what the app needs to jump to it. The web app reads it, and the build checks it: every state is in one phase, every `next` leads to a state, a state in the web app names the card it shows, and no two states are the same moment: the app works out which state it is in from where the player is, as the key the build gives each state (`cashout_key` in `tools/build.py`). `onboarding-flow.json` is one file of the same kind with no states: the onboarding's and the first cash out's words, amounts and scenarios, which the build checks (the tasks' cash under the card's $5, the card's $5 under the $10, where each scenario starts the onboarding). The referral program has no such file: it is a story the app tells, and its scenarios, actions and codes are in `app/src/core/referral.js`.
 
+## Sharing as an artifact
+
+An artifact made from this repo is this site, never a page drawn from scratch: the same deep green, type and panels, the web app live in the phone with its debug menu beside it, opening on the flow it is about.
+
+1. **Put it on the site.** A new flow as in "A new flow on the page" above. A new screen, popup or effect goes in the flow it belongs to, reached from that flow's debug menu (a scenario, or a Make it happen button).
+2. **Build it.** `python3 tools/build.py --artifact <flow>`, with the flow's id as in `#trove`. It writes the site to `dist/`, opening on that flow (the Claude app's pane drops a link's `#`), and `artifact-files.json`: every file of `dist/` with its path in the artifact (`as`) and on this computer (`path`).
+3. **Make the artifact.** Claude's `publish_files` with that list as it is, the title `<Flow> · BestPlay Design System` and the icon `phone`. A new version goes to the same artifact (its slug and version), not a new one. It takes 256 files a call; the build says when the site has more.
+4. **Check it** in the Artifacts pane: the flow, the phone and the panel, as on the site. The link opens on the flow; `#<id>` at its end opens another.
+
+A page about the app that is not the app (options side by side, a note for review) keeps the site's look: its colours (the `--site-*` variables in `website/index.html`: `#075c46` ground, white words, `#8df06f` for what is on), Plus Jakarta Sans for words and DM Mono for small labels, its glass panels and white pill buttons, and the app shown as it runs in `prototype/webapp.html?flow=<id>` or as pictures from `app/assets/`, never redrawn.
+
+Artifacts start private: share one from its Share menu.
+
 ## Live pages
 
 - Design system: https://claude.ai/artifact/EhRwk5AimHab4UGYPqVcXM

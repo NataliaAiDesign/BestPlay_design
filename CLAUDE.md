@@ -71,6 +71,13 @@ rendered by the exported function the screen itself draws it with, never a copy 
 - The app follows the same values: a colour or a size changed in Figma is changed in the app's CSS and screens too
   (`python3 tools/figma_home_sync.py check`). The app writes a palette colour as Figma names it: `navy/350` is `var(--p-navy-350)`.
 
+## Artifacts
+
+An artifact made from this repo is the site itself: `python3 tools/build.py --artifact <flow>`, then `publish_files` with the
+list in `artifact-files.json`, titled `<Flow> · BestPlay Design System` (README, "Sharing as an artifact"). It opens on the flow
+it is about, with the app live in the phone. Never a page written from scratch: what isn't the app keeps the site's colours,
+type and panels, and shows the app as it runs or with its own pictures.
+
 ## Figma and the app
 
 - No rounded corners baked into screens or pictures: the web shows exactly what the phone shows.
