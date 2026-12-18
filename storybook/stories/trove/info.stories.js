@@ -10,8 +10,8 @@ export default {
         "Emeralds and the event's emerald bar (Trove/Emerald bar). Share: once qualified, Grow your share and the player's share in " +
         "dollars, its cents big and five decimals after them small, so a few emeralds more or less can be seen (it counts as they come " +
         "in, and down when others have collected meanwhile), with an arrow before it while it counts (Trove/Trend, nested and " +
-        "exposed: Trend, green up, pink down, in the number's navy outline). Result: on Previous rewards, the player's part of " +
-        "everything collected and their prize.",
+        "exposed: Trend, green up, pink down, in the number's navy outline). Result: on Previous rewards, Your share and the " +
+        "player's prize.",
       "Trove/Info",
     ),
     screen: "tt fig",
@@ -23,10 +23,9 @@ export default {
     cents: { name: "Cents", control: "text", if: { arg: "show", eq: "Share" } },
     more: { name: "More", control: "text", if: { arg: "show", eq: "Share" } },
     trend: { name: "Trend", control: "inline-radio", options: ["None", "Up", "Down"], if: { arg: "show", eq: "Share" } },
-    part: { name: "Part", control: "text", if: { arg: "show", eq: "Result" } },
     prize: { name: "Prize", control: "text", if: { arg: "show", eq: "Result" } },
   },
-  args: { show: "Bar", count: "1250 /  2000", cents: "$0.02", more: "76338", part: "0.014%", prize: "$0.56", trend: "None" },
+  args: { show: "Bar", count: "1250 /  2000", cents: "$0.02", more: "76338", prize: "$0.56", trend: "None" },
   render: ({ count, trend, ...a }) => {
     const m = /^(\d+)\s*\/\s*(\d+)$/.exec(String(count ?? "").trim());
     return html`<${TroveInfo} x=${0} y=${0} count=${count} done=${m ? m[1] / m[2] : 1} trend=${trend && trend !== "None" ? trend.toLowerCase() : null} ...${a} />`;

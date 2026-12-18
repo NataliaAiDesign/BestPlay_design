@@ -86,7 +86,7 @@ function Card() {
 /** the Treasure Trove's banner (Figma "Home/Event banner", on "Current UI/Home screen" under the head while the event is on: its
     Event banner): the forest, the event's title with its timer (Trove/Title: TroveTitle, ui/trove-title.js, shared with the Events
     August card and the Trove's header), the mystery box on its shadow and the event's emerald bar (Trove/Emerald bar, ui/emerald-bar.js)
-    with Get more emeralds (Bar); it opens the Treasure Trove (onOpen). Once the event has ended and the next one is not ready
+    with Get more emeralds (Bar); it opens the Treasure Trove (onOpen: the first time, the intro comes up before it, core/trove.js ask()). Once the event has ended and the next one is not ready
     (core/trove.js, phase "ended": Figma Trove 15) the title has no timer, Event Ended is under it (Ended: Trove/Qualification,
     ui/qualification.js) and there is no bar: it opens Previous rewards (onRewards). Once the Home is in place (.go) the box hops now
     and then (.box-hop, trove.css) while the event runs; once it has ended (its result up, phase "over", or "ended") it is still.
@@ -201,7 +201,7 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
         <${TopCard} coins=${coins} cash=${cash} zero=${zero} bar=${bar} lit=${lit} onCash=${openCash} />
         <${CurrentCashBar} y=${323} />
       </header>
-      ${trove.state.on && html`<${EventBanner} onOpen=${() => nav.go("/trove")} onRewards=${() => nav.go("/trove/rewards")} />`}
+      ${trove.state.on && html`<${EventBanner} onOpen=${() => trove.ask() || nav.go("/trove")} onRewards=${() => nav.go("/trove/rewards")} />`}
       ${invite}
       <${Card} />
       <${CurrentAlerts} />

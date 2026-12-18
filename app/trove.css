@@ -12,6 +12,8 @@
 .trt .tick { font-weight: 700; }
 .trt .clock { color: var(--p-grey-50); }
 .trt .trt-pill { border-radius: calc(55 * var(--u)); background: var(--p-alpha-black-40); }   /* Figma "Timer pill", beside Prize */
+.trt.hurry { width: calc(332 * var(--u)); height: calc(191 * var(--u)); }                       /* Show = Timer */
+.trt .trt-words { font-weight: 700; white-space: normal; line-height: 1.25; }
 /* Show = Share: the share's cents (Baloo 100) and the three decimals after them (Baloo 60) on one baseline */
 .trt .trt-share { display: flex; align-items: baseline; }
 .trt .trt-share > span { font-size: calc(var(--fs) * var(--u)); }
@@ -53,27 +55,22 @@
 .tt-amt { display: flex; align-items: baseline; }
 .tt-amt span { font-size: calc(var(--fs) * var(--u)); line-height: 1.57; }
 
-/* Grow your share (Figma "Trove/Share block"): the stack of emeralds on its shadow (alpha/black 50% at 60%, blurred), the numbers on
-   see-through boxes (alpha/black 25% at 30%, rounded 21), the labels Medium 36 cyan/200, the numbers Bold 42, the player's yellow/100 */
+/* Grow your share (Figma "Trove/Share block"): the numbers on see-through boxes (alpha/black 25% at 30%, rounded 21), the labels
+   Medium 36 cyan/200, the numbers Bold 42, the player's yellow/100 */
 .tt-block { overflow: hidden; color: var(--p-white); }
-.tt-blk-shadow { border-radius: 50%; background: var(--p-alpha-black-50); opacity: .6; filter: blur(calc(4.75 * var(--u))); }
 .tt-tile { border-radius: calc(21 * var(--u)); background: var(--p-alpha-black-25); opacity: .3; }
-.tt-block .t, .tt-sbox .t { font-weight: 700; color: var(--p-white); }
+.tt-block .t { font-weight: 700; color: var(--p-white); }
 .tt-block .t.tt-lab { font-weight: 500; color: var(--p-cyan-200); }
 .tt-block .t.tt-mine { color: var(--p-yellow-100); }
 /* which way the share has gone (Figma "Trove/Trend", TrendArrow): green up as the player's own emeralds come in, pink down when others
-   collected meanwhile; in "Trove/Share box" (ShareBox) the box ringed in the same colour. On the page they pop in as the count starts and
-   fade a moment after it (--trend-ms) */
+   collected meanwhile. On the page it pops in as the count starts and fades a moment after it (--trend-ms) */
 .tt-trend { overflow: visible; }
-.tt-trend.in { display: inline-block; width: .6em; height: .72em; margin-right: .14em; vertical-align: -.04em; }
 .tt-trend.up { fill: var(--p-green-100); } .tt-trend.down { fill: var(--p-pink-500); }
 /* Outline, beside the header's big number: the number's navy/600 outline, 8 px outside (the arrow is 54 wide on 40: 16 px is 11.85) */
 .tt-trend.outline path { stroke: var(--p-navy-600); stroke-width: 11.85; stroke-linejoin: round; paint-order: stroke fill; }
-.tt-ring { border-radius: calc(21 * var(--u)); box-shadow: inset 0 0 0 calc(5 * var(--u)) currentColor; }
-.tt-ring.up { color: var(--p-green-100); } .tt-ring.down { color: var(--p-pink-500); }
-.tt.trend .tt-trend, .tt.trend .tt-ring { animation: tt-trend var(--trend-ms, 4s) ease-out both; }
+.tt.trend .tt-trend { animation: tt-trend var(--trend-ms, 4s) ease-out both; }
 @keyframes tt-trend { 0% { opacity: 0; transform: scale(.6); } 8% { opacity: 1; transform: none; } 88% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .tt.trend .tt-trend, .tt.trend .tt-ring { animation-name: tt-trend-still; } }
+@media (prefers-reduced-motion: reduce) { .tt.trend .tt-trend { animation-name: tt-trend-still; } }
 @keyframes tt-trend-still { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
 /* the emeralds' sparkle (ui/sparkle.js): white four-pointed glints with a cyan/150 glow, each lighting up, turning and fading in its turn
@@ -167,6 +164,22 @@
 .tt-box { transition: filter .4s ease; }
 .tt-box.out { filter: grayscale(1); }
 .tt-box.out, .tt-shadow.out { animation: none; }
+/* -1h: the box gives a little nudge (the Highlight's mo-nudge, once) as the hour flies off the wait (Gain, "-1h", from the time, which
+   rolls to its new value: Roll) */
+.tt-box.out.mo-nudge { animation: mo-nudge 1.3s linear both; }
+@media (prefers-reduced-motion: reduce) { .tt-box.out.mo-nudge { animation: none; } }
+
+/* the tip that the boxes are out (Figma "Banner/Tutorial bubble", ui/tutorial-bubble.js): white, rounded 36, its shadow navy/350 at 40%
+   (0 18, blurred 54), the pointer a square turned 45 degrees, the words navy/350 Medium 42, the bold one Bold 42, the close mark blue/100
+   with its cross navy/350; it grows in from the pointer (mo-in from 0.9) and goes at the next tap */
+.tut { z-index: 4; transform-origin: calc(var(--tip) * var(--u)) 0; --mo-sx0: .9; --mo-sy0: .9; animation: mo-in .35s var(--easing-bouncy) both; }
+.tut-bubble { border-radius: calc(36 * var(--u)); background: var(--p-white); box-shadow: 0 calc(18 * var(--u)) calc(54 * var(--u)) var(--p-alpha-navy-350-40); }
+.tut-pointer { border-radius: calc(6 * var(--u)); background: var(--p-white); rotate: 45deg; }
+.tt .tut .tut-text { white-space: normal; font-weight: 500; color: var(--p-navy-350); }
+.tut-text b { font-weight: 700; }
+.tut-close { padding: 0; border: 0; border-radius: 50%; background: var(--p-blue-100); cursor: pointer; }
+.tut-close svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--p-navy-350); stroke-width: 4.5; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .tut { animation: none; } }
 
 /* ---------- the flow (Figma "Treasure Trove flow components" and "Treasure Trove flow"; core/trove.js, screens/trove-popups.js) ---------- */
 
@@ -213,17 +226,14 @@
 .tp-top { overflow: hidden; border-radius: calc(70 * var(--u)) calc(70 * var(--u)) 0 0; }
 .tp-top .tt-head { left: calc(-62 * var(--u)); width: calc(1080 * var(--u)); }
 .tp .tp-title { line-height: 1.26; }
-/* Get More's "750 left": the number Bold 100, "left" Bold 60, on one baseline */
-.tp .tp-left span { font-size: calc(var(--fs) * var(--u)); }
-/* the intro's box on its shadow (alpha/black 50%): it pops in, then hops now and then, as on the Home's banner (box-hop) */
-.tp-shadow { border-radius: 50%; background: var(--p-alpha-black-50); }
-.tp-box { transform-origin: 50% 100%; animation: box-hop 6.2s cubic-bezier(.33, 0, .3, 1) 1.4s infinite; }
-.tp-pop.on .tp-box { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .5s .08s var(--easing-bouncy) both, box-hop 6.2s cubic-bezier(.33, 0, .3, 1) 1.4s infinite; }
+/* the intro's and Get More's words, You're in's on the forest (Jakarta/Bold/48, two or three lines) and Close x under the intro's card */
+.tp .tp-words { white-space: normal; line-height: 1.25; }
+.tp .tp-close { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: var(--p-white); font: inherit;
+  font-weight: 700; font-size: calc(48 * var(--u)); text-decoration: underline; text-underline-offset: .12em; cursor: pointer; }
 .tp .tp-text { display: flex; align-items: center; justify-content: center; white-space: normal; line-height: 1.25; text-wrap: balance; }
 .tp-pop.on .tp-art { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .5s .08s var(--easing-bouncy) both; }
 /* Trove/Qualification: Passed cyan/450, Missed and Event Ended red/700, rounded 70 (Event Ended under the title on Previous rewards) */
 .tp-qual { border-radius: calc(70 * var(--u)); color: var(--p-white); }
-.tp-qual.passed { background: var(--p-cyan-450); }
 .tp-qual.missed, .tp-qual.ended { background: var(--p-red-700); }
 .tp-qual .t { line-height: 1.25; }
 /* the button: Onboarding/Button, Size = Popup (.ob-btn, onboarding.css: green claim, blue go), Bold 60, the video mark 20 after the words */
@@ -264,6 +274,6 @@
 @media (prefers-reduced-motion: reduce) {
   .tp-body, .tp-pop, .tp-claim, .emb .tt-fill { transition: none; }
   .tp-pop.on .tp-body { animation: none; }
-  .tp-pop.on .tp-art, .tp-pop.on .tp-won-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks, .tp-box, .tp-pop.on .tp-box,
+  .tp-pop.on .tp-art, .tp-pop.on .tp-won-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks,
   .tp-bell .swing, .tp-bell .clap { animation: none; }
 }

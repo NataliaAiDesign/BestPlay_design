@@ -113,7 +113,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## The app's code
 
 - **One function per Figma component**, with **props named after its Figma properties**: a text property is a string prop, a boolean a
-  boolean, a variant a prop with options (`TroveTitle({ show: "Prize" | "Share", amount, timer, time })` for `Trove/Title`).
+  boolean, a variant a prop with options (`TroveTitle({ show: "Prize" | "Share" | "Timer", amount, timer, time })` for `Trove/Title`).
 - **Shared parts live in `app/src/ui/`** (`tab-bar.js`, `screen-head.js`, `emerald-bar.js`, `onboarding-parts.js`); a part used by one
   screen stays next to it (`CashBar()` in `app/src/screens/first-cash-ui.js`). Its styles go in its feature's stylesheet (`app/home.css`,
   `app/onboarding.css`, …).

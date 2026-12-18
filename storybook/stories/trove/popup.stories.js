@@ -9,15 +9,18 @@ export default {
   parameters: {
     ...docs(
       "The Treasure Trove's popups, over the dim, each with the event's top on its card (Trove/Header, with what it needs of it) and " +
-        "its button. Intro: coming into the game, on the Home: the fox with his sack, the title and its timer, the emerald bar at 0, the " +
-        "box (it hops) and Start collecting Emeralds; Go to Event (a video) opens the page, a tap beside it leaves the player on the " +
-        "Home. More (Get More!): on the Home before 2000, the forest with the pile of emeralds (they sparkle), the bar, how many are left " +
-        "(Text); Keep Playing opens the page. In (You’re in!): on the page at 2000, Qualification Passed; Keep Playing is a video. Going " +
-        "(Keep Going!): on the Home after 2000, Grow your share with the share at the header's foot, and the share block. Missed (Oh, " +
-        "no!): the event ended short of 2000, the sad fox, Qualification Missed, Okay!; with notifications off (Bell) Notify me! with " +
-        "the bell on it, ringing. Won (You won!): the title on the card's top in green, Trove/Prize, the share block, Claim! (the prize " +
-        "flies to Cash out). Count is its emerald bar's, All, Mine and Share its share block's, Prize Trove/Prize's. Drawn from its " +
-        "card's top (Figma y 687).",
+        "its button. Intro: the first time the event's banner (Home) or card (Events) is tapped, before its page: the fox with his " +
+        "sack, Before timer runs out and the timer (Trove/Title, Show = Timer), the emerald bar at 0, To win $4,000 you need to " +
+        "qualify! (Trove/To win) and Start collecting Emeralds; Go to Event opens the page, Close x under the card or a tap beside it " +
+        "leaves the player where they were. More (Get More!): once, back on the Home from the page before 2000, the pile of emeralds " +
+        "(they sparkle), Before timer runs out, the bar, To win and how many are needed (Text); Keep Playing opens the page. In " +
+        "(You’re in!): on the page at 2000, the more you collect the larger your share, Grow your share and the share at the header's " +
+        "foot (Cents, More), To win $4,000 keep growing your share, Qualification Passed with its check mark; Go to the event puts it " +
+        "away. Going (Keep Going!): Grow your share with the share at the header's foot, and the share block. Missed (Oh, no!): the " +
+        "event ended short of 2000, the sad fox, Qualification Missed, Okay!; with notifications off (Bell) Notify me! with the bell on " +
+        "it, ringing. Won (You won!): the title on the card's top in green, Trove/Prize, the share block, Claim! (the prize flies to " +
+        "Cash out). Count is its emerald bar's, All and Mine its share block's, Prize Trove/Prize's. Drawn from its card's top (Figma " +
+        "y 687).",
       "Trove/Popup",
     ),
     screen: "tp",
@@ -28,19 +31,18 @@ export default {
     text: { name: "Text", control: "text", if: { arg: "layout", eq: "More" } },
     bell: { name: "Bell", control: "boolean", if: { arg: "layout", eq: "Missed" } },
     count: { name: "Count (Emerald bar)", control: "text" },
-    cents: { name: "Cents (Trove/Info)", control: "text", if: { arg: "layout", eq: "Going" } },
-    more: { name: "More (Trove/Info)", control: "text", if: { arg: "layout", eq: "Going" } },
+    cents: { name: "Cents (Trove/Info)", control: "text", if: { arg: "layout", neq: "Intro" } },
+    more: { name: "More (Trove/Info)", control: "text", if: { arg: "layout", neq: "Intro" } },
     all: { name: "All (Trove/Share block)", control: "text" },
     mine: { name: "Mine (Trove/Share block)", control: "text" },
-    share: { name: "Share (Trove/Share block)", control: "text" },
     prize: { name: "Prize (Trove/Prize)", control: "text", if: { arg: "layout", eq: "Won" } },
   },
-  args: { layout: "More", text: "You only 750 emeralds to qualify", bell: false, count: "1250 /  2000", cents: "$0.02", more: "76338",
-    all: "22,000,000", mine: "3,080", share: "0.014%", prize: "$0.56" },
+  args: { layout: "More", text: "You need 750 emeralds to qualify", bell: false, count: "1250 /  2000", cents: "$0.02", more: "76338",
+    all: "22,000,000", mine: "3,080", prize: "$0.56" },
   render: ({ layout, count, ...a }) => {
     const m = /^(\d+)\s*\/\s*(\d+)$/.exec(String(count ?? "").trim());
     return html`<div class="f" style="--x:0;--y:0;--w:1074;--h:1406">
-      <${TrovePopup} layout=${LAYOUT[layout]} count=${count} done=${m ? m[1] / m[2] : 1} left=${m ? m[2] - m[1] : 0} ...${a} />
+      <${TrovePopup} layout=${LAYOUT[layout]} count=${count} done=${m ? m[1] / m[2] : 1} ...${a} />
     </div>`;
   },
 };

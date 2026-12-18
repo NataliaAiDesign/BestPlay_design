@@ -4,7 +4,7 @@
    events.css says how it is sized (Figma pixels, like the Home).
 
    August is the $4,000 Treasure Trove, drawn with the pictures and emerald bar of the Home's event banner (EventBanner, screens/home-current.js): its
-   card opens the event's page (screens/trove.js); its title's timer counts to the same end as the page's ("event" in core/clock.js), and once the player has
+   card opens the event's page (screens/trove.js; the first time, the intro comes up before it); its title's timer counts to the same end as the page's ("event" in core/clock.js), and once the player has
    qualified it says "Hurry up! Event is on!" with their share and the sack of money. July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
    August card hops now and then while the event runs (still once it has ended); the Lucky Draw tickets jump and flip, land, the x2 pops and a shine runs over them (events.css). When the screen is in place the three cards come up and
    fade in, one after another. */
@@ -104,7 +104,7 @@ export function Events({ nav }) {
       <${HeadTitle} lines=${["Exclusive", "Events"]} at=${[53, 288, 309]} />
     </div>
     <div class="ev-scroll" ref=${list}>
-      <${EventCard} month="August" i=${0} onOpen=${() => nav.go(trove.state.phase === "ended" ? "/events/trove/rewards" : "/events/trove")} />
+      <${EventCard} month="August" i=${0} onOpen=${() => (trove.state.phase === "ended" ? nav.go("/events/trove/rewards") : trove.ask() || nav.go("/events/trove"))} />
       <${EventCard} month="July" i=${1} />
       <${EventCard} month="June" i=${2} />
     </div>

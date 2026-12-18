@@ -8,22 +8,24 @@
    emeralds: the player's share is PRIZE x their emeralds / everyone's. Everyone else keeps collecting all the time (RATE a second), so
    while the player is away their share drops, and a box or a game puts it up again:
 
-     - coming into the game, on the Home: the intro (popup "intro": the event, the box, "Start collecting Emeralds" and the bar at 0).
-       Go to Event opens the page; tapping beside it leaves the player on the Home.
+     - the first time the player taps the event (its banner on the Home, its card on Events: ask()), the intro comes up before its page
+       (popup "intro": the event, To win $4,000 you need to qualify!, "Start collecting Emeralds" and the bar at 0). Go to Event opens
+       the page; Close x or a tap beside it leaves the player where they were, and the next tap opens the page.
      - the Emerald Box (open()): two boxes (BOXES) to open, each a rewarded video (video "box", VIDEO_MS), then its emeralds (BOX_GAIN)
        fly from the box to the bar, as a game's do. With both open there is no box (Out of stock) until the cooldown runs out (boxAt:
-       Next Box available in, BOX_WAIT); -1h (minus()) is a rewarded video too (video "minus") that takes an hour off it. When it runs out
+       Next Box available in, BOX_WAIT), and a tip says so on the page until the next tap (tip; tipped()); -1h (minus()) is a rewarded
+       video too (video "minus") that takes an hour off it (cut: the page shows the hour fly off the time). When it runs out
        (or the debug menu, boxesBack()) the two boxes are back, before and after qualifying: past 2000 they keep growing the share.
      - a game card plays the game (playing, PLAY_MS: the game is open), then the player is back on the page with its emeralds (gain, by
        the game's speed: GAIN), which fly to the bar (the page calls collect() when they land); once qualified the share counts up to
        its new value in its small decimals (the page calls settle() when it is there). Crossing 2000 puts up You're in (popup "in");
-       its Keep Playing is a rewarded video (video "in"), then the page, qualified: "Grow your share" with the share in dollars, and
-       the share block (all players' emeralds, the player's, and their share as a percentage: Trove/Share block).
+       Go to the event puts it away, on the page, qualified: "Grow your share" with the share in dollars, and the share block (all
+       players' emeralds and the player's: Trove/Share block).
      - coming to the page from elsewhere (enter()), the share counts down from what the player last saw (seen) to what it is now: others
        collected meanwhile.
-     - on the Home, a reminder (remind, set after every game, box and the run's start): the intro first, then Get More (popup "more")
-       before 2000, Keep Going ("going", with the share block) after. Keep Playing opens the Trove page. The app does not put these up
-       on the Home now (HOME_POPUPS in screens/trove.js); the website's state links still show them.
+     - back on the Home from the page before 2000 (back(), when the Home is on top), Get More (popup "more"), once an event; Keep
+       Playing opens the Trove page. Keep Going ("going", with the share block) is not put up on the Home; the website's state link
+       (Trove 9) shows it.
      - the event ends (end(): the debug menu, or the story): on the Home, You won ("won") with the prize and the share block; or, not
        qualified, Oh no ("missed", Okay; "notify" with notifications off: Notify me!, with the bell). Claim! (claim()) shows the prize
        over the Home and flies it to Cash out (the popups' layer calls claimed() when it has landed; the cash-out's wallet,
@@ -40,10 +42,12 @@
      oseen:     what all players had collected when the player last saw it (null: never), ofrom/oto: what the page counts from and to now
                 (All Emeralds collected, on the share block)
      playing:   the game that is open, or null          gain: emeralds back from a game or a box, on their way to the bar
-     video:     the rewarded video playing: "box" (Open), "minus" (-1h) or "in" (You're in's Keep Playing), or null
+     video:     the rewarded video playing: "box" (Open) or "minus" (-1h), or null
      busy:      something is on its way (the emeralds, the count, the claim): nothing to tap
      popup:     null, "intro", "more", "in", "going", "won", "missed" or "notify"
-     intro:     the intro is still to come (the run's start, on the Home)
+     intro:     the intro is still to come (the run's start: the first tap on the event)
+     more:      Get More is still to come (once an event, back on the Home from the page)       visited: the page has been open
+     tip:       the tip that the boxes are out, until the next tap            cut: hours taken off the wait with -1h
      notify:    the player has notifications on (Oh no then says Okay, not Notify me)
      claim:     the prize being claimed (the claim moment), or null      games: games played this event
      opened:    boxes opened of the two          boxAt: when they are back (ms), 0 while there are boxes to open
@@ -73,7 +77,7 @@ export const WINNERS = [
 ].map(([name, mine], i) => ({ rank: i + 1, name, mine, prize: Math.round(PRIZE * mine / END_TOTAL * 100) / 100 }));
 
 // where the debug menu starts it (the Figma frames): the event from its start, the first (where the app and the website's flow start:
-// the intro on the Home), then a player in the middle of it
+// the intro on the first tap), then a player in the middle of it
 export const SCENARIOS = {
   none: { name: "From the start · 0/2000", mine: 0, intro: true },
   almost: { name: "Almost qualified · 1250/2000", mine: 1250, opened: BOXES },
@@ -91,11 +95,12 @@ function fresh(scenario, on) {
   const sc = SCENARIOS[scenario];
   const s = { scenario, on, run: (S ? S.run : 0) + 1, t0: Date.now(), mine: sc.mine, others: OTHERS, phase: "on", seen: null, from: 0, target: 0,
     playing: null, video: null, gain: 0, busy: false, popup: null, intro: !!sc.intro, notify: S ? S.notify : true, claim: null, claimed: false,
-    games: sc.games || 0, remind: true, previous: S ? S.previous : null, pendingIn: false, count: 0, last: null, page: false,
-    opened: sc.opened || 0, boxAt: sc.opened >= BOXES ? Date.now() + BOX_WAIT * 1000 : 0, oseen: null, ofrom: OTHERS, oto: OTHERS };
+    games: sc.games || 0, more: true, visited: !!sc.mine, previous: S ? S.previous : null, pendingIn: false, count: 0, last: null, page: false,
+    opened: sc.opened || 0, boxAt: sc.opened >= BOXES ? Date.now() + BOX_WAIT * 1000 : 0, tip: sc.opened >= BOXES, cut: 0,
+    oseen: null, ofrom: OTHERS, oto: OTHERS };
   if (sc.mine) { s.seen = share(s.mine, s.others - AN_HOUR); s.oseen = s.others - AN_HOUR + s.mine; }
-  if (sc.over) { s.phase = "over"; s.remind = false; s.popup = resultOf(s); }
-  if (sc.ended) { s.phase = "ended"; s.remind = false; }
+  if (sc.over) { s.phase = "over"; s.popup = resultOf(s); }
+  if (sc.ended) s.phase = "ended";
   return s;
 }
 
@@ -105,16 +110,13 @@ const othersNow = (s) => s.others + Math.round(RATE * (Date.now() - s.t0) / 1000
 export function share(mine, others) { return mine > 0 ? PRIZE * mine / (others + mine) : 0; }
 /** what all players have collected now (at the end: END_TOTAL, or more) */
 export const totalOf = (s) => (s.phase === "over" ? Math.max(END_TOTAL, othersNow(s) + s.mine) : othersNow(s) + s.mine);
-/** the player's share now, in dollars, and as a part of everything collected */
+/** the player's share now, in dollars */
 export const shareOf = (s) => (s.phase === "over" ? PRIZE * s.mine / totalOf(s) : share(s.mine, othersNow(s)));
-export const partOf = (s) => (s.mine > 0 ? s.mine / totalOf(s) : 0);
 /** the prize the player wins, to the cent */
 export const prizeOf = (s) => (s.mine >= GOAL ? Math.round(shareOf(s) * 100) / 100 : 0);
 /** the share as "Grow your share" writes it (Trove/Info, Trove/Title Show = Share): the cents, then the next five decimals ("$0.02",
     "76338") */
 export function cents(v) { const t = Math.max(0, v).toFixed(7), i = t.indexOf("."); return ["$" + t.slice(0, i + 3), t.slice(i + 3)]; }
-/** a part of everything collected as the share block writes it: a percentage, to three decimals ("0.014%") */
-export const percent = (part) => (Math.max(0, part) * 100).toFixed(3) + "%";
 /** the count on the emerald bar: "1250 /  2000" (Figma's two spaces), the emeralds alone once qualified */
 export const countOf = (mine) => (mine >= GOAL ? String(mine) : `${mine} /  ${GOAL}`);
 /** the emerald bar of the Events August card and the Trove header: the player's emeralds, from 0 / 2000 (as the event starts, and
@@ -125,8 +127,8 @@ export function barOf(s = S) {
 const resultOf = (s) => (s.mine >= GOAL ? "won" : s.notify ? "missed" : "notify");
 /** there is a box to open */
 export const boxReady = (s = S) => s.opened < BOXES && !s.boxAt;
-// the cooldown has run out: the boxes are back
-function due(s) { if (s.boxAt && Date.now() >= s.boxAt) { s.opened = 0; s.boxAt = 0; } }
+// the cooldown has run out: the boxes are back (and the tip that they were out is gone)
+function due(s) { if (s.boxAt && Date.now() >= s.boxAt) { s.opened = 0; s.boxAt = 0; s.tip = false; } }
 // nothing else going on: a box, a game or -1h can start
 const free = (s) => s.phase === "on" && !s.playing && !s.video && !s.busy && !s.popup;
 // a rewarded video, then f (unless another run has started meanwhile)
@@ -166,7 +168,7 @@ export const trove = {
       after) */
   enter() {
     const s = S, now = shareOf(s);
-    s.page = true;
+    s.page = true; s.visited = true;
     due(s); counted(s);
     s.from = s.seen == null ? now : s.seen; s.target = now; s.count++;
     s.busy = s.busy || s.from !== now;
@@ -202,7 +204,7 @@ export const trove = {
     s.playing = name; s.last = key; emit();
     setTimeout(() => {
       if (S !== s) return;
-      s.playing = null; s.gain = GAIN[speed] || GAIN.slow; s.games++; s.busy = true; s.remind = true;
+      s.playing = null; s.gain = GAIN[speed] || GAIN.slow; s.games++; s.busy = true;
       emit();
     }, PLAY_MS);
     return true;
@@ -214,21 +216,25 @@ export const trove = {
     due(s);
     if (!free(s) || !boxReady(s)) return false;
     watch(s, "box", () => {
-      s.opened++; s.gain = BOX_GAIN; s.last = "box"; s.busy = true; s.remind = true;
-      if (s.opened >= BOXES) s.boxAt = Date.now() + BOX_WAIT * 1000;
+      s.opened++; s.gain = BOX_GAIN; s.last = "box"; s.busy = true;
+      if (s.opened >= BOXES) { s.boxAt = Date.now() + BOX_WAIT * 1000; s.tip = true; }
     });
     return true;
   },
-  /** -1h on the empty box: a rewarded video, then an hour off the cooldown (the boxes are back if that was the last of it) */
+  /** -1h on the empty box: a rewarded video, then an hour off the cooldown (cut: the page shows it fly off the time; the boxes are back
+      if that was the last of it) */
   minus() {
     const s = S;
     due(s);
     if (!free(s) || !s.boxAt) return false;
-    watch(s, "minus", () => { s.boxAt -= HOUR * 1000; due(s); });
+    s.tip = false;
+    watch(s, "minus", () => { s.boxAt -= HOUR * 1000; s.cut++; due(s); });
     return true;
   },
   /** the boxes are back (the cooldown has run out; the debug menu, the story): two to open again */
-  boxesBack() { const s = S; if (boxReady(s)) return; s.opened = 0; s.boxAt = 0; emit(); },
+  boxesBack() { const s = S; if (boxReady(s)) return; s.opened = 0; s.boxAt = 0; s.tip = false; emit(); },
+  /** the tip that the boxes are out has been seen: the next tap after it came up */
+  tipped() { const s = S; if (!s.tip) return; s.tip = false; emit(); },
   /** the emeralds have landed on the bar: count them in, and the share up */
   collect() {
     const s = S;
@@ -241,23 +247,29 @@ export const trove = {
     emit();
   },
 
-  /** the reminder on the Home (the feature calls it when the Home is on top): the intro at the run's start, then Get More or Keep Going */
-  remind() {
+  /** the event tapped (its banner on the Home, its card on Events): the first time, the intro comes up, and true (Go to Event then
+      opens the page); false: the page opens now */
+  ask() {
     const s = S;
-    if (!s.on || !s.remind || s.popup || s.phase !== "on") return false;
-    s.remind = false;
-    s.popup = s.intro ? "intro" : s.mine >= GOAL ? "going" : "more";
-    s.intro = false;
+    if (!s.on || !s.intro || s.popup || s.phase !== "on") return false;
+    s.intro = false; s.popup = "intro";
     emit();
     return true;
   },
-  /** a popup's way out: Keep Playing, Go to Event, Okay, a tap beside the intro. You're in's Keep Playing is a rewarded video first */
+  /** back on the Home from the page (the feature calls it when the Home is on top): Get More, once an event, before 2000 */
+  back() {
+    const s = S;
+    if (!s.on || !s.more || !s.visited || s.popup || s.phase !== "on" || s.mine >= GOAL || s.playing || s.video) return false;
+    s.more = false; s.popup = "more";
+    emit();
+    return true;
+  },
+  /** a popup's way out: Keep Playing, Go to Event, Go to the event, Okay, Close x, a tap beside the Home's */
   close() {
     const s = S;
     if (!s.popup || s.popup === "won") return;
     const was = s.popup;
     s.popup = null;
-    if (was === "in") { watch(s, "in", () => {}); return; }
     emit();
     if (was === "missed") next(s, 0);
   },
