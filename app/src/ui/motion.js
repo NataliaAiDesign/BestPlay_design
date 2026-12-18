@@ -1,24 +1,27 @@
 /* The app's motion pieces (app/motion.css): the helpers that play them, by the names a designer asks for. The Storybook draws each one
    (Motion/…) and lists every animation of the app (Foundations/Motion). Brought over from the team's BestPlay mockup kit and made the
-   app's own; none is on a screen yet. With reduced motion nothing moves: the end of an effect shows at once, and a promise is kept at once.
+   app's own; the screens play them at the moments they are for (Foundations/Motion, Where they are). With reduced motion nothing
+   moves: the end of an effect shows at once, and a promise is kept at once.
 
      play(el, name)                    plays a one-shot effect on an element, or plays it again from the start: "land", "bar-glow", "spin",
                                        "unroll", "unroll-back", "edge", "stretch", "grow", "shrink", "clear" (the class mo-<name>). A
                                        promise kept when it has played. Bob and Highlight loop: their classes are mo-bob, mo-highlight.
+     useUp(value, name)                a ref: the element plays the effect each time value goes up, never when it first shows (Bar glow
+                                       on a bar's Track as its fill steps forward: useUp(done), the default; Land on a figure)
      growFrom(el, from)                Grow from: el (a card) grows out of the element it comes from
      shrinkInto(el, to)                Shrink into: el (a popup) closes by shrinking into where its reward went
      gain(at, text)                    Gain: "+N" floats up from at and fades
      gain(figure, text, { into: true })  Gain into a figure: "+N" pops beside it, slides into it (the promise is kept then: change the
                                        figure, a Roll rolls it), and the figure lands where it is (Land)
      gain(figure, text, { into: true, below: pill })  the same from below: a big "+N" (Baloo 72) pops up under the pill or chip the
-                                       figure is in and flies up into the figure
+                                       figure is in and flies up into the figure; { emerald: true }, any way, for emeralds (green)
      burst(from, to, u)                Reward burst's light, which flyTo(..., { burst: true }) in fly.js plays: a flash where the flight
                                        starts and sparks on the way; landed(k, n) a spark where each lands and, for the last, a glow
      <Roll value=…>                    Roll: a figure or a word rolls up to its next one
      <Swap at=… axis="x">…</Swap>      Swap: one of its children at a time, the next sliding in as the last slides out (axis "y": Roll's way)
      <LetterWave text=… from=… run=…>  Letter wave: each letter hops once, in turn, from the start or from the middle; a new run plays it again
 */
-import { html, useRef } from "../../vendor/htm-preact.js";
+import { html, useRef, useEffect } from "../../vendor/htm-preact.js";
 import { reducedMotion } from "../core/platform.js";
 
 /* ---------- playing an effect ---------- */
@@ -38,6 +41,16 @@ export function play(el, name) {
   const anims = own(el);
   for (const a of anims) { a.cancel(); a.play(); }
   return Promise.all(anims.filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))).then(() => {});
+}
+
+/** a ref for an element that plays an effect each time value goes up (not when it first shows, nor when it goes down) */
+export function useUp(value, name = "bar-glow") {
+  const ref = useRef(null), was = useRef(value);
+  useEffect(() => {
+    if (value > was.current && ref.current) play(ref.current, name);
+    was.current = value;
+  }, [value]);
+  return ref;
 }
 
 /* ---------- where things are ---------- */
@@ -73,6 +86,8 @@ function put(cls, p, u, style = "") {
 
 /** the element's transform-origin on the middle of another, for as long as the effect plays */
 function towards(el, other, name) {
+  // a card that grew and now shrinks (or the other way round) plays the one asked for, not the one it played last
+  el.classList.remove(name === "grow" ? "mo-shrink" : "mo-grow");
   const a = rect(el), b = rect(other);
   if (!a || !b) return play(el, name);
   const was = el.style.transformOrigin, p = mid(b);
@@ -84,13 +99,14 @@ export const shrinkInto = (el, to) => towards(el, to, "shrink");
 
 /* ---------- Gain ---------- */
 
-export function gain(at, text, { into = false, below = null } = {}) {
+export function gain(at, text, { into = false, below = null, emerald = false } = {}) {
   const r = rect(at), o = overlay();
   if (!r || !o || reducedMotion()) return done();
   const u = unitOf(at);
   if (!into) {
     const g = put("mo-gain", { x: r.x + r.w / 2, y: r.y }, u);
     g.classList.add("mo-float");
+    if (emerald) g.classList.add("mo-emerald");
     g.textContent = text;
     o.appendChild(g);
     return new Promise((res) => g.addEventListener("animationend", () => { g.remove(); res(); }, { once: true }));
@@ -102,6 +118,7 @@ export function gain(at, text, { into = false, below = null } = {}) {
     : put("mo-gain", { x: r.x + r.w + gap, y: r.y + r.h / 2 }, u, `font-size:${getComputedStyle(at).fontSize}`);
   g.classList.add("mo-merge");
   if (b) g.classList.add("mo-below");
+  if (emerald) g.classList.add("mo-emerald");
   g.textContent = text;
   o.appendChild(g);
   // from below: from its own middle (where it sits, not where its pop-in starts) to the figure's

@@ -10,6 +10,7 @@ import { fmt } from "../core/format.js";
 import { debug } from "../core/debug.js";
 import { player, become } from "../core/player.js";
 import { press, BackIcon, Fragment, useCount } from "../ui/kit.js";
+import { useUp } from "../ui/motion.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, flyTo } from "../ui/fly.js";
 import { TopCard } from "./home-current.js";
@@ -110,8 +111,12 @@ export function Header({ kind = "Hub", title = "Referral\nprogram", eyebrow = "I
 // Referral/Segments: 7 parts of Referral/Progress bar, each "done" (Fill), "ready" (Ready, a reward to claim) or anything else (Track)
 export const Segments = ({ states }) => html`<div class="rf-seg" aria-hidden="true">${states.map((st, i) => html`<i key=${i} class=${st === "done" ? "on" : st === "ready" ? "rd" : ""}></i>`)}</div>`;
 
-// Referral/Progress bar as the Pass card places it: the Track at its full length, the Fill as long as the progress (pct, 0 to 100)
-export const ProgressBar = ({ pct }) => html`<div class="rf-bar" aria-hidden="true"><i style=${"width:" + pct + "%"}></i></div>`;
+// Referral/Progress bar as the Pass card places it: the Track at its full length, the Fill as long as the progress (pct, 0 to 100);
+// as it steps forward the Track glows (Bar glow, motion.css)
+export function ProgressBar({ pct }) {
+  const track = useUp(pct);
+  return html`<div ref=${track} class="rf-bar" aria-hidden="true"><i style=${"width:" + pct + "%"}></i></div>`;
+}
 
 // Referral/Tabs (Selected = Invite or Referrals; Reward ready is the red pip)
 export const Tabs = ({ selected = "Invite", ready = false, onTab = noop }) => html`<div class="rf-tabs" role="tablist" aria-label="Referral program">

@@ -28,6 +28,7 @@ import { fmt, fill } from "../core/format.js";
 import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { press } from "../ui/kit.js";
+import { useUp, Roll } from "../ui/motion.js";
 import { rectOf, flyTo, BILLS } from "../ui/fly.js";
 import { H, at, fold, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
@@ -37,8 +38,9 @@ import { FLOW as CO } from "../core/cashout-flow.js";
 const FC = (f) => "assets/first-cash/" + f, HC = (f) => "assets/home-current/" + f;
 /** $10 for a whole amount, $9.50 otherwise: the first cash out's minimum as people say it */
 export const whole = (n) => (n % 1 ? fmt.cash(n) : "$" + n);
-// the bills fly to the end of the bar's fill (scrolled out of sight, the page brings it back first: inSight in ui/fly.js)
-const toBar = (from, n) => flyTo(from, '[data-fc="bar"]', n, BILLS);
+// the bills fly to the end of the bar's fill (scrolled out of sight, the page brings it back first: inSight in ui/fly.js), with the Reward
+// burst's light round them (a flash where they set off, sparks on the way, a glow where the last lands: motion.css)
+const toBar = (from, n) => flyTo(from, '[data-fc="bar"]', n, BILLS, { burst: true });
 hooks.rect = rectOf;
 hooks.fly = toBar;
 // the onboarding's cash flies to both bars: the first cash out's ($10, under the top card) and the card's own ($5)
@@ -89,7 +91,7 @@ export function NotifyPopup({ amount = "$0.50", live = true, off = false, onTurn
       <p class="t mid fc-note" style=${at(308, 1255, 624, 115, 42)}>${W.note}</p>
       <${Bell} x=${196} y=${1420} w=${80} />
       <p class="t c mid fc-turn-line" style=${at(196, 1410, 780, 100, 60)}>${W.line}</p>
-      <button class=${"f ob-btn pop-btn go fc-turn" + (off ? "" : " hint")} style=${at(129, 1551, 817, 184)} disabled=${off} onClick=${press(onTurnOn)}>
+      <button class=${"f ob-btn pop-btn go fc-turn" + (off ? "" : " mo-highlight")} style=${at(129, 1551, 817, 184)} disabled=${off} onClick=${press(onTurnOn)}>
         <span class="lbl">${fill(W.action, { cash: amount })}</span>
       </button>
     </div>
@@ -127,7 +129,7 @@ export function CashPopup({ kind = "Congrats", amount = "$10.15", live = true, o
       <h2 class="t c fc-cpop-title" style=${at(59, 750, 956, 142, 100)}>${W.title}</h2>
       <${Amount} y=${970} cls="fc-gold">${amount}</${Amount}>
       <p class="t c fc-cpop-text" style=${at(139, 1211, 803, 138, 52)}>${W.text}</p>
-      <button class=${"f ob-btn pop-btn claim fc-cpop-btn" + (welcome ? "" : " fc-cashnow") + (ad ? " ad" : "") + (off ? "" : " hint")} style=${at(132, 1497, 817, 184)}
+      <button class=${"f ob-btn pop-btn claim fc-cpop-btn" + (welcome ? "" : " fc-cashnow") + (ad ? " ad" : "") + (off ? "" : " mo-highlight")} style=${at(132, 1497, 817, 184)}
           disabled=${off} aria-label=${ad ? W.action + ", watch a video" : W.action} onClick=${press(onAction)}>
         <span class="lbl">${W.action}</span>${ad ? html`<${VideoIcon} x=${0} y=${0} w=${96} h=${63} />` : null}
       </button>
@@ -145,14 +147,15 @@ export const Bulb = ({ x, y }) => html`<span class="f fc-bulb" style=${at(x, y, 
     Sheet): the Track at its full length, the Fill (the green, lit along its top) as long as the cash so far, never shorter than it is tall
     (Figma's screens show it at one length: the real progress is drawn here). On Bar (the bar on
     the Home: the bills fly to the Fill's end, data-fc="bar") or Sheet (the Oh no! sheet's, the Fill inside the Track by 2). to: [x, w],
-    where it goes and how long it is in the head folded (the bar's Size=Small: it folds with --hp) */
-export const CashProgress = ({ x, y, w, h, done, on = "Bar", to = null }) => {
-  const bar = on === "Bar", i = bar ? 0 : 2;
+    where it goes and how long it is in the head folded (the bar's Size=Small: it folds with --hp). glow: a count that goes up each time
+    cash lands on it: the Track glows (Bar glow, motion.css) as the Fill steps forward */
+export const CashProgress = ({ x, y, w, h, done, on = "Bar", to = null, glow = 0 }) => {
+  const bar = on === "Bar", i = bar ? 0 : 2, track = useUp(glow);
   const parts = (x, w) => { const fw = w - 2 * i, d = Math.max(h / w, Math.min(1, done));
     return [[x, y, w, h], [x + i, y + i, fw * d, h - 2 * i], [x + fw * d - h, y, h, h]]; };
   const a = parts(x, w), b = to ? parts(to[0], to[1]) : a, place = (k) => (to ? fold(a[k], b[k]) : at(...a[k]));
   return html`
-    <span class=${"f fc-ctrack" + (bar ? "" : " on-sheet")} style=${place(0)}></span>
+    <span ref=${track} class=${"f fc-ctrack" + (bar ? "" : " on-sheet")} style=${place(0)}></span>
     <span class="f fc-cfill" style=${place(1)}></span>
     ${bar ? html`<span class="f fc-tip" style=${place(2)} data-fc="bar"></span>` : null}`;
 };
@@ -163,13 +166,12 @@ export const CashProgress = ({ x, y, w, h, done, on = "Bar", to = null }) => {
     under the small top card, its parts closer; it folds there with --hp (0 Full, 1 Small) from where it is to small: [x, y] */
 export function CashBar({ x = 21, y = 323, small = [40, 291], ready = false, pct = "0%", done = 0, amount = "$0.00", goal = "$10", bump = 0, onOpen }) {
   const B = CASH.bar;
-  return html`<button class=${"f hm-btn fc-cbar" + (ready ? " ready" : "")} style=${fold([x, y, 1038, 116], [small[0], small[1], 993, 116])} data-fc="row"
+  return html`<button class=${"f hm-btn fc-cbar" + (ready ? " ready mo-highlight" : "")} style=${fold([x, y, 1038, 116], [small[0], small[1], 993, 116])} data-fc="row"
       aria-label=${ready ? `${B.current}: ${amount}, ${B.action}` : `${B.current}: ${pct} of ${goal}`} onClick=${press(onOpen)}>
     <span class="t mid fc-cbar-title" style=${fold([48, 30, null, 53], [46, 30, null, 53], 42)}>${B.current}</span>
-    <${CashProgress} x=${367} y=${30} w=${461} h=${53} done=${ready ? 1 : done} to=${[376, 383]} />
-    <span class="t c mid fc-cbar-count" style=${fold([503.7, 30, 236, 53], [449.5, 30, 236, 53], 42)}>${ready ? amount : pct}</span>
+    <${CashProgress} x=${367} y=${30} w=${461} h=${53} done=${ready ? 1 : done} to=${[376, 383]} glow=${bump} />
+    <span class="t c mid fc-cbar-count" style=${fold([503.7, 30, 236, 53], [449.5, 30, 236, 53], 42)}><${Roll} value=${ready ? amount : pct} /></span>
     <span class="t c mid fc-gold" style=${fold([857, 3, 141, 91], [827, 3, 120, 91], 72)}>${goal}</span>
-    ${bump ? html`<i class="fc-glow" key=${bump}></i>` : null}
   </button>`;
 }
 
@@ -192,7 +194,7 @@ export function CashTask({ s, i, y, lit, k = null }) {
     ${done ? html`
       <span class="f fc-task-veil" style=${at(0, 0, 964, 140)}></span>
       <span class="t c mid fc-task-claimed" style=${at(700, 0, 240, 140, 42)} role="status">${C.claimed}</span>`
-    : html`<button class=${"f ob-btn fc-task-btn " + (claim ? "claim" : "go") + (ad ? " ad" : "") + (hint ? " hint" : "")} style=${at(713, 20, 227, 102)}
+    : html`<button class=${"f ob-btn fc-task-btn " + (claim ? "claim" : "go") + (ad ? " ad" : "") + (hint ? " mo-highlight" : "")} style=${at(713, 20, 227, 102)}
         data-coach=${lit ? "go" : null} disabled=${!now || s.busy || st === "next"} aria-label=${(claim ? C.claim : C.go) + (ad ? ", watch a video" : "")} onClick=${press(press_)}>
         <span class="lbl">${claim ? C.claim : C.go}</span>${ad ? html`<${VideoIcon} x=${168} y=${-4} />` : null}
       </button>`}
@@ -201,11 +203,11 @@ export function CashTask({ s, i, y, lit, k = null }) {
 
 /** the card's bar (Figma "Current UI/Progress bar" On Card, its Track and Fill; the screens show it at its start): the Fill as
     long as the cash so far of the card's $5 (done, 0 to 1), never shorter than it is tall; the bills of a claim fly to its end
-    (data-fc="card-bar"). x, y: where it is on the card */
+    (data-fc="card-bar"). x, y: where it is on the card. As a claim's cash lands the Fill steps forward and the Track glows (Bar glow) */
 export const CardProgress = ({ x = 462, y = 238, done = 0 }) => {
-  const fw = Math.max(43, 338 * Math.min(1, done));
+  const fw = Math.max(43, 338 * Math.min(1, done)), track = useUp(done);
   return html`
-    <span class="f fc-ccard-track" style=${at(x, y, 338, 43)}></span>
+    <span ref=${track} class="f fc-ccard-track" style=${at(x, y, 338, 43)}></span>
     <span class="f fc-ccard-fill" style=${at(x, y, fw, 43)}></span>
     <span class="f fc-tip" style=${at(x + fw - 43, y, 43, 43)} data-fc="card-bar"></span>`;
 };
@@ -229,7 +231,7 @@ export function CashCard({ s }) {
     <h3 class="t c mid fc-ccard-title" style=${at(437, 131, 400, 80, 52)}>${C.title}</h3>
     <span class="t c mid fc-gold" style=${at(804, 115, 140, 90, 72)}>${C.goal}</span>
     <${CardProgress} done=${paid / total} />
-    <span class="t c mid fc-ccard-paid" style=${at(820, 222, 160, 60, 42)}>${fmt.cash(paid)}</span>
+    <span class="t c mid fc-ccard-paid" style=${at(820, 222, 160, 60, 42)}><${Roll} value=${fmt.cash(paid)} /></span>
     ${rows.map((i, k) => html`<${CashTask} key=${i == null ? "bonus" : i} s=${s} i=${i} y=${361 + 157 * k} lit=${i === lit} k=${coming ? k : null} />`)}
   </div>`;
 }
@@ -367,7 +369,7 @@ export function CashPush({ layout = "Expanded", cash = "$0.30", goal = "$5.00", 
 
 /* ---------- on the Home: the run's bar, card and layer ---------- */
 
-// how many times cash has landed (the balance went up): the bar gives a little each time (its glow, keyed on the count, plays again)
+// how many times cash has landed (the balance went up): the bar's Track glows each time (Bar glow)
 function useBump(balance) {
   const last = useRef(balance), n = useRef(0);
   if (balance > last.current) n.current++;

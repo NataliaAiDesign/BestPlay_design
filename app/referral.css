@@ -261,8 +261,8 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
    for and one button (Onboarding/Button Tone=Claim, Size=Popup, 817 x 184). A milestone reached is the Milestone sheet, below. */
 .rfx .pp-scrim { z-index: 50; display: flex; align-items: center; justify-content: center; }
 .rfx .pp { position: relative; width: calc(948.1 * var(--u)); outline: 0; }
-.rfx .pp-scrim.on .pp { animation: rf-pp-in .5s var(--easing-bouncy) both; }
-@keyframes rf-pp-in { from { transform: scale(.7) translateY(calc(80 * var(--u))); opacity: 0; } to { transform: none; opacity: 1; } }
+/* it grows in as Grow does (mo-in from 0.44 across and 0.5 down, 0.5 s, as every popup of the app) */
+.rfx .pp-scrim.on .pp { --mo-sx0: .44; --mo-sy0: .5; animation: mo-in .5s var(--easing-bouncy) both; }
 .rfx .rf-pop { display: flex; flex-direction: column; align-items: center; gap: calc(11 * var(--u)); box-sizing: border-box; padding: calc(66 * var(--u)) calc(55 * var(--u)) calc(55 * var(--u)); border-radius: calc(71.5 * var(--u)); text-align: center;
   background: linear-gradient(180deg, var(--p-purple-500) 10%, var(--p-blue-750) 100%); }
 .rfx .rf-pop .pp-title { width: 100%; font: 700 calc(100 * var(--u)) / 1.26 var(--font-sans); color: var(--p-yellow-100); text-wrap: balance; }

@@ -95,9 +95,9 @@
 .tt .tt-p { font-weight: 500; white-space: normal; }
 .tt .tt-title { font: 800 calc(72 * var(--u)) / normal "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-yellow-100); }
 .tt-shadow { border-radius: 50%; background: var(--p-alpha-black-50); }
-.tt-open { --ring: var(--p-green-200); position: absolute; border-radius: calc(116 * var(--u)); background: var(--p-green-200); color: var(--p-white); filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25)); }
+.tt-open { position: absolute; border-radius: calc(116 * var(--u)); background: var(--p-green-200); color: var(--p-white); filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-25)); }
 /* Trove/Box button, Waiting: both boxes open, -1h with the video mark, amber/400 */
-.tt-open.wait { --ring: var(--p-amber-400); background: var(--p-amber-400); }
+.tt-open.wait { background: var(--p-amber-400); }
 
 /* the title over the games and over the winners (Figma "Trove/Section title") */
 .tt .tt-more { font-weight: 500; }
@@ -120,12 +120,11 @@
 /* ---------- the entrance, once, when the page is in place (.go); none with reduced motion ----------
    The box drops in from above and bounces to rest, squashing a little each time it lands, and its shadow grows as it comes down. Then,
    every few seconds, something inside wants out: the box rattles on its feet, crouches, hops with a pink glow (the pink of its "?") and
-   lands with a squash, its shadow shrinking while it is up. A pause, then the Open button lights up (a pop, a ring and a shine), another
-   pause, and the box again. The top stays still, as on Events and the Leaderboard: Figma's timer sliding in from the right is left out. */
-.tt-box, .tt-shadow, .tt-open, .tt-open::after { animation-play-state: paused; }
-.tt.go .tt-box, .tt.go .tt-shadow, .tt.go .tt-open, .tt.go .tt-open::after { animation-play-state: running; }
-/* one 6.8s loop, first at 3.6s, shared by the box and the button so they stay in step:
-   0-1.8s the box rattles and hops, 1.8-3s rest, 3-4.4s the Open button lights up, 4.4-6.8s rest */
+   lands with a squash, its shadow shrinking while it is up, then rests: 1.8s of motion every 6.8s, first at 3.6s. The Open button (and
+   -1h) breathes a gold outline all the while, to say tap it: Highlight (mo-highlight, motion.css), as every button the flow wants pressed.
+   The top stays still, as on Events and the Leaderboard: Figma's timer sliding in from the right is left out. */
+.tt-box, .tt-shadow { animation-play-state: paused; }
+.tt.go .tt-box, .tt.go .tt-shadow { animation-play-state: running; }
 .tt-box { transform-origin: 50% 100%; animation: tt-drop 1.1s linear .1s both, tt-rattle 6.8s linear 3.6s infinite; }
 .tt-shadow { animation: tt-drop-shadow 1.1s linear .1s both, tt-rattle-shadow 6.8s linear 3.6s infinite; }
 @keyframes tt-drop {
@@ -161,26 +160,7 @@
   15.5% { scale: .78; opacity: .7; }
   22% { scale: .95; opacity: .92; }
 }
-.tt-open { overflow: hidden; animation: tt-open-pop 6.8s linear 3.6s infinite; }
-.tt-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
-  background: linear-gradient(110deg, transparent 40%, var(--p-alpha-white-40) 46%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
-  animation: tt-open-shine 6.8s linear 3.6s infinite; }
-@keyframes tt-open-pop {
-  0%, 44% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--ring) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  48% { scale: 1.08; animation-timing-function: ease-in-out; }
-  52% { scale: .98; animation-timing-function: ease-in-out; }
-  56% { scale: 1.03; animation-timing-function: ease-in-out; }
-  60% { scale: 1; }
-  64% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--ring) 0%, transparent); }
-  64.1%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
-}
-@keyframes tt-open-shine {
-  0%, 46% { opacity: 0; background-position: 100% 0; }
-  47% { opacity: 1; background-position: 100% 0; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  61% { opacity: 1; background-position: 0 0; }
-  62%, 100% { opacity: 0; background-position: 0 0; }
-}
-@media (prefers-reduced-motion: reduce) { .tt-box, .tt-shadow, .tt-open, .tt-open::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tt-box, .tt-shadow { animation: none; } }
 /* out of stock (Trove/Emerald Box State = Waiting): the box is grey (Figma's picture at saturation -1) and still, its shadow with it; -1h
    still lights up. It greys as the last box's emeralds leave it. */
 .tt-box { transition: filter .4s ease; }
@@ -213,14 +193,15 @@
 .tp :where(.t) { font-weight: 700; color: var(--p-white); }
 
 /* Trove/Popup: the dim (alpha/black 90%, Figma's background blur 20), the card's centre 193 under the screen's, a little smaller on a
-   short screen (--k); it comes in with a small spring */
+   short screen (--k); it grows in as Grow does (mo-in from 0.44 across and 0.5 down, 0.5 s, as every popup of the app) and gives back to
+   0.88 as it goes */
 .tp-pop { position: absolute; inset: 0; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   opacity: 0; pointer-events: none; transition: opacity .3s cubic-bezier(.4, 0, .2, 1); }
 .tp-pop.on { opacity: 1; pointer-events: auto; }
 .tp-pop:focus { outline: none; }
 .tp-body { position: absolute; left: 50%; top: 50%; width: calc(1074 * var(--u)); height: calc(1406 * var(--u)); margin: calc(-703 * var(--u)) 0 0 calc(-537 * var(--u));
   translate: 0 calc(193 * var(--u) * var(--k, 1)); scale: calc(var(--k, 1) * .88); transition: scale .45s cubic-bezier(.34, 1.4, .64, 1); }
-.tp-pop.on .tp-body { scale: var(--k, 1); }
+.tp-pop.on .tp-body { scale: var(--k, 1); transition: none; --mo-sx0: calc(var(--k, 1) * .44); --mo-sy0: calc(var(--k, 1) * .5); animation: mo-in .5s var(--easing-bouncy) both; }
 .tp-card-area { position: absolute; inset: 0; }
 /* Trove/Popup card: teal/600, rounded 70, its shadow alpha/navy-350 75%; the forest picture is square and the card rounds it, its hill
    from green/450 to the card's teal/600 */
@@ -246,17 +227,13 @@
 .tp-qual .t { line-height: 1.25; }
 /* the button: Onboarding/Button, Size = Popup (.ob-btn, onboarding.css: green claim, blue go), Bold 60, the video mark 20 after the words */
 .tp .tp-btn { border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); gap: calc(20 * var(--u)); }
-/* Trove/Bell on Notify me!: white, its dot red/500. It rings every 2.6s: it swings from its top, less each time, the clapper a moment
-   behind it; still with reduced motion */
+/* Trove/Bell on Notify me!: white, its dot red/500. It rings every 2.6s: it swings from its top, less each time (mo-bell, motion.css, as
+   the first cash out's bell), the clapper a moment behind it; still with reduced motion */
 .tp-bell { overflow: visible; pointer-events: none; }
 .tp-bell .body, .tp-bell .clap { fill: var(--p-white); }
 .tp-bell .dot { fill: var(--p-red-500); stroke: var(--p-red-500); stroke-width: 1.97; }
-.tp-bell .swing { transform-box: view-box; transform-origin: 65px 16px; animation: tp-ring 2.6s ease-in-out .6s infinite; }
+.tp-bell .swing { transform-box: view-box; transform-origin: 65px 16px; animation: mo-bell 2.6s ease-in-out .6s infinite; }
 .tp-bell .clap { transform-box: view-box; transform-origin: 65px 92px; animation: tp-clap 2.6s ease-in-out .66s infinite; }
-@keyframes tp-ring {
-  0%, 42%, 100% { rotate: 0deg; }
-  4% { rotate: 18deg; } 9% { rotate: -16deg; } 14% { rotate: 12deg; } 19% { rotate: -9deg; } 24% { rotate: 6deg; } 29% { rotate: -3deg; } 34% { rotate: 1.5deg; }
-}
 @keyframes tp-clap {
   0%, 42%, 100% { translate: 0 0; }
   4% { translate: -6px 0; } 9% { translate: 6px 0; } 14% { translate: -4px 0; } 19% { translate: 3px 0; } 24% { translate: -2px 0; } 29% { translate: 1px 0; }
@@ -285,6 +262,7 @@
 .tp-body.tp-claim-art { scale: var(--k, 1); transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .tp-body, .tp-pop, .tp-claim, .emb .tt-fill { transition: none; }
+  .tp-pop.on .tp-body { animation: none; }
   .tp-pop.on .tp-art, .tp-pop.on .tp-won-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks, .tp-box, .tp-pop.on .tp-box,
   .tp-bell .swing, .tp-bell .clap { animation: none; }
 }

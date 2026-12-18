@@ -1,7 +1,8 @@
 /* The app's motion pieces: named effects a screen asks for by name, brought over from the team's BestPlay mockup kit and made the
    app's own. Timing from tokens.css where one fits (--easing-*, --duration-*), colours from the palette (var(--p-…), a glow's colour a
-   setting: --mo-glow), sizes in Figma pixels (--u), and nothing moves with reduced motion: the end of an effect shows at once. They are
-   not on any screen yet; the Storybook draws each one (Motion/…) and lists every animation of the app (Foundations/Motion).
+   setting: --mo-glow), sizes in Figma pixels (--u), and nothing moves with reduced motion: the end of an effect shows at once. A screen
+   plays one at the moment it is for (a reward flies: Reward burst; a bar steps: Bar glow; a button wants a tap: Highlight; a popup: Grow);
+   the Storybook draws each one (Motion/…) and lists where they are and every animation of the app (Foundations/Motion).
 
    A one-shot effect plays when its class is added: play(el, name) in src/ui/motion.js adds it, or plays it again from the start (each
    holds its end, fill both, so the page keeps it and play() can start it again without taking the class off). Settings
@@ -21,9 +22,11 @@
      mo-flash   a light that grows and fades                      Reward burst: the flash, the sparks, the glow on the balance
    The features' own motion uses them too, rather than keyframes of their own that repeat one, each feature keeping its own timing in its
    stylesheet (the Storybook's Motion page lists who uses which). Their fades, pops and rises are mo-in: a fade with no setting, a pop from
-   a size (--mo-sx0, --mo-sy0), a rise from a place (--mo-x0, --mo-y0). Two more moves are theirs:
+   a size (--mo-sx0, --mo-sy0), a rise from a place (--mo-x0, --mo-y0). Three more moves are theirs:
      mo-bump    gives a little: grows and comes back              a balance as each coin lands (.bump), the debug menu's dot
      mo-twinkle dims a little and comes back (--mo-dim)           the sparks over a prize, Referral's ready dot, the Cash Roulette's lights
+     mo-bell    a bell rings: swings from its top, less each time, then rests (a loop's first 42%)   the first cash out's alerts bell,
+                                                                  the Treasure Trove's Notify me! bell
    Each moves only what the compositor moves cheaply (translate, scale, rotate, transform, opacity), except Land's glow and Unroll's clip,
    which last under a second; the glows round a box fade a layer in and out rather than redraw a shadow. mo-bump is on transform, so it adds
    to the place and size a part has of its own; mo-in leaves transform alone and ends on the part's own look, so a press or a grow of the
@@ -64,6 +67,10 @@
 @keyframes mo-flash { 0% { scale: var(--mo-s0, .2); opacity: 0; } 30% { scale: var(--mo-s1, 1); opacity: 1; } 100% { scale: var(--mo-s2, 1.5); opacity: 0; } }
 @keyframes mo-bump { 50% { transform: scale(1.35); } }
 @keyframes mo-twinkle { 50% { opacity: var(--mo-dim, .55); } }
+@keyframes mo-bell {
+  0%, 42%, 100% { rotate: 0deg; }
+  4% { rotate: 18deg; } 9% { rotate: -16deg; } 14% { rotate: 12deg; } 19% { rotate: -9deg; } 24% { rotate: 6deg; } 29% { rotate: -3deg; } 34% { rotate: 1.5deg; }
+}
 
 /* ---------- Land: something arrives in its slot, pops a little bigger with a glow round it, dips, settles ----------
    .mo-here: it is there already (a medal whose count went up), so it only pops; .mo-tilt: an icon tilts as it pops */
@@ -127,10 +134,13 @@
 
 /* ---------- Gain: "+N" for what was just won (gain() in src/ui/motion.js, in #overlay) ----------
    .mo-float floats up from where it was won and fades; .mo-merge pops beside a figure, then .mo-into slides into it (its size, the
-   figure's). .mo-below, from below: it pops up under the figure's pill, Baloo 72, then flies up into the figure. Baloo in yellow/200 with an amber/600 outline outside the letters (a stroke twice as wide, under the fill). */
+   figure's). .mo-below, from below: it pops up under the figure's pill, Baloo 72, then flies up into the figure. Figma's Banner/Gain:
+   Baloo in yellow/200 with an orange/700 outline outside the letters, 5 at 48 (a stroke twice as wide, under the fill); .mo-emerald, for
+   emeralds, green/100 outlined in green/800. */
 .mo-gain { position: absolute; z-index: 650; pointer-events: none; white-space: nowrap; line-height: 1; transform: translate(-50%, -50%);
   font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; font-size: calc(60 * var(--u));
-  color: var(--p-yellow-200); -webkit-text-stroke: .17em var(--p-amber-600); paint-order: stroke fill; }
+  color: var(--p-yellow-200); -webkit-text-stroke: .21em var(--p-orange-700); paint-order: stroke fill; }
+.mo-gain.mo-emerald { color: var(--p-green-100); -webkit-text-stroke-color: var(--p-green-800); }
 .mo-gain.mo-float { animation: mo-rise .9s ease-out both; }
 .mo-gain.mo-merge { transform: translate(0, -50%); --mo-sx0: .5; --mo-sy0: .5; animation: mo-in var(--duration-slow) var(--easing-bouncy) both; }
 .mo-gain.mo-into { transform: translate(0, -50%); --mo-sx1: .7; --mo-sy1: .7; animation: mo-out var(--duration-base) var(--easing-smooth) both; }

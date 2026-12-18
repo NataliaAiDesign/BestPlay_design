@@ -19,6 +19,7 @@
    cash are the Home's pictures (assets/home/); the hub and the Super Spin's flame are pictures too (assets/roulette/), as illustrations are. */
 import { html } from "../../vendor/htm-preact.js";
 import { press } from "../ui/kit.js";
+import { useUp, Roll } from "../ui/motion.js";
 import { at, VideoIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { SECTIONS, SLICE, SUPER, label } from "../core/roulette.js";
@@ -121,11 +122,11 @@ export const Pin = ({ tick = 0 }) => html`<svg class=${"rl-pin" + (tick ? " tick
    colour once, on its part; the count inside it on Jakarta/Bold/52, white with a navy/600 outline. 846 x 80, as the app's other bars */
 export const BAR = { w: 846, h: 80 };
 export function SpinBar({ x = 0, y = 0, spins = 3 }) {
-  const n = Math.max(0, Math.min(SUPER, spins));
+  const n = Math.max(0, Math.min(SUPER, spins)), track = useUp(n);   // a spin more: the Track glows (Bar glow) and the count rolls (Roll)
   return html`<span class="f rl-bar" style=${at(x, y, BAR.w, BAR.h)}>
-    <span class="f rl-track" style=${at(0, 0, BAR.w, BAR.h)}></span>
+    <span ref=${track} class="f rl-track" style=${at(0, 0, BAR.w, BAR.h)}></span>
     ${n > 0 && html`<span class="f rl-fill" style=${at(0, 0, n2(Math.max(BAR.h, (BAR.w * n) / SUPER)), BAR.h)}></span>`}
-    <span class="t c mid rl-count" style=${at(0, 0, BAR.w, BAR.h, 52)}>${n}/${SUPER}</span>
+    <span class="t c mid rl-count" style=${at(0, 0, BAR.w, BAR.h, 52)}><${Roll} value=${`${n}/${SUPER}`} /></span>
   </span>`;
 }
 
@@ -155,11 +156,12 @@ export function Button({ x = 0, y = 0, label: words = "Spin it!", video = false,
 }
 
 /* ---------- Roulette/Footer: SPINS AVAILABLE, the Button and Close x ----------
-   spins: Spins, the spins left (free ones and those by video); pop: a number that, when it changes, makes SPINS AVAILABLE pop (free
-   spins have landed on it) */
+   spins: Spins, the spins left (free ones and those by video), rolling to the next (Roll); pop: a number that, when it goes up, makes
+   SPINS AVAILABLE land where it is (Land: free spins have landed on it) */
 export function Footer({ x = 0, y = 0, spins = 3, button = {}, pop = 0, onClose }) {
+  const line = useUp(pop, "land");
   return html`<div class="f rl-foot" style=${at(x, y, 1080, 400)}>
-    <p class=${"t c rl-spins" + (pop ? " pop" : "")} key=${"s" + pop} style=${at(0, 0, 1080, null, 48)}>SPINS AVAILABLE: ${spins}</p>
+    <p ref=${line} class="t c rl-spins mo-here" style=${at(0, 0, 1080, null, 48)}>SPINS AVAILABLE: <${Roll} value=${String(spins)} /></p>
     <${Button} x=${131.5} y=${85} ...${button} />
     <button class="t c rl-close" style=${at(432, 322, 216, 78, 60)} disabled=${button.spinning} onClick=${press(onClose || (() => {}))}>Close x</button>
   </div>`;
