@@ -1,6 +1,6 @@
 # Popup
 
-The one frame for every centered pop-up: offers, rewards, summaries and confirmations. The cash-out sheet slides up from the bottom and is a separate component (`CashoutSheet`); it does not follow these rules.
+The one frame for every centered pop-up: offers, rewards, summaries and confirmations. The cash-out sheet slides up from the bottom and is a separate component (Figma's `First cash out/Sheet`, the app's `FirstCashSheet`); it does not follow these rules.
 
 Code: `tools/src/popup.src.js` and `tools/src/popup.css`, built into `design-system/components/popup.js` and `.css` by `tools/build.py` for the website's Components page. Colours come from tokens. The app's popups (`app/referral.css`) started from it and are the app's own now: a change here does not need to be made there.
 

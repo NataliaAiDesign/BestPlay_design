@@ -8,8 +8,8 @@
 
 Sources                                   Generated
 design-system/tokens.json            ->   design-system/tokens.css
-tools/src/bundle.src.js + icons     ->   design-system/components/bundle.js (the website's components; the cash-out ones are a record,
-                                          detached from the flow: the cash out is Figma's First cash out/Sheet, app/first-cash.css)
+tools/src/bundle.src.js             ->   design-system/components/bundle.js: the preview helpers (Copy, Demo) of the website's
+                                          Foundations cards
 tools/src/popup.src.js, popup.css   ->   design-system/components/popup.{js,css}: the Popup and its AdTag, for the website's
                                           Components page (the app's popups are its own)
 tools/src/webapp.html, tools/src/kit.js,
@@ -93,9 +93,7 @@ def tokens_css():
 
 # ---------- components ----------
 def bundle_js():
-    icons = P('tools', 'assets', 'icons')
     js = read(P('tools', 'src', 'bundle.src.js'))
-    js = fill(js, {'HISTORY': os.path.join(icons, 'history.svg'), 'TIP': os.path.join(icons, 'tip-bulb.png')}, '__%s__')
     assert '</script' not in js.lower()
     write(P('design-system', 'components', 'bundle.js'), js)
 
