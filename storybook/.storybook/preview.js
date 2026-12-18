@@ -19,6 +19,7 @@ import "../../app/first-cash.css";
 import "../../app/referral.css";
 import "../../app/roulette.css";
 import "../../app/help.css";
+import "../../app/banner.css";
 import "../../app/motion.css";
 import "./storybook.css";
 
@@ -65,6 +66,6 @@ export const parameters = {
   controls: { expanded: true, sort: "none" },
   docs: { toc: true },
   options: {
-    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Current UI", "Events", "Leaderboard", "Trove", "Tasks", "Money Safe", "Onboarding", "First cash out", "Roulette", "Referral", "Cash out", "Help"] },
+    storySort: { order: ["Introduction", "Rules", "Foundations", ["Colours", "Type", "Units and placing"], "Shared", "Current UI", "Events", "Leaderboard", "Trove", "Tasks", "Money Safe", "Onboarding", "First cash out", "Roulette", "Referral", "Cash out", "Help", "Banner"] },
   },
 };

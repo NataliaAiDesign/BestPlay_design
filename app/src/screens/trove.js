@@ -39,7 +39,7 @@ import { ClockIcon } from "../ui/screen-head.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { flyTo, rectOf } from "../ui/fly.js";
 import { gain, play, Roll } from "../ui/motion.js";
-import { TutorialBubble } from "../ui/tutorial-bubble.js";
+import { TutorialBubble } from "../ui/banner.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 import { trove, SCENARIOS, GOAL, WINNERS, BOXES, BOX_WAIT, boxReady, countOf, cents as centsOf } from "../core/trove.js";
 import { useStore } from "../core/store.js";

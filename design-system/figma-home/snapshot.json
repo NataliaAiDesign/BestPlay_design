@@ -1,7 +1,7 @@
 {
-  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', the components loose on the page (the Treasure Trove flow's), page 'Home - Roulette', section 'Roulette components', page 'Engage · Referral flow', section 'Referral components', page 'Home - Help', section 'Help components', page 'Home - First cash out new', section 'First cash out components', and the page 'Home - First cash out current' itself (its components sit loose on it), held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page or screen component (Trove/Page, Home/Page, Home/Screen, Help/Profile page, Help/Profile screen, Help/Home page, Help/All questions page) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
+  "_about": "What the Figma file xx3Wl01iiG5MWSoqtC0vz8, page 'Home · Components and screen', sections 'Home components', 'Events and Leaderboard components', 'Events, Treasure Trove, Tasks and Money Safe components', the components loose on the page (the Treasure Trove flow's), page 'Home - Roulette', section 'Roulette components', page 'Engage · Referral flow', section 'Referral components', page 'Home - Help', section 'Help components', page 'Home - First cash out new', section 'First cash out components', and the page 'Home - First cash out current' itself (its components sit loose on it), and page 'Games · Integrated banner', section 'Banner components' (the BestPlay bar over a partner game), held when the app last matched it. Every layer wears a colour of the shared palette directly ('var:<palette name> #hex'); there are no screen colour sets. A page or screen component (Trove/Page, Home/Page, Home/Screen, Help/Profile page, Help/Profile screen, Help/Home page, Help/All questions page) is read as its rows' instances only. Produced by extract.js (use_figma, read-only). Compare a fresh extract with: python3 tools/figma_home_sync.py diff <fresh>.json. After the app is updated, replace this file with the fresh extract (keep the 'code' lines).",
   "_page": "31477:3594",
-  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Home · Components and screen (the page: the Treasure Trove flow's components, loose on it)": "31477:3594", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3", "First cash out components": "32315:3", "Home - First cash out current (the page)": "32518:34576"},
+  "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Home · Components and screen (the page: the Treasure Trove flow's components, loose on it)": "31477:3594", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3", "First cash out components": "32315:3", "Home - First cash out current (the page)": "32518:34576", "Banner components": "32624:18"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
   "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events screen (in the Events and Leaderboard section, beside the Leaderboard)": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 15 Event ended, with 8a and 8b after 8; the page frames are instances of Trove/Page, the popups instances of Trove/Popup over Home/Screen or Trove/Page)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32351:10823", "32350:10359", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463", "32286:15780"], "Tasks screens (none, 2 of 5, all done; on the page itself, under the Events, Treasure Trove, Tasks and Money Safe components)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10; on the page itself, under the Tasks screens)": ["31714:3618", "31714:3842", "31714:4178"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states and the keyboard open)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293", "32297:2194"], "First cash out current screens (page 'Home - First cash out current' 32518:34576, sections 'Home screen' 32561:24384, 'Tutorial' 32561:24383, 'Progress' 32562:29038 and 'Push notifications' 32562:34801 over the components: the Home's states, the onboarding's 17 steps, the progress to the first cash out, the three pushes; each frame an instance of Current UI/Home screen with the overlays' instances over it)": ["32560:5118", "32560:6216", "32560:7166", "32560:8113", "32560:9054", "32560:9986", "32561:10427", "32561:12355", "32561:14259", "32561:16141", "32561:17556", "32561:18914", "32561:19669", "32561:20427", "32561:22324", "32561:23358", "32562:22939", "32562:24341", "32562:25087", "32562:25836", "32562:26579", "32562:27322", "32562:28081", "32562:29039", "32562:30005", "32562:30952", "32562:31928", "32562:32871", "32562:33830", "32562:34802", "32562:35753", "32562:36701"], "First cash out screens (page 'Home - First cash out new' 32315:2, section 'First cash out screens' over the components: C0 None done $0.00 to C15 After the first cash out, copies of the onboarding's frames with the bar under the top strip, the amounts in cash; C8 and C14 the first cash out's sheet over them, First cash out/Sheet Oh no ($5.00) and Well done ($10.15))": ["32321:24", "32321:357", "32321:598", "32321:829", "32321:1068", "32321:1300", "32321:1525", "32321:1786", "32329:2491", "32329:2546", "32321:2024", "32329:2770", "32321:2260", "32321:2474", "32329:3008", "32329:3048"]},
   "palette": {
@@ -4438,6 +4438,309 @@
         {"k": "shape", "name": "Clap", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [75.3, 82.7, 17.3, 8.7]},
         {"k": "text", "name": "Title", "chars": "Turn on alerts", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [162, 0, 560, 116]},
         {"k": "text", "name": "Amount", "chars": "+$0.50", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [749, 15, 227, 85]}
+      ]
+    },
+    "Banner/Logo": {
+      "id": "32626:10", "size": [102, 66],
+      "code": "Logo() in app/src/ui/banner.js: assets/banner/logo.webp",
+      "props": {},
+      "layers": [
+      ]
+    },
+    "Banner/Boost art/Coin Boost": {
+      "id": "32626:12", "size": [212, 178],
+      "code": "BoostArt({ art }) in app/src/ui/banner.js: assets/banner/<art>.webp (the art map ART); a picture",
+      "props": {},
+      "layers": [
+      ]
+    },
+    "Banner/Boost art/Stars": {
+      "id": "32626:14", "size": [212, 178],
+      "code": "BoostArt({ art }) in app/src/ui/banner.js: assets/banner/<art>.webp (the art map ART); a picture",
+      "props": {},
+      "layers": [
+      ]
+    },
+    "Banner/Boost art/Piñata": {
+      "id": "32626:16", "size": [212, 178],
+      "code": "BoostArt({ art }) in app/src/ui/banner.js: assets/banner/<art>.webp (the art map ART); a picture",
+      "props": {},
+      "layers": [
+      ]
+    },
+    "Banner/Boost art/Roulette": {
+      "id": "32626:18", "size": [212, 178],
+      "code": "BoostArt({ art }) in app/src/ui/banner.js: assets/banner/<art>.webp (the art map ART); a picture",
+      "props": {},
+      "layers": [
+      ]
+    },
+    "Banner/Boost art/Coins": {
+      "id": "32626:20", "size": [212, 178],
+      "code": "BoostArt({ art }) in app/src/ui/banner.js: assets/banner/<art>.webp (the art map ART); a picture",
+      "props": {},
+      "layers": [
+      ]
+    },
+    "Banner/Bar": {
+      "id": "32627:10", "size": [1080, 192],
+      "code": "Bar() in app/src/ui/banner.js (balance, logo, coins); the balance is Balance({ light }) in app/src/screens/referral-ui.js, the logo Logo()",
+      "props": {"Balance": true, "Logo": true},
+      "layers": [
+        {"k": "shape", "name": "Background", "fill": "GLINEAR[var:green/450 #04ae32 0, var:green/500 #0c9971 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 192]},
+        {"k": "instance", "name": "Balance", "main": "Referral/Balance", "props": {"Balance": "236,378"}, "box": [36, 88, 268, 87.9]},
+        {"k": "text", "name": "Balance value", "chars": "236,378", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:navy/350 #053183", "box": [69, 109.5, 143, 45]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [225.7, 94.1, 50.8, 75.7]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [225.7, 107.7, 50.8, 50.8]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [231.4, 113.3, 38.6, 38.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [232.5, 114.4, 38.1, 38.1]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48, "fill": "var:amber/400 #ea7e00", "box": [239.9, 94.1, 24, 76]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48, "fill": "var:yellow/100 #ffed26", "box": [238.6, 94.1, 24, 76]},
+        {"k": "instance", "name": "Logo", "main": "Banner/Logo", "props": {}, "box": [942, 99, 102, 66]}
+      ]
+    },
+    "Banner/Message / Kind=Offline": {
+      "id": "32627:31", "size": [1080, 120],
+      "code": "Message() in app/src/ui/banner.js (kind, message)",
+      "props": {"Message": "Connect to the internet to use BestPlay features."},
+      "layers": [
+        {"k": "instance", "name": "No wifi", "main": "Onboarding/No wifi", "props": {}, "box": [86, 37, 54, 46.8]},
+        {"k": "shape", "name": "Wave 3", "fill": "", "stroke": "var:white #ffffff", "weight": 5.399999618530273, "radius": 0, "box": [88.8, 44.2, 48.4, 10]},
+        {"k": "shape", "name": "Wave 2", "fill": "", "stroke": "var:white #ffffff", "weight": 5.399999618530273, "radius": 0, "box": [96.8, 55.5, 32.5, 6.7]},
+        {"k": "shape", "name": "Wave 1", "fill": "", "stroke": "var:white #ffffff", "weight": 5.399999618530273, "radius": 0, "box": [104.7, 66.7, 16.5, 3.4]},
+        {"k": "shape", "name": "Slash", "fill": "", "stroke": "var:white #ffffff", "weight": 5.399999618530273, "radius": 0, "box": [94.1, 40.6, 36.9, 39.6]},
+        {"k": "text", "name": "Message", "chars": "Connect to the internet to use BestPlay features.", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:white #ffffff", "box": [164, 38, 831, 45]}
+      ]
+    },
+    "Banner/Message / Kind=Launch": {
+      "id": "32627:40", "size": [1080, 120],
+      "code": "Message() in app/src/ui/banner.js (kind, message)",
+      "props": {"Message": "Connect to the internet to use BestPlay features."},
+      "layers": [
+        {"k": "instance", "name": "Logo", "main": "Banner/Logo", "props": {}, "box": [154, 27, 102, 66]},
+        {"k": "text", "name": "Line", "chars": "Ready to earn with BestPlay", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "mixed", "box": [280, 30, 646, 60]}
+      ]
+    },
+    "Banner/Progress bar / Part=Track": {
+      "id": "32627:45", "size": [198, 54],
+      "code": "ProgressBar({ part }) in app/src/ui/banner.js",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "var:navy/600 #0d1b3a", "stroke": "", "weight": 0, "radius": 27, "box": [0, 0, 198, 54]}
+      ]
+    },
+    "Banner/Progress bar / Part=Fill": {
+      "id": "32627:46", "size": [186, 42],
+      "code": "ProgressBar({ part }) in app/src/ui/banner.js",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:green/250 #60e029 0, var:green/450 #04ae32 100]", "stroke": "", "weight": 0, "radius": 21, "box": [0, 0, 186, 42]}
+      ]
+    },
+    "Banner/Mission chip": {
+      "id": "32627:48", "size": [560, 60],
+      "code": "MissionChip() in app/src/ui/banner.js (mission, count); its bar ProgressBar()",
+      "props": {"Mission": "Win 8 levels", "Count": "3/8"},
+      "layers": [
+        {"k": "text", "name": "Mission", "chars": "Win 8 levels", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [0, 8, 338, 45]},
+        {"k": "instance", "name": "Track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [362, 3, 198, 54]},
+        {"k": "instance", "name": "Fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [368, 9, 70, 42]},
+        {"k": "text", "name": "Count", "chars": "3/8", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [362, 8, 198, 45]}
+      ]
+    },
+    "Banner/Gain / Tone=Gold": {
+      "id": "32627:53", "size": [111, 76],
+      "code": "Gain() in app/src/ui/banner.js (amount, tone); the moment it flies in is gain() in app/src/ui/motion.js",
+      "props": {"Amount": "+50K"},
+      "layers": [
+        {"k": "text", "name": "Amount", "chars": "+50K", "font": "Baloo Regular", "size": 48, "fill": "var:yellow/200 #ffcb10", "box": [0, 0, 111, 76]}
+      ]
+    },
+    "Banner/Gain / Tone=Green": {
+      "id": "32627:55", "size": [111, 76],
+      "code": "Gain() in app/src/ui/banner.js (amount, tone); the moment it flies in is gain() in app/src/ui/motion.js",
+      "props": {"Amount": "+50K"},
+      "layers": [
+        {"k": "text", "name": "Amount", "chars": "+50K", "font": "Baloo Regular", "size": 48, "fill": "var:green/100 #8eff6f", "box": [0, 0, 111, 76]}
+      ]
+    },
+    "Banner/Tag / Size=Large, Tone=Red": {
+      "id": "32627:58", "size": [180, 63],
+      "code": "Tag() in app/src/ui/banner.js (label, size, tone); the ribbon is a picture, assets/banner/tag-<size>-<tone>.svg, until its colours are palette colours",
+      "props": {"Label": "+50%"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "+50%", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [0, -4, 180, 76]}
+      ]
+    },
+    "Banner/Tag / Size=Large, Tone=Green": {
+      "id": "32627:60", "size": [180, 63],
+      "code": "Tag() in app/src/ui/banner.js (label, size, tone); the ribbon is a picture, assets/banner/tag-<size>-<tone>.svg, until its colours are palette colours",
+      "props": {"Label": "+50%"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "+50%", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [0, -4, 180, 76]}
+      ]
+    },
+    "Banner/Tag / Size=Large, Tone=Blue": {
+      "id": "32627:62", "size": [180, 63],
+      "code": "Tag() in app/src/ui/banner.js (label, size, tone); the ribbon is a picture, assets/banner/tag-<size>-<tone>.svg, until its colours are palette colours",
+      "props": {"Label": "+50%"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "+50%", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [0, -4, 180, 76]}
+      ]
+    },
+    "Banner/Tag / Size=Small, Tone=Red": {
+      "id": "32627:64", "size": [132, 48],
+      "code": "Tag() in app/src/ui/banner.js (label, size, tone); the ribbon is a picture, assets/banner/tag-<size>-<tone>.svg, until its colours are palette colours",
+      "props": {"Label": "+50%"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "+50%", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [0, -12, 132, 76]}
+      ]
+    },
+    "Banner/Tag / Size=Small, Tone=Green": {
+      "id": "32627:66", "size": [132, 48],
+      "code": "Tag() in app/src/ui/banner.js (label, size, tone); the ribbon is a picture, assets/banner/tag-<size>-<tone>.svg, until its colours are palette colours",
+      "props": {"Label": "+50%"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "+50%", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [0, -12, 132, 76]}
+      ]
+    },
+    "Banner/Tag / Size=Small, Tone=Blue": {
+      "id": "32627:68", "size": [132, 48],
+      "code": "Tag() in app/src/ui/banner.js (label, size, tone); the ribbon is a picture, assets/banner/tag-<size>-<tone>.svg, until its colours are palette colours",
+      "props": {"Label": "+50%"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "+50%", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [0, -12, 132, 76]}
+      ]
+    },
+    "Banner/Leaderboard chip / State=Medals": {
+      "id": "32628:34", "size": [660, 90],
+      "code": "LeaderboardChip() in app/src/ui/banner.js (state, label, medals, gain); the medals are Medals() in app/src/screens/leaders.js",
+      "props": {"Label": "Leaderboard"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "Leaderboard", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [0, 23, 315, 45]},
+        {"k": "instance", "name": "Medals", "main": "Leaderboard/Medals", "props": {"Medals": "124"}, "box": [339, 1, 321, 87]},
+        {"k": "shape", "name": "Rectangle", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 48, "box": [339, 1, 321, 87]},
+        {"k": "text", "name": "9,999", "chars": "124", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [468, 11, 79, 60]},
+        {"k": "instance", "name": "Gain", "main": "Tone=Gold", "props": {"Amount": "+3", "Tone": "Gold"}, "box": [575, 7, 111, 76]},
+        {"k": "text", "name": "Amount", "chars": "+3", "font": "Baloo Regular", "size": 48, "fill": "var:yellow/200 #ffcb10", "box": [575, 7, 51, 76]}
+      ]
+    },
+    "Banner/Leaderboard chip / State=Rank up": {
+      "id": "32628:43", "size": [660, 90],
+      "code": "LeaderboardChip() in app/src/ui/banner.js (state, label, medals, gain); the medals are Medals() in app/src/screens/leaders.js",
+      "props": {"Label": "Leaderboard"},
+      "layers": [
+        {"k": "text", "name": "Label", "chars": "Leaderboard", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [0, 23, 315, 45]},
+        {"k": "shape", "name": "Pill", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 43.5, "box": [339, 1, 321, 87]},
+        {"k": "shape", "name": "Arrow disc", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 0, "box": [367, 18, 54, 54]},
+        {"k": "shape", "name": "Vector", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [381, 32, 26, 27]},
+        {"k": "text", "name": "Rank up", "chars": "Rank up!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:green/450 #04ae32", "box": [439, 15, 203, 60]}
+      ]
+    },
+    "Banner/Cashpot chip / State=Progress": {
+      "id": "32628:51", "size": [720, 90],
+      "code": "CashpotChip() in app/src/ui/banner.js (state, prize, emeralds, goal, gain)",
+      "props": {"Prize": "$4,000", "Emeralds": "5,595", "Goal": "/9,999"},
+      "layers": [
+        {"k": "shape", "name": "Pill", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 43.5, "box": [205, 1, 515, 87]},
+        {"k": "text", "name": "Emeralds", "chars": "5,595", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [315, 15, 135, 60]},
+        {"k": "text", "name": "Goal", "chars": "/9,999", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:grey/800 #3b3838", "box": [458, 17, 132, 53]},
+        {"k": "instance", "name": "Gain", "main": "Tone=Green", "props": {"Amount": "+12", "Tone": "Green"}, "box": [609, 7, 111, 76]},
+        {"k": "text", "name": "Amount", "chars": "+12", "font": "Baloo Regular", "size": 48, "fill": "var:green/100 #8eff6f", "box": [609, 7, 70, 76]},
+        {"k": "text", "name": "Prize", "chars": "$4,000", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:yellow/200 #ffcb10", "box": [0, 19, 181, 53]}
+      ]
+    },
+    "Banner/Cashpot chip / State=Goal reached": {
+      "id": "32628:59", "size": [720, 90],
+      "code": "CashpotChip() in app/src/ui/banner.js (state, prize, emeralds, goal, gain)",
+      "props": {"Prize": "$4,000", "Emeralds": "5,595", "Goal": "/9,999"},
+      "layers": [
+        {"k": "shape", "name": "Emerald disc", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [633, 1, 87, 87]},
+        {"k": "text", "name": "Line", "chars": "$4,000 Cashpot goal reached!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "mixed", "box": [0, 23, 613, 45]}
+      ]
+    },
+    "Banner/Tutorial bubble": {
+      "id": "32628:65", "size": [696, 225],
+      "code": "TutorialBubble({x, y, pointer, close, onClose, children}) in app/src/ui/banner.js: .bn-bubble, .bn-point, .bn-close in app/banner.css (close; pointer, where its pointer sits; its words as children, the bar's first-time tip by default). Also the Trove page's out-of-boxes tip (screens/trove.js), growing in from its pointer (.tt .bn-bubble in app/trove.css)",
+      "props": {"Close": true},
+      "layers": [
+        {"k": "shape", "name": "Pointer", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 6, "box": [138, -20.7, 59.4, 59.4]},
+        {"k": "shape", "name": "Bubble", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 696, 225]},
+        {"k": "text", "name": "Text", "chars": "Your BestPlay Coins balance and other useful info appear here.", "font": "Plus Jakarta Sans Medium + Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [39, 33, 555, 159]},
+        {"k": "shape", "name": "Close", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 0, "box": [615, 21, 60, 60]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:navy/350 #053183", "weight": 4.5, "radius": 0, "box": [638, 44, 14, 14]}
+      ]
+    },
+    "Banner/Card / Kind=Mission": {
+      "id": "32629:40", "size": [1032, 126],
+      "code": "Card() in app/src/ui/banner.js (kind, title, reward, subtitle, pointer, eventTitle); the check is Badge() in app/src/screens/referral-ui.js, the buttons .ob-btn (Onboarding/Button)",
+      "props": {"Title": "Mission complete!", "Reward": "+25K", "Subtitle": "You qualified for the $4,000 Cashpot.", "Pointer": true, "Event title": "You’re in!"},
+      "layers": [
+        {"k": "shape", "name": "Card", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 36, "box": [0, 0, 1032, 126]},
+        {"k": "instance", "name": "Check", "main": "State=Done", "props": {"Number": "3", "State": "Done"}, "box": [27, 27, 72.3, 72.3]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:white #ffffff", "weight": 5.425265312194824, "radius": 0, "box": [52, 56, 22.3, 16]},
+        {"k": "text", "name": "Title", "chars": "Mission complete!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [123, 37, 377, 53]},
+        {"k": "text", "name": "Reward", "chars": "+25K", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:amber/400 #ea7e00", "box": [518, 37, 108, 53]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [635, 25, 51, 76]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [635, 38.6, 51, 51]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [640.7, 44.3, 38.8, 38.7]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [641.8, 45.4, 38.2, 38.2]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48.22677993774414, "fill": "var:amber/400 #ea7e00", "box": [649.2, 25, 24, 76]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48.22677993774414, "fill": "var:yellow/100 #ffed26", "box": [647.9, 25, 24, 76]},
+        {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Card", "props": {"Video": false, "Label": "CLAIM", "Tone": "Claim", "Size": "Card"}, "box": [774, 18, 240, 91]},
+        {"k": "text", "name": "Label", "chars": "CLAIM", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [836, 41, 116, 45]}
+      ]
+    },
+    "Banner/Card / Kind=Event": {
+      "id": "32629:66", "size": [1032, 168],
+      "code": "Card() in app/src/ui/banner.js (kind, title, reward, subtitle, pointer, eventTitle); the check is Badge() in app/src/screens/referral-ui.js, the buttons .ob-btn (Onboarding/Button)",
+      "props": {"Title": "Mission complete!", "Reward": "+25K", "Subtitle": "You qualified for the $4,000 Cashpot.", "Pointer": true, "Event title": "You’re in!"},
+      "layers": [
+        {"k": "shape", "name": "Pointer", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 6, "box": [960, -20.7, 59.4, 59.4]},
+        {"k": "shape", "name": "Card", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 42, "box": [0, 0, 1032, 168]},
+        {"k": "shape", "name": "Icon disc", "fill": "var:cyan/50 #eaf7fa", "stroke": "", "weight": 0, "radius": 0, "box": [24, 36, 96, 96]},
+        {"k": "instance", "name": "Button", "main": "Tone=Go, Size=Card", "props": {"Video": false, "Label": "GO", "Tone": "Go", "Size": "Card"}, "box": [828, 39, 180, 91]},
+        {"k": "text", "name": "Label", "chars": "GO", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [887.5, 62, 61, 45]},
+        {"k": "text", "name": "Title", "chars": "You’re in!", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [144, 30, 219, 60]},
+        {"k": "text", "name": "Subtitle", "chars": "You qualified for the $4,000 Cashpot.", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:navy/350 #053183", "box": [144, 94, 648, 45]}
+      ]
+    },
+    "Banner/Boost icon / Size=Large": {
+      "id": "32629:85", "size": [212, 200],
+      "code": "BoostIcon() in app/src/ui/banner.js (size, art, tag, label, tone); its art BoostArt(), its tag Tag()",
+      "props": {"Art": "32626:12", "Tag": true},
+      "layers": [
+        {"k": "shape", "name": "Disc", "fill": "GLINEAR[var:navy/350 #053183 0, var:navy/600 #0d1b3a 100]", "stroke": "var:cyan/200 #bce8e7", "weight": 13, "radius": 0, "box": [36, 13, 152, 152]},
+        {"k": "instance", "name": "Art", "main": "Banner/Boost art/Coin Boost", "props": {}, "box": [0, 0, 212, 178]},
+        {"k": "instance", "name": "Tag", "main": "Size=Large, Tone=Red", "props": {"Label": "+50%", "Size": "Large", "Tone": "Red"}, "box": [16, 134, 180, 63]},
+        {"k": "text", "name": "Label", "chars": "+50%", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [16, 130, 180, 76]}
+      ]
+    },
+    "Banner/Boost icon / Size=Bar": {
+      "id": "32629:91", "size": [146, 138],
+      "code": "BoostIcon() in app/src/ui/banner.js (size, art, tag, label, tone); its art BoostArt(), its tag Tag()",
+      "props": {"Art": "32626:12", "Tag": true},
+      "layers": [
+        {"k": "shape", "name": "Disc", "fill": "GLINEAR[var:navy/350 #053183 0, var:navy/600 #0d1b3a 100]", "stroke": "var:cyan/200 #bce8e7", "weight": 9, "radius": 0, "box": [25, 9, 105, 105]},
+        {"k": "instance", "name": "Art", "main": "Banner/Boost art/Coin Boost", "props": {}, "box": [0, 0, 146, 123]},
+        {"k": "instance", "name": "Tag", "main": "Size=Small, Tone=Red", "props": {"Label": "+50%", "Size": "Small", "Tone": "Red"}, "box": [7, 93, 132, 48]},
+        {"k": "text", "name": "Label", "chars": "+50%", "font": "Baloo Regular", "size": 48, "fill": "var:white #ffffff", "box": [7, 81, 132, 76]}
+      ]
+    },
+    "Banner/Boost icon / Size=Mini": {
+      "id": "32629:97", "size": [93, 78],
+      "code": "BoostIcon() in app/src/ui/banner.js (size, art, tag, label, tone); its art BoostArt(), its tag Tag()",
+      "props": {"Art": "32626:12", "Tag": true},
+      "layers": [
+        {"k": "shape", "name": "Disc", "fill": "GLINEAR[var:navy/350 #053183 0, var:navy/600 #0d1b3a 100]", "stroke": "var:cyan/200 #bce8e7", "weight": 6, "radius": 0, "box": [16, 6, 67, 67]},
+        {"k": "instance", "name": "Art", "main": "Banner/Boost art/Coin Boost", "props": {}, "box": [0, 0, 93, 78]}
+      ]
+    },
+    "Banner/Sample game": {
+      "id": "32626:22", "size": [1080, 2208],
+      "code": "not in the code: a stand-in for a partner game under the bar on Figma's screens",
+      "props": {},
+      "layers": [
       ]
     }
   }
