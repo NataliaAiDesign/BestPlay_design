@@ -70,7 +70,9 @@ A feature keeps its own choreography in its stylesheet, with its own timing, and
 job, instead of a keyframe that repeats it:
 
 - **`mo-in`** for every fade, pop and rise: a fade has no setting, a pop starts from a size (`--mo-sx0`, `--mo-sy0`: 0.6, 0.4), a rise
-  from a place (`--mo-x0`, `--mo-y0`, in Figma pixels with `--u`).
+  from a place (`--mo-x0`, `--mo-y0`, in Figma pixels with `--u`). It moves the size, the place and the see-through, never `transform`,
+  and ends on the part's own look, so what a part does with its `transform` still shows once it is in: a press gives, the launch mark
+  grows.
 - **`mo-bump`**: gives a little, grows and comes back (the balance as each coin lands, the debug menu's dot). It is on `transform`, so it
   adds to the place and size the part has of its own.
 - **`mo-twinkle`**: dims a little and comes back (to 0.55; `--mo-dim` for another, the roulette's lights 0.38).
@@ -87,7 +89,7 @@ and `rl-tick-b` are the same on purpose: switching between them plays the pin's 
 <table>
   <thead><tr><th>Where</th><th>Name</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td>The launch</td><td><code>{"splash-pop"}</code>, <code>{"splash-draw"}</code>, <code>{"splash-tick"}</code>, <code>{"splash-ring"}</code>, <code>{"splash-rise"}</code> (<code>{"app/styles.css"}</code>)</td><td>the mark draws itself and the name rises</td></tr>
+    <tr><td>The launch</td><td><code>{"mo-in"}</code>, <code>{"splash-draw"}</code>, <code>{"splash-tick"}</code>, <code>{"splash-ring"}</code>, <code>{"splash-rise"}</code> (<code>{"app/styles.css"}</code>)</td><td>the mark pops from 0.78, draws itself and rings once, and the name rises; the mark grows a little as the launch fades into the Home</td></tr>
     <tr><td>Every screen</td><td><code>{".layer"}</code> (<code>{"app/styles.css"}</code>)</td><td>screens slide over each other (<code>{"--push"}</code>)</td></tr>
     <tr><td>The debug menu</td><td><code>{"mo-bump"}</code> (<code>{"app/styles.css"}</code>)</td><td>the dot on the <b>i</b> gives, over and over, when there is a Suggested next</td></tr>
     <tr><td>Coins, bills, gems</td><td><code>{"flyTo"}</code> (<code>{"app/src/ui/fly.js"}</code>), <code>{"mo-bump"}</code> (<code>{".bump"}</code>, <code>{"app/onboarding.css"}</code>)</td><td>the flight to a balance, the balance giving a little as each lands</td></tr>
@@ -101,7 +103,7 @@ and `rl-tick-b` are the same on purpose: switching between them plays the pin's 
     <tr><td>Tasks, Money Safe</td><td><code>{"mo-in"}</code>, <code>{"tk-land"}</code>, <code>{"tk-wiggle"}</code> (<code>{"app/tasks.css"}</code>)</td><td>a tick and its dot pop from 0.4; the safe lands and wiggles</td></tr>
     <tr><td>Onboarding</td><td><code>{"mo-in"}</code>, <code>{"ob-tap"}</code>, <code>{"ob-arc"}</code>, <code>{"ob-hint-pop"}</code>, <code>{"ob-hint-shine"}</code> (<code>{"app/onboarding.css"}</code>)</td><td>the coach's line comes up 24, the dim, the hand and the waits fade in; the hand taps; coins arc into the pill; Claim! calls for a tap</td></tr>
     <tr><td>First cash out</td><td><code>{"mo-in"}</code>, <code>{"fc-glow"}</code>, <code>{"fc-call"}</code>, <code>{"fc-ring"}</code> (<code>{"app/first-cash.css"}</code>)</td><td>the next tasks slide in from 80 to the right, the popups' pictures and Claimed pop from 0.6; a card glows, the bar calls, the bell rings</td></tr>
-    <tr><td>Referral</td><td><code>{"rf-bnin"}</code>, <code>{"mo-in"}</code>, <code>{"rf-pp-in"}</code>, <code>{"mo-twinkle"}</code> (<code>{"app/referral.css"}</code>)</td><td>the banner's new face; Your rewards comes up 38; the popups, their coins, foxes and bills popping from 0.6 and the rays fading in; the progress dot</td></tr>
+    <tr><td>Referral</td><td><code>{"mo-in"}</code>, <code>{"rf-pp-in"}</code>, <code>{"mo-twinkle"}</code> (<code>{"app/referral.css"}</code>)</td><td>the banner's new face pops from 0.94 (it gives when pressed, even as it pops); Your rewards comes up 38; the popups, their coins, foxes and bills popping from 0.6 and the rays fading in; the progress dot</td></tr>
     <tr><td>Cash Roulette</td><td><code>{"rl-win"}</code>, <code>{"mo-twinkle"}</code>, <code>{"rl-tick-a"}</code>, <code>{"rl-tick-b"}</code>, <code>{"rl-pop"}</code> (<code>{"app/roulette.css"}</code>)</td><td>the winning section; the rim's lights, dimming to 0.38 by turns; the pin; SPINS AVAILABLE</td></tr>
     <tr><td>Help</td><td><code>{"mo-in"}</code>, <code>{"hp-dot"}</code> (<code>{"app/help.css"}</code>)</td><td>a message comes up 20, the feedback fox pops from 0.6; Besty types</td></tr>
     <tr><td>Cash out</td><td><code>{"co-spin"}</code>, <code>{"mo-in"}</code> (<code>{"app/cashout.css"}</code>)</td><td>the spinner; the sheet's content fades in</td></tr>
