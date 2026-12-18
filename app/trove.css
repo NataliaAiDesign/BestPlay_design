@@ -236,9 +236,9 @@
 /* the intro's box on its shadow (alpha/black 50%): it pops in, then hops now and then, as on the Home's banner (box-hop) */
 .tp-shadow { border-radius: 50%; background: var(--p-alpha-black-50); }
 .tp-box { transform-origin: 50% 100%; animation: box-hop 6.2s cubic-bezier(.33, 0, .3, 1) 1.4s infinite; }
-.tp-pop.on .tp-box { animation: tp-pop .5s .08s cubic-bezier(.34, 1.56, .64, 1) both, box-hop 6.2s cubic-bezier(.33, 0, .3, 1) 1.4s infinite; }
+.tp-pop.on .tp-box { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .5s .08s var(--easing-bouncy) both, box-hop 6.2s cubic-bezier(.33, 0, .3, 1) 1.4s infinite; }
 .tp .tp-text { display: flex; align-items: center; justify-content: center; white-space: normal; line-height: 1.25; text-wrap: balance; }
-.tp-pop.on .tp-art { animation: tp-pop .5s .08s cubic-bezier(.34, 1.56, .64, 1) both; }
+.tp-pop.on .tp-art { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .5s .08s var(--easing-bouncy) both; }
 /* Trove/Qualification: Passed cyan/450, Missed and Event Ended red/700, rounded 70 (Event Ended under the title on Previous rewards) */
 .tp-qual { border-radius: calc(70 * var(--u)); color: var(--p-white); }
 .tp-qual.passed { background: var(--p-cyan-450); }
@@ -263,18 +263,18 @@
 }
 /* You won, all solid (no see-through boxes): the card's top green/400 down to its hill, the title Bold 100 white on it */
 .tp-head path { fill: var(--p-green-400); }
-/* Trove/Prize: the sack tipped 12.8 degrees in its frame (Pot), the sparks twinkle over it (as the onboarding's reward: ob-twinkle,
-   onboarding.css); the plaque teal/700, rimmed 8 in yellow/200 inside, rounded 95, at least 560 wide, 70 each side of the prize */
+/* Trove/Prize: the sack tipped 12.8 degrees in its frame (Pot), the sparks twinkle over it (mo-twinkle, motion.css); the plaque teal/700,
+   rimmed 8 in yellow/200 inside, rounded 95, at least 560 wide, 70 each side of the prize */
 .tp-pot { overflow: hidden; }
 .tp-pot > img { transform-origin: 0 0; rotate: 12.8deg; }
-.tp-sparks { mix-blend-mode: screen; animation: ob-twinkle 2.6s ease-in-out infinite; pointer-events: none; }
+.tp-sparks { mix-blend-mode: screen; animation: mo-twinkle 2.6s ease-in-out infinite; pointer-events: none; }
 .tp-plaque { position: absolute; left: 0; right: 0; top: calc(var(--y) * var(--u)); height: calc(var(--h) * var(--u)); display: flex; justify-content: center; }
 .tp-plaque > span { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-width: calc(560 * var(--u)); height: 100%;
   padding: 0 calc(70 * var(--u)); border-radius: calc(95 * var(--u)); background: var(--p-teal-700); box-shadow: inset 0 0 0 calc(8 * var(--u)) var(--p-yellow-200);
   font-size: calc(100 * var(--u)); line-height: 1.57; white-space: nowrap; }
-.tp-pop.on .tp-won-title { animation: tp-drop .5s .05s cubic-bezier(.34, 1.56, .64, 1) both; }
-.tp-pop.on .tp-pot { animation: tp-pop .5s .12s cubic-bezier(.34, 1.56, .64, 1) both; }
-.tp-pop.on .tp-plaque { animation: tp-pop .45s .3s cubic-bezier(.34, 1.56, .64, 1) both; }
+.tp-pop.on .tp-won-title { --mo-y0: calc(-60 * var(--u)); animation: mo-in .5s .05s var(--easing-bouncy) both; }
+.tp-pop.on .tp-pot { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .5s .12s var(--easing-bouncy) both; }
+.tp-pop.on .tp-plaque { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .45s .3s var(--easing-bouncy) both; }
 
 /* Trove/Claim: alpha/black 75% over the Home with the top strip lit (the hole), and Trove/Prize where You won! had it (.tp-body, as the
    popup's card): it stays put as the popup goes, then the money flies from the pot to Cash out (ui/fly.js) */
@@ -283,8 +283,6 @@
 .tp-hole { position: absolute; inset: 0; background: var(--p-alpha-black-75); }
 .tp-claim.holed .tp-hole { inset: auto; left: var(--hx); top: var(--hy); width: var(--hw); height: var(--hh); background: none; box-shadow: 0 0 0 200vmax var(--p-alpha-black-75); }
 .tp-body.tp-claim-art { scale: var(--k, 1); transition: none; }
-@keyframes tp-pop { from { scale: .4; opacity: 0; } }
-@keyframes tp-drop { from { translate: 0 calc(-60 * var(--u)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .tp-body, .tp-pop, .tp-claim, .emb .tt-fill { transition: none; }
   .tp-pop.on .tp-art, .tp-pop.on .tp-won-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks, .tp-box, .tp-pop.on .tp-box,

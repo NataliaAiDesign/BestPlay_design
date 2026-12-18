@@ -42,9 +42,8 @@
 .tk-play.done { margin: 0; background: var(--p-green-450); }
 .tk-track i { transition: width .5s cubic-bezier(.33, 0, .3, 1); }
 .tk-safe-fill { transition: width .6s cubic-bezier(.33, 0, .3, 1); }
-.tk-tick { animation: tk-tick .4s cubic-bezier(.34, 1.56, .64, 1) both; }
-.tk-dot.done { animation: tk-tick .3s ease-out both; }
-@keyframes tk-tick { from { scale: .4; opacity: 0; } to { scale: 1; opacity: 1; } }
+.tk-tick { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .4s var(--easing-bouncy) both; }
+.tk-dot.done { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .3s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .tk-track i, .tk-safe-fill { transition: none; } .tk-tick, .tk-dot.done { animation: none; } }
 
 /* ---------- the safe (its own picture over the header, its place filled in behind it): once the screen is in place it lands with a

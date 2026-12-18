@@ -16,7 +16,7 @@
 .fc-layer { z-index: 61; }
 .fc-pop .t { font-weight: 700; }
 .fc-card { border-radius: calc(70 * var(--u)); background: var(--p-white); }
-.fc-art { pointer-events: none; animation: ob-pop .5s .1s cubic-bezier(.34, 1.56, .64, 1) both; }
+.fc-art { pointer-events: none; --mo-sx0: .6; --mo-sy0: .6; animation: mo-in .5s .1s var(--easing-bouncy) both; }
 /* the phone's own ask: its look, not ours (a light card, the bell in blue, two wide buttons) */
 .fc-sys { border-radius: calc(56 * var(--u)); background: var(--p-blue-50); }
 .fc-pop .fc-sys-title { white-space: normal; line-height: 1.26; font-weight: 500; color: var(--p-navy-350); }
@@ -96,10 +96,9 @@
 .fc-task-btn.go { background: var(--p-blue-550); --ring: var(--p-blue-550); }
 .fc-task-btn .ob-vid { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
 .fc-task-veil { box-sizing: border-box; border: calc(5 * var(--u)) solid var(--p-green-150); border-radius: calc(32 * var(--u)); background: var(--p-green-800); opacity: .74; }
-.fc-task-claimed { color: var(--p-green-100); animation: ob-pop .4s cubic-bezier(.34, 1.56, .64, 1) both; }
+.fc-task-claimed { color: var(--p-green-100); --mo-sx0: .6; --mo-sy0: .6; animation: mo-in .4s var(--easing-bouncy) both; }
 /* the next set of tasks comes in: its rows slide in from the right, one after another */
-.fc-task.in { animation: fc-task-in .45s calc(var(--row) * 90ms) cubic-bezier(.22, 1, .36, 1) both; }
-@keyframes fc-task-in { from { opacity: 0; transform: translateX(calc(80 * var(--u))); } }
+.fc-task.in { --mo-x0: calc(80 * var(--u)); animation: mo-in .45s calc(var(--row) * 90ms) cubic-bezier(.22, 1, .36, 1) both; }
 
 /* Turn on notifications, under the card: blue, the white bell, what it pays on the orange chip */
 .hm-btn.fc-abar { width: calc(1038 * var(--u)); height: calc(116 * var(--u)); border-radius: calc(46 * var(--u)); color: var(--p-white);

@@ -90,7 +90,7 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 /* ---------- Help/Chat widget: 235 across, green/300 with a 5 px white ring and a shadow, 22 from the right ---------- */
 .hp-wroom { position: absolute; z-index: -1; left: 0; right: 0; top: calc(var(--safe-t) + 200 * var(--u)); bottom: calc(max(var(--safe-b), 40 * var(--u)) + 40 * var(--u)); pointer-events: none; visibility: hidden; }
 .hp-widget { position: absolute; z-index: 5; right: calc(22 * var(--u)); bottom: calc(max(var(--safe-b), 40 * var(--u)) + 40 * var(--u)); display: grid; place-items: center; width: calc(235 * var(--u)); height: calc(235 * var(--u)); border-radius: 50%; background: var(--p-green-300); color: var(--p-white);
-  box-shadow: 0 0 0 calc(5 * var(--u)) var(--p-white), 0 calc(10 * var(--u)) calc(24 * var(--u)) var(--p-alpha-black-25); touch-action: none; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), opacity .2s, left .3s ease, right .3s ease, top .3s ease; }
+  box-shadow: 0 0 0 calc(5 * var(--u)) var(--p-white), 0 calc(10 * var(--u)) calc(24 * var(--u)) var(--p-alpha-black-25); touch-action: none; transition: transform .25s var(--easing-bouncy), opacity .2s, left .3s ease, right .3s ease, top .3s ease; }
 .hp-widget .hp-ic { width: calc(110 * var(--u)); height: calc(105 * var(--u)); }
 /* the lists keep their last row clear of it */
 .screen.hp:has(.hp-widget) .hp-scroll { padding-bottom: calc(max(var(--safe-b), 40 * var(--u)) + 330 * var(--u)); }
@@ -163,11 +163,10 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-yn button { width: calc(275 * var(--u)); height: calc(116 * var(--u)); border-radius: calc(58 * var(--u)); border: calc(3 * var(--u)) solid var(--p-blue-550); font: 700 calc(42 * var(--u)) / 1 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); text-align: center; }
 .hp-yn .yes { background: var(--p-blue-550); color: var(--p-white); }
 .hp-yn .no { background: var(--p-white); color: var(--p-blue-550); }
-.hp-fb.done img { width: calc(260 * var(--u)); height: calc(260 * var(--u)); object-fit: contain; animation: hp-pop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+.hp-fb.done img { width: calc(260 * var(--u)); height: calc(260 * var(--u)); object-fit: contain; --mo-sx0: .6; --mo-sy0: .6; animation: mo-in .45s var(--easing-bouncy) both; }
 .hp-fb.done > b { margin-top: calc(24 * var(--u)); }
 .hp-fb.done > span { margin-top: calc(10 * var(--u)); color: var(--p-grey-500); font-size: calc(42 * var(--u)); font-weight: 500; }
 .hp-undo { margin-top: calc(30 * var(--u)); padding: calc(14 * var(--u)) calc(30 * var(--u)); color: var(--p-blue-550); font-size: calc(36 * var(--u)); font-weight: 700; }
-@keyframes hp-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hp-fb.done img { animation: none; } }
 
 /* ---------- the chat ---------- */
@@ -188,12 +187,11 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-day { display: flex; align-items: center; gap: calc(30 * var(--u)); margin: 0 0 calc(10 * var(--u)); color: var(--p-grey-500); font-size: calc(42 * var(--u)); font-weight: 500; }
 .hp-day::before, .hp-day::after { content: ""; flex: 1; height: calc(2 * var(--u)); background: var(--p-grey-100); }
 /* Help/Bubble: Besty's blue/50 with its picture 131 before it, yours blue/125 on the right; 40 round, Medium 42, at most 616 wide */
-.hp-msg { display: flex; align-items: flex-start; gap: calc(40 * var(--u)); animation: hp-in .3s ease-out both; }
+.hp-msg { display: flex; align-items: flex-start; gap: calc(40 * var(--u)); --mo-y0: calc(20 * var(--u)); animation: mo-in .3s ease-out both; }
 .hp-msg.you { justify-content: flex-end; }
 .hp-bub { display: flex; flex-direction: column; gap: calc(18 * var(--u)); max-width: calc(616 * var(--u)); padding: calc(32 * var(--u)) calc(40 * var(--u)); border-radius: calc(40 * var(--u)); background: var(--p-blue-50); font-size: calc(42 * var(--u)); font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; white-space: pre-wrap; }
 .hp-msg.you .hp-bub { max-width: calc(760 * var(--u)); background: var(--p-blue-125); }
 .hp-bub p { margin: 0; }
-@keyframes hp-in { from { transform: translateY(calc(20 * var(--u))); opacity: 0; } to { transform: none; opacity: 1; } }
 /* a question Besty found: a small white card in the bubble */
 .hp-link { display: flex; align-items: center; gap: calc(24 * var(--u)); padding: calc(18 * var(--u)) calc(24 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u)); border-radius: calc(30 * var(--u)); background: var(--p-white); font-size: calc(36 * var(--u)); font-weight: 700; line-height: 1.25; text-align: left; white-space: normal; }
 .hp-link .hp-tile { width: calc(90 * var(--u)); height: calc(90 * var(--u)); }
