@@ -10,7 +10,9 @@ export default {
         "fox on the bills (a picture) over the purple card, the Title, the Amount in gold with the bills by it, a Line and the green " +
         "button. Welcome: the cash onboarding's welcome reward (Welcome Reward, the +$0.50 counting up, Claim Now!, with the video tag " +
         "when a video plays first: Video). Congrats: the first cash out is ready (Congrats, the balance, Cash Out Now!, which opens the " +
-        "first cash out's sheet; a tap off the card goes back to the Home). The Title and the Line go together, the flow's words for " +
+        "first cash out's sheet; a tap off the card goes back to the Home). Collected: once Mission complete is claimed and the card " +
+        "goes, Congrats with the card's $5 (counting up), You collected your first $5! and Keep Playing, back to the Home, as a tap off " +
+        "the card is. The Title and the Line go together, the flow's words for " +
         "each. It replaces First cash out/Unlocked popup, which the app no longer draws.",
       "First cash out/Cash popup",
     ),
@@ -18,15 +20,16 @@ export default {
     layout: "padded",
   },
   argTypes: {
-    kind: { name: "Title", control: "inline-radio", options: ["Welcome", "Congrats"], labels: { Welcome: "Welcome Reward", Congrats: "Congrats" },
+    kind: { name: "Title", control: "inline-radio", options: ["Welcome", "Congrats", "Collected"], labels: { Welcome: "Welcome Reward", Congrats: "Congrats", Collected: "Congrats, the card's $5" },
       description: "With its Line" },
     amount: { name: "Amount", control: "text" },
     ad: { name: "Video", control: "boolean", if: { arg: "kind", eq: "Welcome" } },
   },
   args: { kind: "Congrats", amount: "$10.15", ad: false },
   render: ({ kind, amount, ad }) => html`<${CashPopup} kind=${kind} amount=${amount} ad=${kind === "Welcome" && ad}
-    onAction=${() => {}} onContinue=${kind === "Congrats" ? () => {} : undefined} />`,
+    onAction=${() => {}} onContinue=${kind !== "Welcome" ? () => {} : undefined} />`,
 };
 
 export const Congrats = {};
 export const Welcome = { name: "Welcome Reward", args: { kind: "Welcome", amount: "+$0.50", ad: true } };
+export const Collected = { name: "Congrats, the card's $5", args: { kind: "Collected", amount: "$5.00" } };

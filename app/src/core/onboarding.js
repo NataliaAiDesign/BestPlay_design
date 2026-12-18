@@ -6,13 +6,14 @@
 
    card:    "tasks" | "complete" | null     the card on the Home: the tasks in sets of three (FLOW.cash.card.set), a set all in sight,
                                             the next set once its three are claimed; then Mission complete alone; null once Mission
-                                            complete is claimed, the card's $5 collected: the card goes
+                                            complete is claimed, the card's $5 collected: the card goes (and Congrats says so: popup)
    t, m[i]: the task the run is on (its set is the one on the card, setOf), and where each is: "next" (it has just come in; the first
             of a set: the whole set is coming in), "go" (Go!), "claim" (played: Claim!, with a video), "claimed" (Claimed!)
    step:    null | "tour" (first: the dim with a part of the Home's head lit, a line, Tap to go NEXT; tour: which of the three,
             FLOW.cash.tour.lines) | "intro" (the card lit until a tap) | "coach" (the task lit, its line, the hand on its button: the first
             and the second task have one) | "bar" (after the welcome reward: the first cash out's bar lit and a line)
-   popup:   null | "reward"                 the welcome reward
+   popup:   null | "reward" | "collected"   the welcome reward; Congrats with the card's $5, once Mission complete is claimed and the card
+                                            has gone (not when the first cash out is ready then: its own Congrats comes)
    wait:    null | "store" | "ad"           over the dim: the game opening in the App Store, a rewarded video playing
    coins:   the coin balance (the Home's coins turn into cash: core/first-cash.js)
    The welcome reward, the tasks and Mission complete pay cash (FLOW.cash), which flies as bills to the first cash out's bar and to the
@@ -51,15 +52,16 @@ addEventListener("online", emit);
 addEventListener("offline", emit);
 
 // what only the screen can do: where something is (a rect in the page, or null), flying bills from there to the bars (flyCash), and the
-// ask for notifications (alerts: core/first-cash.js answers it, once the player has answered)
-export const hooks = { rect: () => null, flyCash: () => Promise.resolve(), alerts: () => Promise.resolve(false) };
+// ask for notifications (alerts: core/first-cash.js answers it, once the player has answered), and whether the first cash out is ready
+// (ready: core/first-cash.js)
+export const hooks = { rect: () => null, flyCash: () => Promise.resolve(), alerts: () => Promise.resolve(false), ready: () => false };
 
 function fresh(at) {
   return { id: ++runs, at, coins: CASH.coins, card: "tasks", t: 0, m: TASKS.map(() => "go"), step: null, tour: 0,
     popup: null, wait: null, busy: false, flying: false, next: null };
 }
 
-const T = { claimed: 1300, next: 800, store: 2200, video: 1900 };
+const T = { claimed: 1300, next: 800, store: 2200, video: 1900, collected: 600 };
 
 // the bills fly to the bars, and the wallet has the cash once they have landed
 async function flyCash(s, from, amount) {
@@ -128,13 +130,17 @@ async function claimTask(s, i) {
   if (alive(s)) claimed(s, i);
 }
 
-// Mission complete's Claim!: its video, the cash, and the card goes: its $5 is collected
+// Mission complete's Claim!: its video, the cash, and the card goes: its $5 is collected, and Congrats says so (unless the first cash
+// out is ready by then: its own Congrats comes)
 async function bonus(s) {
   s.busy = true; emit();
   await video(s); if (!alive(s)) return;
   await flyCash(s, hooks.rect('[data-fly="complete"]'), CASH.complete);
   if (!alive(s)) return;
-  s.busy = false; s.card = null; emit();
+  s.card = null; emit();
+  await sleep(T.collected); if (!alive(s)) return;
+  if (!hooks.ready()) s.popup = "collected";
+  s.busy = false; emit();
 }
 
 // the welcome reward's Claim Now!: its video, then the cash
@@ -194,7 +200,9 @@ export const onboarding = {
     } else if (st === "claim") { s.step = null; claimTask(s, i); }
   },
   rewardOk() { const s = S; if (s && s.popup === "reward" && !s.busy) claimReward(s); },
-  // Mission complete's Claim!: a video, then the cash; the card goes
+  // Congrats with the card's $5: Keep Playing, or a tap off the card, goes back to the Home
+  collectedOk() { const s = S; if (s && s.popup === "collected") { s.popup = null; emit(); } },
+  // Mission complete's Claim!: a video, then the cash; the card goes, then Congrats with its $5
   claimComplete() { const s = S; if (s && !s.busy && s.card === "complete") bonus(s); },
   // the tour of the head at the start: a tap anywhere goes on to its next part, then to the card lit
   tourNext() { const s = S; if (s && s.step === "tour") { if (++s.tour >= CASH.tour.lines.length) s.step = "intro"; emit(); } },

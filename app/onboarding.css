@@ -15,7 +15,8 @@
 .ob-btn:focus-visible { outline: 2px solid var(--p-white); outline-offset: 2px; }
 .ob-btn .ob-vid { position: relative; left: auto; top: auto; flex: none; }
 /* the hint: every button the flow wants pressed (the tasks' Claim!, the popups' Claim! and Turn on, the bar once the cash out is ready)
-   breathes a gold outline until it is pressed: Highlight (mo-highlight, motion.css), as the Treasure Trove's Open does */
+   calls for a tap until it is pressed: Highlight (mo-highlight, motion.css), as the Treasure Trove's Open does. A green button breathes a gold
+   outline; a blue one (Get $0.50, GO!) takes mo-shine instead, a light running across it as it bounces a little, since gold sits badly on blue */
 .ob-vid { overflow: visible; filter: drop-shadow(0 calc(3 * var(--u)) 0 var(--p-alpha-black-40)); }
 .ob-vid .bg { fill: var(--p-white); stroke: var(--p-blue-700); stroke-width: 2; }
 .ob-vid .play { fill: var(--p-black); }

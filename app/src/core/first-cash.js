@@ -215,8 +215,10 @@ export const firstCash = {
   },
 };
 
-// the onboarding asks through this run (it does not know it): after the coach on the bar, the ask; whatever the answer, Task 2
+// the onboarding asks through this run (it does not know it): after the coach on the bar, the ask; whatever the answer, Task 2. And once
+// Mission complete is claimed, whether the first cash out is ready: then its Congrats comes, not the card's
 obHooks.alerts = () => firstCash.ask("onboarding");
+obHooks.ready = () => isReady(S);
 
 // the app coming back to the front is an app open
 document.addEventListener("visibilitychange", () => { if (!document.hidden) firstCash.appOpen(); });

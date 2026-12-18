@@ -3,14 +3,14 @@
    is the layer over the Home (OnboardingLayer): the tour of the Home's head first (TourCoach: the coins, the coins turning into cash,
    Double Your Coins, each lit with its line), the coach on the card (CashCoach: the card lit, then the first and the second task lit with
    their line and the hand; a tap anywhere goes on), the welcome reward (CashPopup's Welcome, screens/first-cash-ui.js), the coach on the
-   first cash out's bar after it (BarCoach), and the waits for the App Store (or the game, when an earlier task opened it) and a video. The bar itself and its popups are
+   first cash out's bar after it (BarCoach), Congrats with the card's $5 once Mission complete is claimed (CashPopup's Collected), and the waits for the App Store (or the game, when an earlier task opened it) and a video. The bar itself and its popups are
    screens/first-cash-ui.js.
 
    Everything is in the Home's own system (home.css): Figma pixels times --u, placed with the numbers Figma gives, the type scale and the
    colours of the shared palette (--p-..., as in Figma). What they say is FLOW.cash (design-system/onboarding-flow.json); this file is how
    it looks. */
 import { html, useState, useEffect, useLayoutEffect } from "../../vendor/htm-preact.js";
-import { onboarding, hooks, payOf } from "../core/onboarding.js";
+import { onboarding, hooks, payOf, cardCash } from "../core/onboarding.js";
 import { fmt, fill } from "../core/format.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { hm, useRemaining } from "../core/clock.js";
@@ -170,7 +170,7 @@ function PopupHost({ s }) {
     return () => clearTimeout(t);
   }, [s.popup]);
   const kind = s.popup || last;
-  return kind === "reward" ? html`<${CashReward} s=${s} live=${!!s.popup} />` : null;
+  return kind === "reward" ? html`<${CashReward} s=${s} live=${!!s.popup} />` : kind === "collected" ? html`<${CashCollected} live=${!!s.popup} />` : null;
 }
 
 // the welcome reward: the cash popup's Welcome (screens/first-cash-ui.js), +$0.50 counting up; its bills fly to the bars
@@ -178,6 +178,14 @@ function CashReward({ s, live }) {
   const n = useCount(payOf(0), { ms: 800, from: 0 });
   return html`<${CashPopup} kind="Welcome" amount=${"+" + fmt.cash(n)} live=${live} off=${s.busy || !live} ad=${onboarding.videoReady}
     fly="reward" onAction=${() => onboarding.rewardOk()} />`;
+}
+
+// Congrats once Mission complete is claimed and the card has gone: the cash popup as at $10, the card's $5 counting up; Keep Playing
+// or a tap off the card goes back to the Home
+function CashCollected({ live }) {
+  const n = useCount(cardCash(null).total, { ms: 800, from: 0 });
+  return html`<${CashPopup} kind="Collected" amount=${fmt.cash(n)} live=${live} off=${!live}
+    onAction=${() => onboarding.collectedOk()} onContinue=${() => onboarding.collectedOk()} />`;
 }
 
 // a popup is h Figma pixels tall: on a screen shorter than that (and a margin) it is drawn smaller, whole (the first cash out's popups too)
@@ -205,16 +213,18 @@ function Wait({ s }) {
 
 /* ---------- Play on the website: what a player taps next ----------
    The web-app page (tools/src/webapp.html, through core/embed.js) plays the first cash out (screens/first-cash-ui.js), which asks this
-   what to tap in the onboarding: a tap anywhere on the tour and the coach, Go! and Claim! on the card, Claim Now! on the welcome reward.
-   null: wait (bills flying, a video, the App Store, a task coming in). "done" once the card is gone. A fresh one for every run. */
+   what to tap in the onboarding: a tap anywhere on the tour and the coach, Go! and Claim! on the card, Claim Now! on the welcome reward,
+   Keep Playing on Congrats with the card's $5. null: wait (bills flying, a video, the App Store, a task coming in). "done" once the card
+   is gone and its Congrats put away. A fresh one for every run. */
 export function onboardingStory() {
   const q = (sel) => document.querySelector(sel);
   return () => {
     const s = onboarding.state;
-    if (!s || !s.card) return "done";
+    if (!s) return "done";
     if (s.busy || s.wait || s.flying) return null;
     if (s.step) return q(".ob-tap");
     if (s.popup) return q(".ob-pop.on .ob-btn:not(:disabled)");
+    if (!s.card) return "done";
     return q(".fc-ccard .ob-btn:not(:disabled)");
   };
 }
