@@ -3,6 +3,8 @@
   python3 tools/build.py           tokens.css, components, the flows, the web-app page, previews and the home page
   python3 tools/build.py --site    the same, then the published site in dist/ (what GitHub Pages serves)
   python3 tools/build.py --check   rebuild, then fail if a committed file changed (CI runs this)
+  python3 tools/build.py --artifact [flow]   the site in dist/ as a Claude artifact, opening on that flow, and
+                                   artifact-files.json: its files as publish_files takes them (README, "Sharing as an artifact")
 
 Sources                                   Generated
 design-system/tokens.json            ->   design-system/tokens.css
@@ -397,6 +399,29 @@ def cashout_flow():
           % (note, json.dumps(f, indent=1, ensure_ascii=False)))
 
 
+def artifact(flow):
+    """dist/ as a Claude artifact: the site as --site writes it, opening on `flow` when the link has no #hash (the Claude app's
+    pane drops it), and artifact-files.json at the root: every file of dist/ as publish_files takes it, its path in the artifact
+    ("as") and on this computer ("path"). The artifact is the site itself, so it looks and plays like it."""
+    out = P('dist')
+    page = read(os.path.join(out, 'index.html'))
+    if flow:
+        flows = re.findall(r'<a href="#[\w-]+" data-sub="([\w-]+)"', page)
+        if flow not in flows:
+            sys.exit('No flow "%s" on the Flows tab. Its flows: %s' % (flow, ', '.join(flows)))
+        first = 'var PROTO = document.querySelector("#protos .sublist a").getAttribute("data-sub");'
+        if page.count(first) != 1:
+            sys.exit('website/index.html has lost its `var PROTO = ...` line (the first flow): --artifact sets it.')
+        page = page.replace(first, 'var PROTO = %s;   // the flow this artifact opens on (tools/build.py --artifact)' % json.dumps(flow))
+        write(os.path.join(out, 'index.html'), page)
+    files = sorted(os.path.relpath(os.path.join(d, n), out).replace(os.sep, '/')
+                   for d, _, names in os.walk(out) for n in names if not n.startswith('.'))
+    write(P('artifact-files.json'), json.dumps([{'as': f, 'path': os.path.join(out, *f.split('/'))} for f in files], indent=1) + '\n')
+    print('artifact: %d files in artifact-files.json, opening on %s' % (len(files), flow or 'the first flow'))
+    if len(files) > 256:
+        print('publish_files takes 256 files a call: publish the first 256, then the rest to the same artifact (its slug and version).')
+
+
 def build_all(with_site=False):
     tokens_css(); onboarding_flow(); cashout_flow(); bundle_js(); components(); webapp_page(); previews(); home_page(); check_website_sections()
     if with_site: site()
@@ -404,11 +429,14 @@ def build_all(with_site=False):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    build_all('--site' in args)
+    build_all('--site' in args or '--artifact' in args)
+    if '--artifact' in args:
+        rest = args[args.index('--artifact') + 1:]
+        artifact(rest[0] if rest and not rest[0].startswith('-') else None)
     if '--check' in args:
         r = subprocess.run(['git', 'status', '--porcelain', '--'] + GENERATED, cwd=ROOT, capture_output=True, text=True)
         if r.returncode:   # git could not say (no .git, "dubious ownership", ...): an empty answer would read as "up to date"
             sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
-    print('built: tokens.css, components, the flows, the web-app page, previews, website/index.html' + (', dist/' if '--site' in args else ''))
+    print('built: tokens.css, components, the flows, the web-app page, previews, website/index.html' + (', dist/' if '--site' in args or '--artifact' in args else ''))

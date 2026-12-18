@@ -10,3 +10,6 @@ __pycache__/
 # impeccable downloads its engine binary here on first run
 .claude/skills/impeccable/scripts/bin/
 node_modules/
+
+# tools/build.py --artifact: the list of dist/ for publish_files
+artifact-files.json
