@@ -46,7 +46,7 @@
 
 /* ---------- Events ---------- */
 .ev-head { position: relative; flex: none; height: calc(553 * var(--u)); }   /* the picture is 507 tall, the page shows under it */
-.ev-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center; gap: calc(23 * var(--u)); padding: calc(42 * var(--u)) 0; }
+.ev-scroll { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center; gap: calc(23 * var(--u)); padding: calc(42 * var(--u)) 0; }
 .ev-card { position: relative; flex: none; width: calc(1038 * var(--u)); }
 .ev-row { position: relative; height: calc(105 * var(--u)); }
 .ev-row h2.t { font-weight: 700; }

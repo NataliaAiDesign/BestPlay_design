@@ -86,6 +86,9 @@ type and panels, and shows the app as it runs or with its own pictures.
   Stretch in, Edge light, Badge clear): `app/motion.css` and `app/src/ui/motion.js`, a Storybook page each under Motion, and every
   animation of the app on the Storybook's Motion page (`storybook/docs/foundations/Motion.mdx`). Use one before writing a new
   keyframe; timing from the tokens, colours from the palette.
+- A bell rings, by default: every bell the app draws swings with `mo-bell` (every 2.6 s, still with reduced motion), as its
+  component's own (`First cash out/Bell`, `Trove/Bell`), so a design gets it without asking. A new bell is one of those components,
+  or its own component takes `mo-bell`. A bell inside a picture (an illustration) is the picture's and stays still.
 - Once an issue is fixed, what showed it goes: the designer's sketch or copy of a component (a loose frame beside the
   components, such as the Event Ended banner drawn for `Home/Event banner`'s `Ended`), and any old layer, frame or file the fix
   replaced. Nothing is kept for later.

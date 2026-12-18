@@ -123,6 +123,9 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   helpers in `app/src/ui/motion.js`, each a page under **Motion** in the Storybook, and every animation of the app listed on the
   Storybook's Motion page (`storybook/docs/foundations/Motion.mdx`). Use a piece before writing a new keyframe; its timing from the
   tokens (`--easing-*`, `--duration-*`), its colours from the palette (`--mo-glow: var(--p-…)`).
+- **A bell rings, by default.** Every bell the app draws swings with `mo-bell` (every 2.6 s, still with reduced motion), as its
+  component's own (`First cash out/Bell`, `Trove/Bell`), so a design gets it without asking. A new bell is one of those components,
+  or its own component takes `mo-bell`. A bell inside a picture (an illustration) is the picture's and stays still.
 - **Don't add elements that are not in the design.**
 - **Clean up after a fix.** Once an issue is fixed, what showed it goes: the designer's sketch or copy of a component (a loose
   frame beside the components, such as the Event Ended banner drawn for `Home/Event banner`'s `Ended`), and any old layer, frame or

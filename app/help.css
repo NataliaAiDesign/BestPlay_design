@@ -14,7 +14,7 @@
 /* All questions: the design's 56 between the search box and the heading is under the box, so the list goes 56 under it, not against it */
 .screen.hp > .hp-search { margin-bottom: calc(56 * var(--u)); }
 .hp-search + .hp-scroll > .hp-h:first-child { margin-top: 0; }
-.hp-scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: calc(120 * var(--u)); }
+.hp-scroll { position: relative; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: calc(120 * var(--u)); }
 .hp-scroll::-webkit-scrollbar { display: none; }
 .hp b { font-weight: 700; }
 .hp-ic { display: inline-block; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
@@ -183,7 +183,7 @@ h1.hp-hero-t { letter-spacing: calc(1.8 * var(--u)); }
 .hp-who i { flex: none; width: calc(25 * var(--u)); height: calc(25 * var(--u)); border-radius: 50%; background: var(--p-green-200); }
 .hp-who .off i { background: var(--p-grey-200); }
 /* the log: TODAY (Medium 42 grey/500 on a blue/100 line: grey/200 was 2:1 on white), the turns 30 apart */
-.hp-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(40 * var(--u)) calc(50 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u)); }
+.hp-log { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: calc(30 * var(--u)); padding: calc(40 * var(--u)) calc(50 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u)); }
 .hp-day { display: flex; align-items: center; gap: calc(30 * var(--u)); margin: 0 0 calc(10 * var(--u)); color: var(--p-grey-500); font-size: calc(42 * var(--u)); font-weight: 500; }
 .hp-day::before, .hp-day::after { content: ""; flex: 1; height: calc(2 * var(--u)); background: var(--p-blue-100); }
 /* Help/Bubble: Besty's blue/50 with its picture 131 before it, yours blue/125 on the right; 40 round, Medium 42, at most 616 wide */

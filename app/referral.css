@@ -63,7 +63,7 @@
 .rf-bal img { width: calc(50.8 * var(--u)); height: calc(75.7 * var(--u)); object-fit: contain; }
 
 /* what scrolls under the header; the rows are 44 from each side */
-.rf-scroll { position: absolute; left: 0; right: 0; top: calc(461.7 * var(--u) + var(--rf-pad)); bottom: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+.rf-scroll { position: absolute; left: 0; right: 0; top: calc(461.7 * var(--u) + var(--rf-pad)); bottom: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   padding: 0 calc(44 * var(--u)) calc(52 * var(--u) + var(--safe-b)); }
 .rf-head.pass + .rf-scroll { top: calc(472.7 * var(--u) + var(--rf-pad)); }
 .rf-scroll.cta { padding-bottom: calc(293 * var(--u) + 40 * var(--u) + max(0px, var(--safe-b) - 18px)); }

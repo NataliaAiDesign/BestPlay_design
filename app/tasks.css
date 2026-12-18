@@ -6,7 +6,7 @@
 .screen.tk-safe { background: var(--p-yellow-200); --s-band: var(--p-amber-400); }
 .tk-head { position: relative; flex: none; height: calc(551 * var(--u)); }
 .tk-tasks .tk-head { background: var(--p-blue-550); }
-.tk-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(31 * var(--u));
+.tk-list { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(31 * var(--u));
   padding: calc((var(--first) - 551) * var(--u)) 0 calc(60 * var(--u) + var(--safe-b, 0px)) calc(46 * var(--u)); }
 
 /* a task: Figma "Style_1", tasks/card with a 6 px tasks/card-edge inside and a soft navy shadow */

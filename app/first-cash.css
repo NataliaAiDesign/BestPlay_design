@@ -7,8 +7,9 @@
 
 /* the bills fly to the end of the bar's fill (a place, not drawn); as cash lands the Track glows (Bar glow, motion.css) */
 .fc-tip { pointer-events: none; }
-/* the bell of the ask (First cash out/Bell) */
-.fc-bell { overflow: visible; }
+/* the bell (First cash out/Bell), wherever it is drawn: the notifications popup, the phone's ask, the alerts bar. Like every bell of the
+   app it rings every 2.6 s, swinging from its top less each time (mo-bell, motion.css, as the Trove's); still with reduced motion */
+.fc-bell { overflow: visible; transform-origin: 50% 10%; animation: mo-bell 2.6s ease-in-out 1s infinite; }
 .fc-bell .body, .fc-bell .clap { fill: var(--p-blue-550); }   /* Look Phone */
 
 /* ---------- the popups (on .ob-pop) ---------- */
@@ -102,8 +103,6 @@
 .hm-btn.fc-abar { width: calc(1038 * var(--u)); height: calc(116 * var(--u)); border-radius: calc(46 * var(--u)); color: var(--p-white);
   background: linear-gradient(90deg, var(--p-cyan-450), var(--p-blue-450)); box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) var(--p-alpha-black-50); }
 .fc-abar-chip { border-radius: calc(61 * var(--u)); background: linear-gradient(180deg, var(--p-amber-200), var(--p-amber-400)); }
-/* the bell rings every 2.6 s as the Trove's does (mo-bell, motion.css) */
-.fc-abar .fc-bell { transform-origin: 50% 10%; animation: mo-bell 2.6s ease-in-out 1s infinite; }
 
 /* ---------- the first cash out's sheet: up from the foot over the dimmed Home ---------- */
 .fc-sheet-wrap { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
@@ -184,6 +183,6 @@
 @keyframes fc-spin { to { rotate: 1turn; } }
 @media (prefers-reduced-motion: reduce) {
   .fc-cfill, .fc-ccard-fill, .fc-sheet-dim, .fc-sheet-bg, .fc-sheet-body, .fc-push { transition: none; }
-  .fc-abar .fc-bell, .fc-art, .fc-task-claimed, .fc-task.in, .fc-sheet-c { animation: none !important; }
+  .fc-bell, .fc-art, .fc-task-claimed, .fc-task.in, .fc-sheet-c { animation: none !important; }
   .fc-spin { animation-duration: 2.4s; }
 }
