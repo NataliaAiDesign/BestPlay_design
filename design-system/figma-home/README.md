@@ -147,7 +147,7 @@ chat in `app/src/core/help.js`), styled in `app/help.css`.
 | `Help/Answer head` (`Icon`, `Title`, `Subtitle`; `Help/Back` Picture inside) | `AnswerHead()` (it stays put, the answer scrolls under it); `.hp-ahead` |
 | `Help/Step` (`Number`, `Check`, `Text`, `Divider`), `Help/Note` (`Title`, `Text`) | `Step()` (`n`, `check`: the tick in place of the number, `text` with `**bold**`, `divider`), `Note()`; drawn by `Blocks()` from a question's blocks; `.hp-step`, `.hp-dot` (`.ok` with the tick), `.hp-note` |
 | `Help/Feedback` (set: `State` = Ask, Yes, No) | `Feedback()` (`state`; Change answer asks again); `.hp-fb`, `.hp-yn` (`fox-yes.webp`, `fox-no.webp`) |
-| `Help/Chat head` (`Status`, `Offline`; `Help/Besty` inside) | `ChatHead()` (`online`, `status`); `.hp-chead` (`blue/550` to `blue/750`; the `blue/100` status 3.9:1 at the top to 5.7:1 at the foot) |
+| `Help/Chat head` (`Status`, `Offline`; `Help/Besty` inside) | `ChatHead()` (`online`, `status`); `.hp-chead` (`blue/550` to `blue/750`; the status white, 4.9:1 and more) |
 | `Help/Day` (`Day`) | `Day()`; `.hp-day` |
 | `Help/Bubble` (set: `From` = Besty, You; `Text`, `Question card`, `Not sent`, `All questions link`; `Help/Found card` inside) | `Bubble()` (`from`, `lines`: a turn, the messages of one side in a row, cut after a found question by `turns()`); `.hp-msg`, `.hp-bub` (Besty's `blue/50`, yours `blue/125`), `.hp-fail`, `.hp-alllink` |
 | `Help/Found card` (`Question`, `Icon`) | `FoundCard()`; `.hp-link` |

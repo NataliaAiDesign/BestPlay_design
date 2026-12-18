@@ -6,7 +6,7 @@ import { HP } from "./hp.js";
 export default {
   title: "Help/Chat head",
   parameters: {
-    ...docs("The top of the chat: 258 tall, blue/550 to blue/750 (the blue/100 status 3.9:1 at the top to 5.7:1 at the foot); Back (the app's addition: the design had none), Besty's picture with " +
+    ...docs("The top of the chat: 258 tall, blue/550 to blue/750, the status white (4.9:1 and more); Back (the app's addition: the design had none), Besty's picture with " +
       "its white ring, Besty (Jakarta Bold 60) and the status: a green/200 dot and Online · replies instantly, or a grey one and " +
       "Offline when the phone has no connection.", "Help/Chat head"),
     ...HP,

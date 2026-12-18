@@ -3460,7 +3460,7 @@
       "props": {"Label": "Total money earned", "Amount": "$0.15"},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:blue/50 #eef5fd", "stroke": "", "weight": 0, "radius": 46, "box": [0, 0, 982, 240]},
-        {"k": "text", "name": "label", "chars": "Total money earned", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [266, 27, 450, 60]},
+        {"k": "text", "name": "label", "chars": "Total money earned", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/750 #0e3eee", "box": [266, 27, 450, 60]},
         {"k": "text", "name": "amount", "chars": "$0.15", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:navy/350 #053183", "box": [355, 87, 272, 126]}
       ]
     },
@@ -3525,7 +3525,7 @@
         {"k": "shape", "name": "icon", "fill": "var:navy/350 #053183", "stroke": "", "weight": 0, "radius": 0, "box": [70, 75, 62, 52]},
         {"k": "instance", "name": "icon", "main": "Help/Question icon/Coins", "props": {}, "box": [69, 185, 302, 292]},
         {"k": "text", "name": "title", "chars": "Lots of coins, small payout?", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [438, 188.5, 592, 152]},
-        {"k": "text", "name": "subtitle", "chars": "The more active you are, the bigger the earnings", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [438, 366.5, 592, 120]}
+        {"k": "text", "name": "subtitle", "chars": "The more active you are, the bigger the earnings", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/750 #0e3eee", "box": [438, 366.5, 592, 120]}
       ]
     },
     "Help/Step": {
@@ -3594,7 +3594,7 @@
         {"k": "instance", "name": "Help/Besty", "main": "Help/Besty", "props": {}, "box": [161, 50, 158, 158]},
         {"k": "text", "name": "name", "chars": "Besty", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [363, 61.5, 169, 76]},
         {"k": "shape", "name": "dot", "fill": "var:green/200 #11d933", "stroke": "", "weight": 0, "radius": 0, "box": [363, 157.5, 25, 25]},
-        {"k": "text", "name": "status", "chars": "Online · replies instantly", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:blue/100 #dfe5f2", "box": [399, 143.5, 473, 53]}
+        {"k": "text", "name": "status", "chars": "Online · replies instantly", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [399, 143.5, 473, 53]}
       ]
     },
     "Help/Bubble / From=Besty": {
