@@ -18,6 +18,7 @@
    jumps to any of them (tasksFeature below). */
 import { html, useRef } from "../../vendor/htm-preact.js";
 import { press, useEntered, BackButton } from "../ui/kit.js";
+import { useUp, Roll } from "../ui/motion.js";
 import { toast } from "../ui/toast.js";
 import { HeadTitle, Band } from "../ui/screen-head.js";
 import { useStore } from "../core/store.js";
@@ -83,11 +84,12 @@ const noop = () => {};
     in green once it is done (State). dark: the darker words of the first two cards. i is its place in the entrance */
 export function TaskCard({ game = "domino", task = "Win 5/10 levels", where = "in Domino", reward = "Coins", coins = "30k", gems = "1",
   bar = true, fill = 204, done = false, dark = false, i = 0, label = "", onPlay = noop }) {
+  const track = useUp(done ? 388 : fill);   // the bar steps forward: its Track glows (Bar glow)
   return html`<section class=${"tk-card enter" + (dark ? " dark" : "") + (done ? " done" : "")} style=${`--i:${i}`}>
     <img class="f tk-icon" style="--x:26;--y:42;--w:208;--h:208" src=${A(`game-${game}.webp`)} alt="" />
     <p class="t tk-task" style=${`--x:255;--y:${bar ? 49 : 78}`}>${task}</p>
     <p class="t tk-where" style=${`--x:264;--y:${bar ? 123 : 152};--fs:48`}>${where}</p>
-    ${bar && html`<span class="f tk-track" style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${done ? 100 : (fill / 388) * 100}%`}></i></span>`}
+    ${bar && html`<span ref=${track} class="f tk-track" style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${done ? 100 : (fill / 388) * 100}%`}></i></span>`}
     ${reward === "Coins"
       ? html`<span class="t tk-reward" style="--x:722;--y:52;--fs:72">${coins}</span><${Coin} style="--x:871.2;--y:42;--w:76.8;--h:105.1" />`
       : html`<span class="t tk-one" style="--x:746;--y:49;--fs:100">${gems}</span><${Gem} style="--x:813.4;--y:50.8;--w:87.7;--h:87.7" />`}
@@ -130,12 +132,15 @@ export function TasksHeader({ label = "Finish all tasks", tasks = [true, false, 
 
 /** the gems towards opening the safe (Figma "Money Safe/Gem bar", Gems = 5 to 10, 600 x 95): the count, and the bar (Figma "Money
     Safe/Progress bar": the Track, and the Fill 54 + 31 x gems long, 209 at 5 and 364 at 10) under the gem */
-export const GemBar = ({ gems = 5, x = 0, y = 0 }) => html`<div class="f" style=${`--x:${x};--y:${y};--w:600;--h:95`} role="img" aria-label=${`${gems} of 10 gems to open the safe`}>
-  <p class="t c tk-of" style="--x:-13;--y:4;--w:200;--fs:52">${gems}/10</p>
-  <span class="f tk-safe-track" style="--x:221;--y:21;--w:371;--h:51"></span>
+export function GemBar({ gems = 5, x = 0, y = 0 }) {
+  const track = useUp(gems);   // a gem more: the Track glows (Bar glow) and the count rolls (Roll)
+  return html`<div class="f" style=${`--x:${x};--y:${y};--w:600;--h:95`} role="img" aria-label=${`${gems} of 10 gems to open the safe`}>
+  <p class="t c tk-of" style="--x:-13;--y:4;--w:200;--fs:52"><${Roll} value=${`${gems}/10`} /></p>
+  <span ref=${track} class="f tk-safe-track" style="--x:221;--y:21;--w:371;--h:51"></span>
   <span class="f tk-safe-fill" style=${`--x:228;--y:21;--w:${54 + 31 * gems};--h:51`}></span>
   <${Gem} style="--x:188;--y:4;--w:84.7;--h:84.7" />
 </div>`;
+}
 
 /** the top of the Money Safe (Figma "Money Safe/Header"): the picture with Money Safe, the safe (its own picture: it lands, then wiggles),
     and the band with Label and the Gem bar */

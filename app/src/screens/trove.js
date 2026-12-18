@@ -102,11 +102,11 @@ export const TrendArrow = ({ trend = null, outline = false, inline = false, x = 
 /** the foot of the header (Figma "Trove/Info", 1080 x 170, Show = Bar, Share or Result): "Qualifying Emeralds" and the emerald bar
     (count, done) before 2000; "Grow your share" and the share (cents, more) after; "Your share", the part of everything collected (part)
     and the prize (prize) once the event has ended (Previous rewards); with the share, trend puts the arrow before it (TrendArrow) */
-export function TroveInfo({ show = "Bar", count = "0 /  2000", done = 0, cents = "$0.02", more = "76338", part = "0.014%", prize = "$0.56", trend = null, x = 0, y = 465 }) {
+export function TroveInfo({ show = "Bar", count = "0 /  2000", done = 0, glow = 0, cents = "$0.02", more = "76338", part = "0.014%", prize = "$0.56", trend = null, x = 0, y = 465 }) {
   return html`<div class="f tt-info" style=${frame(x, y, 1080, 170)}>
     ${show === "Bar" && html`
       <p class="t" style="--x:106;--y:62;--fs:36" aria-label=${"Qualifying emeralds: " + count.replace(/\s*\/\s*/, " of ")}>Qualifying Emeralds</p>
-      <${EmeraldBar} x=${487} y=${30} count=${count} done=${done} />`}
+      <${EmeraldBar} x=${487} y=${30} count=${count} done=${done} glow=${glow} />`}
     ${show === "Share" && html`
       <p class="t" style="--x:106;--y:62;--fs:36">Grow your share</p>
       <${TrendArrow} trend=${trend} outline x=${462} y=${52} w=${54} />
@@ -170,7 +170,7 @@ export const ShareBlock = ({ all = "22,000,000", mine = "3,080", share = "0.014%
     video that takes an hour off the wait). x, y: where it sits in the box */
 export function BoxButton({ state = "Open", x = 0, y = 0, onOpen = noop, onMinus = noop }) {
   const wait = state === "Waiting";
-  return html`<button class=${"hm-btn f tt-open" + (wait ? " wait" : "")} style=${frame(x, y, 431, 106)}
+  return html`<button class=${"hm-btn f tt-open mo-highlight" + (wait ? " wait" : "")} style=${frame(x, y, 431, 106)}
       aria-label=${wait ? "Take an hour off the wait: watch a video" : "Open the box: watch a video"} onClick=${press(wait ? onMinus : onOpen)}>
     <span class="t" style=${wait ? "--x:140;--y:20;--fs:48" : "--x:147;--y:21;--fs:48"}>${wait ? "-1h" : "Open"}</span>
     <img class="f" style=${`--x:${wait ? 255 : 331};--y:34;--w:59;--h:42`} src=${A("video.svg")} alt="" />
@@ -339,8 +339,8 @@ export function Trove({ nav }) {
   // which way the share goes, beside it while it counts and a moment after: down when others collected meanwhile, up as the player's
   // own emeralds come in
   const trend = useTrend(s.from, s.target, s.run + ":" + s.count, ready && qualified, ms + TREND_HOLD);
-  // back from a game or a box: its emeralds fly from it to the bar's emerald (the share block's, once qualified), and are counted in
-  // when they land
+  // back from a game or a box: its emeralds fly from it to the bar's emerald (the share block's, once qualified), with the Reward burst's
+  // light round them, and are counted in when they land
   const flown = useRef(null);
   useEffect(() => {
     if (!s.gain || !ready) return;
@@ -349,7 +349,7 @@ export function Trove({ nav }) {
     flown.current = id;
     const page = root.current, card = (s.last === "box" && page.querySelector(".tt-box")) || page.querySelector(`.tt-game[data-at="${s.last}"]`) || page.querySelector(".tt-game");
     const to = (s.mine >= GOAL && page.querySelector(".tt-blk-gem")) || page.querySelector(".tt-head .emb img");
-    flyTo(rectOf(card), to, flying(s.gain), A("gem.webp")).then(() => { if (trove.state === s) trove.collect(); });
+    flyTo(rectOf(card), to, flying(s.gain), A("gem.webp"), { burst: true }).then(() => { if (trove.state === s) trove.collect(); });
   }, [s.gain, s.games, s.opened, s.run, ready]);
   const mine = useCount(s.mine, { ms: 700, run: s.run });
   const [cents, more] = centsOf(shown);
@@ -369,7 +369,7 @@ export function Trove({ nav }) {
       </div>
     </div>
     <${Header} time=${html`<${Countdown} id="event" />`} ends=${words(left)} foot=${qualified ? "Share" : "Bar"}
-      count=${countOf(Math.round(mine))} done=${Math.min(1, mine / GOAL)} cents=${cents} more=${more} trend=${trend} />
+      count=${countOf(Math.round(mine))} done=${Math.min(1, mine / GOAL)} glow=${s.mine} cents=${cents} more=${more} trend=${trend} />
     <${BackButton} nav=${nav} />
     ${(s.playing || s.video) && html`<div class="ob-layer"><${WaitLine} line=${s.playing ? `Playing ${s.playing}…` : FLOW.video.title} /></div>`}
   </section>`;

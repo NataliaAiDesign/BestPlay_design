@@ -297,13 +297,13 @@ export const referral = {
     referral.share();
   },
   cfDone() { const s = S; if (!s || s.busy || !s.cf) return; s.cf = null; emit(); },
-  /** a welcome gift: the coins fly to the balance on the page and it counts up */
+  /** a welcome gift: the coins fly to the balance on the page, with the Reward burst's light round them, and it counts up */
   async claimMine(i, from) {
     const s = S; if (!s || s.busy || !s.me || s.me.done[i] || stateOf(s.me, i, ME) !== "ready") return;
     s.busy = true;
     const m = ME[i], p = s.me;
     p.done[i] = true; s.did.mine = true; emit();
-    await hooks.flyTo(from, '[data-rf="welBal"]', 12, COIN);
+    await hooks.flyTo(from, '[data-rf="welBal"]', 12, COIN, { burst: true });
     if (!alive(s)) return;
     s.coins += m.coins; s.busy = false; emit();
     if (nDone(p) === 7) toast("All 7 rewards claimed. 2,000,000 coins!");

@@ -32,7 +32,8 @@ h1, h2, h3, p { margin: 0; }
 #overlay { pointer-events: none; }
 #overlay > * { pointer-events: auto; }
 
-/* ---------- the launch animation (about 1.2 s): the mark draws itself, pops, rings once, and the name rises; then it fades into Home ---------- */
+/* ---------- the launch animation (about 1.2 s): the mark draws itself, pops, rings once, and the name rises; then it fades into Home ----------
+   the pop, the tick's fade and the name's rise are mo-in (motion.css); the draw and the ring are the launch's own */
 #splash { position: absolute; inset: 0; z-index: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: var(--app-bg); transition: opacity .4s ease; }
 #splash.gone { opacity: 0; pointer-events: none; }
 /* the mark pops in from 0.78 (mo-in, motion.css), on its scale and see-through, so its transform is free: it grows a little as the launch fades */
@@ -40,16 +41,14 @@ h1, h2, h3, p { margin: 0; }
 #splash.gone .mark { transform: scale(1.12); }
 #splash .mark svg { display: block; width: 100%; height: 100%; border-radius: 28px; box-shadow: 0 18px 40px rgba(0, 0, 0, .28); }
 #splash .stroke { stroke-dasharray: 100; stroke-dashoffset: 101; animation: splash-draw .65s cubic-bezier(.4, 0, .2, 1) .3s forwards; }
-#splash .tick { opacity: 0; animation: splash-tick .25s ease .85s forwards; }
+#splash .tick { animation: mo-in .25s ease .85s both; }
 #splash .ring { position: absolute; inset: 0; border-radius: 28px; border: 2px solid var(--app-spark); opacity: 0; animation: splash-ring .9s ease-out .75s both; }
-#splash .word { font: 700 26.2px/1 var(--font-sans, system-ui); letter-spacing: -.03em; opacity: 0; transform: translateY(10px); animation: splash-rise .5s ease .8s forwards; }
+#splash .word { font: 700 26.2px/1 var(--font-sans, system-ui); letter-spacing: -.03em; --mo-y0: 10px; animation: mo-in .5s ease .8s both; }
 @keyframes splash-draw { to { stroke-dashoffset: 0; } }
-@keyframes splash-tick { to { opacity: 1; } }
 @keyframes splash-ring { 0% { opacity: .65; transform: scale(1); } 100% { opacity: 0; transform: scale(1.4); } }
-@keyframes splash-rise { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   #splash *, #splash .mark { animation: none !important; transition: none !important; }
-  #splash .stroke { stroke-dashoffset: 0; } #splash .tick { opacity: 1; } #splash .word { opacity: 1; transform: none; } #splash .ring { display: none; }
+  #splash .stroke { stroke-dashoffset: 0; } #splash .ring { display: none; }
   #splash.gone .mark { transform: none; }   /* the mark stays its size as the launch fades: no grow, and no jump */
 }
 

@@ -15,7 +15,7 @@ export default {
   parameters: {
     ...about(
       "A light runs along a bar's edge, from left to right, then fades: the bar has just arrived, or something in it changed. It goes " +
-        "well with the shine that sweeps over a button (the app's `ev-shine`, `tt-open-shine`, `ob-hint-shine`).",
+        "well with the shine that sweeps over the Lucky Draw's tickets (the app's `ev-shine`).",
       "`play(el, \"edge\")` in `app/src/ui/motion.js`; `.mo-edge` (`.mo-top`) in `app/motion.css`, the move mo-edge. It uses the bar's `::after`.",
       "Top edge (`.mo-top`; the bottom edge otherwise); `--mo-glow`, the colour (blue/150); `--mo-delay`. 2.2 s.",
     ),

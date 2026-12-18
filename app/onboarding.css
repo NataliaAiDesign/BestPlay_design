@@ -14,15 +14,8 @@
 .ob-btn:disabled { cursor: default; }
 .ob-btn:focus-visible { outline: 2px solid var(--p-white); outline-offset: 2px; }
 .ob-btn .ob-vid { position: relative; left: auto; top: auto; flex: none; }
-/* the hint: every button the flow wants pressed (the tasks' GO! and Claim!, the popups' Claim! and Turn on) lights up to say tap it, as
-   the Treasure Trove's Open button does (tt-open-pop and tt-open-shine in trove.css): a pop, a ring going out in the button's own colour
-   and a light running across, the same motion at the same speed, here every 3.4s (1.36s of it, then rest) from .6s after it shows */
-.ob-btn { --ring: var(--p-green-300); }
-.ob-btn.go { --ring: var(--p-blue-550); }
-.ob-btn.hint { overflow: hidden; animation: ob-hint-pop 3.4s linear .6s infinite; }
-.ob-btn.hint::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
-  background: linear-gradient(110deg, transparent 40%, var(--p-alpha-white-40) 46%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
-  animation: ob-hint-shine 3.4s linear .6s infinite; }
+/* the hint: every button the flow wants pressed (the tasks' Claim!, the popups' Claim! and Turn on, the bar once the cash out is ready)
+   breathes a gold outline until it is pressed: Highlight (mo-highlight, motion.css), as the Treasure Trove's Open does */
 .ob-vid { overflow: visible; filter: drop-shadow(0 calc(3 * var(--u)) 0 var(--p-alpha-black-40)); }
 .ob-vid .bg { fill: var(--p-white); stroke: var(--p-blue-700); stroke-width: 2; }
 .ob-vid .play { fill: var(--p-black); }
@@ -56,13 +49,15 @@
   100% { opacity: 0; transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) scale(.7); }
 }
 
-/* ---------- the popups' frame: the dim, the body that fits the screen, the pop in (their look: first-cash.css) ---------- */
+/* ---------- the popups' frame: the dim, the body that fits the screen, the pop in (their look: first-cash.css) ----------
+   the body grows in as Grow does (from 0.44 across and 0.5 down, 0.5 s on --easing-bouncy: mo-in, motion.css), as every popup of the app;
+   as it goes it gives back to 0.88 while the dim fades */
 .ob-pop { position: absolute; inset: 0; pointer-events: auto; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   opacity: 0; transition: opacity .3s; }
 .ob-pop.on { opacity: 1; }
 .ob-pop-body { position: absolute; left: 0; top: 50%; width: 100%; height: calc(var(--bh, 1647) * var(--u)); margin-top: calc(var(--bh, 1647) * -.5 * var(--u));
   transform: scale(calc(var(--k, 1) * .88)); transition: transform .45s cubic-bezier(.34, 1.4, .64, 1); }
-.ob-pop.on .ob-pop-body { transform: scale(var(--k, 1)); }
+.ob-pop.on .ob-pop-body { transform: scale(var(--k, 1)); transition: none; --mo-sx0: .44; --mo-sy0: .5; animation: mo-in .5s var(--easing-bouncy) both; }
 .ob-pop .t { font-weight: 700; color: var(--p-white); }
 .ob-pop .pop-btn { gap: calc(20 * var(--u)); border-radius: calc(116 * var(--u)); font-size: calc(60 * var(--u)); }
 
@@ -72,24 +67,10 @@
 
 /* ---------- motion (the coach's line rises, the dim, the hand and the waits fade in: mo-in, motion.css) ---------- */
 @keyframes ob-tap { 0%, 100% { transform: none; } 45% { transform: translate(calc(-12 * var(--u)), calc(-16 * var(--u))) scale(.94); } }
-@keyframes ob-hint-pop {
-  0% { scale: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--ring) 70%, transparent); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  8% { scale: 1.08; animation-timing-function: ease-in-out; }
-  16% { scale: .98; animation-timing-function: ease-in-out; }
-  24% { scale: 1.03; animation-timing-function: ease-in-out; }
-  32% { scale: 1; }
-  40% { box-shadow: 0 0 0 calc(34 * var(--u)) color-mix(in srgb, var(--ring) 0%, transparent); }
-  40.1%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
-}
-@keyframes ob-hint-shine {
-  0%, 4% { opacity: 0; background-position: 100% 0; }
-  6% { opacity: 1; background-position: 100% 0; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  34% { opacity: 1; background-position: 0 0; }
-  36%, 100% { opacity: 0; background-position: 0 0; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .ob-hole, .ob-line, .ob-hand, .ob-wait, .ob-btn.hint, .ob-btn.hint::after { animation: none !important; }
+  .ob-hole, .ob-line, .ob-hand, .ob-wait { animation: none !important; }
   .ob-pop, .ob-pop-body { transition: none; }
+  .ob-pop.on .ob-pop-body { animation: none; }
   /* the coins and the bills stay on their way, as the frame draws them */
   .ob-arc { animation: none; opacity: 1; transform: translate(calc(var(--dx) * .5 * var(--u)), calc((var(--dy) * .5 - 110) * var(--u))); }
 }

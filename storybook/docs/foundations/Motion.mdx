@@ -9,14 +9,15 @@ things still; the motion is the app's. It is calm, and with reduced motion nothi
 
 ## The effects: ask for one by name
 
-Fifteen named pieces, brought over from the team's BestPlay mockup kit and made the app's own. They are not on any screen yet: a
-screen takes one when its design calls for it. Each has its page under **Motion**, playing, with **Play again**.
+Fifteen named pieces, brought over from the team's BestPlay mockup kit and made the app's own. A screen plays one at the moment it is
+for, as the integrated banner's prototype does (below, **Where they are**). Each has its page under **Motion**, playing, with
+**Play again**.
 
 <table>
   <thead><tr><th>Name</th><th>What it does</th><th>In the code</th></tr></thead>
   <tbody>
     <tr><td><b>Roll</b></td><td>A figure or a word rolls up to its next one: the old one goes up and out, the new one comes up from below.</td><td><code>{"<Roll value=… />"}</code></td></tr>
-    <tr><td><b>Gain</b></td><td>A "+N" floats up from where it was won and fades, or pops beside a figure and slides into it, or pops up big under the figure's pill and flies up into it.</td><td><code>{'gain(at, "+50")'}</code>, <code>{'gain(figure, "+3", { into: true })'}</code>, <code>{'gain(figure, "+50", { into: true, below: pill })'}</code></td></tr>
+    <tr><td><b>Gain</b></td><td>A "+N" floats up from where it was won and fades, or pops beside a figure and slides into it, or pops up big under the figure's pill and flies up into it; green for emeralds (<code>{"emerald: true"}</code>).</td><td><code>{'gain(at, "+50")'}</code>, <code>{'gain(figure, "+3", { into: true })'}</code>, <code>{'gain(figure, "+50", { into: true, below: pill })'}</code></td></tr>
     <tr><td><b>Coin spin</b></td><td>Turns once all the way round on its upright axis, like a tossed coin.</td><td><code>{'play(el, "spin")'}</code></td></tr>
     <tr><td><b>Unroll</b></td><td>A line slides out from behind its icon, then rolls back into it.</td><td><code>{'play(el, "unroll")'}</code>, <code>{'play(el, "unroll-back")'}</code></td></tr>
     <tr><td><b>Letter wave</b></td><td>Each letter hops once, in turn, from the start or from the middle.</td><td><code>{"<LetterWave text=… from=… />"}</code></td></tr>
@@ -34,6 +35,21 @@ screen takes one when its design calls for it. Each has its page under **Motion*
 </table>
 
 The functions are in `app/src/ui/motion.js` (the Reward burst's flight in `app/src/ui/fly.js`), the moves in `app/motion.css`.
+
+### Where they are
+
+The same moment plays the same effect on every screen:
+
+<table>
+  <thead><tr><th>The moment</th><th>The effect</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>A reward flies to a balance or a bar, on the clear screen</td><td><b>Reward burst</b> round the flight</td><td>the first cash out's cash to its bar (a task, Mission complete, the welcome reward, the notifications, the coins turned into cash); the Referral's welcome gifts; the Treasure Trove's emeralds. Not under a dim: the Referral's code and Collect, the Trove's prize and the Cash Roulette fly without it</td></tr>
+    <tr><td>A progress bar steps forward</td><td><b>Bar glow</b> on its Track (<code>{"useUp(value)"}</code>), and its count <b>Roll</b>s</td><td>the first cash out's bar and the card's bar (their % and cash roll), the Cash Roulette's Super Spin bar (n/10 rolls), the Treasure Trove's emerald bar, the Referral's Pass bar, a task's bar, the Money Safe's gems (n/10 rolls)</td></tr>
+    <tr><td>Something won lands where it is counted</td><td><b>Roll</b>, then <b>Land</b> in place</td><td>SPINS AVAILABLE as free spins land on it</td></tr>
+    <tr><td>A button wants a tap</td><td><b>Highlight</b> (<code>{"mo-highlight"}</code>) until it is pressed</td><td>the onboarding's Claim!, the popups' Claim! and Turn on, the first cash out's bar once it is ready, the Treasure Trove's Open and -1h</td></tr>
+    <tr><td>A popup comes in</td><td>it grows in as <b>Grow</b> does (from 0.44 across and 0.5 down, 0.5 s)</td><td>the onboarding's and the first cash out's popups, the Treasure Trove's, the Referral's</td></tr>
+  </tbody>
+</table>
 
 ### How they are made
 
@@ -76,20 +92,20 @@ job, instead of a keyframe that repeats it:
 - **`mo-bump`**: gives a little, grows and comes back (the balance as each coin lands, the debug menu's dot). It is on `transform`, so it
   adds to the place and size the part has of its own.
 - **`mo-twinkle`**: dims a little and comes back (to 0.55; `--mo-dim` for another, the roulette's lights 0.38).
+- **`mo-bell`**: a bell rings, swinging from its top less each time, then rests (the first cash out's alerts bell and the Treasure
+  Trove's Notify me! bell, both every 2.6 s).
 
 Where a move starts, and how far a twinkle dims, belong to the element that plays it: a part inside it never takes them over (Claimed pops
 in place inside a task row that slides in).
 
-Some moves look alike but are kept apart, because their timing differs and one keyframe cannot give both: the shine over the Lucky Draw's
-tickets (`ev-shine`, quicker and narrower) and the light across Open and the hint (`tt-open-shine`, `ob-hint-shine`: the same light at the
-same speed, but every 6.8 s and every 3.4 s); Open's pop and the hint's (`tt-open-pop`, `ob-hint-pop`, the same two rhythms); the two bells
-(`tp-ring` swings seven times every 2.6 s, `fc-ring` four times every 3.2 s); the popup that rises as it grows (`rf-pp-in`). `rl-tick-a`
-and `rl-tick-b` are the same on purpose: switching between them plays the pin's tick again.
+What the effects now do is no longer written again in a feature: the call for a tap (the hint's and Open's pop, ring and shine, the
+bar's call) is Highlight, the glow when cash lands is Bar glow, the popups' pop in is Grow's, SPINS AVAILABLE's pop is Land, and the two
+bells are one move. `rl-tick-a` and `rl-tick-b` are the same on purpose: switching between them plays the pin's tick again.
 
 <table>
   <thead><tr><th>Where</th><th>Name</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td>The launch</td><td><code>{"mo-in"}</code>, <code>{"splash-draw"}</code>, <code>{"splash-tick"}</code>, <code>{"splash-ring"}</code>, <code>{"splash-rise"}</code> (<code>{"app/styles.css"}</code>)</td><td>the mark pops from 0.78, draws itself and rings once, and the name rises; the mark grows a little as the launch fades into the Home</td></tr>
+    <tr><td>The launch</td><td><code>{"mo-in"}</code>, <code>{"splash-draw"}</code>, <code>{"splash-ring"}</code> (<code>{"app/styles.css"}</code>)</td><td>the mark pops from 0.78, draws itself and rings once, and the name rises; the mark grows a little as the launch fades into the Home</td></tr>
     <tr><td>Every screen</td><td><code>{".layer"}</code> (<code>{"app/styles.css"}</code>)</td><td>screens slide over each other (<code>{"--push"}</code>)</td></tr>
     <tr><td>The debug menu</td><td><code>{"mo-bump"}</code> (<code>{"app/styles.css"}</code>)</td><td>the dot on the <b>i</b> gives, over and over, when there is a Suggested next</td></tr>
     <tr><td>Coins, bills, gems</td><td><code>{"flyTo"}</code> (<code>{"app/src/ui/fly.js"}</code>), <code>{"mo-bump"}</code> (<code>{".bump"}</code>, <code>{"app/onboarding.css"}</code>)</td><td>the flight to a balance, the balance giving a little as each lands</td></tr>
@@ -98,13 +114,13 @@ and `rl-tick-b` are the same on purpose: switching between them plays the pin's 
     <tr><td>Emeralds</td><td><code>{"Sparkles"}</code>, <code>{"spk"}</code> (<code>{"app/src/ui/sparkle.js"}</code>, <code>{"app/trove.css"}</code>)</td><td>glints twinkle on the emerald pictures</td></tr>
     <tr><td>Events, Leaderboard</td><td><code>{"mo-in"}</code> (<code>{".fig .enter"}</code>, <code>{"app/events.css"}</code>)</td><td>the cards come up 56 and fade in, one after another</td></tr>
     <tr><td>Events</td><td><code>{"ev-draw"}</code>, <code>{"ev-shine"}</code>, <code>{"ev-x2-pop"}</code> (<code>{"app/events.css"}</code>)</td><td>the Lucky Draw's tickets jump, flip, land; the x2 pops; a shine runs over them</td></tr>
-    <tr><td>Treasure Trove</td><td><code>{"box-hop"}</code>, <code>{"tt-drop"}</code>, <code>{"tt-rattle"}</code> and their shadows, <code>{"tt-open-pop"}</code>, <code>{"tt-open-shine"}</code>, <code>{"tt-trend"}</code> (<code>{"app/trove.css"}</code>)</td><td>the box hops, drops in and rattles; Open lights up; the share's arrow</td></tr>
-    <tr><td>Treasure Trove popups</td><td><code>{"mo-in"}</code>, <code>{"tp-ring"}</code>, <code>{"tp-clap"}</code>, <code>{"mo-twinkle"}</code> (<code>{"app/trove.css"}</code>)</td><td>the box, the pictures, the prize and its plaque pop from 0.4; the title drops from 60 above; the bell rings; the sparks twinkle</td></tr>
-    <tr><td>Tasks, Money Safe</td><td><code>{"mo-in"}</code>, <code>{"tk-land"}</code>, <code>{"tk-wiggle"}</code> (<code>{"app/tasks.css"}</code>)</td><td>a tick and its dot pop from 0.4; the safe lands and wiggles</td></tr>
-    <tr><td>Onboarding</td><td><code>{"mo-in"}</code>, <code>{"ob-tap"}</code>, <code>{"ob-arc"}</code>, <code>{"ob-hint-pop"}</code>, <code>{"ob-hint-shine"}</code> (<code>{"app/onboarding.css"}</code>)</td><td>the coach's line comes up 24, the dim, the hand and the waits fade in; the hand taps; coins arc into the pill; Claim! calls for a tap</td></tr>
-    <tr><td>First cash out</td><td><code>{"mo-in"}</code>, <code>{"fc-glow"}</code>, <code>{"fc-call"}</code>, <code>{"fc-ring"}</code> (<code>{"app/first-cash.css"}</code>)</td><td>the next tasks slide in from 80 to the right, the popups' pictures and Claimed pop from 0.6; a card glows, the bar calls, the bell rings</td></tr>
-    <tr><td>Referral</td><td><code>{"mo-in"}</code>, <code>{"rf-pp-in"}</code>, <code>{"mo-twinkle"}</code> (<code>{"app/referral.css"}</code>)</td><td>the banner's new face pops from 0.94 (it gives when pressed, even as it pops); Your rewards comes up 38; the popups, their coins, foxes and bills popping from 0.6 and the rays fading in; the progress dot</td></tr>
-    <tr><td>Cash Roulette</td><td><code>{"rl-win"}</code>, <code>{"mo-twinkle"}</code>, <code>{"rl-tick-a"}</code>, <code>{"rl-tick-b"}</code>, <code>{"rl-pop"}</code> (<code>{"app/roulette.css"}</code>)</td><td>the winning section; the rim's lights, dimming to 0.38 by turns; the pin; SPINS AVAILABLE</td></tr>
+    <tr><td>Treasure Trove</td><td><code>{"box-hop"}</code>, <code>{"tt-drop"}</code>, <code>{"tt-rattle"}</code> and their shadows, <code>{"tt-trend"}</code>, Highlight, Reward burst, Bar glow (<code>{"app/trove.css"}</code>)</td><td>the box hops, drops in and rattles; Open breathes gold; the emeralds fly in with their light and the bar glows; the share's arrow</td></tr>
+    <tr><td>Treasure Trove popups</td><td><code>{"mo-in"}</code>, <code>{"mo-bell"}</code>, <code>{"tp-clap"}</code>, <code>{"mo-twinkle"}</code> (<code>{"app/trove.css"}</code>)</td><td>the card grows in; the box, the pictures, the prize and its plaque pop from 0.4; the title drops from 60 above; the bell rings; the sparks twinkle</td></tr>
+    <tr><td>Tasks, Money Safe</td><td><code>{"mo-in"}</code>, <code>{"tk-land"}</code>, <code>{"tk-wiggle"}</code>, Bar glow, Roll (<code>{"app/tasks.css"}</code>)</td><td>a tick and its dot pop from 0.4; the safe lands and wiggles; a bar that steps forward glows, the gems' count rolls</td></tr>
+    <tr><td>Onboarding</td><td><code>{"mo-in"}</code>, <code>{"ob-tap"}</code>, <code>{"ob-arc"}</code>, Highlight (<code>{"app/onboarding.css"}</code>)</td><td>the coach's line comes up 24, the dim, the hand and the waits fade in; the popups grow in; the hand taps; coins arc into the pill; Claim! breathes gold until it is pressed</td></tr>
+    <tr><td>First cash out</td><td><code>{"mo-in"}</code>, <code>{"mo-bell"}</code>, Reward burst, Bar glow, Roll, Highlight (<code>{"app/first-cash.css"}</code>)</td><td>the next tasks slide in from 80 to the right, the popups' pictures and Claimed pop from 0.6; the cash flies to the bar in its light, the bars glow and their figures roll; the ready bar breathes gold; the bell rings</td></tr>
+    <tr><td>Referral</td><td><code>{"mo-in"}</code>, <code>{"mo-twinkle"}</code>, Reward burst, Bar glow (<code>{"app/referral.css"}</code>)</td><td>the banner's new face pops from 0.94 (it gives when pressed, even as it pops); Your rewards comes up 38; the popups grow in, their coins, foxes and bills popping from 0.6 and the rays fading in; the welcome gifts fly in their light; the Pass bar glows; the progress dot</td></tr>
+    <tr><td>Cash Roulette</td><td><code>{"rl-win"}</code>, <code>{"mo-twinkle"}</code>, <code>{"rl-tick-a"}</code>, <code>{"rl-tick-b"}</code>, Bar glow, Roll, Land (<code>{"app/roulette.css"}</code>)</td><td>the winning section; the rim's lights, dimming to 0.38 by turns; the pin; the Super Spin bar glows and its count rolls; SPINS AVAILABLE rolls and lands</td></tr>
     <tr><td>Help</td><td><code>{"mo-in"}</code>, <code>{"hp-dot"}</code> (<code>{"app/help.css"}</code>)</td><td>a message comes up 20, the feedback fox pops from 0.6; Besty types</td></tr>
     <tr><td>Cash out</td><td><code>{"fc-spin"}</code>, <code>{"mo-in"}</code> (<code>{"app/first-cash.css"}</code>)</td><td>the spinner; the sheet's content fades in</td></tr>
   </tbody>
