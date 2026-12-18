@@ -455,7 +455,7 @@ export function troveFeature(nav) {
       { label: "Notifications off", pick: !s.notify, run: () => trove.setNotify(!s.notify) }] });
   };
   // Get More!, back on the Home from the page: once it is on top and nothing else is over it (the cash out, the Roulette, the Referral's
-  // popups)
+  // popups); one of those open puts it off until it closes, as each of them is heard too
   let later = 0;
   const quiet = () => {
     const r = referral.state, o = onboarding.state;
@@ -471,6 +471,7 @@ export function troveFeature(nav) {
   player.subscribe(() => trove.reset(live()));
   trove.subscribe(group); trove.subscribe(remind);
   nav.subscribe(remind); onboarding.subscribe(remind);
+  cashout.subscribe(remind); roulette.subscribe(remind); referral.subscribe(remind);
   player.subscribe(group);
   if (live()) trove.reset(true);
   group();

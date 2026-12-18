@@ -200,16 +200,23 @@ function useShown(value, ms = 320) {
 }
 
 // the card a little smaller on a short screen, so the whole of it fits (Figma's card is 1406 tall, its centre 193 under the screen's);
+// below: how far what goes with it reaches under the card (the intro's Close x, 168), which has to fit too, 40 over the screen's foot;
 // measured each time it is drawn (shown), and again when the window changes
-function useFit(host, shown) {
+function useFit(host, shown, below = 0) {
   const [k, setK] = useState(1);
   useLayoutEffect(() => {
-    const f = () => { const r = host.current && host.current.getBoundingClientRect(); if (r && r.width) setK(Math.min(1, (r.height / (r.width / 1074) - 2 * 193 - 80) / 1406)); };
+    const f = () => {
+      const r = host.current && host.current.getBoundingClientRect();
+      if (!r || !r.width) return;
+      const h = r.height / (r.width / 1074);
+      setK(Math.min(1, (h - 2 * 193 - 80) / 1406, below ? (h / 2 - 40) / (193 + 703 + below) : 1));
+    };
     f(); addEventListener("resize", f);
     return () => removeEventListener("resize", f);
-  }, [shown]);
+  }, [shown, below]);
   return k;
 }
+const CLOSE_BELOW = 1505 - 9 + 78 - 1406;   // the intro's Close x: its foot under the card's
 
 // what each popup shows, from the state (Figma's frames Trove 1, 6, 7, 9, 10, 12 and 13)
 function propsOf(s, kind) {
@@ -243,7 +250,7 @@ export function TroveLayer({ nav }) {
 function Popup({ s, nav }) {
   const kind = s.on && s.popup;
   const { v, show, on } = useShown(kind && { kind, props: propsOf(s, kind) });
-  const host = useRef(null), k = useFit(host, show);
+  const host = useRef(null), k = useFit(host, show, v && v.kind === "intro" ? CLOSE_BELOW : 0);
   const left = useRemaining("event", 60);
   // the dialog takes the focus when it opens (so Tab reaches its button and Escape works), without a ring on a button nobody chose
   useEffect(() => { if (on && host.current && document.hasFocus()) host.current.focus({ preventScroll: true }); }, [on]);
