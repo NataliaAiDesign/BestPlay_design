@@ -26,7 +26,8 @@
      mo-twinkle dims a little and comes back (--mo-dim)           the sparks over a prize, Referral's ready dot, the Cash Roulette's lights
    Each moves only what the compositor moves cheaply (translate, scale, rotate, transform, opacity), except Land's glow and Unroll's clip,
    which last under a second; the glows round a box fade a layer in and out rather than redraw a shadow. mo-bump is on transform, so it adds
-   to the place and size a part has of its own. */
+   to the place and size a part has of its own; mo-in leaves transform alone and ends on the part's own look, so a press or a grow of the
+   part's own still shows once it is in. */
 
 /* ---------- the moves ---------- */
 /* where a move starts or ends, and how far a twinkle dims, are the element's own: a part inside it plays its own move from its own
