@@ -4081,7 +4081,7 @@
         {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
         {"k": "text", "name": "Action", "chars": "Cashout", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
       ],
-      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js, in SheetHost() (ready: Well done; else Oh no! with its progress, CashProgress() on Sheet); .fc-sheet-*, .fc-hero in app/first-cash.css"
+      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js: the first cash out's, in SheetHost() (ready: Well done; else Oh no! with its progress, CashProgress() on Sheet), and the cash-out's, in Sheet() in app/src/screens/cashout-ui.js (Well done, Oh no! without the bar, Please wait with its timer and clock, as the frames of \"Home - Cash out\" draw them); .fc-sheet-*, .fc-hero in app/first-cash.css"
     },
     "First cash out/Sheet / State=Oh no": {
       "id": "32548:5112", "size": [1074, 2394],
@@ -4110,7 +4110,7 @@
         {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
         {"k": "text", "name": "Action", "chars": "Back to Home", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
       ],
-      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js, in SheetHost() (ready: Well done; else Oh no! with its progress, CashProgress() on Sheet); .fc-sheet-*, .fc-hero in app/first-cash.css"
+      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js: the first cash out's, in SheetHost() (ready: Well done; else Oh no! with its progress, CashProgress() on Sheet), and the cash-out's, in Sheet() in app/src/screens/cashout-ui.js (Well done, Oh no! without the bar, Please wait with its timer and clock, as the frames of \"Home - Cash out\" draw them); .fc-sheet-*, .fc-hero in app/first-cash.css"
     },
     "First cash out/Push / Layout=Expanded": {
       "id": "32548:5144", "size": [1481, 612],

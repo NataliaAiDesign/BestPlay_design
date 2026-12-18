@@ -184,14 +184,14 @@ The components of "Home - First cash out current" (section "First cash out curre
 | `Current UI/Alerts bar` (`Amount`) | `AlertsBar()`, in `CurrentAlerts()`; `.fc-abar` (its bell: `First cash out/Bell` with Look White) |
 | `Current UI/Notifications popup` (`Amount`, `Action`; no X) | `NotifyPopup()`, in `FirstCashLayer()` over the dim (`Onboarding/Dim`); `.fc-card`, `.fc-notify-amount` |
 | `First cash out/Cash popup` (`Title`, `Amount`, `Line`; its button's `Video`) | `CashPopup()` (`kind`: Welcome, the onboarding's Welcome Reward in cash, `CashReward()` in `app/src/screens/onboarding-ui.js`; Congrats; `amount`, `ad`); `.fc-cpop`, `.fc-gold` |
-| `First cash out/Sheet` (set: `State` = Well done, Oh no; `Cash`, `Time`, `Left`; Oh no's `Count` over its `Current UI/Progress bar` On=Sheet) | `FirstCashSheet()` (`ready`, `cash`, `done`, `left`, `time`), in `SheetHost()`; `.fc-sheet-*`, `.fc-hero` |
+| `First cash out/Sheet` (set: `State` = Well done, Oh no; `Cash`, `Time`, `Left`; Oh no's `Count` over its `Current UI/Progress bar` On=Sheet) | `FirstCashSheet()` (`state`, `cash`, `progress`, `done`, `left`, `time`, `clock`; the cash out's words `copy`, `info`, `history`, `limit`, `cashing`): the first cash out's in `SheetHost()`, the cash out's in `Sheet()` (`app/src/screens/cashout-ui.js`), as the frames Well done!, Oh no! and Please wait on "Home - Cash out" draw it. State Please wait (the timer and the clock), Oh no! without the bar, the limit's message and the spinning button are in those frames and the app, not yet in the set; the frames' Cash is Bold 140, the set's 100 |
 | `First cash out/Push` (set: `Layout` = Expanded, Compact, Gift; `Title`, `Line`, `Time`) | `CashPush()` (`layout`, `cash`, `goal`, `done`, `line`, `time`), in `PushHost()` (`.fc-push-layer`); `.fc-push` |
 | `First cash out/Bulb` | `Bulb()`; `.fc-bulb` |
 | `First cash out/Coins to cash` (two coins and bill1, bill2 on their way) | `CoinsToCash()` in `app/src/screens/onboarding-ui.js`, the tour's second step; `.ob-arc` |
 
 `snapshot.json` holds the node ids and, per component (per variant for a set: `Leaderboard/Row / Kind=Gold`), the layers that matter (text, shapes with a colour, vectors that wear a variable, geometry) and a `code` line saying where each lives in the app.
 
-`cashout-components.json` is the same record for the cash-out's components, on the page "Home - Cash out" (section "5 · Components"): per component or variant its id, size and properties, and its `code` line. It has no layers: the cash-out is drawn with the 393-pt tokens (`design-system/tokens.json`), not the palette. The Storybook reads both (its **Cash out** pages).
+`cashout-components.json` is the same record for the cash-out's History, on the page "Home - Cash out" (section "5 · Components"): per component or variant its id, size and properties, and its `code` line. It has no layers: the History is drawn with the 393-pt tokens (`design-system/tokens.json`), not the palette. The cash-out's sheet is `First cash out/Sheet` (above); the earlier sheet's parts in that section (AmountHero, Pill, InfoRow, Countdown, CashoutSheet, InlineMessage, Icon/Lock) are not in the app any more. The Storybook reads both (its **Cash out** pages).
 
 ## Figma rules
 

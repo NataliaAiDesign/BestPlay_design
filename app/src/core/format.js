@@ -17,5 +17,8 @@ export const fmt = {
   short: (n) => (n >= 1e6 ? n / 1e6 + "M" : n >= 1e3 ? n / 1e3 + "K" : String(n)),
 };
 
+/** $10 for a whole amount, $9.50 otherwise: the first cash out's minimum as people say it */
+export const whole = (n) => (n % 1 ? fmt.cash(n) : "$" + n);
+
 /** a flow string with its {names} filled from vars; a name vars has not stays as it is */
 export const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));

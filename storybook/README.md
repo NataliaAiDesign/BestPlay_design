@@ -25,12 +25,12 @@ It opens on http://localhost:6006. `npm run build` writes the static site to `..
   `GameCard`, `TaskCard`, `TasksHeader`, `SafeHeader`, `GemBar` ...), so a story renders the code the screen does.
   A Referral part (`stories/referral/rf.js`) is drawn on a `.screen.rf`, the 1080-wide pages: a part of the pages inside their 44
   margins (`page()`), a part of the layer over everything (the popups, the sheet, the notification) in `.rfx` on a stage (`layer()`).
-  A cash-out part is drawn in points, as the app draws its cash-out layer: `parameters.points = { w }` (its width in points: 393 for a
+  A part of the cash-out's History is drawn in points, as the app draws its layer: `parameters.points = { w }` (its width in points: 393 for a
   sheet, 361 for what sits in one) scales it to the Width, as the app scales the layer to the screen.
 - The app's pictures are served from `app/assets/` (`staticDirs` in `.storybook/main.js`), at the same relative paths as in the app;
-  the cash-out's two icons from `tools/assets/icons/`, at `assets/cashout/`, where `tools/build.py` copies them for the app.
+  the cash-out's icons from `tools/assets/icons/`, at `assets/cashout/`, where `tools/build.py` copies the bulb for the app.
 - `stories/figma.js` reads `design-system/figma-home/snapshot.json` (the Home page's components) and `cashout-components.json` beside
-  it (the cash-out's, on the page "Home - Cash out"): `docs(text, "Figma name")` writes a page's description, the Figma link, the
+  it (the cash-out's History, on the page "Home - Cash out"): `docs(text, "Figma name")` writes a page's description, the Figma link, the
   properties and the `code` line.
 - `docs/` holds the pages that are not components: Introduction, Rules (`design-system/rules.md`), Colours (from the snapshot), Type,
   Units and placing, and Motion (every animation of the app, by name).

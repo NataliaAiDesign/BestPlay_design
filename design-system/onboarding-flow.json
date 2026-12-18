@@ -108,7 +108,7 @@
         "play": "Play now to earn more coins!",
         "primary": "Back to Home"
       },
-      "info": "Your {coin} will turn into {bills} in **{time}.** The more you collect, the higher the cash."
+      "info": "Your {coin} will turn into {bills} in **{time}.**\nThe more you collect, the higher the cash."
     },
     "push": {
       "about": "The phone's notifications (Figma \"Home - First cash out current\", PUSH NOTIFICATIONS): the flow sends none by itself; the debug menu slides each down over the app. Tasks (the cash so far of the card's $5, and how many tasks are left), Goal (the bar to $10), Gift as the phone shows it on a locked screen. {cash} the cash, {goal} the goal, {n} the tasks left (`last` when one is). The time on Expanded is the phone's own.",

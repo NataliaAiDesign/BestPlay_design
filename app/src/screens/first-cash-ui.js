@@ -23,7 +23,7 @@ import { hooks as obHooks, onboarding, SET, SETS, setOf, payOf, rich, cardCash }
 import { remaining, hm } from "../core/clock.js";
 import { cashout } from "../core/cashout.js";
 import { player, become, startAs } from "../core/player.js";
-import { fmt, fill } from "../core/format.js";
+import { fmt, fill, whole } from "../core/format.js";
 import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { press } from "../ui/kit.js";
@@ -31,7 +31,6 @@ import { rectOf, flyTo, BILLS } from "../ui/fly.js";
 import { H, at, fold, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
 import { ClockIcon } from "../ui/screen-head.js";
 import { useFit, useShown, onboardingStory } from "./onboarding-ui.js";
-import { whole } from "./cashout-ui.js";
 
 const FC = (f) => "assets/first-cash/" + f, HC = (f) => "assets/home-current/" + f;
 // the bills fly to the end of the bar's fill (scrolled out of sight, the page brings it back first: inSight in ui/fly.js)
@@ -241,44 +240,74 @@ export function AlertsBar({ amount = "+$0.50", onOpen }) {
   </button>`;
 }
 
-/* ---------- the first cash out's sheet (Figma "First cash out/Sheet", State Well done and Oh no: Progress · Well done! and Oh no! on "Home - First cash out current") ----------
-   It comes up from the bottom over the dimmed Home: the fox over its top, the hero (the cash, in green from $10 as Well done!, in navy
-   under it as Oh no! with the bar and what is left), the line about the coins turning into cash, and what to do. Placed in the frame's own
-   Figma pixels (1074 wide, 2394 tall), anchored at the bottom: on a shorter screen it is drawn smaller, whole; the light sheet behind it
-   runs to the screen's edges. */
+/* ---------- the cash-out's sheet (Figma "First cash out/Sheet") ----------
+   The sheet the Cash out opens, for both players: the first cash out's (from the bar on the Home or its Cash out: SheetHost below) and
+   the cash out's own (CashoutLayer in screens/cashout-ui.js), as Figma draws it: the set's State Well done and Oh no on "Home - First
+   cash out current", and the cash out's frames Well done!, Oh no! and Please wait on "Home - Cash out". It comes up from the bottom over
+   the dimmed Home: the fox over its top, the hero, the line about the coins turning into cash, and what to do.
+     Well done    the cash in green: History, Keep playing and Cashout. The cash out's success is the same with its own words (Cash out
+                  successful, Done) and none of the three; at the cap the line about the coins gives way to the limit's, in red; while
+                  the payout is on its way the button spins (cashing: its words) and nothing else answers
+     Oh no        in navy: with progress, the first cash out's bar to $10 and what is left; without, the Sub line (the cash out's
+                  $0.00). Then the line, Play now to earn more coins! with the games, and Back to Home
+     Please wait  after a payout: the timer and the clock in green (the Home's Converts in), Please wait under it, the line; Back to Home
+   The words are the flow's (copy; the first cash out's FLOW.cash.sheet by default); info is the line about the coins, its time filled
+   in and its {coin} and {bills} the pictures (false: none). Placed in the frame's own Figma pixels (1074 wide, 2394 tall), anchored at
+   the bottom: on a shorter screen it is drawn smaller, whole; the light sheet behind it runs to the screen's edges. */
 const SHEET_TOP = 653;
-export function FirstCashSheet({ ready = false, cash = "$4.10", done = 0.41, goal = "$10", left = "$5.90", time = "3h 45m", live = true, onCashOut, onHistory, onClose }) {
-  const S = CASH.sheet, W = ready ? S.done : S.short, on = useShown(), k = useSheetFit();
-  const info = S.info.split(/(\{coin\}|\{bills\})/).map((p) => p === "{coin}" ? html`<img class="fc-inline" src=${H("top-coin.png")} alt="coins" />`
-    : p === "{bills}" ? html`<img class="fc-inline bills" src=${FC("bills.webp")} alt="cash" />` : words(fill(p, { time })));
-  const iy = ready ? 1633 : 1473;   // the line about the coins
+// Figma's Icon/Alert (the cap's message) and the Please wait timer
+const ALERT = html`<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5" /><path d="M10 5.5v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /><circle cx="10" cy="14" r="1.1" fill="currentColor" /></svg>`;
+const Timer = ({ x, y }) => html`<svg class="f fc-timer" style=${at(x, y, 214, 214)} viewBox="0 0 214 214" aria-hidden="true">
+  <path d="M187.25 107C187.25 151.137 151.137 187.25 107 187.25C62.8625 187.25 26.75 151.137 26.75 107C26.75 62.8625 62.8625 26.75 107 26.75M184.695 86.9375C182.019 76.639 177.336 67.1274 171.092 58.85M159.162 46.1388C150.004 38.2721 139.068 32.4248 127.062 29.3054" />
+  <path class="hand" d="M89.1655 113.328C89.1665 117.254 90.7267 121.02 93.5031 123.796C96.2794 126.572 100.045 128.133 103.971 128.134C109.713 128.134 114.633 124.834 117.089 120.059L117.13 120.096L144.158 71.3345L96.7101 100.43L96.7549 100.475C92.2491 103.017 89.1655 107.788 89.1655 113.328Z" />
+</svg>`;
+export function FirstCashSheet({ state = "Well done", cash = "$10.15", progress = true, done = 0.41, goal = "$10", left = "$5.90", time = "3h 45m",
+    clock = "03h:14m:03s", copy = null, info = null, history = true, limit = null, cashing = null, live = true, onAction, onKeep, onHistory, onClose }) {
+  const S = CASH.sheet, ok = state === "Well done", wait = state === "Please wait", ohno = !ok && !wait;
+  const W = copy || (ok ? S.done : S.short), on = useShown(), k = useSheetFit(), busy = !!cashing;
+  const line = info === null ? fill(S.info, { time }) : info;
+  const coins = line && line.split(/(\{coin\}|\{bills\})/).map((p) => p === "{coin}" ? html`<img class="fc-inline" src=${H("top-coin.png")} alt="coins" />`
+    : p === "{bills}" ? html`<img class="fc-inline bills" src=${H("cash.webp")} alt="cash" />` : words(p));
+  const iy = ok ? 1633 : wait ? 1606 : 1473;   // the line about the coins
+  const sub = (y) => html`<p class="t c mid fc-sheet-w" style=${at(23, y, 1029, 65, 48)}>${W.sub}</p>`;
   return html`<div class=${"fc-sheet-wrap" + (on && live ? " on" : "")} role="dialog" aria-modal="true" aria-label=${W.eyebrow}>
     <div class="fc-sheet-dim" onClick=${press(onClose)}></div>
     <div class="fc-sheet-bg" style=${`--top:${(2394 - SHEET_TOP) * k}`}></div>
     <div class="fc-sheet-body" style=${`--k:${k}`}>
       <img class="f fc-sheet-pattern" style=${at(0, 1904, 1074, 490)} src=${FC("sheet-pattern.webp")} alt="" />
-      ${ready ? html`<img class="f fc-art" style=${at(38, 47, 960, 684)} src=${FC("sheet-fox-done.webp")} alt="" />`
+      ${ok ? html`<img class="f fc-art" style=${at(38, 47, 960, 684)} src=${FC("sheet-fox-done.webp")} alt="" />`
         : html`<img class="f fc-art" style=${at(138, 157, 790, 579)} src=${FC("sheet-fox-ohno.webp")} alt="" />`}
       <span class="f fc-grab" style=${at(455, 692, 165, 19)}></span>
-      <span class=${"f fc-hero" + (ready ? " done" : "")} style=${at(23, 783, 1029, 651)}></span>
-      <p class="t c mid fc-sheet-w" style=${at(23, 885, 1029, 65, 48)}>${W.eyebrow}</p>
-      <p class="t c mid fc-sheet-cash" style=${at(23, 1040, 1029, 106, 100)}>${cash}</p>
-      ${ready ? html`<p class="t c mid fc-sheet-w" style=${at(23, 1254, 1029, 65, 48)}>${W.sub}</p>
-        <button class="f fc-history" style=${at(401, 1462, 273, 95)} onClick=${press(onHistory)}>
-          <svg class="f" style=${at(27, 26, 43, 43)} viewBox="0 0 43 43" aria-hidden="true"><path d="M7 5H31.36L38 11.56V40H7Z M15 16.29H29 M15 23.29H29 M15 30.29H24" /></svg>
-          <span class="t c mid" style=${at(95, 19, 160, 57, 36)}>${W.history}</span>
-        </button>`
-      : html`<${CashProgress} x=${98} y=${1191} w=${878} h=${74} done=${done} on="Sheet" />
-        <p class="t c mid fc-sheet-w" style=${at(98, 1191, 878, 74, 48)}>${cash} / ${goal}</p>
-        <p class="t c mid fc-sheet-w" style=${at(23, 1301, 1029, 57, 48)}>${fill(W.left, { left })}</p>`}
-      <span class="f fc-info" style=${ready ? at(26, iy, 1026, 212) : at(23, iy, 1029, 523)}></span>
-      <${Bulb} x=${78} y=${iy + 48} />
-      <p class="t mid fc-info-t" style=${at(222, iy + 30, 798, 152, 42)}><span>${info}</span></p>
-      ${ready ? html`<button class="t c mid fc-keep" style=${at(237, 1945, 600, 100, 52)} onClick=${press(onClose)}>${W.secondary}</button>
-        <button class="f ob-btn pop-btn go fc-sheet-go" style=${at(129, 2086, 817, 184)} onClick=${press(onCashOut)}><span class="lbl">${W.primary}</span></button>`
-      : html`<p class="t c mid fc-info-h" style=${at(23, 1695, 1029, 57, 42)}>${W.play}</p>
-        <img class="f" style=${at(145, 1790, 784, 170)} src=${FC("games.webp")} alt="" />
-        <button class="f ob-btn pop-btn go fc-sheet-go" style=${at(129, 2086, 817, 184)} onClick=${press(onClose)}><span class="lbl">${W.primary}</span></button>`}
+      <div class="fc-sheet-in" key=${state + W.eyebrow}>
+        <span class=${"f fc-hero" + (ohno ? "" : " done")} style=${at(23, 783, 1029, 651)}></span>
+        ${wait ? html`<${Timer} x=${430} y=${895} />
+            <p class="t c mid fc-sheet-cash" style=${at(23, 1169, 1029, 121, 100)} role="timer">${clock}</p>
+            <p class="t c mid fc-sheet-h" style=${at(23, 1513, 1029, 76, 60)}>${W.eyebrow}</p>`
+          : html`<p class="t c mid fc-sheet-w" style=${at(23, 885, 1029, 65, 48)}>${W.eyebrow}</p>
+            <p class="t c mid fc-sheet-cash" style=${at(23, 1005, 1029, 176, 140)}>${cash}</p>`}
+        ${ok && W.sub ? sub(1254) : null}
+        ${ohno && progress ? html`<${CashProgress} x=${98} y=${1191} w=${878} h=${74} done=${done} on="Sheet" />
+            <p class="t c mid fc-sheet-w" style=${at(98, 1191, 878, 74, 48)}>${cash} / ${goal}</p>
+            <p class="t c mid fc-sheet-w" style=${at(23, 1301, 1029, 57, 48)}>${fill(W.left, { left })}</p>`
+          : ohno ? sub(1254) : null}
+        ${ok && history ? html`<button class="f fc-history" style=${at(401, 1462, 273, 95)} aria-disabled=${busy ? "true" : null} onClick=${busy ? null : press(onHistory)}>
+            <svg class="f" style=${at(27, 26, 43, 43)} viewBox="0 0 43 43" aria-hidden="true"><path d="M7 5H31.36L38 11.56V40H7Z M15 16.29H29 M15 23.29H29 M15 30.29H24" /></svg>
+            <span class="t c mid" style=${at(95, 19, 160, 57, 36)}>${W.history}</span>
+          </button>` : null}
+        ${limit ? html`<span class="f fc-info" style=${at(26, iy, 1026, 212)}></span>
+            <span class="f fc-limit-i" style=${at(95, iy + 65, 82, 82)}>${ALERT}</span>
+            <p class="t mid fc-info-t fc-limit-t" style=${at(222, iy + 30, 798, 152, 42)} role="alert"><span>${limit}</span></p>`
+          : line ? html`<span class="f fc-info" style=${ohno ? at(23, iy, 1029, 523) : at(26, iy, 1026, 212)}></span>
+            <${Bulb} x=${78} y=${iy + 48} />
+            <p class="t mid fc-info-t" style=${at(216, iy + 30, 828, 152, 42)}><span>${coins}</span></p>` : null}
+        ${ohno ? html`<p class="t c mid fc-info-h" style=${at(23, 1695, 1029, 57, 42)}>${W.play}</p>
+            <img class="f" style=${at(145, 1790, 784, 170)} src=${FC("games.webp")} alt="" />` : null}
+        ${ok && W.secondary ? html`<button class="t c mid fc-keep" style=${at(237, 1945, 600, 100, 52)} aria-disabled=${busy ? "true" : null}
+            onClick=${busy ? null : press(onKeep || onClose)}>${W.secondary}</button>` : null}
+      </div>
+      <button class="f ob-btn pop-btn go fc-sheet-go" style=${at(129, 2086, 817, 184)} disabled=${busy} aria-busy=${busy ? "true" : null} onClick=${press(onAction || onClose)}>
+        ${busy ? html`<span class="fc-spin" aria-hidden="true"></span><span class="lbl">${cashing}</span>` : html`<span class="lbl">${W.primary}</span>`}
+      </button>
     </div>
   </div>`;
 }
@@ -363,8 +392,9 @@ function SheetHost({ s }) {
   const [open, live] = useLinger(s.sheet ? s.id : null);
   if (!open) return null;
   const c = cashout.state, b = c.balance;
-  return html`<${FirstCashSheet} ready=${firstCash.ready} cash=${fmt.cash(b)} done=${progressOf()} goal=${whole(GOAL)} left=${fmt.cash(toGo())}
-    time=${hm(remaining("convert"))} live=${live} onCashOut=${() => firstCash.sheetCashOut()} onHistory=${() => firstCash.sheetHistory()} onClose=${() => firstCash.closeSheet()} />`;
+  return html`<${FirstCashSheet} state=${firstCash.ready ? "Well done" : "Oh no"} cash=${fmt.cash(b)} done=${progressOf()} goal=${whole(GOAL)} left=${fmt.cash(toGo())}
+    time=${hm(remaining("convert"))} live=${live} onAction=${firstCash.ready ? () => firstCash.sheetCashOut() : () => firstCash.closeSheet()}
+    onHistory=${() => firstCash.sheetHistory()} onClose=${() => firstCash.closeSheet()} />`;
 }
 
 /** the phone's notification the debug menu put up (core/first-cash.js, push): the card's cash so far after a claim, the cash near $10 */
@@ -407,9 +437,9 @@ function firstCashStory() {
     const s = firstCash.state, c = cashout.state;
     if (!s) return "done";
     if (c.cashing) return null;
-    if (c.view === "success") return q(".cox.on .co-btn-filled");
+    if (c.view === "success") return q(".co-layer .fc-sheet-wrap.on .fc-sheet-go");   // Done
     if (s.paid) return "done";
-    if (c.view) return firstCash.ready ? q(".cox.on .co-btn-filled") : q(".cox.on .co-btn:not(.co-btn-filled)");
+    if (c.view) return q(".co-layer .fc-sheet-wrap.on .fc-sheet-go");   // Cashout, or Back to Home
     if (s.sheet) {   // read a moment first
       if (!seen) seen = Date.now();
       return Date.now() - seen > (firstCash.ready ? 1500 : 2500) ? q(".fc-sheet-wrap.on .fc-sheet-go") : null;

@@ -16,7 +16,7 @@ html, body { height: auto; overflow: auto; background: #fff; color: #053183; -we
 .sb-stage > .band { top: 0; }
 /* the app's overlay covers its frame; here it covers the page, for a toast */
 #overlay { position: fixed; z-index: 10; }
-/* a cash-out part, in points (parameters.points): the font and ink the app's layer gives it (.cox in app/cashout.css) */
+/* a part of the cash-out's History, in points (parameters.points): the font and ink the app's layer gives it (.cox in app/cashout.css) */
 .sb-co { margin: 0 auto; font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
 .sb-co button { font-family: inherit; }
 /* a Referral part of the pages (stories/referral/rf.js): on the page's grey (the frame is a .screen.rf), inside its 44 margins, its own gap
