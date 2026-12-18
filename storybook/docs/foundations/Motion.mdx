@@ -16,7 +16,7 @@ screen takes one when its design calls for it. Each has its page under **Motion*
   <thead><tr><th>Name</th><th>What it does</th><th>In the code</th></tr></thead>
   <tbody>
     <tr><td><b>Roll</b></td><td>A figure or a word rolls up to its next one: the old one goes up and out, the new one comes up from below.</td><td><code>{"<Roll value=… />"}</code></td></tr>
-    <tr><td><b>Gain</b></td><td>A "+N" floats up from where it was won and fades, or pops beside a figure and slides into it.</td><td><code>{'gain(at, "+50")'}</code>, <code>{'gain(figure, "+3", { into: true })'}</code></td></tr>
+    <tr><td><b>Gain</b></td><td>A "+N" floats up from where it was won and fades, or pops beside a figure and slides into it, or pops up big under the figure's pill and flies up into it.</td><td><code>{'gain(at, "+50")'}</code>, <code>{'gain(figure, "+3", { into: true })'}</code>, <code>{'gain(figure, "+50", { into: true, below: pill })'}</code></td></tr>
     <tr><td><b>Coin spin</b></td><td>Turns once all the way round on its upright axis, like a tossed coin.</td><td><code>{'play(el, "spin")'}</code></td></tr>
     <tr><td><b>Unroll</b></td><td>A line slides out from behind its icon, then rolls back into it.</td><td><code>{'play(el, "unroll")'}</code>, <code>{'play(el, "unroll-back")'}</code></td></tr>
     <tr><td><b>Letter wave</b></td><td>Each letter hops once, in turn, from the start or from the middle.</td><td><code>{"<LetterWave text=… from=… />"}</code></td></tr>
