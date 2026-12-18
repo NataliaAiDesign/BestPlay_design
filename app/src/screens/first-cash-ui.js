@@ -28,6 +28,7 @@ import { fmt, fill } from "../core/format.js";
 import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
 import { press, useCount } from "../ui/kit.js";
+import { reducedMotion } from "../core/platform.js";
 import { useUp, Roll } from "../ui/motion.js";
 import { rectOf, flyTo, BILLS } from "../ui/fly.js";
 import { H, at, fold, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
@@ -64,19 +65,29 @@ export const Bell = ({ x, y, w = 84, look = "phone" }) => html`<svg class=${"f f
 /** what a popup pays, with the bills right after it (the cash popup's gold, the notifications popup's blue): the two in one row across
     the card, centred, so the bills keep their place by the words however wide they are (Figma: 25 after the text, 1.27 times as
     tall as the figures, centred on them; app/first-cash.css). As the popup comes in the bills drop in by the figure (Land, falling from
-    above: mo-land mo-drop). cls: the amount's look; fc: its data-fc */
-const Amount = ({ y, cls, fc, children }) => html`<p class="t fc-amount" style=${at(59, y, 956, 176, 140)} data-fc=${fc}>
-  <span class=${cls}>${children}</span><img class="fc-amount-bills mo-land mo-drop" src=${FC("bills.webp")} alt="" />
+    above: mo-land mo-drop). cls: the amount's look; fc: its data-fc; onLanded: an animation of the bills has ended (useSettled) */
+const Amount = ({ y, cls, fc, onLanded, children }) => html`<p class="t fc-amount" style=${at(59, y, 956, 176, 140)} data-fc=${fc}>
+  <span class=${cls}>${children}</span><img class="fc-amount-bills mo-land mo-drop" src=${FC("bills.webp")} alt="" onAnimationEnd=${onLanded} />
 </p>`;
+
+/** a popup that pays settles before it calls for the tap: its figure counts up (shown, as it is now; cash, where it goes) and its bills
+    drop in, and only once both are done does its button take Highlight. With reduced motion nothing moves, so it is settled at once.
+    Returns [settled, onLanded], onLanded for Amount */
+function useSettled(shown, cash) {
+  const [landed, setLanded] = useState(reducedMotion());
+  return [landed && shown === fmt.cash(cash), (e) => { if (e.animationName === "mo-fall") setLanded(true); }];
+}
 
 /** Earn more with Notifications (Figma "Current UI/Notifications popup", on "Home - First cash out current": Tutorial · 9 and Progress · Earn more with Notifications): the fox
     with the phone over the green and blue head of the white card, what it pays (the bills by it), why (the bulb's note), Turn on
     notifications with the phone's bell, and Get $0.50 (the phone's ask, or its settings once it was told no). No X: the dim round it is the way out (a tap off the card, onClose). Placed in a
     body 1790 Figma pixels tall, from the fox's top (the frame's y 311). cash: what it pays, in dollars (Get $0.50); its +$0.50 counts up
     from $0.00 as the popup comes in, as the welcome reward's does (CashReward in onboarding-ui.js), and the bills drop in by it as it
-    gets there. Get $0.50 is blue, so its Highlight is the light running across and the little bounce (mo-shine), not the gold */
+    gets there. Get $0.50 is blue, so its Highlight is the light running across and the little bounce (mo-shine), not the gold, and it
+    starts once the figure has counted and the bills have landed (useSettled) */
 export function NotifyPopup({ cash = CASH.alerts.amount, live = true, off = false, onTurnOn, onClose }) {
   const W = CASH.alerts, on = useShown(), k = useFit(1790), amount = fmt.cash(cash), figure = fmt.cash(useCount(cash, { ms: 800, from: 0 }));
+  const [settled, onLanded] = useSettled(figure, cash);
   return html`<div class=${"ob-pop fc-pop" + (on && live ? " on" : "")} role="dialog" aria-modal="true" aria-label=${W.title}
       onClick=${(e) => { if (!off && !e.target.closest(".fc-card, button")) onClose(); }}>
     <div class="ob-pop-body" style=${`--k:${k};--bh:1790`}>
@@ -88,13 +99,13 @@ export function NotifyPopup({ cash = CASH.alerts.amount, live = true, off = fals
       </svg>
       <img class="f fc-art" style=${at(60, 0, 956, 674)} src=${FC("notify-fox.webp")} alt="" />
       <h2 class="t c fc-pop-title" style=${at(60, 768, 956, 168, 72)}><span class="fc-more">${W.eyebrow}</span><br />${W.word}</h2>
-      <${Amount} y=${994} cls="fc-notify-amount" fc="notify">+${figure}</${Amount}>
+      <${Amount} y=${994} cls="fc-notify-amount" fc="notify" onLanded=${onLanded}>+${figure}</${Amount}>
       <span class="f fc-note-box" style=${at(129, 1228, 817, 170)}></span>
       <${Bulb} x=${161} y=${1255} />
       <p class="t mid fc-note" style=${at(308, 1255, 624, 115, 42)}>${W.note}</p>
       <${Bell} x=${196} y=${1420} w=${80} />
       <p class="t c mid fc-turn-line" style=${at(196, 1410, 780, 100, 60)}>${W.line}</p>
-      <button class=${"f ob-btn pop-btn go fc-turn" + (off ? "" : " mo-highlight mo-shine")} style=${at(129, 1551, 817, 184)} disabled=${off} onClick=${press(onTurnOn)}>
+      <button class=${"f ob-btn pop-btn go fc-turn" + (off || !settled ? "" : " mo-highlight mo-shine")} style=${at(129, 1551, 817, 184)} disabled=${off} onClick=${press(onTurnOn)}>
         <span class="lbl">${fill(W.action, { cash: amount })}</span>
       </button>
     </div>
@@ -122,11 +133,12 @@ export function SystemAsk({ live = true, off = false, onAllow, onDeny }) {
     cash out is ready (Congrats, the balance, Cash Out Now!; a tap off the card goes back to the Home); Kind Collected: Mission complete
     is claimed, the card's $5 collected (Congrats, the $5, You collected your first $5!, Keep Playing, back to the Home, as a tap off the
     card is; screens/onboarding-ui.js). cash: the amount, in dollars, which counts up as the popup comes in, from `from` ($0.00 by default;
-    Congrats at $10 from the card's $5, the Congrats the player had just before), the welcome reward's with a +. A body 1766 Figma pixels tall, from
+    Congrats at $10 from the card's $5, the Congrats the player had just before), the welcome reward's with a +. Its button calls for the tap (Highlight) once the figure
+    has counted and the bills have landed (useSettled). A body 1766 Figma pixels tall, from
     the fox's top (the frame's y 335); the rays go up from it */
 export function CashPopup({ kind = "Congrats", cash = 10.15, from = 0, live = true, off = false, ad = false, fly, onAction, onContinue }) {
   const welcome = kind === "Welcome", W = welcome ? CASH.reward : kind === "Collected" ? CASH.collected : CASH.unlocked, on = useShown(), k = useFit(1766);
-  const amount = (welcome ? "+" : "") + fmt.cash(useCount(cash, { ms: 800, from }));
+  const shown = fmt.cash(useCount(cash, { ms: 800, from })), amount = (welcome ? "+" : "") + shown, [settled, onLanded] = useSettled(shown, cash);
   return html`<div class=${"ob-pop fc-pop fc-cpop" + (on && live ? " on" : "")} role="dialog" aria-modal="true" aria-label=${W.title}
       onClick=${(e) => { if (onContinue && !e.target.closest(".fc-cpop-card, button")) onContinue(); }}>
     <div class="ob-pop-body" style=${`--k:${k};--bh:1766`}>
@@ -134,9 +146,9 @@ export function CashPopup({ kind = "Congrats", cash = 10.15, from = 0, live = tr
       <span class="f fc-cpop-card" style=${at(59, 360, 956, 1406)}></span>
       <img class="f fc-art" style=${at(124, 0, 832, 720)} src=${FC("cash-fox.webp")} alt="" data-fly=${fly} />
       <h2 class="t c fc-cpop-title" style=${at(59, 750, 956, 142, 100)}>${W.title}</h2>
-      <${Amount} y=${970} cls="fc-gold">${amount}</${Amount}>
+      <${Amount} y=${970} cls="fc-gold" onLanded=${onLanded}>${amount}</${Amount}>
       <p class="t c fc-cpop-text" style=${at(139, 1211, 803, 138, 52)}>${fill(W.text, { cash: whole(cardCash(null).total) })}</p>
-      <button class=${"f ob-btn pop-btn claim fc-cpop-btn" + (kind === "Congrats" ? " fc-cashnow" : "") + (ad ? " ad" : "") + (off ? "" : " mo-highlight")} style=${at(132, 1497, 817, 184)}
+      <button class=${"f ob-btn pop-btn claim fc-cpop-btn" + (kind === "Congrats" ? " fc-cashnow" : "") + (ad ? " ad" : "") + (off || !settled ? "" : " mo-highlight")} style=${at(132, 1497, 817, 184)}
           disabled=${off} aria-label=${ad ? W.action + ", watch a video" : W.action} onClick=${press(onAction)}>
         <span class="lbl">${W.action}</span>${ad ? html`<${VideoIcon} x=${0} y=${0} w=${96} h=${63} />` : null}
       </button>
