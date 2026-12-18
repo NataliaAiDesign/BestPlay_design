@@ -1,37 +1,26 @@
 """Build everything generated in this repo from its sources.
 
-  python3 tools/build.py           tokens.css, components, the flows, the web-app page, previews and the home page
+  python3 tools/build.py           the flows and the web-app page
   python3 tools/build.py --site    the same, then the published site in dist/ (what GitHub Pages serves)
   python3 tools/build.py --check   rebuild, then fail if a committed file changed (CI runs this)
   python3 tools/build.py --artifact [flow]   the site in dist/ as a Claude artifact, opening on that flow, and
                                    artifact-files.json: its files as publish_files takes them (README, "Sharing as an artifact")
 
 Sources                                   Generated
-design-system/tokens.json            ->   design-system/tokens.css
-tools/src/bundle.src.js + icons     ->   design-system/components/bundle.js (the website's components; the cash-out ones are a record,
-                                          detached from the flow: the cash out is kept in Figma and app/cashout.css)
-tools/src/popup.src.js, popup.css   ->   design-system/components/popup.{js,css}: the Popup and its AdTag, for the website's
-                                          Components page (the app's popups are its own)
-tools/src/webapp.html, tools/src/kit.js,
-design-system/*-flow.json            ->   prototype/webapp-prototype.html: the real web app (app/) in a phone, with a flow's scenarios
-                                          beside it (the Onboarding, Cash out and Referral entries of the website's Flows tab)
-design-system/tokens.json            ->   the Typography preview
+tools/src/webapp.html, tools/src/kit.js ->  prototype/webapp-prototype.html: the real web app (app/) in a phone, with a flow's scenarios
+                                          beside it (each entry of the website's Flows tab)
 design-system/onboarding-flow.json   ->   app/src/core/onboarding-flow.js
 design-system/cashout-flow.json      ->   app/src/core/cashout-flow.js
-all of the above                     ->   the marked blocks in website/index.html
+website/index.html and design-system/tokens.css are sources, written by hand; --site copies them into dist/.
 """
-import base64, datetime, hashlib, json, os, re, shutil, subprocess, sys
+import datetime, hashlib, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def P(*a): return os.path.join(ROOT, *a)
 def read(p): return open(p, encoding='utf-8').read()
 def write(p, s): open(p, 'w', encoding='utf-8').write(s)
 
-MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'svg': 'image/svg+xml', 'webp': 'image/webp'}
-GENERATED = ['design-system/tokens.css', 'design-system/components/bundle.js', 'design-system/components/popup.js',
-             'design-system/components/popup.css', 'design-system/components/Typography/preview.html',
-             'app/src/core/onboarding-flow.js', 'app/src/core/cashout-flow.js', 'website/index.html',
-             'prototype/webapp-prototype.html']
+GENERATED = ['app/src/core/onboarding-flow.js', 'app/src/core/cashout-flow.js', 'prototype/webapp-prototype.html']
 
 
 def check_website_sections():
@@ -46,76 +35,7 @@ def check_website_sections():
             sys.exit('website/index.html: the Flows section "%s" frames %s; it must frame prototype/webapp.html?flow=%s.' % (pg, src, pg))
 
 
-def uri(path):
-    return 'data:%s;base64,%s' % (MIME[path.rsplit('.', 1)[1].lower()], base64.b64encode(open(path, 'rb').read()).decode())
-
-
-def fill(text, files, pattern='{{%s}}'):
-    """Replace each placeholder with the file as a data URI, then make sure none is left."""
-    for key, path in files.items():
-        text = text.replace(pattern % key, uri(path))
-    left = re.findall(re.escape(pattern).replace('%s', r'(\w+)'), text)
-    assert not left, 'unfilled placeholders: %s' % sorted(set(left))
-    return text
-
-
-# ---------- tokens ----------
-def tokens_css():
-    t = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
-    themes = [x['id'] for x in t['color']['themes']]
-    def v(tok, theme):
-        val = tok['value']; return val if isinstance(val, str) else val.get(theme, val[themes[0]])
-    out = ['/* BestPlay design system — generated from tokens.json */']
-    first = ['  --%s: %s;' % (c['name'], v(c, themes[0])) for c in t['color']['tokens'] + t['shadow']['tokens']]
-    out.append(':root, [data-theme="%s"] {\n%s\n}' % (themes[0], '\n'.join(first)))
-    for x in themes[1:]:
-        b = ['  --%s: %s;' % (c['name'], v(c, x)) for c in t['color']['tokens'] + t['shadow']['tokens'] if not isinstance(c['value'], str) and x in c['value']]
-        out.append('[data-theme="%s"] {\n%s\n}' % (x, '\n'.join(b)))
-    root = ['  --%s: %s;' % (c['name'], c['value']) for fam in ('spacing', 'radius', 'size', 'duration', 'easing') for c in t[fam]['tokens']]
-    root += ['  --font-%s: %s;' % (k, s) for k, s in t['type']['families'].items()]
-    # the ramp as variables as well as classes, so component CSS can reference a step
-    # without taking the whole class on the element
-    for g in t['type']['groups']:
-        for st in g['styles']:
-            root += ['  --text-%s-size: %s;' % (st['name'], st['fontSize']),
-                     '  --text-%s-line: %s;' % (st['name'], st['lineHeight']),
-                     '  --text-%s-weight: %s;' % (st['name'], st['fontWeight'])]
-            if 'letterSpacing' in st:
-                root.append('  --text-%s-track: %s;' % (st['name'], st['letterSpacing']))
-    out.append(':root {\n%s\n}' % '\n'.join(root))
-    for g in t['type']['groups']:
-        for s in g['styles']:
-            ls = ' letter-spacing: %s;' % s['letterSpacing'] if 'letterSpacing' in s else ''
-            out.append('.%s { font-family: var(--font-%s); font-size: %s; line-height: %s; font-weight: %s;%s }'
-                       % (s['name'], s.get('family', g['family']), s['fontSize'], s['lineHeight'], s['fontWeight'], ls))
-    write(P('design-system', 'tokens.css'), '\n'.join(out) + '\n')
-
-
-# ---------- components ----------
-def bundle_js():
-    icons = P('tools', 'assets', 'icons')
-    js = read(P('tools', 'src', 'bundle.src.js'))
-    js = fill(js, {'HISTORY': os.path.join(icons, 'history.svg'), 'TIP': os.path.join(icons, 'tip-bulb.png')}, '__%s__')
-    assert '</script' not in js.lower()
-    write(P('design-system', 'components', 'bundle.js'), js)
-
-
-def components():
-    """The Popup and its AdTag (tools/src/popup.src.js and popup.css), with the coin pile its Hero demo shows."""
-    js = fill(read(P('tools', 'src', 'popup.src.js')), {'PILE': P('tools', 'assets', 'popup', 'pile.png')}, '__%s__')
-    assert '</script' not in js.lower()
-    write(P('design-system', 'components', 'popup.js'), js)
-    write(P('design-system', 'components', 'popup.css'), '/* The Popup. Generated by tools/build.py from tools/src/popup.css. */\n' + read(P('tools', 'src', 'popup.css')))
-
-
 # ---------- the web-app page ----------
-def tokens_vars():
-    """The token custom properties for the web-app page: light values and layout, without the type classes."""
-    blocks = read(P('design-system', 'tokens.css')).split('\n}\n')
-    keep = [b for b in blocks if b.lstrip().startswith((':root', '/*')) and '.%s {' not in b]
-    return '\n}\n'.join(b.split('*/\n', 1)[-1] if b.startswith('/*') else b for b in keep[:2]) + '\n}\n'
-
-
 def html_document(fragment):
     """The page's source is a fragment (title, styles, markup, script). Wrap it as a complete page: opened from disk
     without a doctype and a charset, a browser uses quirks mode and guesses the encoding (garbled text, 8 px of extra height)."""
@@ -126,56 +46,10 @@ def html_document(fragment):
 def webapp_page():
     """prototype/webapp-prototype.html (dist/prototype/webapp.html): the real web app in a phone, with its debug menu beside it, for any
     flow the app's embed runs (?flow=onboarding). The page holds nothing about a flow: the app sends it its menu (app/src/core/embed.js)."""
-    h = read(P('tools', 'src', 'webapp.html')).replace('{{tokens_css}}', tokens_vars()).replace('{{kit_js}}', read(P('tools', 'src', 'kit.js')))
-    write(P('prototype', 'webapp-prototype.html'), html_document(fill(h, {})))
-
-
-# ---------- previews ----------
-WEIGHT_NAME = {400: 'Regular 400', 500: 'Medium 500', 600: 'SemiBold 600', 700: 'Bold 700', 800: 'ExtraBold 800'}
-
-
-def previews():
-    tok = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
-    styles = {s['name']: s for g in tok['type']['groups'] for s in g['styles']}
-    p = P('design-system', 'components', 'Typography', 'preview.html'); s = read(p)
-    m = re.search(r'var T = (\[.*?\]);\n', s, re.S)
-    rows = json.loads(m.group(1))
-    if not any(r['cls'] == 'title1' for r in rows):
-        at = next(i for i, r in enumerate(rows) if r['cls'] == 'large-title') + 1
-        rows.insert(at, {'cls': 'title1', 'sample': 'Congrats!', 'figma': '', 'size': '', 'weight': '', 'track': '0'})
-    for r in rows:
-        r.pop('rel', None); r.pop('code', None)   # the native app's Dynamic Type style and SwiftUI line: there is no native app
-        t = styles.get(r['cls'])
-        if t:
-            r['size'] = '%s / %s' % (t['fontSize'][:-2], t['lineHeight'][:-2])
-            r['weight'] = WEIGHT_NAME.get(t['fontWeight'], str(t['fontWeight']))
-            r['track'] = t.get('letterSpacing', '0').replace('px', '') if t.get('letterSpacing') else '0'
-            if t.get('figma'): r['figma'] = t['figma']
-    write(p, s[:m.start(1)] + json.dumps(rows) + s[m.end(1):])
-
-
-# ---------- home page ----------
-def inline(page, name, text, where='website/index.html'):
-    """Replace what sits between /* @gen name */ and /* @end name */ (each exactly once, in that order)."""
-    start, end = '/* @gen %s */\n' % name, '/* @end %s */' % name
-    assert page.count(start) == 1 and page.count(end) == 1, '%s: markers for %s must appear once each' % (where, name)
-    a, b = page.index(start) + len(start), page.index(end)
-    assert a <= b, '%s: markers for %s are out of order' % (where, name)
-    return page[:a] + text.rstrip('\n') + '\n' + page[b:]
-
-
-def home_page():
-    page = read(P('website', 'index.html'))
-    page = inline(page, 'tokens.css', read(P('design-system', 'tokens.css')))
-    bundle_css = ''.join(l for l in read(P('design-system', 'components', 'bundle.css')).splitlines(True)
-                         if not l.startswith('@import') and not l.startswith('body '))
-    page = inline(page, 'bundle.css', bundle_css.strip())
-    page = inline(page, 'popup.css', read(P('design-system', 'components', 'popup.css')))
-    page = inline(page, 'bundle.js', read(P('design-system', 'components', 'bundle.js')).strip())
-    page = inline(page, 'popup.js', read(P('design-system', 'components', 'popup.js')))
-    tok = json.load(open(P('design-system', 'tokens.json'), encoding='utf-8'))
-    page = inline(page, 'tokens.json', '  var TOKENS = ' + json.dumps(tok) + ';')
-    write(P('website', 'index.html'), page)
+    h = read(P('tools', 'src', 'webapp.html')).replace('{{kit_js}}', read(P('tools', 'src', 'kit.js')))
+    left = re.findall(r'\{\{(\w+)\}\}', h)
+    assert not left, 'tools/src/webapp.html: unfilled placeholders %s' % sorted(set(left))
+    write(P('prototype', 'webapp-prototype.html'), html_document(h))
 
 
 def site():
@@ -241,10 +115,9 @@ def build_app(out):
     shutil.copytree(P('app'), dst, ignore=shutil.ignore_patterns('*.md'))
     shutil.copyfile(P('design-system', 'tokens.css'), os.path.join(dst, 'tokens.css'))
     os.makedirs(os.path.join(dst, 'assets', 'cashout'))
-    # the History pill's icon (as bundle.js has it) and the info row's bulb (Figma's Icon/Tip, 18 x 28.2 pt, exported at 4x), under their
-    # own names (the Storybook serves tools/assets/icons/ at the same path)
-    for name in ('history.svg', 'tip-bulb.png'):
-        shutil.copyfile(P('tools', 'assets', 'icons', name), os.path.join(dst, 'assets', 'cashout', name))
+    # the info box's bulb (First cash out/Bulb, the Referral's info row), under its own name (the Storybook serves tools/assets/icons/ at
+    # the same path)
+    shutil.copyfile(P('tools', 'assets', 'icons', 'tip-bulb.png'), os.path.join(dst, 'assets', 'cashout', 'tip-bulb.png'))
     write(os.path.join(dst, 'src', 'build-info.js'), '/* generated by tools/build.py */\nexport const build = %s;\n' % json.dumps(build_info()))
     with open(P('app', 'manifest.webmanifest'), encoding='utf-8') as f:
         m = json.load(f)
@@ -268,7 +141,7 @@ def build_app(out):
 # ---------- the flows: design-system/<name>-flow.json ----------
 FLOW_KINDS = {'cashout': ('home', 'sheet', 'history')}   # a flow with states: the kinds its states are
 FLOW_VARS = {'onboarding': ('n', 'game', 'time', 'cash', 'converted', 'left', 'goal', 'coin', 'bills'),   # all the app's: {coin} and {bills} are its pictures
-             'cashout': ('amount', 'convert', 'wait', 'goal', 'left')}     # all the app's: the balance, the Home's Convert in time, the clock, the first cash out's minimum and what is left to it
+             'cashout': ('amount', 'convert', 'wait', 'goal', 'left', 'coin', 'bills')}     # all the app's: the balance, the Home's Convert in time, the clock, the first cash out's minimum and what is left to it, the coin and the bills (pictures)
 
 
 def flow_load(name='onboarding'):
@@ -423,7 +296,7 @@ def artifact(flow):
 
 
 def build_all(with_site=False):
-    tokens_css(); onboarding_flow(); cashout_flow(); bundle_js(); components(); webapp_page(); previews(); home_page(); check_website_sections()
+    onboarding_flow(); cashout_flow(); webapp_page(); check_website_sections()
     if with_site: site()
 
 
@@ -439,4 +312,4 @@ if __name__ == '__main__':
             sys.exit('--check needs a git checkout:\n' + r.stderr)
         if r.stdout.strip():
             sys.exit('Generated files are out of date. Run `python3 tools/build.py` and commit the result:\n' + r.stdout)
-    print('built: tokens.css, components, the flows, the web-app page, previews, website/index.html' + (', dist/' if '--site' in args or '--artifact' in args else ''))
+    print('built: the flows, the web-app page' + (', dist/' if '--site' in args or '--artifact' in args else ''))

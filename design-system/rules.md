@@ -86,8 +86,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   they pay).
 - **A smaller copy keeps its style:** an instance drawn smaller has its shapes scaled and its words on a smaller style of the scale
   (the Boost card's Size=Thin starburst: 205 of 300 wide, its word on `Baloo/Regular/48`, the size nearest its scaled 49), never a scaled text off the scale.
-- **In the app** a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on its weight's scale; on the
-  393-point screens (the cash out) the type tokens of `design-system/tokens.json`, each naming its style.
+- **In the app** a size is `--fs: N` on a placed text, or `font-size: calc(N * var(--u))` in CSS, with N on its weight's scale.
 - **A text too long for its box steps down its own scale** (a translation's words, above all): Baloo 100 > 72 > 60 > 52 > 48, Jakarta
   Bold 140 > 100 > 72 > ... > 36, Jakarta Medium 48 > 42 > 36 > 28, to the first size that fits, never one in between, and it stops at the
   smallest. One line fits by its width, a text that wraps ends above the next thing placed under it. The app does it on its own
@@ -141,9 +140,9 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 4. **Storybook: give it a page.** Add `storybook/stories/<feature>/<name>.stories.js`: its title is the Figma name (shared parts under
    `Shared/`), its controls are the Figma properties (same names), and `docs(text, "Figma name")` writes the Figma link, the properties
    and the `code` line on the page. A part placed with Figma numbers gets a stage of its Figma size (`parameters.stage`); a cash-out
-   part, drawn in points, its width in points (`parameters.points`).
+   part drawn in points (the toast, Back), its width in points (`parameters.points`).
 5. **Snapshot: record it.** Read the file with `design-system/figma-home/extract.js` and add the component to `snapshot.json`, with its
-   `code` line (where it is in the app). A cash-out component (page "Home - Cash out") goes in `cashout-components.json` beside it.
+   `code` line (where it is in the app).
 6. **Check.** `python3 tools/figma_home_sync.py check` (colours and type), `python3 tools/build.py --check` (the site), and
    `npm run build` in `storybook/`.
 

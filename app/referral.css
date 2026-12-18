@@ -200,8 +200,7 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
 .rf-bar i { display: block; height: 100%; width: 0; border-radius: calc(13.7 * var(--u)); background: var(--p-green-200); transition: width .6s cubic-bezier(.2, .9, .3, 1); }
 /* all done (the Info row): the bulb on its tile and one line */
 .rf-info-row { display: flex; align-items: center; gap: calc(33 * var(--u)); margin-top: calc(38 * var(--u)); padding: calc(33 * var(--u)) calc(44 * var(--u)); border-radius: calc(44 * var(--u)); background: var(--p-cyan-50); font: 500 calc(42 * var(--u)) / 1.26 var(--font-sans); }
-.rf-info-row .tile { flex: none; display: grid; place-items: center; width: calc(109.9 * var(--u)); height: calc(109.9 * var(--u)); border-radius: 50%; background: var(--p-teal-600); }
-.rf-info-row .tile img { width: calc(49.5 * var(--u)); height: calc(77.6 * var(--u)); object-fit: contain; }
+.rf-info-row .tile { flex: none; position: relative; width: calc(115 * var(--u)); height: calc(115 * var(--u)); }   /* First cash out/Bulb in it */
 /* the 7 milestones (Figma "Referral/Milestone row": the Badge, the title, the chips, the Reward; Ready: Claim and the amber outline) */
 .rf-ms { display: flex; flex-direction: column; gap: calc(35 * var(--u)); margin-top: calc(30 * var(--u)); }
 .rf-row { position: relative; display: flex; align-items: center; gap: calc(33 * var(--u)); padding: calc(33 * var(--u)); transition: box-shadow .3s; }

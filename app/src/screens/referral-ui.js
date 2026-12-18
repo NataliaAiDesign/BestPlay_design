@@ -13,6 +13,7 @@ import { press, BackIcon, Fragment, useCount } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, flyTo } from "../ui/fly.js";
 import { TopCard } from "./home-current.js";
+import { Bulb } from "./first-cash-ui.js";
 import { useStore } from "../core/store.js";
 import { onTop, topLayer } from "../core/nav.js";
 
@@ -195,8 +196,8 @@ export const PassCard = ({ kind = "Friend", n = 1, tone = "Default", name = "Fri
   ${progress && html`<div class="rf-prog"><small>${progress.label}</small><b class="v">${progress.earned}</b><${ProgressBar} pct=${progress.pct} />${progress.goal && html`<p class=${progress.ready ? "ok" : ""}>${progress.goal}</p>`}<em>${progress.note}</em></div>`}
 </div>`;
 
-// the Info row under a Pass card once all 7 are done (the cash out's InfoRow, with its bulb)
-export const InfoRow = ({ children }) => html`<div class="rf-info-row"><span class="tile"><img src="assets/cashout/tip-bulb.png" alt="" /></span><p>${children}</p></div>`;
+// the Info row under a Pass card once all 7 are done (Figma "Referral/Info row"): the first cash out's Bulb and a line
+export const InfoRow = ({ children }) => html`<div class="rf-info-row"><span class="tile"><${Bulb} x=${0} y=${0} /></span><p>${children}</p></div>`;
 
 /* Referral/Home banner, on the Home under Double Your Coins and the streak, over the card. Four faces (Kind): Invite, the invitation; Friends, friends
    who are playing; Claim, a reward to claim (the red Count in the corner); Welcome, the welcome bonus of a friend's code. It sits on the
