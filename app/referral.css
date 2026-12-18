@@ -61,6 +61,8 @@
 .rf-bal { position: absolute; z-index: 3; display: flex; align-items: center; gap: calc(13.7 * var(--u)); height: calc(87.9 * var(--u)); padding: 0 calc(27.5 * var(--u)) 0 calc(33 * var(--u)); box-sizing: border-box;
   border-radius: calc(44 * var(--u)); background: var(--p-alpha-black-25); color: var(--p-white); font: 700 calc(36 * var(--u)) / 1.26 var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rf-bal img { width: calc(50.8 * var(--u)); height: calc(75.7 * var(--u)); object-fit: contain; }
+/* light: white with the navy number, on a green (the BestPlay bar over a game, Banner/Bar) */
+.rf-bal.light { background: var(--p-white); color: var(--p-navy-350); }
 
 /* what scrolls under the header; the rows are 44 from each side */
 .rf-scroll { position: absolute; left: 0; right: 0; top: calc(461.7 * var(--u) + var(--rf-pad)); bottom: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
