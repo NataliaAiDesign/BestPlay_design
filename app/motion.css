@@ -8,12 +8,15 @@
    holds its end, fill both, so the page keeps it and play() can start it again without taking the class off). Settings
    are custom properties on the element: --mo-delay (when it starts), --mo-glow (a palette colour), --mo-dx / --mo-dy (how far).
 
-   Eleven moves make the fifteen effects, so no effect repeats another's keyframes:
+   Fourteen moves make the fifteen effects, so no effect repeats another's keyframes:
      mo-in      comes in: from a place, a size, see-through       Swap, Roll, Stretch in, Grow from, Gain (beside a figure)
      mo-out     goes: to a place, a size, see-through             Swap, Roll, Badge clear, Shrink into, Gain (into the figure)
      mo-pop     pops bigger, dips, settles (a tilt for an icon)   Land
      mo-shadow  a glow round a shape, once                        Land
+     mo-fall    falls from above into its slot                    Land (.mo-drop)
      mo-ring    a glow round a box                                Bar glow (once), Highlight (breathing)
+     mo-nudge   bounces a little, then rests (a loop's first 32%)  Highlight on a blue button (.mo-shine)
+     mo-sweep   a light runs across, then rests                   Highlight on a blue button (.mo-shine)
      mo-hop     rises and comes back                              Bob (over and over), Letter wave (once a letter)
      mo-spin    turns once round its upright axis                 Coin spin
      mo-unroll  comes out from behind, or goes back (reverse)     Unroll
@@ -55,6 +58,20 @@
 }
 @keyframes mo-shadow { 30% { filter: drop-shadow(0 0 calc(24 * var(--u)) var(--mo-glow, var(--p-yellow-200))); } }
 @keyframes mo-ring { 50% { opacity: 1; } }
+@keyframes mo-fall { from { translate: 0 var(--mo-fall, calc(-140 * var(--u))); animation-timing-function: cubic-bezier(.55, 0, .9, .5); } 30% { translate: 0 0; } }
+@keyframes mo-nudge {
+  0% { scale: 1; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  8% { scale: 1.08; animation-timing-function: ease-in-out; }
+  16% { scale: .98; animation-timing-function: ease-in-out; }
+  24% { scale: 1.03; animation-timing-function: ease-in-out; }
+  32%, 100% { scale: 1; }
+}
+@keyframes mo-sweep {
+  0%, 4% { opacity: 0; background-position: 100% 0; }
+  6% { opacity: 1; background-position: 100% 0; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  34% { opacity: 1; background-position: 0 0; }
+  36%, 100% { opacity: 0; background-position: 0 0; }
+}
 @keyframes mo-hop { 50% { translate: 0 var(--mo-dy, calc(-12 * var(--u))); scale: var(--mo-s, 1); } }
 @keyframes mo-spin { to { rotate: y 1turn; } }
 @keyframes mo-unroll {
@@ -73,10 +90,12 @@
 }
 
 /* ---------- Land: something arrives in its slot, pops a little bigger with a glow round it, dips, settles ----------
-   .mo-here: it is there already (a medal whose count went up), so it only pops; .mo-tilt: an icon tilts as it pops */
+   .mo-here: it is there already (a medal whose count went up), so it only pops; .mo-tilt: an icon tilts as it pops; .mo-drop: it falls
+   into its slot from above as it pops (--mo-fall, how far: 140 up), as the bills by a popup's amount do */
 .mo-land { animation: mo-pop .7s ease-out var(--mo-delay, 0s) both, mo-shadow .7s ease-out var(--mo-delay, 0s) both; }
 .mo-land.mo-here { --mo-from: 1; --mo-o0: 1; }
 .mo-land.mo-tilt { --mo-tilt: -10deg; }
+.mo-land.mo-drop { animation: mo-pop .7s ease-out var(--mo-delay, 0s) both, mo-shadow .7s ease-out var(--mo-delay, 0s) both, mo-fall .7s var(--mo-delay, 0s) both; }
 
 /* ---------- Bar glow: a progress bar steps forward and glows for a moment (its fill moves by its own transition) ----------
    Highlight: a gold outline that breathes, to say "this one". Both are a layer of glow in front of the box, faded in and out. */
@@ -88,6 +107,12 @@
 .mo-highlight::before {
   box-shadow: 0 0 0 calc(9 * var(--u)) var(--mo-glow, var(--p-yellow-200)), 0 0 calc(54 * var(--u)) calc(12 * var(--u)) color-mix(in srgb, var(--mo-glow, var(--p-yellow-200)) 85%, transparent);
   opacity: .45; animation: mo-ring 2.8s ease-in-out var(--mo-delay, 0s) infinite; }
+/* Highlight on a blue button (.mo-shine): the gold does not sit well on blue, so it says "tap me" the other way: a light runs across the
+   button and it bounces a little, every 3.4 s (1.4 s of it, then rest), from .6 s after it shows */
+.mo-highlight.mo-shine { animation: mo-nudge 3.4s linear calc(.6s + var(--mo-delay, 0s)) infinite; }
+.mo-highlight.mo-shine::before { box-shadow: none; opacity: 0;
+  background: linear-gradient(110deg, transparent 40%, var(--p-alpha-white-40) 46%, color-mix(in srgb, var(--p-white) 80%, transparent) 50%, var(--p-alpha-white-40) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+  animation: mo-sweep 3.4s linear calc(.6s + var(--mo-delay, 0s)) infinite; }
 
 /* ---------- Bob: floats gently up and down while it waits ---------- */
 .mo-bob { animation: mo-hop 3s ease-in-out var(--mo-delay, 0s) infinite; }
@@ -157,7 +182,7 @@
 
 /* ---------- reduced motion: the end of each effect, at once ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .mo-land, .mo-bar-glow::before, .mo-highlight::before, .mo-bob, .mo-wave .mo-ch, .mo-spin, .mo-unroll, .mo-edge::after, .mo-swap > *, .mo-stretch, .mo-grow,
+  .mo-land, .mo-bar-glow::before, .mo-highlight::before, .mo-highlight.mo-shine, .mo-bob, .mo-wave .mo-ch, .mo-spin, .mo-unroll, .mo-edge::after, .mo-swap > *, .mo-stretch, .mo-grow,
   .mo-shrink, .mo-clear, .mo-gain, .mo-fx { animation: none !important; }
   .mo-unroll.mo-back, .mo-swap > .mo-leave, .mo-shrink, .mo-clear, .mo-gain, .mo-fx { visibility: hidden; }
 }

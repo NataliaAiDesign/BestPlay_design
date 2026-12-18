@@ -89,6 +89,9 @@ type and panels, and shows the app as it runs or with its own pictures.
 - A bell rings, by default: every bell the app draws swings with `mo-bell` (every 2.6 s, still with reduced motion), as its
   component's own (`First cash out/Bell`, `Trove/Bell`), so a design gets it without asking. A new bell is one of those components,
   or its own component takes `mo-bell`. A bell inside a picture (an illustration) is the picture's and stays still.
+- A button that wants a tap calls for it, by default, with Highlight until it is pressed, its look by
+  the button's colour: a green one breathes a gold outline (`mo-highlight`), a blue one has a light run across it as it bounces a little
+  (`mo-highlight mo-shine`), since gold sits badly on blue.
 - Once an issue is fixed, what showed it goes: the designer's sketch or copy of a component (a loose frame beside the
   components, such as the Event Ended banner drawn for `Home/Event banner`'s `Ended`), and any old layer, frame or file the fix
   replaced. Nothing is kept for later.

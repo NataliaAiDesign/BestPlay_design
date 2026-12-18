@@ -49,7 +49,7 @@
    figures, centred on them (Figma, at the amount's 140; the picture's clear edges taken back by the margins) */
 .fc-pop .fc-amount { display: flex; align-items: center; justify-content: center; }
 .fc-pop .fc-amount > span { font-variant-numeric: tabular-nums; }   /* steady while it counts up */
-.fc-amount-bills { flex: none; width: 2.11em; height: 2.025em; margin: 0 -.224em 0 -.441em; }
+.fc-amount-bills { flex: none; width: 2.11em; height: 2.025em; margin: 0 -.224em 0 -.441em; --mo-delay: .6s; }   /* they land as the figure gets there */
 
 /* the gold amounts: the $10 of the bar, the $5 of the card, the cash popup's amount (Figma's three-stop gold, along the text, and its
    shadow) */

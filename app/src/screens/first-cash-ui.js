@@ -27,7 +27,7 @@ import { player, become, startAs } from "../core/player.js";
 import { fmt, fill } from "../core/format.js";
 import { debug } from "../core/debug.js";
 import { useStore } from "../core/store.js";
-import { press } from "../ui/kit.js";
+import { press, useCount } from "../ui/kit.js";
 import { useUp, Roll } from "../ui/motion.js";
 import { rectOf, flyTo, BILLS } from "../ui/fly.js";
 import { H, at, fold, WaitLine, VideoIcon } from "../ui/onboarding-parts.js";
@@ -63,17 +63,20 @@ export const Bell = ({ x, y, w = 84, look = "phone" }) => html`<svg class=${"f f
 
 /** what a popup pays, with the bills right after it (the cash popup's gold, the notifications popup's blue): the two in one row across
     the card, centred, so the bills keep their place by the words however wide they are (Figma: 25 after the text, 1.27 times as
-    tall as the figures, centred on them; app/first-cash.css). cls: the amount's look; fc: its data-fc */
+    tall as the figures, centred on them; app/first-cash.css). As the popup comes in the bills drop in by the figure (Land, falling from
+    above: mo-land mo-drop). cls: the amount's look; fc: its data-fc */
 const Amount = ({ y, cls, fc, children }) => html`<p class="t fc-amount" style=${at(59, y, 956, 176, 140)} data-fc=${fc}>
-  <span class=${cls}>${children}</span><img class="fc-amount-bills" src=${FC("bills.webp")} alt="" />
+  <span class=${cls}>${children}</span><img class="fc-amount-bills mo-land mo-drop" src=${FC("bills.webp")} alt="" />
 </p>`;
 
 /** Earn more with Notifications (Figma "Current UI/Notifications popup", on "Home - First cash out current": Tutorial · 9 and Progress · Earn more with Notifications): the fox
     with the phone over the green and blue head of the white card, what it pays (the bills by it), why (the bulb's note), Turn on
     notifications with the phone's bell, and Get $0.50 (the phone's ask, or its settings once it was told no). No X: the dim round it is the way out (a tap off the card, onClose). Placed in a
-    body 1790 Figma pixels tall, from the fox's top (the frame's y 311) */
-export function NotifyPopup({ amount = "$0.50", live = true, off = false, onTurnOn, onClose }) {
-  const W = CASH.alerts, on = useShown(), k = useFit(1790);
+    body 1790 Figma pixels tall, from the fox's top (the frame's y 311). cash: what it pays, in dollars (Get $0.50); its +$0.50 counts up
+    from $0.00 as the popup comes in, as the welcome reward's does (CashReward in onboarding-ui.js), and the bills drop in by it as it
+    gets there. Get $0.50 is blue, so its Highlight is the light running across and the little bounce (mo-shine), not the gold */
+export function NotifyPopup({ cash = CASH.alerts.amount, live = true, off = false, onTurnOn, onClose }) {
+  const W = CASH.alerts, on = useShown(), k = useFit(1790), amount = fmt.cash(cash), figure = fmt.cash(useCount(cash, { ms: 800, from: 0 }));
   return html`<div class=${"ob-pop fc-pop" + (on && live ? " on" : "")} role="dialog" aria-modal="true" aria-label=${W.title}
       onClick=${(e) => { if (!off && !e.target.closest(".fc-card, button")) onClose(); }}>
     <div class="ob-pop-body" style=${`--k:${k};--bh:1790`}>
@@ -85,13 +88,13 @@ export function NotifyPopup({ amount = "$0.50", live = true, off = false, onTurn
       </svg>
       <img class="f fc-art" style=${at(60, 0, 956, 674)} src=${FC("notify-fox.webp")} alt="" />
       <h2 class="t c fc-pop-title" style=${at(60, 768, 956, 168, 72)}><span class="fc-more">${W.eyebrow}</span><br />${W.word}</h2>
-      <${Amount} y=${994} cls="fc-notify-amount" fc="notify">+${amount}</${Amount}>
+      <${Amount} y=${994} cls="fc-notify-amount" fc="notify">+${figure}</${Amount}>
       <span class="f fc-note-box" style=${at(129, 1228, 817, 170)}></span>
       <${Bulb} x=${161} y=${1255} />
       <p class="t mid fc-note" style=${at(308, 1255, 624, 115, 42)}>${W.note}</p>
       <${Bell} x=${196} y=${1420} w=${80} />
       <p class="t c mid fc-turn-line" style=${at(196, 1410, 780, 100, 60)}>${W.line}</p>
-      <button class=${"f ob-btn pop-btn go fc-turn" + (off ? "" : " mo-highlight")} style=${at(129, 1551, 817, 184)} disabled=${off} onClick=${press(onTurnOn)}>
+      <button class=${"f ob-btn pop-btn go fc-turn" + (off ? "" : " mo-highlight mo-shine")} style=${at(129, 1551, 817, 184)} disabled=${off} onClick=${press(onTurnOn)}>
         <span class="lbl">${fill(W.action, { cash: amount })}</span>
       </button>
     </div>
@@ -116,10 +119,14 @@ export function SystemAsk({ live = true, off = false, onAllow, onDeny }) {
 /** the cash popup (Figma "First cash out/Cash popup", Title, Amount and Line: Tutorial · 6 Welcome Reward and Progress · CONGRATS): the light rays, the fox on the bills
     over the purple card, the title, the amount in gold with the bills by it, a line and the green button. Kind Welcome: the onboarding's
     welcome reward in cash (Welcome Reward, +$0.50 counting up, Claim Now!, a video first when one is ready: ad); Kind Congrats: the first
-    cash out is ready (Congrats, the balance, Cash Out Now!; a tap off the card goes back to the Home). A body 1766 Figma pixels tall, from
+    cash out is ready (Congrats, the balance, Cash Out Now!; a tap off the card goes back to the Home); Kind Collected: Mission complete
+    is claimed, the card's $5 collected (Congrats, the $5, You collected your first $5!, Keep Playing, back to the Home, as a tap off the
+    card is; screens/onboarding-ui.js). cash: the amount, in dollars, which counts up as the popup comes in, from `from` ($0.00 by default;
+    Congrats at $10 from the card's $5, the Congrats the player had just before), the welcome reward's with a +. A body 1766 Figma pixels tall, from
     the fox's top (the frame's y 335); the rays go up from it */
-export function CashPopup({ kind = "Congrats", amount = "$10.15", live = true, off = false, ad = false, fly, onAction, onContinue }) {
-  const welcome = kind === "Welcome", W = welcome ? CASH.reward : CASH.unlocked, on = useShown(), k = useFit(1766);
+export function CashPopup({ kind = "Congrats", cash = 10.15, from = 0, live = true, off = false, ad = false, fly, onAction, onContinue }) {
+  const welcome = kind === "Welcome", W = welcome ? CASH.reward : kind === "Collected" ? CASH.collected : CASH.unlocked, on = useShown(), k = useFit(1766);
+  const amount = (welcome ? "+" : "") + fmt.cash(useCount(cash, { ms: 800, from }));
   return html`<div class=${"ob-pop fc-pop fc-cpop" + (on && live ? " on" : "")} role="dialog" aria-modal="true" aria-label=${W.title}
       onClick=${(e) => { if (onContinue && !e.target.closest(".fc-cpop-card, button")) onContinue(); }}>
     <div class="ob-pop-body" style=${`--k:${k};--bh:1766`}>
@@ -128,8 +135,8 @@ export function CashPopup({ kind = "Congrats", amount = "$10.15", live = true, o
       <img class="f fc-art" style=${at(124, 0, 832, 720)} src=${FC("cash-fox.webp")} alt="" data-fly=${fly} />
       <h2 class="t c fc-cpop-title" style=${at(59, 750, 956, 142, 100)}>${W.title}</h2>
       <${Amount} y=${970} cls="fc-gold">${amount}</${Amount}>
-      <p class="t c fc-cpop-text" style=${at(139, 1211, 803, 138, 52)}>${W.text}</p>
-      <button class=${"f ob-btn pop-btn claim fc-cpop-btn" + (welcome ? "" : " fc-cashnow") + (ad ? " ad" : "") + (off ? "" : " mo-highlight")} style=${at(132, 1497, 817, 184)}
+      <p class="t c fc-cpop-text" style=${at(139, 1211, 803, 138, 52)}>${fill(W.text, { cash: whole(cardCash(null).total) })}</p>
+      <button class=${"f ob-btn pop-btn claim fc-cpop-btn" + (kind === "Congrats" ? " fc-cashnow" : "") + (ad ? " ad" : "") + (off ? "" : " mo-highlight")} style=${at(132, 1497, 817, 184)}
           disabled=${off} aria-label=${ad ? W.action + ", watch a video" : W.action} onClick=${press(onAction)}>
         <span class="lbl">${W.action}</span>${ad ? html`<${VideoIcon} x=${0} y=${0} w=${96} h=${63} />` : null}
       </button>
@@ -194,7 +201,7 @@ export function CashTask({ s, i, y, lit, k = null }) {
     ${done ? html`
       <span class="f fc-task-veil" style=${at(0, 0, 964, 140)}></span>
       <span class="t c mid fc-task-claimed" style=${at(700, 0, 240, 140, 42)} role="status">${C.claimed}</span>`
-    : html`<button class=${"f ob-btn fc-task-btn " + (claim ? "claim" : "go") + (ad ? " ad" : "") + (hint ? " mo-highlight" : "")} style=${at(713, 20, 227, 102)}
+    : html`<button class=${"f ob-btn fc-task-btn " + (claim ? "claim" : "go") + (ad ? " ad" : "") + (hint ? " mo-highlight" + (claim ? "" : " mo-shine") : "")} style=${at(713, 20, 227, 102)}
         data-coach=${lit ? "go" : null} disabled=${!now || s.busy || st === "next"} aria-label=${(claim ? C.claim : C.go) + (ad ? ", watch a video" : "")} onClick=${press(press_)}>
         <span class="lbl">${claim ? C.claim : C.go}</span>${ad ? html`<${VideoIcon} x=${168} y=${-4} />` : null}
       </button>`}
@@ -429,13 +436,13 @@ function PushHost({ s }) {
 /** the layer over the Home: the ask, the phone's ask, the settings opening, Congrats, the first cash out's sheet, and the
     phone's notifications over all of it */
 export function FirstCashLayer() {
-  const s = useFirstCash(), c = cashout.state, amount = fmt.cash(CASH.alerts.amount);
+  const s = useFirstCash(), c = cashout.state;
   if (!s) return null;
   const kind = s.popup || null, off = s.busy;
   return html`<div class="ob-layer fc-layer">
-    ${kind === "notify" && html`<${NotifyPopup} amount=${amount} off=${off} onTurnOn=${() => firstCash.turnOn()} onClose=${() => firstCash.close()} />`}
+    ${kind === "notify" && html`<${NotifyPopup} off=${off} onTurnOn=${() => firstCash.turnOn()} onClose=${() => firstCash.close()} />`}
     ${kind === "system" && html`<${SystemAsk} off=${off} onAllow=${() => firstCash.allow()} onDeny=${() => firstCash.deny()} />`}
-    ${kind === "congrats" && html`<${CashPopup} amount=${fmt.cash(c.balance)} onAction=${() => firstCash.cashOutNow()} onContinue=${() => firstCash.dismiss()} />`}
+    ${kind === "congrats" && html`<${CashPopup} cash=${c.balance} from=${cardCash(null).total} onAction=${() => firstCash.cashOutNow()} onContinue=${() => firstCash.dismiss()} />`}
     ${s.wait === "settings" && html`<${WaitLine} line=${CASH.alerts.settings} />`}
     <${SheetHost} s=${s} />
     <${PushHost} s=${s} />

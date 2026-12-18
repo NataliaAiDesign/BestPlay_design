@@ -5,7 +5,7 @@
 
      play(el, name)                    plays a one-shot effect on an element, or plays it again from the start: "land", "bar-glow", "spin",
                                        "unroll", "unroll-back", "edge", "stretch", "grow", "shrink", "clear" (the class mo-<name>). A
-                                       promise kept when it has played. Bob and Highlight loop: their classes are mo-bob, mo-highlight.
+                                       promise kept when it has played. Bob and Highlight loop: their classes are mo-bob, mo-highlight (mo-highlight mo-shine on a blue button).
      useUp(value, name)                a ref: the element plays the effect each time value goes up, never when it first shows (Bar glow
                                        on a bar's Track as its fill steps forward: useUp(done), the default; Land on a figure)
      growFrom(el, from)                Grow from: el (a card) grows out of the element it comes from
