@@ -2436,7 +2436,7 @@
       "code": "HubCard() in app/src/screens/referral-ui.js; .rf-hub in app/referral.css",
       "props": {"Amount": "$20", "Subtitle": "per friend through 7 milestones", "Friend gets": "2,000,000"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:teal/600 #0a705c 0, var:teal/700 #0a5345 55]", "stroke": "", "weight": 0, "radius": 65.9542007446289, "box": [0, 0, 992.1, 704.8]},
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:green/500 #0c9971 30, var:green/250 #60e029 88.9]", "stroke": "", "weight": 0, "radius": 65.9542007446289, "box": [0, 0, 992.1, 704.8]},
         {"k": "text", "name": "Eyebrow", "chars": "Earn up to", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [396, 66, 200, 53]},
         {"k": "text", "name": "Amount", "chars": "$20", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [398, 119, 196, 126]},
         {"k": "text", "name": "Subtitle", "chars": "per friend through 7 milestones", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:white #ffffff", "box": [185.5, 277.9, 621, 53]},
@@ -2815,7 +2815,7 @@
       "code": "HomeBanner() in app/src/screens/referral-ui.js, from the state in InviteBanner(); .hm-invite (Kind: .hero, .friends, .ready, .gift) in app/referral.css",
       "props": {"Eyebrow": "Invite a friend, get", "Amount": "$20", "Per friend": "PER\nFRIEND", "Text": "$0.50 earned so far. Up to $20 per friend!", "Title": "1 friend is playing", "Count": "1", "Caption": "Paid in cash as they play"},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:teal/600 #0a705c 0, var:teal/700 #0a5345 55]", "stroke": "", "weight": 0, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:green/500 #0c9971 30, var:green/250 #60e029 88.9]", "stroke": "", "weight": 0, "radius": 49.46565246582031, "box": [0, 0, 1047, 329.8]},
         {"k": "text", "name": "Title", "chars": "1 friend is playing", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [55, 71.5, 492, 76]},
         {"k": "text", "name": "Text", "chars": "$0.50 earned so far. Up to $20 per friend!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [55, 152.9, 522.1, 90]},
         {"k": "text", "name": "Count", "chars": "1", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [50.2, 29.7, 15, 45]}
