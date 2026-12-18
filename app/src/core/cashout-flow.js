@@ -5,7 +5,7 @@ export const FLOW = {
  "id": "cashout",
  "name": "Cash out",
  "summary": "Turning rewards into money: the Cash out button on the Home, one sheet that says where the player stands, the History of payouts, and the sheet that says the money is on its way.",
- "about": "The cash-out flow, once. Copy, amounts, the history rows, the timers, the scenarios and the order of the states, as the Figma page Home - Cash out draws them (the page is the source of truth: change a frame there, then here). tools/build.py turns it into app/src/core/cashout-flow.js, which the web app reads; it is generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in the app. In a string, **words** are bold. {amount} is the balance as money ($2.81), {convert} the Home's Converts in time as a phrase (3h 45m) and {wait} the same countdown as a clock (2:25:15), until the stars have converted: one timer, the Home's (app/src/core/clock.js, \"convert\"), so the sheet and the Home never differ; the app fills them in. Amounts are dollars, timers seconds.",
+ "about": "The cash-out flow, once. Copy, amounts, the history rows, the timers, the scenarios and the order of the states, as the Figma page Home - Cash out draws them (the page is the source of truth: change a frame there, then here). tools/build.py turns it into app/src/core/cashout-flow.js, which the web app reads; it is generated, so change the flow here and run `python3 tools/build.py`. Layout and motion stay in the app. The sheet is Figma's First cash out/Sheet, the same the first cash out opens: earned, success and the cap are its State Well done, empty and the first cash out's minimum Oh no, pending Please wait, the History its State History; eyebrow is the hero's first line (Please wait's title, under the hero), sub its last. In a string, **words** are bold. {amount} is the balance as money ($2.81), {coin} and {bills} the coin and the bills, drawn as pictures, {convert} the Home's Converts in time as a phrase (3h 45m) and {wait} the same countdown as a clock (02h:25m:15s), until the stars have converted: one timer, the Home's (app/src/core/clock.js, \"convert\"), so the sheet and the Home never differ; the app fills them in. Amounts are dollars, timers seconds.",
  "figma": {
   "fileKey": "xx3Wl01iiG5MWSoqtC0vz8",
   "file": "test",
@@ -17,56 +17,57 @@ export const FLOW = {
   "earned": {
    "eyebrow": "Well done!",
    "amount": "{amount}",
-   "sub": "Earned and ready to cash out.",
+   "sub": "Earned and ready to cashout.",
    "history": true,
    "info": true,
-   "primary": "Cash out",
+   "primary": "Cashout",
    "secondary": "Keep playing"
   },
   "empty": {
    "eyebrow": "Oh no!",
    "amount": "{amount}",
-   "sub": "Play more to earn your first reward.",
+   "sub": "Looks like you need to play more",
    "history": false,
    "info": true,
-   "primary": "Play games",
-   "secondary": "Back to home"
+   "primary": "Back to Home",
+   "secondary": null
   },
   "pending": {
-   "eyebrow": "Your stars convert in",
+   "eyebrow": "Please wait",
    "amount": "{wait}",
    "sub": null,
    "history": false,
    "info": true,
-   "primary": "Play games",
-   "secondary": "Back to home"
+   "primary": "Back to Home",
+   "secondary": null
   },
   "success": {
    "eyebrow": "Cash out successful",
    "amount": "{amount}",
    "sub": "Your money is on the way.",
    "history": false,
-   "info": false,
+   "info": true,
    "primary": "Done",
    "secondary": null
   }
  },
+ "play": "Play now to earn more coins!",
  "cashing": "Cashing out…",
  "historyPill": "History",
- "info": "Your stars turn into rewards in **{convert}.** The more stars, the higher the reward.",
+ "info": "Your {coin} will turn into {bills} in **{convert}.** The more you collect, the higher the cash.",
  "limit": "You’ve reached the maximum balance. Cash out to keep earning.",
  "first": {
-  "about": "The first cash out's minimum, for the player of the cash onboarding (core/first-cash.js): under it the sheet says how far there is to go and Cash out is not there. {goal} is the minimum ($10), {left} what is left to it; the app fills them in. After the first cash out there is no minimum.",
+  "about": "The first cash out's minimum, for the player of the cash onboarding (core/first-cash.js): under it the sheet is Oh no! with the bar to the minimum ({amount} / {goal}) and what is left to it ({left}), and no Cashout. {goal} is the minimum ($10); the app fills them in. After the first cash out there is no minimum.",
   "sheet": {
-   "eyebrow": "Almost there!",
+   "eyebrow": "Oh no!",
    "amount": "{amount}",
    "sub": "{amount} / {goal}",
    "history": false,
    "info": true,
-   "primary": "Play games",
-   "secondary": "Back to home"
+   "primary": "Back to Home",
+   "secondary": null
   },
-  "left": "**{left}** more to unlock your first cash out"
+  "left": "{left} more to unlock your first cash out"
  },
  "history": {
   "title": "History",
@@ -104,7 +105,6 @@ export const FLOW = {
   "payoutMs": 1200
  },
  "toasts": {
-  "games": "Games open in the full app",
   "cashedOut": "Balance cashed out. Tap Cash out to see the timer"
  },
  "scenarios": {
@@ -224,7 +224,7 @@ export const FLOW = {
    "id": "S1",
    "name": "Money to cash out",
    "kind": "sheet",
-   "what": "The sheet comes up over the dimmed Home: the amount, the History pill, when the stars next turn into rewards, then Cash out and Keep playing.",
+   "what": "The sheet comes up over the dimmed Home, the fox over its top: Well done! and the amount in green, the History pill, when the coins next turn into cash, then Keep playing and Cashout.",
    "figma": "31630:1304",
    "web": true,
    "at": {
@@ -251,7 +251,7 @@ export const FLOW = {
    "id": "S2",
    "name": "At the cap",
    "kind": "sheet",
-   "what": "The balance has reached the maximum: the same sheet, with a red message above the buttons saying to cash out to keep earning.",
+   "what": "The balance has reached the maximum: the same sheet, the line about the coins turned into a red one saying to cash out to keep earning.",
    "figma": "31630:1553",
    "web": true,
    "at": {
@@ -278,7 +278,7 @@ export const FLOW = {
    "id": "S3",
    "name": "Cashing out",
    "kind": "sheet",
-   "what": "From the tap on Cash out until the payout is confirmed, about a second: the button spins and cannot be tapped again.",
+   "what": "From the tap on Cashout until the payout is confirmed, about a second: the button spins, Cashing out…, and cannot be tapped again.",
    "figma": "31630:1802",
    "web": true,
    "at": {
@@ -298,7 +298,7 @@ export const FLOW = {
    "id": "S4",
    "name": "Nothing earned yet",
    "kind": "sheet",
-   "what": "$0.00 and no payout yet: the sheet says to play more to earn the first reward. No History pill.",
+   "what": "$0.00 and no payout yet: Oh no! in navy, the games to play, Back to Home. No History pill.",
    "figma": "31630:2053",
    "web": true,
    "at": {
@@ -317,7 +317,7 @@ export const FLOW = {
    "id": "S5",
    "name": "Stars converting",
    "kind": "sheet",
-   "what": "Right after a payout: a clock counts down, every second, until the stars have turned into the next reward. It is the Home's Converts in, the same time to the second.",
+   "what": "Right after a payout: Please wait, a clock counting down every second in the green hero, until the coins have turned into the next cash. It is the Home's Converts in, the same time to the second.",
    "figma": "31630:2288",
    "web": true,
    "at": {
@@ -336,7 +336,7 @@ export const FLOW = {
    "id": "H1",
    "name": "History",
    "kind": "history",
-   "what": "The History pill turns the sheet into the list of payouts: date, status (Paid, Pending, Failed) and amount. Back returns to the sheet.",
+   "what": "The History pill turns the sheet into the list of payouts: date, status (Paid, Pending, Failed) and amount. Back, the sheet's button, returns to it.",
    "figma": "31630:2522",
    "web": true,
    "at": {
@@ -375,7 +375,7 @@ export const FLOW = {
    "id": "D1",
    "name": "Cash out successful",
    "kind": "sheet",
-   "what": "The payout went through: the sheet says the money is on its way. Done closes it (its one button), and the Home shows $0.00.",
+   "what": "The payout went through: Cash out successful, the money on its way, in the green hero. Done closes it (its one button), and the Home shows $0.00.",
    "figma": "31630:2768",
    "web": true,
    "at": {

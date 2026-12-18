@@ -247,17 +247,6 @@ def check_type(snap):
                 if size not in allowed:
                     print(f"TYPE     {f.relative_to(ROOT)}:{i}: text size {size:g}{' ' + kind if kind else ''}, not a size of {sorted(allowed)}")
                     bad += 1
-    # the screens drawn in points on a 393 wide phone (the cash out): a size is a token (var(--text-*), var(--f-*)), or a
-    # calc(N * var(--p)) whose N is a token's point size (a style's Figma size x 393/1080)
-    points = {round(x * 393 / 1080, 2) for k in ("Jakarta Medium", "Jakarta Bold") for x in SCALES[k]}
-    for f in (ROOT / "app" / "cashout.css",):
-        for i, line in enumerate(f.read_text().splitlines(), 1):
-            for m in re.finditer(r"font-size:\s*([0-9.]+)px|font:[^;]*?\b([0-9.]+)px|font-size:\s*calc\(([0-9.]+) \* var\(--p\)\)", line):
-                sizes += 1
-                if m.group(3) and float(m.group(3)) in points:
-                    continue
-                print(f"TYPE     {f.relative_to(ROOT)}:{i}: text size {m.group(0)}: use a type token, or one of the points {sorted(points)}")
-                bad += 1
     if not bad:
         print(f"Every text size is on the scale of its font and weight: the Figma components and {sizes} sizes in the app.")
     return bad

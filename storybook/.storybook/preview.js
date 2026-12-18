@@ -3,8 +3,8 @@
    Figma pixel, as in the app, and the Home's colours are set. A story returns an html`` template (a component with its props); a part
    that the app places with Figma numbers (.f, .t) gets a stage of its Figma size (parameters.stage = { w, h }), on the purple card when
    it sits on one in the app (stage.card), or on the dim when it sits over the dimmed Home, as the Cash Roulette's do (stage.dim). A part of Events or the Leaderboard adds its screen's classes to the frame (parameters.screen,
-   e.g. "ev fig"), for their colours. The cash-out's parts are drawn in points, on a 393 pt sheet (parameters.points = { w }, their width
-   in points): they are scaled to the frame's width, as the app scales its cash-out layer to the screen. */
+   e.g. "ev fig"), for their colours. A part drawn in points (the toast, Back) is on a 393 pt sheet (parameters.points = { w }, its width
+   in points): it is scaled to the frame's width, as the app scales it to the screen. */
 import { html, render } from "../../app/vendor/htm-preact.js";
 import "../../design-system/tokens.css";
 import "../../app/palette.css";
@@ -16,7 +16,6 @@ import "../../app/trove.css";
 import "../../app/tasks.css";
 import "../../app/onboarding.css";
 import "../../app/first-cash.css";
-import "../../app/cashout.css";
 import "../../app/referral.css";
 import "../../app/roulette.css";
 import "../../app/help.css";

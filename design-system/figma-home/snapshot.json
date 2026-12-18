@@ -4044,7 +4044,7 @@
     },
     "First cash out/Sheet / State=Well done": {
       "id": "32548:5081", "size": [1074, 2394],
-      "props": {"Cash": "$10.00", "Time": "2h 25m.", "Left": "$5.90 more to unlock your first cash out", "Count": "$4.10 / $10"},
+      "props": {"Cash": "$10.00", "Time": "2h 25m.", "Left": "$5.90 more to unlock your first cash out", "Count": "$4.10 / $10", "Eyebrow": "Well done!", "Sub": "Earned and ready to cashout.", "Action": "Cashout", "Wait": "03h:14m:03s", "History": true, "Info": true, "Limit": false, "Keep playing": true, "Spinner": false, "Progress": true, "Play more": false, "Today": true},
       "layers": [
         {"k": "shape", "name": "Dim", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "shape", "name": "Sheet", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 653, 1074, 1741]},
@@ -4068,11 +4068,11 @@
         {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
         {"k": "text", "name": "Action", "chars": "Cashout", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
       ],
-      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js, in SheetHost() (ready: Well done; else Oh no! with its progress, CashProgress() on Sheet); .fc-sheet-*, .fc-hero in app/first-cash.css"
+      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js: the first cash out's in SheetHost() (Well done from $10, else Oh no! with its progress, CashProgress() on Sheet), every state of the cash out in CashoutLayer() (sheetProps() in app/src/screens/cashout-ui.js); .fc-sheet-*, .fc-hero, .fc-limit, .fc-spin, .fc-list in app/first-cash.css"
     },
     "First cash out/Sheet / State=Oh no": {
       "id": "32548:5112", "size": [1074, 2394],
-      "props": {"Cash": "$10.00", "Time": "2h 25m.", "Left": "$5.90 more to unlock your first cash out", "Count": "$4.10 / $10"},
+      "props": {"Cash": "$10.00", "Time": "2h 25m.", "Left": "$5.90 more to unlock your first cash out", "Count": "$4.10 / $10", "Eyebrow": "Well done!", "Sub": "Earned and ready to cashout.", "Action": "Cashout", "Wait": "03h:14m:03s", "History": true, "Info": true, "Limit": false, "Keep playing": true, "Spinner": false, "Progress": true, "Play more": false, "Today": true},
       "layers": [
         {"k": "shape", "name": "Dim", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "shape", "name": "Sheet", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 653, 1074, 1741]},
@@ -4097,7 +4097,103 @@
         {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
         {"k": "text", "name": "Action", "chars": "Back to Home", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
       ],
-      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js, in SheetHost() (ready: Well done; else Oh no! with its progress, CashProgress() on Sheet); .fc-sheet-*, .fc-hero in app/first-cash.css"
+      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js: the first cash out's in SheetHost() (Well done from $10, else Oh no! with its progress, CashProgress() on Sheet), every state of the cash out in CashoutLayer() (sheetProps() in app/src/screens/cashout-ui.js); .fc-sheet-*, .fc-hero, .fc-limit, .fc-spin, .fc-list in app/first-cash.css"
+    },
+    "First cash out/Sheet / State=Please wait": {
+      "id": "32682:32689", "size": [1074, 2394],
+      "props": {"Cash": "$10.00", "Time": "2h 25m.", "Left": "$5.90 more to unlock your first cash out", "Count": "$4.10 / $10", "Eyebrow": "Well done!", "Sub": "Earned and ready to cashout.", "Action": "Cashout", "Wait": "03h:14m:03s", "History": true, "Info": true, "Limit": false, "Keep playing": true, "Spinner": false, "Progress": true, "Play more": false, "Today": true},
+      "layers": [
+        {"k": "shape", "name": "Dim", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "shape", "name": "Sheet", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 653, 1074, 1741]},
+        {"k": "shape", "name": "Grab", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 10, "box": [455, 692, 165, 19]},
+        {"k": "shape", "name": "Hero", "fill": "GLINEAR[var:green/500 #0c9971 30, var:green/250 #60e029 88.9]", "stroke": "", "weight": 0, "radius": 75, "box": [23, 783, 1029, 651]},
+        {"k": "shape", "name": "Vector", "fill": "", "stroke": "var:green/100 #8eff6f", "weight": 12, "radius": 0, "box": [456.8, 921.8, 160.5, 160.5]},
+        {"k": "shape", "name": "Vector", "fill": "var:green/100 #8eff6f", "stroke": "", "weight": 0, "radius": 0, "box": [519.2, 966.3, 55, 56.8]},
+        {"k": "text", "name": "Wait", "chars": "03h:14m:03s", "font": "Plus Jakarta Sans Bold", "size": 100, "fill": "var:white #ffffff", "box": [23, 1169, 1029, 126]},
+        {"k": "text", "name": "Title", "chars": "Please wait", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [23, 1513, 1029, 76]},
+        {"k": "shape", "name": "Info box", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 46, "box": [25, 1606, 1026, 212]},
+        {"k": "instance", "name": "First cash out/Bulb", "main": "First cash out/Bulb", "props": {}, "box": [78, 1654, 115, 115]},
+        {"k": "shape", "name": "Disc", "fill": "var:green/600 #0a7439", "stroke": "", "weight": 0, "radius": 0, "box": [78, 1654, 115, 115]},
+        {"k": "text", "name": "Your", "chars": "Your", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1657, 90, 53]},
+        {"k": "text", "name": "will turn into", "chars": "will turn into", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [367.4, 1657, 238, 53]},
+        {"k": "text", "name": "in", "chars": "in", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [681.6, 1657, 35, 53]},
+        {"k": "text", "name": "Time", "chars": "2h 25m.", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [727.6, 1657, 163, 53]},
+        {"k": "text", "name": "The", "chars": "The", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [901.6, 1657, 73, 53]},
+        {"k": "text", "name": "more you collect, the higher the cash.", "chars": "more you collect, the higher the cash.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1714, 747, 53]},
+        {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
+        {"k": "text", "name": "Action", "chars": "Back to Home", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
+      ],
+      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js: the first cash out's in SheetHost() (Well done from $10, else Oh no! with its progress, CashProgress() on Sheet), every state of the cash out in CashoutLayer() (sheetProps() in app/src/screens/cashout-ui.js); .fc-sheet-*, .fc-hero, .fc-limit, .fc-spin, .fc-list in app/first-cash.css"
+    },
+    "First cash out/Sheet / State=History": {
+      "id": "32682:32727", "size": [1074, 2394],
+      "props": {"Cash": "$10.00", "Time": "2h 25m.", "Left": "$5.90 more to unlock your first cash out", "Count": "$4.10 / $10", "Eyebrow": "Well done!", "Sub": "Earned and ready to cashout.", "Action": "Cashout", "Wait": "03h:14m:03s", "History": true, "Info": true, "Limit": false, "Keep playing": true, "Spinner": false, "Progress": true, "Play more": false, "Today": true},
+      "layers": [
+        {"k": "shape", "name": "Dim", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
+        {"k": "shape", "name": "Sheet", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 653, 1074, 1741]},
+        {"k": "shape", "name": "Grab", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 10, "box": [455, 692, 165, 19]},
+        {"k": "text", "name": "Title", "chars": "History", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [23, 790, 1029, 76]},
+        {"k": "instance", "name": "Today", "main": "Status=Pending", "props": {"Line": true, "Amount": "$2.81", "Date": "Today", "Status": "Pending"}, "box": [23, 920, 1029, 190]},
+        {"k": "shape", "name": "Line", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 0, "box": [83, 1107, 909, 3]},
+        {"k": "text", "name": "Date", "chars": "Today", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [93, 956, 143, 60]},
+        {"k": "text", "name": "Status", "chars": "Pending", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [93, 1028, 143, 45]},
+        {"k": "text", "name": "Amount", "chars": "$2.81", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [662, 985, 320, 60]},
+        {"k": "instance", "name": "Row 1", "main": "Status=Paid", "props": {"Line": true, "Amount": "$1.30", "Date": "April 26", "Status": "Paid"}, "box": [23, 1110, 1029, 190]},
+        {"k": "shape", "name": "Line", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 0, "box": [83, 1297, 909, 3]},
+        {"k": "text", "name": "Date", "chars": "April 26", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [93, 1146, 175, 60]},
+        {"k": "text", "name": "Status", "chars": "Paid", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:green/600 #0a7439", "box": [93, 1218, 76, 45]},
+        {"k": "text", "name": "Amount", "chars": "$1.30", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [662, 1175, 320, 60]},
+        {"k": "instance", "name": "Row 2", "main": "Status=Paid", "props": {"Line": true, "Amount": "$0.32", "Date": "April 3", "Status": "Paid"}, "box": [23, 1300, 1029, 190]},
+        {"k": "shape", "name": "Line", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 0, "box": [83, 1487, 909, 3]},
+        {"k": "text", "name": "Date", "chars": "April 3", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [93, 1336, 147, 60]},
+        {"k": "text", "name": "Status", "chars": "Paid", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:green/600 #0a7439", "box": [93, 1408, 76, 45]},
+        {"k": "text", "name": "Amount", "chars": "$0.32", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [662, 1365, 320, 60]},
+        {"k": "instance", "name": "Row 3", "main": "Status=Pending", "props": {"Line": true, "Amount": "$0.86", "Date": "March 22", "Status": "Pending"}, "box": [23, 1490, 1029, 190]},
+        {"k": "shape", "name": "Line", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 0, "box": [83, 1677, 909, 3]},
+        {"k": "text", "name": "Date", "chars": "March 22", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [93, 1526, 213, 60]},
+        {"k": "text", "name": "Status", "chars": "Pending", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [93, 1598, 143, 45]},
+        {"k": "text", "name": "Amount", "chars": "$0.86", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [662, 1555, 320, 60]},
+        {"k": "instance", "name": "Row 4", "main": "Status=Failed", "props": {"Line": false, "Amount": "$1.12", "Date": "March 14", "Status": "Failed"}, "box": [23, 1680, 1029, 190]},
+        {"k": "text", "name": "Date", "chars": "March 14", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [93, 1716, 206, 60]},
+        {"k": "text", "name": "Status", "chars": "Failed", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:red/700 #b42318", "box": [93, 1788, 104, 45]},
+        {"k": "text", "name": "Amount", "chars": "$1.12", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [662, 1745, 320, 60]},
+        {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
+        {"k": "text", "name": "Action", "chars": "Back", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
+      ],
+      "code": "FirstCashSheet() in app/src/screens/first-cash-ui.js: the first cash out's in SheetHost() (Well done from $10, else Oh no! with its progress, CashProgress() on Sheet), every state of the cash out in CashoutLayer() (sheetProps() in app/src/screens/cashout-ui.js); .fc-sheet-*, .fc-hero, .fc-limit, .fc-spin, .fc-list in app/first-cash.css"
+    },
+    "First cash out/History row / Status=Paid": {
+      "id": "32681:32689", "size": [1029, 190],
+      "props": {"Date": "April 26", "Amount": "$1.30", "Line": true},
+      "layers": [
+        {"k": "shape", "name": "Line", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 0, "box": [60, 187, 909, 3]},
+        {"k": "text", "name": "Date", "chars": "April 26", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [70, 36, 175, 60]},
+        {"k": "text", "name": "Status", "chars": "Paid", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:green/600 #0a7439", "box": [70, 108, 76, 45]},
+        {"k": "text", "name": "Amount", "chars": "$1.30", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [639, 65, 320, 60]}
+      ],
+      "code": "HistoryRow() in app/src/screens/first-cash-ui.js, in FirstCashSheet() State History; .fc-row-* in app/first-cash.css"
+    },
+    "First cash out/History row / Status=Pending": {
+      "id": "32681:32694", "size": [1029, 190],
+      "props": {"Date": "April 26", "Amount": "$1.30", "Line": true},
+      "layers": [
+        {"k": "shape", "name": "Line", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 0, "box": [60, 187, 909, 3]},
+        {"k": "text", "name": "Date", "chars": "April 26", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [70, 36, 175, 60]},
+        {"k": "text", "name": "Status", "chars": "Pending", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:grey/500 #6a6e72", "box": [70, 108, 143, 45]},
+        {"k": "text", "name": "Amount", "chars": "$1.30", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [639, 65, 320, 60]}
+      ],
+      "code": "HistoryRow() in app/src/screens/first-cash-ui.js, in FirstCashSheet() State History; .fc-row-* in app/first-cash.css"
+    },
+    "First cash out/History row / Status=Failed": {
+      "id": "32681:32699", "size": [1029, 190],
+      "props": {"Date": "April 26", "Amount": "$1.30", "Line": true},
+      "layers": [
+        {"k": "shape", "name": "Line", "fill": "var:blue/100 #dfe5f2", "stroke": "", "weight": 0, "radius": 0, "box": [60, 187, 909, 3]},
+        {"k": "text", "name": "Date", "chars": "April 26", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [70, 36, 175, 60]},
+        {"k": "text", "name": "Status", "chars": "Failed", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:red/700 #b42318", "box": [70, 108, 104, 45]},
+        {"k": "text", "name": "Amount", "chars": "$1.30", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [639, 65, 320, 60]}
+      ],
+      "code": "HistoryRow() in app/src/screens/first-cash-ui.js, in FirstCashSheet() State History; .fc-row-* in app/first-cash.css"
     },
     "First cash out/Push / Layout=Expanded": {
       "id": "32548:5144", "size": [1481, 612],

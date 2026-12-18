@@ -113,23 +113,6 @@ export const FLOW = {
    "text": "Your first cash out is ready!",
    "action": "Cash Out Now!"
   },
-  "sheet": {
-   "about": "The sheet the first cash out opens (Figma \"First cash out/Sheet\" on \"Home - First cash out current\": Well done! at $10, Oh no! under it): the fox, the hero with the cash, then what to do. {cash} the balance, {left} what is left to $10, {goal} $10, {time} the time to the next conversion.",
-   "done": {
-    "eyebrow": "Well done!",
-    "sub": "Earned and ready to cashout.",
-    "history": "History",
-    "primary": "Cashout",
-    "secondary": "Keep playing"
-   },
-   "short": {
-    "eyebrow": "Oh no!",
-    "left": "{left} more to unlock your first cash out",
-    "play": "Play now to earn more coins!",
-    "primary": "Back to Home"
-   },
-   "info": "Your {coin} will turn into {bills} in **{time}.** The more you collect, the higher the cash."
-  },
   "push": {
    "about": "The phone's notifications (Figma \"Home - First cash out current\", PUSH NOTIFICATIONS): the flow sends none by itself; the debug menu slides each down over the app. Tasks (the cash so far of the card's $5, and how many tasks are left), Goal (the bar to $10), Gift as the phone shows it on a locked screen. {cash} the cash, {goal} the goal, {n} the tasks left (`last` when one is). The time on Expanded is the phone's own.",
    "app": "BestPlay",

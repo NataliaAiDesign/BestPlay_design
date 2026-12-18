@@ -184,14 +184,13 @@ The components of "Home - First cash out current" (loose on the page) are drawn 
 | `Current UI/Alerts bar` (`Amount`) | `AlertsBar()`, in `CurrentAlerts()`; `.fc-abar` (its bell: `First cash out/Bell` with Look White) |
 | `Current UI/Notifications popup` (`Amount`, `Action`; no X) | `NotifyPopup()`, in `FirstCashLayer()` over the dim (`Onboarding/Dim`); `.fc-card`, `.fc-notify-amount` |
 | `First cash out/Cash popup` (`Title`, `Amount`, `Line`; its button's `Video`) | `CashPopup()` (`kind`: Welcome, the onboarding's Welcome Reward in cash, `CashReward()` in `app/src/screens/onboarding-ui.js`; Congrats; `amount`, `ad`); `.fc-cpop`, `.fc-gold` |
-| `First cash out/Sheet` (set: `State` = Well done, Oh no; `Cash`, `Time`, `Left`; Oh no's `Count` over its `Current UI/Progress bar` On=Sheet) | `FirstCashSheet()` (`ready`, `cash`, `done`, `left`, `time`), in `SheetHost()`; `.fc-sheet-*`, `.fc-hero` |
+| `First cash out/Sheet` (set: `State` = Well done, Oh no, Please wait, History; `Cash`, `Time`, `Left`; Oh no's `Count` over its `Current UI/Progress bar` On=Sheet; Well done's words `Eyebrow`, `Sub`, `Action` and its `History`, `Info`, `Limit` (the red alert in the info box's place), `Keep playing`, `Spinner`; Oh no's `Progress`, `Play more`; Please wait's `Wait`; History's `Today`) | `FirstCashSheet()` (`state`, `cash`, `time`, `left`, `done`, `goal`, `eyebrow`, `sub`, `action`, `wait`, and the booleans as `history`, `info`, `limit`, `keep`, `spinner`, `progress`, `playMore`, `today`): the first cash out's in `SheetHost()`, every state of the cash out in `CashoutLayer()` (`sheetProps()` in `app/src/screens/cashout-ui.js`); `.fc-sheet-*`, `.fc-hero`, `.fc-gauge`, `.fc-limit`, `.fc-spin`, `.fc-list` |
+| `First cash out/History row` (set: `Status` = Paid, Pending, Failed; `Date`, `Amount`, `Line`) | `HistoryRow()` (`date`, `amount`, `status`, `line`), in the Sheet's History; `.fc-row*` |
 | `First cash out/Push` (set: `Layout` = Expanded, Compact, Gift; `Title`, `Line`, `Time`) | `CashPush()` (`layout`, `cash`, `goal`, `done`, `line`, `time`), in `PushHost()` (`.fc-push-layer`); `.fc-push` |
 | `First cash out/Bulb` | `Bulb()`; `.fc-bulb` |
 | `First cash out/Coins to cash` (two coins and bill1, bill2 on their way) | `CoinsToCash()` in `app/src/screens/onboarding-ui.js`, the tour's second step; `.ob-arc` |
 
 `snapshot.json` holds the node ids and, per component (per variant for a set: `Leaderboard/Row / Kind=Gold`), the layers that matter (text, shapes with a colour, vectors that wear a variable, geometry) and a `code` line saying where each lives in the app.
-
-`cashout-components.json` is the same record for the cash-out's components, on the page "Home - Cash out" (section "5 · Components"): per component or variant its id, size and properties, and its `code` line. It has no layers: the cash-out is drawn with the 393-pt tokens (`design-system/tokens.json`), not the palette. The Storybook reads both (its **Cash out** pages).
 
 ## Figma rules
 
@@ -241,8 +240,8 @@ rules and the steps for a new component, and is the Storybook's Rules page):
   `Jakarta/Bold/36, 42, 48, 52, 60, 72, 100, 140` for titles, `Baloo/Regular/48, 52, 60, 72, 100` for the big Baloo titles and numbers, and
   `Pixelify/Bold/28`. QUARTZO is gone from the file (`check` fails on it).
 - **No new font sizes:** a text takes the nearest size of its weight (a bold text under 32 becomes Medium 28; a tie goes to the
-  smaller size). Every time a feature is added or changed, its type is unified, in Figma and in the app (`--fs`,
-  `font-size: calc(N * var(--u))`, and on the 393-point screens the type tokens); `check` fails on a size off its weight's scale.
+  smaller size). Every time a feature is added or changed, its type is unified, in Figma and in the app (`--fs` and
+  `font-size: calc(N * var(--u))`); `check` fails on a size off its weight's scale.
 - **Art:** shaded illustrations are pictures, not vectors full of gradients.
 - **Corners:** none baked into screens or pictures; the web shows what the phone shows.
 - **Motion:** the app's own, calm, and off with reduced motion; Figma shows things still. The effects are named pieces, asked for

@@ -64,8 +64,7 @@ rendered by the exported function the screen itself draws it with, never a copy 
 - **No new font sizes.** A text takes the nearest size of its weight, never one in between or a new one (a bold text under 32 becomes
   Medium 28; a tie goes to the smaller size; a bold run inside a Medium 42 sentence is Bold 42). Every time a feature is added or
   changed, unify its type, in Figma and in the app: every text on one of these styles, and the app's sizes on them too: `--fs` and
-  `font-size: calc(N * var(--u))` on the 1080-wide screens; on the 393-point screens (the cash out) the type tokens of
-  `design-system/tokens.json`, each of which names its style (`"figma": "Jakarta/Bold/100"`, points = Figma size x 393/1080).
+  `font-size: calc(N * var(--u))` on the 1080-wide screens (the cash out too: it is the first cash out's sheet).
   `python3 tools/figma_home_sync.py check` fails on a size off its weight's scale.
 - Illustrations (shaded art: coins, money, chests) are pictures, not vectors full of gradients; they do not carry tokens.
 - The app follows the same values: a colour or a size changed in Figma is changed in the app's CSS and screens too

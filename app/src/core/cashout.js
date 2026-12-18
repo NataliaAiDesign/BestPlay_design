@@ -9,8 +9,8 @@
    cashoutFeature in screens/cashout-ui.js) and the website's web-app page (core/embed.js) start another.
 
    balance:  dollars to cash out (0 or more)          limit:  at the cap (the sheet says so in red)
-   min:      the first cash out's minimum, 0 for none: under it the sheet is the "locked" one, which says how far there is to go and has
-             no Cash out (the cash onboarding's player, core/first-cash.js); the first payout clears it
+   min:      the first cash out's minimum, 0 for none: under it the sheet is the "locked" one (Oh no! with the bar), which says how far
+             there is to go and has no Cashout (the cash onboarding's player, core/first-cash.js); the first payout clears it
    waitLap:  after a payout, the lap of the Home's Converts in (core/clock.js, "convert") the stars are converting on, null when not
              waiting: the sheet's clock is that countdown, so it and the Home always say the same time, and the wait is over when it runs out
    paid:     the payout just made, or null            view:   null (the Home) | "sheet" | "history" | "success"
@@ -21,10 +21,10 @@ import { createStore } from "./store.js";
 import { lap, remaining } from "./clock.js";
 
 const two = (n) => String(n).padStart(2, "0");
-/** 8715 -> "2:25:15", the clock on the converting sheet */
+/** 8715 -> "02h:25m:15s", the clock on the converting sheet (Figma's Wait, on Please wait) */
 export function clock(secs) {
   const s = Math.max(0, Math.floor(secs));
-  return s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s % 3600 / 60))}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`;
+  return `${two(Math.floor(s / 3600))}h:${two(Math.floor(s % 3600 / 60))}m:${two(s % 60)}s`;
 }
 
 const STATE = Object.fromEntries(FLOW.states.map((x) => [x.id, x]));
@@ -111,14 +111,13 @@ export const cashout = {
 
   /** The Cash out button */
   open() { S.view = "sheet"; emit(); },
-  /** Keep playing, Back to home, the dim behind the sheet. Not while the payout is on its way. */
+  /** Keep playing, Back to Home, the dim behind the sheet. Not while the payout is on its way. */
   close() { const s = S; if (!s.view || s.cashing) return; s.view = null; emit(); },
   history() { const s = S; if (s.view === "sheet" && !s.cashing && sheetOf(s).history) { s.view = "history"; emit(); } },
   back() { const s = S; if (s.view === "history") { s.view = "sheet"; emit(); } },
   cashOut() { const s = S; if (s.view === "sheet" && !s.cashing && (mode(s) === "earned" || mode(s) === "limit")) pay(s, FLOW.timers.payoutMs); },
   /** Done on the success sheet: the Home, at $0.00 */
   done() { const s = S; if (s.view !== "success") return; s.view = null; emit(); toast(FLOW.toasts.cashedOut); },
-  playGames() { toast(FLOW.toasts.games); },
   /** Cash that lands from elsewhere (a claim in the referral program): it adds to the balance the Cash out button shows, which is the
       app's one wallet. */
   credit(amount) { const s = S; s.balance = Math.round((s.balance + amount) * 100) / 100; emit(); },
