@@ -54,7 +54,7 @@ export const FLOW = {
  "play": "Play now to earn more coins!",
  "cashing": "Cashing out…",
  "historyPill": "History",
- "info": "Your {coin} will turn into {bills} in **{convert}.** The more you collect, the higher the cash.",
+ "info": "Your {coin} will turn into {bills} in **{convert}.**\nThe more you collect, the higher the cash.",
  "limit": "You’ve reached the maximum balance. Cash out to keep earning.",
  "first": {
   "about": "The first cash out's minimum, for the player of the cash onboarding (core/first-cash.js): under it the sheet is Oh no! with the bar to the minimum ({amount} / {goal}) and what is left to it ({left}), and no Cashout. {goal} is the minimum ($10); the app fills them in. After the first cash out there is no minimum.",

@@ -4073,8 +4073,7 @@
         {"k": "text", "name": "will turn into", "chars": "will turn into", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [367.4, 1684, 238, 53]},
         {"k": "text", "name": "in", "chars": "in", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [681.6, 1684, 35, 53]},
         {"k": "text", "name": "Time", "chars": "2h 25m.", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [727.6, 1684, 163, 53]},
-        {"k": "text", "name": "The", "chars": "The", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [901.6, 1684, 73, 53]},
-        {"k": "text", "name": "more you collect, the higher the cash.", "chars": "more you collect, the higher the cash.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1741, 747, 53]},
+        {"k": "text", "name": "The more you collect, the higher the cash.", "chars": "The more you collect, the higher the cash.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1741, 826, 53]},
         {"k": "text", "name": "Keep playing", "chars": "Keep playing", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:navy/350 #053183", "box": [237, 1945, 600, 100]},
         {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
         {"k": "text", "name": "Action", "chars": "Cashout", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
@@ -4102,8 +4101,7 @@
         {"k": "text", "name": "will turn into", "chars": "will turn into", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [367.4, 1524, 238, 53]},
         {"k": "text", "name": "in", "chars": "in", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [681.6, 1524, 35, 53]},
         {"k": "text", "name": "Time", "chars": "2h 25m.", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [727.6, 1524, 163, 53]},
-        {"k": "text", "name": "The", "chars": "The", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [901.6, 1524, 73, 53]},
-        {"k": "text", "name": "more you collect, the higher the cash.", "chars": "more you collect, the higher the cash.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1581, 747, 53]},
+        {"k": "text", "name": "The more you collect, the higher the cash.", "chars": "The more you collect, the higher the cash.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1581, 826, 53]},
         {"k": "text", "name": "Play", "chars": "Play now to earn more coins!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [23, 1695, 1029, 57]},
         {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
         {"k": "text", "name": "Action", "chars": "Back to Home", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
@@ -4129,8 +4127,7 @@
         {"k": "text", "name": "will turn into", "chars": "will turn into", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [367.4, 1657, 238, 53]},
         {"k": "text", "name": "in", "chars": "in", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [681.6, 1657, 35, 53]},
         {"k": "text", "name": "Time", "chars": "2h 25m.", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:navy/350 #053183", "box": [727.6, 1657, 163, 53]},
-        {"k": "text", "name": "The", "chars": "The", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [901.6, 1657, 73, 53]},
-        {"k": "text", "name": "more you collect, the higher the cash.", "chars": "more you collect, the higher the cash.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1714, 747, 53]},
+        {"k": "text", "name": "The more you collect, the higher the cash.", "chars": "The more you collect, the higher the cash.", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 1714, 826, 53]},
         {"k": "shape", "name": "Button", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 116, "box": [129, 2086, 817, 184]},
         {"k": "text", "name": "Action", "chars": "Back to Home", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [129, 2086, 817, 184]}
       ],
