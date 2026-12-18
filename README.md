@@ -133,8 +133,9 @@ Artifacts start private: share one from its Share menu.
 ## Live pages
 
 - Design system: https://claude.ai/artifact/EhRwk5AimHab4UGYPqVcXM
+- Example artifact, the site opening on the Treasure Trove flow (see "Sharing as an artifact"): https://claude.ai/artifact/6HenYcERNy8NTug8xxRFTf
 
-The page is private until shared from its Share menu.
+The pages are private until shared from their Share menu.
 
 ## Figma
 
