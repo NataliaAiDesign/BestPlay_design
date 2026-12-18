@@ -1,5 +1,5 @@
-/* The small pieces every screen reuses. Real screens from Figma should build on tokens.css and add their components here (or beside the
-   screen that owns them) as they are needed. */
+/* The small pieces every screen reuses. Real screens from Figma build on the palette (palette.css) and tokens.css, and add their components
+   here (or beside the screen that owns them) as they are needed. */
 import { html, useState, useEffect, useRef } from "../../vendor/htm-preact.js";
 import { tick, reducedMotion } from "../core/platform.js";
 

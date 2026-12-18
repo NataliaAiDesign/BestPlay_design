@@ -1,6 +1,6 @@
 /* The app's own styles: the frame (layers and their transitions, safe areas, the launch animation and the debug layer). The
-   Home has its own, in home.css. Colours, type and spacing for real screens come from tokens.css (design-system/tokens.css, copied in by
-   tools/build.py). */
+   Home has its own, in home.css. The font and timing come from tokens.css (design-system/tokens.css, copied in by tools/build.py), the
+   colours from the palette (palette.css). */
 :root {
   --app-bg: #075c46;
   --app-bg-deep: #05493a;

@@ -58,22 +58,22 @@
 .launched .sheet-wrap.in .sheet-scrim { opacity: 1; pointer-events: auto; transition-delay: .1s; }
 .launched .sheet-wrap.in .sheet { transform: none; pointer-events: auto; transition-delay: .1s; }
 .sheet .grab { display: block; width: 40px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: #d6ddec; }
-.sheet h2 { font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: 700; color: var(--ink); }
-.sheet .lead { margin: 4px 0 16px; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); color: var(--ink-secondary); }
-.opt { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 10px; padding: 14px; border: 1.5px solid var(--separator); border-radius: 20px; background: var(--p-grey-50); color: var(--ink); text-align: left; transition: transform .14s, background .14s; }
+.sheet h2 { font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: 700; color: var(--p-navy-350); }
+.sheet .lead { margin: 4px 0 16px; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); color: var(--p-grey-500); }
+.opt { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 10px; padding: 14px; border: 1.5px solid var(--p-blue-100); border-radius: 20px; background: var(--p-grey-50); color: var(--p-navy-350); text-align: left; transition: transform .14s, background .14s; }
 .opt:active { transform: scale(.985); background: #eef1fb; }
-.opt.cur { border-color: var(--blue-500); }
-.opt .ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--blue-500); color: var(--on-accent); }
+.opt.cur { border-color: var(--p-blue-550); }
+.opt .ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--p-blue-550); color: var(--p-white); }
 .opt .ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .opt .tx { flex: 1; min-width: 0; }
 .opt b { display: block; font-size: var(--text-headline-size); line-height: var(--text-headline-line); font-weight: var(--text-headline-weight); }
-.opt .d { display: block; margin-top: 2px; font-size: var(--text-footnote-size); line-height: var(--text-footnote-line); font-weight: var(--text-footnote-weight); color: var(--ink-secondary); }
+.opt .d { display: block; margin-top: 2px; font-size: var(--text-footnote-size); line-height: var(--text-footnote-line); font-weight: var(--text-footnote-weight); color: var(--p-grey-500); }
 .opt .go { flex: none; width: 20px; height: 20px; fill: none; stroke: #9aa3b8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .sheet, .sheet-scrim, .hm-btn { transition: none; } }
 
 /* the Install button under the two players (browser only), and the steps when Chrome has no install dialog to open */
-.install { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--separator); }
-.inst-btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border: 0; border-radius: 20px; background: var(--blue-500); color: var(--on-accent); text-align: left; transition: transform .14s, filter .14s; }
+.install { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--p-blue-100); }
+.inst-btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border: 0; border-radius: 20px; background: var(--p-blue-550); color: var(--p-white); text-align: left; transition: transform .14s, filter .14s; }
 .inst-btn:active { transform: scale(.985); filter: brightness(.94); }
 .inst-btn .ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(255, 255, 255, .2); }
 .inst-btn .ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -82,10 +82,10 @@
 .inst-btn .d { display: block; margin-top: 2px; font-size: var(--text-footnote-size); line-height: var(--text-footnote-line); font-weight: var(--text-footnote-weight); opacity: .92; }
 .how { padding: 6px 4px 0; }
 .steps { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: s; }
-.steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); color: var(--ink); }
-.steps li::before { content: counter(s); flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-500); color: var(--on-accent); font-size: var(--text-footnote-size); line-height: 1; font-weight: 700; }
+.steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: var(--text-subheadline-weight); color: var(--p-navy-350); }
+.steps li::before { content: counter(s); flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--p-blue-550); color: var(--p-white); font-size: var(--text-footnote-size); line-height: 1; font-weight: 700; }
 .warn { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff6e5; color: #7a4b00; font-size: var(--text-footnote-size); line-height: var(--text-footnote-line); font-weight: var(--text-footnote-weight); }
-.inst-copy { margin-top: 10px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--separator); border-radius: 14px; background: none; color: var(--ink); font-size: var(--text-subheadline-size); font-weight: 700; }
+.inst-copy { margin-top: 10px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--p-blue-100); border-radius: 14px; background: none; color: var(--p-navy-350); font-size: var(--text-subheadline-size); font-weight: 700; }
 .inst-done { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #e9f9ee; color: #0a5c25; font-size: var(--text-subheadline-size); line-height: var(--text-subheadline-line); font-weight: 700; }
 
 /* a short message for what is not built yet */
