@@ -120,11 +120,13 @@ export function SystemAsk({ live = true, off = false, onAllow, onDeny }) {
     over the purple card, the title, the amount in gold with the bills by it, a line and the green button. Kind Welcome: the onboarding's
     welcome reward in cash (Welcome Reward, +$0.50 counting up, Claim Now!, a video first when one is ready: ad); Kind Congrats: the first
     cash out is ready (Congrats, the balance, Cash Out Now!; a tap off the card goes back to the Home); Kind Collected: Mission complete
-    is claimed, the card's $5 collected (Congrats, the $5 counting up, You collected your first $5!, Keep Playing, back to the Home, as a
-    tap off the card is; screens/onboarding-ui.js). A body 1766 Figma pixels tall, from
+    is claimed, the card's $5 collected (Congrats, the $5, You collected your first $5!, Keep Playing, back to the Home, as a tap off the
+    card is; screens/onboarding-ui.js). cash: the amount, in dollars, which counts up from $0.00 as the popup comes in, whatever the kind
+    (the welcome reward's with a +). A body 1766 Figma pixels tall, from
     the fox's top (the frame's y 335); the rays go up from it */
-export function CashPopup({ kind = "Congrats", amount = "$10.15", live = true, off = false, ad = false, fly, onAction, onContinue }) {
+export function CashPopup({ kind = "Congrats", cash = 10.15, live = true, off = false, ad = false, fly, onAction, onContinue }) {
   const welcome = kind === "Welcome", W = welcome ? CASH.reward : kind === "Collected" ? CASH.collected : CASH.unlocked, on = useShown(), k = useFit(1766);
+  const amount = (welcome ? "+" : "") + fmt.cash(useCount(cash, { ms: 800, from: 0 }));
   return html`<div class=${"ob-pop fc-pop fc-cpop" + (on && live ? " on" : "")} role="dialog" aria-modal="true" aria-label=${W.title}
       onClick=${(e) => { if (onContinue && !e.target.closest(".fc-cpop-card, button")) onContinue(); }}>
     <div class="ob-pop-body" style=${`--k:${k};--bh:1766`}>
@@ -440,7 +442,7 @@ export function FirstCashLayer() {
   return html`<div class="ob-layer fc-layer">
     ${kind === "notify" && html`<${NotifyPopup} off=${off} onTurnOn=${() => firstCash.turnOn()} onClose=${() => firstCash.close()} />`}
     ${kind === "system" && html`<${SystemAsk} off=${off} onAllow=${() => firstCash.allow()} onDeny=${() => firstCash.deny()} />`}
-    ${kind === "congrats" && html`<${CashPopup} amount=${fmt.cash(c.balance)} onAction=${() => firstCash.cashOutNow()} onContinue=${() => firstCash.dismiss()} />`}
+    ${kind === "congrats" && html`<${CashPopup} cash=${c.balance} onAction=${() => firstCash.cashOutNow()} onContinue=${() => firstCash.dismiss()} />`}
     ${s.wait === "settings" && html`<${WaitLine} line=${CASH.alerts.settings} />`}
     <${SheetHost} s=${s} />
     <${PushHost} s=${s} />

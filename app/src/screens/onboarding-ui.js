@@ -11,10 +11,10 @@
    it looks. */
 import { html, useState, useEffect, useLayoutEffect } from "../../vendor/htm-preact.js";
 import { onboarding, hooks, payOf, cardCash } from "../core/onboarding.js";
-import { fmt, fill } from "../core/format.js";
+import { fill } from "../core/format.js";
 import { FLOW } from "../core/onboarding-flow.js";
 import { hm, useRemaining } from "../core/clock.js";
-import { press, Fragment, useCount } from "../ui/kit.js";
+import { press, Fragment } from "../ui/kit.js";
 import { reducedMotion } from "../core/platform.js";
 import { rectOf, BILLS } from "../ui/fly.js";
 import { WaitLine, CoachLine, Hand, Dim, NextLine } from "../ui/onboarding-parts.js";
@@ -175,16 +175,14 @@ function PopupHost({ s }) {
 
 // the welcome reward: the cash popup's Welcome (screens/first-cash-ui.js), +$0.50 counting up; its bills fly to the bars
 function CashReward({ s, live }) {
-  const n = useCount(payOf(0), { ms: 800, from: 0 });
-  return html`<${CashPopup} kind="Welcome" amount=${"+" + fmt.cash(n)} live=${live} off=${s.busy || !live} ad=${onboarding.videoReady}
+  return html`<${CashPopup} kind="Welcome" cash=${payOf(0)} live=${live} off=${s.busy || !live} ad=${onboarding.videoReady}
     fly="reward" onAction=${() => onboarding.rewardOk()} />`;
 }
 
 // Congrats once Mission complete is claimed and the card has gone: the cash popup as at $10, the card's $5 counting up; Keep Playing
 // or a tap off the card goes back to the Home
 function CashCollected({ live }) {
-  const n = useCount(cardCash(null).total, { ms: 800, from: 0 });
-  return html`<${CashPopup} kind="Collected" amount=${fmt.cash(n)} live=${live} off=${!live}
+  return html`<${CashPopup} kind="Collected" cash=${cardCash(null).total} live=${live} off=${!live}
     onAction=${() => onboarding.collectedOk()} onContinue=${() => onboarding.collectedOk()} />`;
 }
 
