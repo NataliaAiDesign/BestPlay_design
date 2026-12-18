@@ -54,3 +54,5 @@ html, body { height: auto; overflow: auto; background: #fff; color: #053183; -we
 .sb-again { position: absolute; right: 12px; bottom: 12px; border: 0; border-radius: 999px; padding: 7px 14px; background: var(--p-white);
   color: var(--p-navy-350); font: 700 13px/1 var(--font-sans); cursor: pointer; }
 .sb-again:focus-visible { outline: 2px solid var(--p-yellow-200); outline-offset: 2px; }
+/* the BestPlay bar's parts sit on its green (Banner/Bar: green/450 to green/500): on their stage, behind them */
+.sb-stage > .sb-green { position: absolute; inset: 0; background: linear-gradient(180deg, var(--p-green-450), var(--p-green-500)); }

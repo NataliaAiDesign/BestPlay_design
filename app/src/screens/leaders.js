@@ -55,10 +55,11 @@ export const Timer = ({ time = "22:15:22", x = 0, y = 0 }) => html`<div class="l
   <span class="t tick" style="--x:101.72;--y:12.91;--w:200;--fs:48">${time}</span>
 </div>`;
 
-/** your medals this week (Figma "Leaderboard/Medals"): the light pill on the band, at its left */
+/** your medals this week (Figma "Leaderboard/Medals"): the light pill on the band, at its left. The count starts at 129, as wide as it
+    is (Figma's text grows from its left: a shorter count, as on the BestPlay bar's Banner/Leaderboard chip, stays by the medal) */
 export const Medals = ({ medals = "9,999", x = 0, y = 0 }) => html`<div class="ld-medals f" style=${`--x:${x};--y:${y};--w:321;--h:87`} aria-label=${`Your medals: ${medals}`}>
   <img class="f" style="--x:22;--y:8;--w:72;--h:72" src=${A("medal.webp")} alt="" />
-  <span class="t r" style="--x:129;--y:10;--w:132;--fs:48">${medals}</span>
+  <span class="t" style="--x:129;--y:10;--w:initial;--h:initial;--fs:48">${medals}</span>
 </div>`;
 
 export function Leaders({ nav }) {
