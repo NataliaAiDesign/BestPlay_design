@@ -53,12 +53,11 @@
 /* Roulette/Light: white in the middle, yellow at its edge, with a yellow/100 glow. At rest the two halves take turns, slowly; while the
    wheel turns they chase each other; when it stops they all flash */
 .rl-light { border-radius: 50%; background: radial-gradient(circle, var(--p-white) 0 32%, var(--p-yellow-50) 56%, var(--p-yellow-100) 100%);
-  box-shadow: 0 0 calc(16 * var(--u)) calc(5 * var(--u)) var(--p-yellow-100); animation: rl-bulb 2.4s steps(1) infinite; }
+  box-shadow: 0 0 calc(16 * var(--u)) calc(5 * var(--u)) var(--p-yellow-100); --mo-dim: .38; animation: mo-twinkle 2.4s steps(1) infinite; }
 .rl-light.odd { animation-delay: -1.2s; }
 .rl-rim.chase .rl-light { animation-duration: .36s; }
 .rl-rim.chase .rl-light.odd { animation-delay: -.18s; }
-.rl-rim.win .rl-light { animation: rl-bulb .3s steps(1) 6; }
-@keyframes rl-bulb { 0% { opacity: 1; } 50% { opacity: .38; } }
+.rl-rim.win .rl-light { animation: mo-twinkle .3s steps(1) 6; }
 
 /* Roulette/Pin: it gives, turning on its round head, when a section's edge goes by */
 .rl-pinbox { position: absolute; left: calc(515 * var(--u)); top: calc(30 * var(--u)); width: calc(110 * var(--u)); height: calc(158 * var(--u)); transform-origin: 50% 34%; }
@@ -81,7 +80,7 @@
 
 /* ---------- Roulette/Footer and Roulette/Button ---------- */
 .rl-spins { font-weight: 500; color: var(--p-white); }
-.rl-spins.pop { animation: rl-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+.rl-spins.pop { animation: rl-pop .45s var(--easing-bouncy); }
 @keyframes rl-pop { 40% { transform: scale(1.18); } }
 .rl-btn { padding: 0; border: 0; border-radius: calc(116 * var(--u)); background: var(--p-blue-550); color: var(--p-white); font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
   cursor: pointer; transition: transform .14s ease, filter .14s ease, background-color .25s; -webkit-tap-highlight-color: transparent; }
