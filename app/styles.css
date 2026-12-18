@@ -50,6 +50,7 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   #splash *, #splash .mark { animation: none !important; transition: none !important; }
   #splash .stroke { stroke-dashoffset: 0; } #splash .tick { opacity: 1; } #splash .word { opacity: 1; transform: none; } #splash .ring { display: none; }
+  #splash.gone .mark { transform: none; }   /* the mark stays its size as the launch fades: no grow, and no jump */
 }
 
 /* portrait only */
