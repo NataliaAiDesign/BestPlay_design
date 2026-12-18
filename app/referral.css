@@ -10,10 +10,11 @@
 /* ---------- the invite banner on the Home (Figma "Referral/Home banner", 1047 x 329.8, its row 22 below the streak row, 16 from the left), and on the
    Profile (help.css places it there) ----------
    Four faces: Kind=Invite (the invitation), Friends (friends who are playing), Claim (a reward to claim, the red count in the corner) and
-   Welcome (the welcome bonus of a friend's code). The foxes poke out above it and are cut at its edge, as in Figma. */
+   Welcome (the welcome bonus of a friend's code). The foxes poke out above it and are cut at its edge, as in Figma. Claim wears the cash
+   out's Well done! greens (green/500 to green/250, at 30 % and 89 % of Figma's line, which on this shape runs at 8.5 degrees). */
 :is(.screen.home, .screen.hp) .hm-invite { width: calc(1047 * var(--u)); height: calc(329.8 * var(--u)); margin: calc(22 * var(--u)) 0 0 calc(16 * var(--u)); border-radius: calc(49.5 * var(--u)); overflow: hidden;
   color: var(--p-navy-350); background: linear-gradient(100deg, var(--p-blue-350) 0%, var(--p-cyan-450) 55%, var(--p-cyan-150) 100%); box-shadow: inset 0 0 0 calc(5.5 * var(--u)) var(--p-alpha-white-40); }
-:is(.screen.home, .screen.hp) .hm-invite.ready { color: var(--p-white); background: linear-gradient(196deg, var(--p-teal-600) 0%, var(--p-teal-700) 55%); box-shadow: none; }
+:is(.screen.home, .screen.hp) .hm-invite.ready { color: var(--p-white); background: linear-gradient(8.5deg, var(--p-green-500) 50.6%, var(--p-green-250) 109.3%); box-shadow: none; }
 :is(.screen.home, .screen.hp) .hm-invite.gift { color: var(--p-white); background: linear-gradient(180deg, var(--p-purple-500) 10%, var(--p-blue-750) 100%); box-shadow: none; }
 /* a new face pops in from 0.94 and see-through (mo-in, motion.css), on its scale and opacity, so the press (.hm-btn:active, on its transform)
    gives at once, even while it pops */
@@ -87,9 +88,10 @@ button.rf-card:focus-visible { outline: 2px solid var(--p-blue-550); outline-off
 .rf-cta:active { transform: scale(.98); filter: brightness(.95); }
 .rf-cta:focus-visible { outline: 2px solid var(--p-blue-550); outline-offset: 2px; }
 
-/* the hub card (Figma "Referral/Hub card"): teal, the $20, Friend gets and the Code ticket */
+/* the hub card (Figma "Referral/Hub card"): the cash out's Well done! greens (Figma's line runs at 18.6 degrees on this shape), the $20,
+   Friend gets and the Code ticket */
 .rf-hub { display: flex; flex-direction: column; align-items: center; margin-top: calc(38 * var(--u)); padding: calc(66 * var(--u)) calc(55 * var(--u)) calc(55 * var(--u)); border-radius: calc(66 * var(--u)); text-align: center; color: var(--p-white);
-  background: linear-gradient(197deg, var(--p-teal-600) 0%, var(--p-teal-700) 55%); }
+  background: linear-gradient(18.6deg, var(--p-green-500) 50.6%, var(--p-green-250) 109.3%); }
 .rf-hub .k, .rf-hub .s { font: 500 calc(42 * var(--u)) / 1.26 var(--font-sans); }
 .rf-hub .amt { font: 700 calc(100 * var(--u)) / 1.26 var(--font-sans); margin-bottom: calc(33 * var(--u)); }
 .rf-hub .s { margin-bottom: calc(44 * var(--u)); }
@@ -300,7 +302,7 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
   background: var(--p-white); color: var(--p-navy-350); text-align: center; }
 .rfx .rf-msheet .grab { width: calc(165 * var(--u)); height: calc(19 * var(--u)); border-radius: calc(10 * var(--u)); background: var(--p-blue-100); }
 .rfx .rf-msheet .hero { box-sizing: border-box; width: calc(970 * var(--u)); margin-top: calc(14 * var(--u)); padding: calc(52 * var(--u)) calc(44 * var(--u)) calc(47 * var(--u));
-  border-radius: calc(55 * var(--u)); background: linear-gradient(16.7deg, var(--p-green-500) 50.6%, var(--p-green-250) 109.3%); color: var(--p-white); }
+  border-radius: calc(55 * var(--u)); background: linear-gradient(11.9deg, var(--p-green-500) 50.6%, var(--p-green-250) 109.3%); color: var(--p-white); }
 .rfx .rf-msheet .hero p { font: 500 calc(42 * var(--u)) / 1.26 var(--font-sans); text-wrap: balance; }
 .rfx .rf-msheet .amt { display: flex; align-items: center; justify-content: center; gap: calc(24 * var(--u)); margin: calc(13 * var(--u)) 0 calc(36 * var(--u)); }
 .rfx .rf-msheet .amt b { font: 700 calc(140 * var(--u)) / 1.26 var(--font-sans); font-variant-numeric: tabular-nums; }
