@@ -1,0 +1,89 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Every animation of the app, by name: the **effects** a screen asks for by name, and the moves each feature already has. Figma shows
+things still; the motion is the app's. It is calm, and with reduced motion nothing moves: the end of an effect shows at once.
+
+## The effects: ask for one by name
+
+Fifteen named pieces, brought over from the team's BestPlay mockup kit and made the app's own. They are not on any screen yet: a
+screen takes one when its design calls for it. Each has its page under **Motion**, playing, with **Play again**.
+
+<table>
+  <thead><tr><th>Name</th><th>What it does</th><th>In the code</th></tr></thead>
+  <tbody>
+    <tr><td><b>Roll</b></td><td>A figure or a word rolls up to its next one: the old one goes up and out, the new one comes up from below.</td><td><code>{"<Roll value=… />"}</code></td></tr>
+    <tr><td><b>Gain</b></td><td>A "+N" floats up from where it was won and fades, or pops beside a figure and slides into it.</td><td><code>{'gain(at, "+50")'}</code>, <code>{'gain(figure, "+3", { into: true })'}</code></td></tr>
+    <tr><td><b>Coin spin</b></td><td>Turns once all the way round on its upright axis, like a tossed coin.</td><td><code>{'play(el, "spin")'}</code></td></tr>
+    <tr><td><b>Unroll</b></td><td>A line slides out from behind its icon, then rolls back into it.</td><td><code>{'play(el, "unroll")'}</code>, <code>{'play(el, "unroll-back")'}</code></td></tr>
+    <tr><td><b>Letter wave</b></td><td>Each letter hops once, in turn, from the start or from the middle.</td><td><code>{"<LetterWave text=… from=… />"}</code></td></tr>
+    <tr><td><b>Swap</b></td><td>Two things take turns in one spot: one slides out sideways, the next slides in.</td><td><code>{"<Swap at={i}>…</Swap>"}</code></td></tr>
+    <tr><td><b>Land</b></td><td>Arrives in its slot: pops a little bigger with a glow, dips, settles (an icon tilts).</td><td><code>{'play(el, "land")'}</code></td></tr>
+    <tr><td><b>Bar glow</b></td><td>A progress bar steps forward and glows for a moment.</td><td><code>{'play(track, "bar-glow")'}</code></td></tr>
+    <tr><td><b>Reward burst</b></td><td>A flash where a reward flight starts, sparks on the way, a glow on the balance when the last lands.</td><td><code>{"flyTo(from, to, n, src, { burst: true, onLand })"}</code></td></tr>
+    <tr><td><b>Grow from, shrink into</b></td><td>A card grows out of what made it; a popup shrinks into where its reward went.</td><td><code>{"growFrom(card, from)"}</code>, <code>{"shrinkInto(popup, to)"}</code></td></tr>
+    <tr><td><b>Highlight</b></td><td>A gold outline that breathes, to say "this one".</td><td>class <code>{"mo-highlight"}</code></td></tr>
+    <tr><td><b>Bob</b></td><td>Floats gently up and down while it waits.</td><td>class <code>{"mo-bob"}</code></td></tr>
+    <tr><td><b>Stretch in</b></td><td>A bar unfolds from its middle.</td><td><code>{'play(el, "stretch")'}</code></td></tr>
+    <tr><td><b>Edge light</b></td><td>A light runs along a bar's edge, then fades.</td><td><code>{'play(el, "edge")'}</code></td></tr>
+    <tr><td><b>Badge clear</b></td><td>A badge shrinks away once it has been seen.</td><td><code>{'play(badge, "clear")'}</code></td></tr>
+  </tbody>
+</table>
+
+The functions are in `app/src/ui/motion.js` (the Reward burst's flight in `app/src/ui/fly.js`), the moves in `app/motion.css`.
+
+### How they are made
+
+- **Eleven moves, fifteen effects.** No effect repeats another's keyframes: Swap, Roll, Stretch in, Grow from and Gain come in with
+  one move (`mo-in`) and Swap, Roll, Badge clear, Shrink into and Gain go with another (`mo-out`); Bob and Letter wave are one hop
+  (`mo-hop`); Bar glow and Highlight one glow (`mo-ring`); the Reward burst's flash, sparks and glow one light (`mo-flash`). An effect
+  is the move with its own settings.
+- **Played again at will.** `play(el, name)` adds the effect, or plays it again from the start when it has played before, without
+  taking the class off and putting it back (so no layout is forced). It returns a promise kept when the effect has played.
+- **Light to run.** The moves change only what the phone moves cheaply (position, size, turn, see-through). The glows round a box are a
+  layer faded in and out, not a shadow redrawn every frame; only Land's glow round a shape and Unroll's clip redraw, for under a second.
+  The lights of a Reward burst are put on the page at once and take themselves away when they have played.
+- **Settings** are custom properties on the element: `--mo-delay` (when it starts), `--mo-glow` (the glow's colour, a palette colour:
+  `--mo-glow: var(--p-green-150)`), `--mo-dx` and `--mo-dy` (how far, in Figma pixels with `--u`).
+- **Timing** from the tokens where one fits: `--easing-bouncy` (comes in, with a little overshoot), `--easing-smooth` (goes),
+  `--easing-snappy` (Coin spin), `--duration-base` (0.25 s) and `--duration-slow` (0.4 s); an effect's own length where none fits.
+- **Colours** only from the palette. **Sizes** in Figma pixels times `--u`, as everything else.
+
+## The rules
+
+- **Use a piece before writing a keyframe.** A new screen that needs something to come in, pop, glow or roll takes the effect by its
+  name. A feature's own choreography (the mystery box's hop, the Lucky Draw's tickets) stays in its feature's stylesheet.
+- **Calm.** Things come up a little and fade in; a loop rests longer than it moves.
+- **Reduced motion:** nothing moves. Each effect shows its end at once: what comes in is there, what goes is gone, a glow that breathes
+  stays lit.
+- **A new effect** goes in `app/motion.css` (named `mo-…`) and, when it needs a script, `app/src/ui/motion.js`, with its page under
+  **Motion** and a row in the table above.
+
+## The moves each feature already has
+
+<table>
+  <thead><tr><th>Where</th><th>Name</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>The launch</td><td><code>{"splash-pop"}</code>, <code>{"splash-draw"}</code>, <code>{"splash-tick"}</code>, <code>{"splash-ring"}</code>, <code>{"splash-rise"}</code> (<code>{"app/styles.css"}</code>)</td><td>the mark draws itself and the name rises</td></tr>
+    <tr><td>Every screen</td><td><code>{".layer"}</code> (<code>{"app/styles.css"}</code>)</td><td>screens slide over each other (<code>{"--push"}</code>)</td></tr>
+    <tr><td>The debug menu</td><td><code>{"pulse"}</code> (<code>{"app/styles.css"}</code>)</td><td>the dot on the <b>i</b> when there is a Suggested next</td></tr>
+    <tr><td>Coins, bills, gems</td><td><code>{"flyTo"}</code> (<code>{"app/src/ui/fly.js"}</code>), <code>{"bump"}</code> (<code>{"app/onboarding.css"}</code>)</td><td>the flight to a balance, the balance giving a little as each lands</td></tr>
+    <tr><td>Balances</td><td><code>{"useCount"}</code> (<code>{"app/src/ui/kit.js"}</code>)</td><td>a figure counts up</td></tr>
+    <tr><td>Messages</td><td><code>{"toast"}</code> (<code>{"app/src/ui/toast.js"}</code>)</td><td>the line at the foot of the screen</td></tr>
+    <tr><td>Emeralds</td><td><code>{"Sparkles"}</code>, <code>{"spk"}</code> (<code>{"app/src/ui/sparkle.js"}</code>, <code>{"app/trove.css"}</code>)</td><td>glints twinkle on the emerald pictures</td></tr>
+    <tr><td>Events, Leaderboard</td><td><code>{"fig-enter"}</code> (<code>{"app/events.css"}</code>)</td><td>the cards come up and fade in, one after another</td></tr>
+    <tr><td>Events</td><td><code>{"ev-draw"}</code>, <code>{"ev-shine"}</code>, <code>{"ev-x2-pop"}</code> (<code>{"app/events.css"}</code>)</td><td>the Lucky Draw's tickets jump, flip, land; the x2 pops; a shine runs over them</td></tr>
+    <tr><td>Treasure Trove</td><td><code>{"box-hop"}</code>, <code>{"tt-drop"}</code>, <code>{"tt-rattle"}</code> and their shadows, <code>{"tt-open-pop"}</code>, <code>{"tt-open-shine"}</code>, <code>{"tt-trend"}</code> (<code>{"app/trove.css"}</code>)</td><td>the box hops, drops in and rattles; Open lights up; the share's arrow</td></tr>
+    <tr><td>Treasure Trove popups</td><td><code>{"tp-pop"}</code>, <code>{"tp-drop"}</code>, <code>{"tp-ring"}</code>, <code>{"tp-clap"}</code>, <code>{"ob-twinkle"}</code> (<code>{"app/trove.css"}</code>)</td><td>the prize pops, the title drops, the bell rings, the sparks twinkle</td></tr>
+    <tr><td>Tasks, Money Safe</td><td><code>{"tk-tick"}</code>, <code>{"tk-land"}</code>, <code>{"tk-wiggle"}</code> (<code>{"app/tasks.css"}</code>)</td><td>a tick appears; the safe lands and wiggles</td></tr>
+    <tr><td>Onboarding</td><td><code>{"ob-rise"}</code>, <code>{"ob-pop"}</code>, <code>{"ob-fade"}</code>, <code>{"ob-tap"}</code>, <code>{"ob-arc"}</code>, <code>{"ob-hint-pop"}</code>, <code>{"ob-hint-shine"}</code> (<code>{"app/onboarding.css"}</code>)</td><td>the coach's line, the hand tapping, coins arcing into the pill, Claim! calling for a tap</td></tr>
+    <tr><td>First cash out</td><td><code>{"fc-task-in"}</code>, <code>{"fc-glow"}</code>, <code>{"fc-call"}</code>, <code>{"fc-ring"}</code> (<code>{"app/first-cash.css"}</code>)</td><td>the next tasks slide in, a card glows, the bar calls, the bell rings</td></tr>
+    <tr><td>Referral</td><td><code>{"rf-bnin"}</code>, <code>{"rf-rise"}</code>, <code>{"rf-pp-in"}</code>, <code>{"rf-pop"}</code>, <code>{"rf-fade"}</code>, <code>{"rf-pulse"}</code> (<code>{"app/referral.css"}</code>)</td><td>the banner's new face, a friend's row, the popups, the progress dot</td></tr>
+    <tr><td>Cash Roulette</td><td><code>{"rl-win"}</code>, <code>{"rl-bulb"}</code>, <code>{"rl-tick-a"}</code>, <code>{"rl-tick-b"}</code>, <code>{"rl-pop"}</code> (<code>{"app/roulette.css"}</code>)</td><td>the winning section, the rim's lights, the pin, SPINS AVAILABLE</td></tr>
+    <tr><td>Help</td><td><code>{"hp-in"}</code>, <code>{"hp-pop"}</code>, <code>{"hp-dot"}</code> (<code>{"app/help.css"}</code>)</td><td>a message comes up, the feedback fox pops, Besty types</td></tr>
+    <tr><td>Cash out</td><td><code>{"co-spin"}</code>, <code>{"co-fade-in"}</code> (<code>{"app/cashout.css"}</code>)</td><td>the spinner, a fade</td></tr>
+  </tbody>
+</table>

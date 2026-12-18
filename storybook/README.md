@@ -33,7 +33,10 @@ It opens on http://localhost:6006. `npm run build` writes the static site to `..
   it (the cash-out's, on the page "Home - Cash out"): `docs(text, "Figma name")` writes a page's description, the Figma link, the
   properties and the `code` line.
 - `docs/` holds the pages that are not components: Introduction, Rules (`design-system/rules.md`), Colours (from the snapshot), Type,
-  Units and placing.
+  Units and placing, and Motion (every animation of the app, by name).
+- `stories/motion/` has a page per motion effect (`app/motion.css`, `app/src/ui/motion.js`): it plays on a stage of the app's navy, with
+  Play again (`Stage` in `stories/motion/mo.js`). An effect has no Figma component, so its page says what it does, where it is in the
+  code and its settings (`about()`), not a Figma link.
 
 ## Adding a component
 

@@ -20,6 +20,7 @@ import "../../app/cashout.css";
 import "../../app/referral.css";
 import "../../app/roulette.css";
 import "../../app/help.css";
+import "../../app/motion.css";
 import "./storybook.css";
 
 const WIDTH = { phone: 412, half: 537, figma: 1074 };
