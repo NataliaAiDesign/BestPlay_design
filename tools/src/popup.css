@@ -31,7 +31,7 @@
 .pp[data-size="hero"] .pp-btn { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 20px; width: auto; margin-top: 0; }
 .pp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; width: 100%; height: var(--control-height, 62px); border: 0; border-radius: 999px; font-family: inherit; font-size: var(--text-button-large-size); line-height: var(--text-button-large-line); font-weight: var(--text-button-large-weight); cursor: pointer; transition: transform .15s cubic-bezier(0.2, 0.9, 0.3, 1); }
 .pp-btn:active { transform: scale(.97); }
-.pp-btn, .pp-btn[data-tone="claim"] { background: var(--claim-fill, #77c926); color: var(--claim-ink, #ffffff); }
+.pp-btn, .pp-btn[data-tone="claim"] { background: var(--claim-fill, #73c025); color: var(--claim-ink, #ffffff); }
 .pp-btn[data-tone="offer"] { background: var(--orange-500, #ff7a1a); color: var(--on-accent, #fff); }
 .pp-btn:focus-visible { outline: 3px solid var(--blue-500, #1464ff); outline-offset: 2px; }
 /* A button that plays an ad ends with this icon, after the label. It carries its own label for screen

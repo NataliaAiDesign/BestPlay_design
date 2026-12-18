@@ -47,7 +47,7 @@
     "green/150": {"hex": "#78f293", "css": "--p-green-150"},
     "green/200": {"hex": "#11d933", "css": "--p-green-200"},
     "green/250": {"hex": "#60e029", "css": "--p-green-250"},
-    "green/300": {"hex": "#77c826", "css": "--p-green-300"},
+    "green/300": {"hex": "#73c025", "css": "--p-green-300"},
     "green/400": {"hex": "#35af64", "css": "--p-green-400"},
     "green/450": {"hex": "#04ae32", "css": "--p-green-450"},
     "green/500": {"hex": "#0c9971", "css": "--p-green-500"},
@@ -535,7 +535,7 @@
       "code": "Row({kind: \"you\", rank, name, score}) in app/src/screens/leaders.js (medal false: no medal, the score where the medal was, as on Previous rewards, .ld-row.nomedal); .ld-row.you in app/leaders.css (var(--p-green-300), var(--p-green-100)); badge app/assets/leaders/rank-badge.svg, stretched to hug the rank (a long rank such as 1890 widens it), pinned over the tabs (.ld-you)",
       "props": {"Rank": "4", "Name": "Isabelle M", "Score": "9,999", "Medal": true},
       "layers": [
-        {"k": "shape", "name": "Rectangle 7473", "fill": "var:green/300 #77c826", "stroke": "GLINEAR[var:green/100 #8eff6f 0, var:green/200 #11d933 100]", "weight": 4, "radius": 46, "box": [0, 0, 1052, 226]},
+        {"k": "shape", "name": "Rectangle 7473", "fill": "var:green/300 #73c025", "stroke": "GLINEAR[var:green/100 #8eff6f 0, var:green/200 #11d933 100]", "weight": 4, "radius": 46, "box": [0, 0, 1052, 226]},
         {"k": "shape", "name": "BADGE", "fill": "var:blue/550 #1364ff", "stroke": "GLINEAR[var:cyan/350 #08d8fd 0, var:blue/450 #5487de 100]", "weight": 2, "radius": 11, "box": [52, 61, 93, 103]},
         {"k": "text", "name": "rank", "chars": "4", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [78.5, 69, 40, 76]},
         {"k": "shape", "name": "Rectangle 7513", "fill": "GLINEAR[var:cyan/400 #8fbcc8 0, var:blue/450 #5487de 100]", "stroke": "var:blue/100 #dfe5f2", "weight": 6, "radius": 90, "box": [210, 47, 131, 131]},
@@ -1758,7 +1758,7 @@
       "code": "Button() in app/src/ui/onboarding-parts.js (the popups' size: .pop-btn in Reward() and DoubleOffer(), Claim Now!, GET DOUBLE, GET NOW!; every claim button lights up, .ob-btn.hint); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 307, 91]},
+        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #73c025", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 307, 91]},
         {"k": "text", "name": "Label", "chars": "GO!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [116, 23, 75, 45]}
       ]
     },
@@ -1767,7 +1767,7 @@
       "code": "Button() in app/src/ui/onboarding-parts.js (the popups' size: .pop-btn in Reward() and DoubleOffer(), Claim Now!, GET DOUBLE, GET NOW!; every claim button lights up, .ob-btn.hint); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 324, 107]},
+        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #73c025", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 324, 107]},
         {"k": "text", "name": "Label", "chars": "GO!", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [124.5, 31, 75, 45]}
       ]
     },
@@ -1776,7 +1776,7 @@
       "code": "Button() in app/src/ui/onboarding-parts.js (the popups' size: .pop-btn in Reward() and DoubleOffer(), Claim Now!, GET DOUBLE, GET NOW!; every claim button lights up, .ob-btn.hint); .ob-btn.go, .ob-btn.claim in app/onboarding.css",
       "props": {"Label": "GO!", "Video": false},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 817, 184]},
+        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #73c025", "stroke": "", "weight": 0, "radius": 116, "box": [0, 0, 817, 184]},
         {"k": "text", "name": "Label", "chars": "GO!", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:white #ffffff", "box": [346.5, 54, 124, 76]}
       ]
     },
@@ -2030,7 +2030,7 @@
       "code": "the Wedge of Section() in app/src/screens/roulette-parts.js (path.fill, path.edge: 5 px inside each side, so two slices make one 10 px line); .rl-wedge.<colour> .fill, .rl-wedge .edge in app/roulette.css",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "Fill", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
+        {"k": "shape", "name": "Fill", "fill": "var:green/300 #73c025", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 269.5, 436]},
         {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [0, 19.8, 269.5, 416.2]}
       ]
     },
@@ -2145,7 +2145,7 @@
         {"k": "text", "name": "Amount", "chars": "$2", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [671.1, 397.8, 167, 283.5]},
         {"k": "instance", "name": "Section 5", "main": "Prize=Coins", "props": {"Amount": "250", "Prize": "Coins"}, "box": [327, 356.8, 474.3, 511.1]},
         {"k": "instance", "name": "Wedge", "main": "Colour=Green", "props": {"Colour": "Green"}, "box": [327, 356.8, 474.3, 511.1]},
-        {"k": "shape", "name": "Fill", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 0, "box": [327, 356.8, 474.3, 511.1]},
+        {"k": "shape", "name": "Fill", "fill": "var:green/300 #73c025", "stroke": "", "weight": 0, "radius": 0, "box": [327, 356.8, 474.3, 511.1]},
         {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [327, 356.8, 462.6, 495.1]},
         {"k": "text", "name": "Amount", "chars": "250", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [498, 592.2, 269.7, 229.6]},
         {"k": "instance", "name": "Section 6", "main": "Prize=Spins", "props": {"Amount": "3", "Prize": "Spins"}, "box": [301.3, 436, 269.5, 436]},
@@ -2171,7 +2171,7 @@
         {"k": "text", "name": "Amount", "chars": "$2", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [33.9, 190.7, 167, 283.5]},
         {"k": "instance", "name": "Section 10", "main": "Prize=Coins", "props": {"Amount": "250", "Prize": "Coins"}, "box": [70.7, 4.1, 474.3, 511.1]},
         {"k": "instance", "name": "Wedge", "main": "Colour=Green", "props": {"Colour": "Green"}, "box": [70.7, 4.1, 474.3, 511.1]},
-        {"k": "shape", "name": "Fill", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 0, "box": [70.7, 4.1, 474.3, 511.1]},
+        {"k": "shape", "name": "Fill", "fill": "var:green/300 #73c025", "stroke": "", "weight": 0, "radius": 0, "box": [70.7, 4.1, 474.3, 511.1]},
         {"k": "shape", "name": "Edge", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [82.4, 20.1, 462.6, 495.1]},
         {"k": "text", "name": "Amount", "chars": "250", "font": "Baloo Regular", "size": 60, "fill": "var:white #ffffff", "box": [104.2, 50.2, 269.7, 229.6]},
         {"k": "instance", "name": "Hub", "main": "Roulette/Hub", "props": {}, "box": [326.5, 326.5, 219, 219]}
@@ -3316,7 +3316,7 @@
       "code": "ChatWidget() in app/src/screens/help-ui.js: Option 1 (mode \"fixed\", default) or Option 2 (mode \"drag\", snaps to a side; debug menu, help.setWidget); .hp-widget, .hp-wroom in app/help.css",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "var:white #ffffff", "weight": 5, "radius": 117.5, "box": [0, 0, 235, 235]},
+        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #73c025", "stroke": "var:white #ffffff", "weight": 5, "radius": 117.5, "box": [0, 0, 235, 235]},
         {"k": "instance", "name": "Help/Icon/Chat", "main": "Help/Icon/Chat", "props": {}, "box": [62.5, 65, 110, 105]},
         {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [62.5, 65, 110, 105]}
       ]
@@ -3326,7 +3326,7 @@
       "code": "ChatButton() in app/src/screens/help-ui.js (HelpHero); .hp-go, .hp-hero > .hp-go in app/help.css",
       "props": {"Text": "Chat now", "Icon": true},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 104, "box": [0, 0, 781, 116]},
+        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #73c025", "stroke": "", "weight": 0, "radius": 104, "box": [0, 0, 781, 116]},
         {"k": "text", "name": "text", "chars": "Chat now", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [224.5, 25, 242, 66]},
         {"k": "instance", "name": "icon", "main": "Help/Icon/Chat", "props": {}, "box": [492.5, 27, 64, 62]},
         {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [492.5, 27, 64, 62]}
@@ -3337,7 +3337,7 @@
       "code": "ChatButton size=\"Small\" in app/src/screens/help-ui.js (NoResults, Feedback NO); .hp-go.small in app/help.css",
       "props": {"Text": "Chat now", "Icon": true},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #77c826", "stroke": "", "weight": 0, "radius": 104, "box": [0, 0, 434, 116]},
+        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #73c025", "stroke": "", "weight": 0, "radius": 104, "box": [0, 0, 434, 116]},
         {"k": "text", "name": "text", "chars": "Chat now", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [64, 28, 224, 60]},
         {"k": "instance", "name": "icon", "main": "Help/Icon/Chat", "props": {}, "box": [314, 31, 56, 54]},
         {"k": "shape", "name": "icon", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [314, 31, 56, 54]}
@@ -4179,7 +4179,7 @@
       "code": "CashTask()'s button in app/src/screens/first-cash-ui.js; .fc-task-btn, .fc-task-btn.go in app/first-cash.css",
       "props": {"Label": "Go!", "Video": false},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #11d933", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 227, 102]},
+        {"k": "shape", "name": "(itself)", "fill": "var:green/300 #73c025", "stroke": "", "weight": 0, "radius": 61, "box": [0, 0, 227, 102]},
         {"k": "text", "name": "Label", "chars": "Go!", "font": "Plus Jakarta Sans Bold", "size": 42, "fill": "var:white #ffffff", "box": [75, 24.5, 77, 53]}
       ]
     },
@@ -4274,7 +4274,7 @@
       "id": "32543:3949", "size": [230.5, 53],
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:green/100 #8eff6f 0, var:green/300 #11d933 100]", "stroke": "", "weight": 0, "radius": 41, "box": [0, 0, 230.5, 53]}
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:green/100 #8eff6f 0, var:green/300 #73c025 100]", "stroke": "", "weight": 0, "radius": 41, "box": [0, 0, 230.5, 53]}
       ],
       "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
     },
@@ -4290,7 +4290,7 @@
       "id": "32543:3951", "size": [437, 70],
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:green/100 #8eff6f 0, var:green/300 #11d933 100]", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 437, 70]}
+        {"k": "shape", "name": "(itself)", "fill": "GLINEAR[var:green/100 #8eff6f 0, var:green/300 #73c025 100]", "stroke": "", "weight": 0, "radius": 55, "box": [0, 0, 437, 70]}
       ],
       "code": "The Track and the Fill of every bar on the Home as it is today: CashProgress() (On Bar, Sheet), CardProgress() (On Card) and CashPush() (On Push) in app/src/screens/first-cash-ui.js; .fc-ctrack, .fc-ctrack.on-sheet, .fc-cfill, .fc-ccard-track, .fc-ccard-fill, .fc-push-track, .fc-push-fill in app/first-cash.css. The screens show the Fill at one length; the app draws the real progress"
     },

@@ -77,7 +77,7 @@
     "claim-fill": {
       "primitive": "VariableID:31397:913",
       "color": "VariableID:31397:912",
-      "value": "#77c926",
+      "value": "#73c025",
       "primitiveName": "green/450",
       "use": "every green action button: Popup Compact and Hero, RewardCard Welcome and Congrats, MissionRow Claim"
     }
@@ -93,7 +93,7 @@
   },
   "secondRun": {
     "note": "Everything from the canvas review after the first pop-up push.",
-    "variables": "green/450 #77c926 and brand/claim-fill; the four green buttons and MissionRow Claim rebound to it",
+    "variables": "green/450 #73c025 and brand/claim-fill; the four green buttons and MissionRow Claim rebound to it",
     "adTag": "the chip is 32x22 and every one of its five instances now follows the label instead of leading it",
     "timePill": "both variants lost the clock icon: Kind=Clock is 32pt at 18/24, Kind=Span is 22pt at 12/16 reading \"Ends in 23:14:00\"",
     "boostPopup": "one 184pt header on all four states, the clock pinned 230 from the card top on Offer and Active, and the earned block bottom-aligned on Progress and Time over so both amounts sit 20 from the card bottom",
