@@ -7,14 +7,14 @@ export default {
   parameters: {
     ...docs(
       "The event's title: Win the $4,000 Prize on Baloo, yellow with a navy outline, and, with Timer on, the clock and the time left " +
-        "beside Prize, on its baseline. Show = Share, on the Events August card once the player has qualified: Grow your share and the " +
-        "share, its cents big and three decimals after them small, the timer under it. One component for the Events August card" +
+        "beside Prize, on its baseline, on a dark pill (Timer pill, alpha/black 40%). Show = Share, on the Events August card once the player has qualified: Grow your share and the " +
+        "share, its cents big and three decimals after them small, the timer under it. One component for the Home's event banner, the Events August card" +
         " and the Treasure Trove's header (and the popups' tops), so a change to its words, colours or the timer's " +
         "place is made once. In the app the time counts down (core/clock.js).",
       "Trove/Title",
     ),
     screen: "tt fig",
-    stage: { w: 395, h: 272.8 },
+    stage: { w: 414, h: 272.8 },   // the timer's pill reaches past the title's 395
   },
   argTypes: {
     show: { name: "Show", control: "inline-radio", options: ["Prize", "Share"] },

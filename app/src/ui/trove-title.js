@@ -1,9 +1,9 @@
 /* The event's title (Figma "Trove/Title", Show = Prize or Share): "Win the $4,000 Prize" on Baloo (drawn with Baloo 2 ExtraBold, yellow/100
    over a navy/600 outline) and, with Timer on, the clock and the time left beside Prize, on Prize's baseline; once the player has
    qualified (Show = Share, on the Events August card), "Grow your share" and the share in dollars, its cents big and three decimals
-   after them small, the timer under it. One component for the Events August card (events.js, Timer off) and the
-   Treasure Trove's header (trove.js), as in Figma (where the new Home's event banner, not in the code, has it too), so they cannot drift
-   apart; the styles are .trt in trove.css. x, y: where its top left sits, in Figma pixels of the picture it is on (--u is
+   after them small, the timer under it. Beside Prize the timer sits on a dark pill (Figma "Timer pill", alpha/black 40%), so it reads
+   on the forest. One component for the Home's event banner (EventBanner, screens/home-current.js), the Events August
+   card (events.js) and the Treasure Trove's header (trove.js), as in Figma, so they cannot drift apart; the styles are .trt in trove.css. x, y: where its top left sits, in Figma pixels of the picture it is on (--u is
    the screen's). */
 import { html } from "../../vendor/htm-preact.js";
 import { ClockIcon } from "./screen-head.js";
@@ -22,6 +22,7 @@ export function TroveTitle({ x = 0, y = 0, show = "Prize", amount = "$4,000", ce
       <span class="t prize" style="--x:0;--y:55.2;--fs:100">${amount}</span>
       <span class="t prize" style="--x:0;--y:174.9;--fs:60">Prize</span>`}
     ${timer && html`<span class="f" style=${`--x:${share ? 58 : 183};--y:206;--w:212;--h:45`} role=${ends ? "timer" : null} aria-label=${ends ? `Ends in ${ends}` : null}>
+      ${!share && html`<span class="f trt-pill" style="--x:-9;--y:-2;--w:240;--h:49"></span>`}
       <${ClockIcon} cls="f" style="--x:0;--y:0;--w:45;--h:45" />
       <span class="t tick" style="--x:55;--y:0;--fs:36" aria-hidden=${ends ? "true" : null}>${time}</span>
     </span>`}

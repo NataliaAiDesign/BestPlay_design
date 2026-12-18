@@ -129,10 +129,20 @@
 .hc-pic img { width: 100%; height: 100%; }
 .hc-rest, .hc-shortcut, .hc-shortcut img { width: 100%; height: auto; }   /* width and height in the markup keep their room before they load */
 /* the card under the head: 122 under the streak (Shortcut to big money! has 69 of room above its card in the picture), the Referral's
-   banner 105 under it, as in "Current UI/Home screen"; Turn on notifications 21 under the card */
+   banner 105 under it, as in "Current UI/Home screen"; Turn on notifications 21 under the card. The event banner, while the event is
+   on, is 105 under the streak too and what follows it moves down: the Referral's banner 52 under it, the card 69 (Figma's rows' top
+   padding) */
 .hc-head + .hc-card { margin-top: calc(122 * 100cqw / 1080); }
 .hc-head + .hc-shortcut { margin-top: calc(53 * 100cqw / 1080); }
-.screen.home .hc-head + .hm-invite { margin-top: calc(105 * var(--u)); }
+.screen.home .hc-head + .hm-invite, .hc-head + .hc-event { margin-top: calc(105 * var(--u)); }
+.screen.home .hc-event + .hm-invite { margin-top: calc(52 * var(--u)); }
+.hc-event + .hc-card { margin-top: calc(69 * 100cqw / 1080); }
+/* the Treasure Trove's banner (Figma "Home/Event banner", EventBanner): 1028 wide in the middle, its corners rounded as the component's
+   mask; the title (Trove/Title, .trt), the emerald bar (.emb) and the hopping box (.box-hop) are trove.css's */
+.hc-event { width: calc(1028 * var(--u)); height: calc(505 * var(--u)); margin-left: calc(26 * var(--u)); border-radius: calc(36 * var(--u)); overflow: hidden; background: var(--p-blue-100); color: var(--p-white); }   /* blue/100: the mask's fill, under the forest while it loads */
+.hc-event .hc-more { font-weight: 700; -webkit-text-stroke: calc(4 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
+/* the box's shadow on the grass: Figma's ellipse, alpha/black 50% at half opacity, blurred */
+.hc-box-shadow { border-radius: 50%; background: var(--p-alpha-black-50); opacity: .5; filter: blur(calc(2 * var(--u))); }
 .hm-invite + .hc-card { margin-top: calc(22 * var(--u)); }
 .hc-card { position: relative; padding-left: calc(20 * var(--u)); }
 .hc-alerts { position: relative; height: calc(116 * var(--u)); margin: calc(21 * var(--u)) 0 0 calc(22 * var(--u)); }

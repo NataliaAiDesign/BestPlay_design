@@ -522,10 +522,9 @@ export function troveFeature(nav) {
    video, an hour off the wait), a game (Domino Legends, the hyper one), back to the Home where Get More is up, Keep Playing, games until
    the player has 2000 (You're in, its Keep Playing a video), one more game to grow the share; back to the Home, Keep Going and Keep
    Playing, back again, then the event ends (Play makes that happen, after a pause), You won and Claim! (the prize flies to Cash out), or
-   Oh no and Okay. Then the event has ended and the next one is not ready: the August card says so and opens Previous rewards, the
+   Oh no and Okay. Then the event has ended and the next one is not ready: the Home's banner says so and opens Previous rewards, the
    winners. Met in the middle (almost: the boxes open, waiting), it starts at Get More. The Home is the app as it looks today
-   (screens/home-current.js), which has no event banner: the way to the event is its Events tab and the August card there, and the way
-   back to the Home, Back and then Events' Home tab. */
+   (screens/home-current.js): the way to the event is its banner (EventBanner, Figma "Home/Event banner"), and back to the Home, Back. */
 function troveStory(nav, end) {
   const q = onTop;
   const top = (sel) => document.querySelector(sel);                 // the popups' layer, over every page
@@ -535,10 +534,11 @@ function troveStory(nav, end) {
   let away = false;   // from the start: once, after the first game, back to the Home (Get More), so the share has dropped on return
   let minus = false;  // -1h once, when the boxes are out of stock
   let grown = false;  // qualified: one more game, past 2000
-  let homeward = false;   // on the way back to the Home (Events is between it and the event)
-  // to the event from the Home: the Events tab, then the August card; on Events on the way back, its Home tab
+  let homeward = false;   // on the way back to the Home (from Events, its Home tab)
+  // to the event from the Home: its banner (the event, or once it has ended Previous rewards); on Events, the August card, or on the
+  // way back its Home tab
   const toEvent = (p) => {
-    if (p === "/") { homeward = false; return q('.hm-tabs [data-tab="events"]'); }
+    if (p === "/") { homeward = false; return q(".hc-event"); }
     if (p === "/events") return homeward ? q('.hm-tabs .tab[data-tab="home"]') : q(".ev-art.aug");
     return q(".scr-back");
   };

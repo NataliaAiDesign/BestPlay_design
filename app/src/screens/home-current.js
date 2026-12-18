@@ -1,13 +1,17 @@
 /* The Home as the app looks today (Figma "Home - First cash out current", "Current UI/Home screen": the
    frames of its section "Home screen"): the app's only Home (our new Home, "Home/Screen", is in Figma only), and every flow plays here: the onboarding and the
-   first cash out, the Cash out, the Referral, the Treasure Trove (through the Events tab) and the Help (through the Profile tab).
+   first cash out, the Cash out, the Referral, the Treasure Trove (through its banner and the Events tab) and the Help (through the
+   Profile tab).
 
    Top to bottom, as the frame has it, in its own Figma pixels (1080 wide: .hc-k gives these parts --u for that width, app/home.css):
      - the head: the blue with its wave (HeadWave: Figma "wave", its three layers drawn here) and the games drawn on it (the pattern, a
        picture), the top card (TopCard: the coins, the time to the next conversion, Cash out), the first cash out's bar under it for the first-time player (CurrentCashBar, screens/first-cash-ui.js), Double Your Coins and the streak
        (pictures). Without the bar the two move up by its height and the blue with them, so its wave stays 79 under the streak
-     - the card, 122 under the streak: the onboarding's (CashCard, screens/first-cash-ui.js) until its $5 is collected, or else Shortcut
-       to big money! (a picture); the Referral's banner (InviteBanner, screens/referral-ui.js) above it while a friend flow is on
+     - the Treasure Trove's banner (EventBanner: Figma "Home/Event banner"), 105 under the streak, while the event is on (for every
+       player in the app, core/trove.js): it opens the event's page
+     - the card, 122 under the streak (69 under the event banner): the onboarding's (CashCard, screens/first-cash-ui.js) until its $5
+       is collected, or else Shortcut to big money! (a picture); the Referral's banner (InviteBanner, screens/referral-ui.js) above it
+       while a friend flow is on
      - Turn on notifications (CurrentAlerts, screens/first-cash-ui.js) while the first-time player has notifications off
      - the rest of the page, the Mission Board to the games (a picture)
    The tabs (TabBar in ui/tab-bar.js, the same bar as Events', the Leaderboard's and the Profile's: Home, Cashout, Events, Leaderboard,
@@ -17,17 +21,23 @@
    The parts that are not live are pictures exported from the frame (app/assets/home-current/, masters in tools/assets/home-current/):
    this UI is not built from our library. What a player can change is live: the coins, the cash, the time, the bar, the card. */
 import { html, useRef, useEffect } from "../../vendor/htm-preact.js";
-import { press } from "../ui/kit.js";
+import { press, useEntered } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { TabBar } from "../ui/tab-bar.js";
 import { reducedMotion } from "../core/platform.js";
-import { useRemaining, hm } from "../core/clock.js";
+import { useRemaining, hm, Countdown, words } from "../core/clock.js";
+import { useStore } from "../core/store.js";
+import { trove, barOf } from "../core/trove.js";
+import { TroveTitle } from "../ui/trove-title.js";
+import { EmeraldBar } from "../ui/emerald-bar.js";
+import { Qualification } from "../ui/qualification.js";
 import { at, fold } from "../ui/onboarding-parts.js";
 import { useOnboarding } from "./onboarding-ui.js";
 import { CashCard, CurrentCashBar, CurrentAlerts, useFirstCash } from "./first-cash-ui.js";
 import { firstCash } from "../core/first-cash.js";
 
 const A = (f) => "assets/home-current/" + f;
+const H = (f) => "assets/home/" + f;   // the event banner's forest and box, the Events August card's too
 const BAR = 116;   // the first cash out's bar, under the top card: what the parts under it move down by
 
 /** the top card (Figma "Current UI/Top card", on "Current UI/Home screen" at 21, 154): the coins with the coin, Game coins;
@@ -73,6 +83,34 @@ function Card() {
   </button>`;
 }
 
+/** the Treasure Trove's banner (Figma "Home/Event banner", on "Current UI/Home screen" under the head while the event is on: its
+    Event banner): the forest, the event's title with its timer (Trove/Title: TroveTitle, ui/trove-title.js, shared with the Events
+    August card and the Trove's header), the mystery box on its shadow and the event's emerald bar (Trove/Emerald bar, ui/emerald-bar.js)
+    with Get more emeralds (Bar); it opens the Treasure Trove (onOpen). Once the event has ended and the next one is not ready
+    (core/trove.js, phase "ended": Figma Trove 15) the title has no timer, Event Ended is under it (Ended: Trove/Qualification,
+    ui/qualification.js) and there is no bar: it opens Previous rewards (onRewards). Once the Home is in place (.go) the box hops now
+    and then (.box-hop, trove.css) while the event runs; once it has ended (its result up, phase "over", or "ended") it is still.
+    ended, bar, timer: the event's unless given (the Storybook's controls: Figma's Ended, Bar and the title's Timer) */
+export function EventBanner({ onOpen, onRewards = onOpen, ended, bar: withBar, timer }) {
+  const root = useRef(null), ready = useEntered(root);
+  const left = useRemaining("event", 60);   // the words are kept to the minute; the timer counts the seconds
+  useStore(trove);
+  const bar = barOf();   // the player's emeralds while the event is live for them
+  const over = ended ?? trove.state.phase === "ended", still = ended ?? trove.state.phase !== "on";
+  const said = over ? "The $4,000 Treasure Trove: the event has ended. See previous rewards."
+    : `The $4,000 Treasure Trove: win the $4,000 prize, get more emeralds, ${bar.said}. Ends in ${words(left)}.`;
+  return html`<button ref=${root} class=${"hm-btn hc-k hc-event" + (ready ? " go" : "")} aria-label=${said} onClick=${press(over ? onRewards : onOpen)}>
+    <img class="f" style="--x:0;--y:-23;--w:1033;--h:529" src=${H("banner-bg.webp")} alt="" />
+    <${TroveTitle} x=${93} y=${69} timer=${timer ?? !over} time=${html`<${Countdown} id="event" />`} />
+    ${over && html`<${Qualification} status="ended" x=${78} y=${343} />`}
+    <span class="f hc-box-shadow" style="--x:594;--y:330;--w:313;--h:32"></span>
+    <span class=${"f box-hop" + (still ? " still" : "")} style="--x:613;--y:104;--w:271;--h:246"><img src=${H("banner-box.webp")} alt="" /></span>
+    ${(withBar ?? !over) && html`
+      <${EmeraldBar} x=${487} y=${355} count=${bar.count} done=${bar.done} />
+      <span class="t hc-more" style="--x:103;--y:381;--w:335;--fs:36">Get more emeralds</span>`}
+  </button>`;
+}
+
 /** the head's blue with its wave (Figma "wave", on "Home - First cash out current"): the blue (wave_1, blue/550) over two of the deeper
     blue (wave 2 and wave_3, blue/550 at 50% and 45%, turned round), drawn as their shapes, so the page that scrolls under the head goes
     under the wave itself; then the games drawn on the blue (the pattern, a picture: white, faint), from the blue's top. dy: up by the
@@ -90,14 +128,15 @@ const FOLD = 325;   // how far the page scrolls while the head folds: the streak
 
 /** the Home's parts, in the Home's screen (Home in screens/home.js, which adds the layers over it): the status strip, the page that
     scrolls (scroller: its ref, for the coach marks and the Home tab) and the tabs. coins, cash: the balances as the Home shows them;
-    zero: no cash yet; invite: the Referral's banner, or nothing. The head stays at the top as the page scrolls under it, and folds as
-    it goes (--hp, 0 to 1 over the first FOLD of the scroll): the top card and the bar to their Size Small, Double Your Coins and the
+    zero: no cash yet; invite: the Referral's banner, or nothing (the Treasure Trove's banner is there while the event is on). The
+    head stays at the top as the page scrolls under it, and folds as it goes (--hp, 0 to 1 over the first FOLD of the scroll): the top card and the bar to their Size Small, Double Your Coins and the
     streak go up with the page and fade, the small Double Your Coins comes, and the blue with its wave goes up with the page to sit under
     it; the page goes on scrolling under the wave. A scroll the player lets go of with the head half folded ends open or folded,
     whichever is nearer, as a phone's large title does (only the player's own: the coach's and the flying bills' scrolls stop where
     they stop) */
 export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite = null }) {
   const f = useFirstCash(), o = useOnboarding(), head = useRef(null);
+  useStore(trove);   // the event banner is there while the event is on
   const lit = !!o && o.step === "tour" && o.tour === 1;   // the tour's coins turning into cash: the pill in gold
   const bar = !!f && !f.paid, dy = bar ? 0 : -BAR;   // without the bar the double, the streak and the picture move up
   const glide = (top) => scroller.current && scroller.current.scrollTo({ top, behavior: reducedMotion() ? "auto" : "smooth" });
@@ -162,6 +201,7 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
         <${TopCard} coins=${coins} cash=${cash} zero=${zero} bar=${bar} lit=${lit} onCash=${openCash} />
         <${CurrentCashBar} y=${323} />
       </header>
+      ${trove.state.on && html`<${EventBanner} onOpen=${() => nav.go("/trove")} onRewards=${() => nav.go("/trove/rewards")} />`}
       ${invite}
       <${Card} />
       <${CurrentAlerts} />
