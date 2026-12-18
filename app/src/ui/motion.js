@@ -10,6 +10,8 @@
      gain(at, text)                    Gain: "+N" floats up from at and fades
      gain(figure, text, { into: true })  Gain into a figure: "+N" pops beside it, slides into it (the promise is kept then: change the
                                        figure, a Roll rolls it), and the figure lands where it is (Land)
+     gain(figure, text, { into: true, below: pill })  the same from below: a big "+N" (Baloo 72) pops up under the pill or chip the
+                                       figure is in and flies up into the figure
      burst(from, to, u)                Reward burst's light, which flyTo(..., { burst: true }) in fly.js plays: a flash where the flight
                                        starts and sparks on the way; landed(k, n) a spark where each lands and, for the last, a glow
      <Roll value=…>                    Roll: a figure or a word rolls up to its next one
@@ -82,7 +84,7 @@ export const shrinkInto = (el, to) => towards(el, to, "shrink");
 
 /* ---------- Gain ---------- */
 
-export function gain(at, text, { into = false } = {}) {
+export function gain(at, text, { into = false, below = null } = {}) {
   const r = rect(at), o = overlay();
   if (!r || !o || reducedMotion()) return done();
   const u = unitOf(at);
@@ -93,12 +95,18 @@ export function gain(at, text, { into = false } = {}) {
     o.appendChild(g);
     return new Promise((res) => g.addEventListener("animationend", () => { g.remove(); res(); }, { once: true }));
   }
-  // beside the figure, its size, then into it
-  const gap = 14 * u, g = put("mo-gain", { x: r.x + r.w + gap, y: r.y + r.h / 2 }, u, `font-size:${getComputedStyle(at).fontSize}`);
+  // beside the figure, its size, then into it; or, below a pill, big under it, then up into the figure
+  const gap = 14 * u, b = below && rect(below), top = b && b.y + b.h + 12 * u;
+  const g = b
+    ? put("mo-gain", { x: r.x + r.w / 2, y: top }, u)
+    : put("mo-gain", { x: r.x + r.w + gap, y: r.y + r.h / 2 }, u, `font-size:${getComputedStyle(at).fontSize}`);
   g.classList.add("mo-merge");
+  if (b) g.classList.add("mo-below");
   g.textContent = text;
   o.appendChild(g);
-  g.style.setProperty("--mo-x1", `${-(gap + g.getBoundingClientRect().width / 2 + r.w / 2)}px`);
+  // from below: from its own middle (where it sits, not where its pop-in starts) to the figure's
+  if (b) g.style.setProperty("--mo-y1", `${r.y + r.h / 2 - (top + g.offsetHeight / 2)}px`);
+  else g.style.setProperty("--mo-x1", `${-(gap + g.getBoundingClientRect().width / 2 + r.w / 2)}px`);
   return new Promise((res) => {
     g.addEventListener("animationend", () => setTimeout(() => {
       g.classList.replace("mo-merge", "mo-into");

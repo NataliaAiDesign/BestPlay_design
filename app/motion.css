@@ -127,13 +127,14 @@
 
 /* ---------- Gain: "+N" for what was just won (gain() in src/ui/motion.js, in #overlay) ----------
    .mo-float floats up from where it was won and fades; .mo-merge pops beside a figure, then .mo-into slides into it (its size, the
-   figure's). Baloo in yellow/200 with an amber/600 outline outside the letters (a stroke twice as wide, under the fill). */
+   figure's). .mo-below, from below: it pops up under the figure's pill, Baloo 72, then flies up into the figure. Baloo in yellow/200 with an amber/600 outline outside the letters (a stroke twice as wide, under the fill). */
 .mo-gain { position: absolute; z-index: 650; pointer-events: none; white-space: nowrap; line-height: 1; transform: translate(-50%, -50%);
   font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; font-size: calc(60 * var(--u));
   color: var(--p-yellow-200); -webkit-text-stroke: .17em var(--p-amber-600); paint-order: stroke fill; }
 .mo-gain.mo-float { animation: mo-rise .9s ease-out both; }
 .mo-gain.mo-merge { transform: translate(0, -50%); --mo-sx0: .5; --mo-sy0: .5; animation: mo-in var(--duration-slow) var(--easing-bouncy) both; }
 .mo-gain.mo-into { transform: translate(0, -50%); --mo-sx1: .7; --mo-sy1: .7; animation: mo-out var(--duration-base) var(--easing-smooth) both; }
+.mo-gain.mo-below { transform: translate(-50%, 0); font-size: calc(72 * var(--u)); --mo-y0: calc(48 * var(--u)); --mo-sx1: .55; --mo-sy1: .55; }
 
 /* ---------- Reward burst: the light round a reward flight (flyTo(..., { burst: true }) in src/ui/fly.js) ----------
    A flash where it starts (under the coins), sparks on the way and where each lands, a glow on the balance when the last one lands: one
