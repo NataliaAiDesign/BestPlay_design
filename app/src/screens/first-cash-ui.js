@@ -280,7 +280,7 @@ export function FirstCashSheet({ state = "Well done", cash = "$10.15", time = "3
   const fox = ohno || pw ? "ohno" : "done";
   const label = well ? action : ohno ? CO.sheets.empty.primary : pw ? CO.sheets.pending.primary : CO.history.back;
   const coins = CO.info.split(/(\{coin\}|\{bills\})/).map((p) => p === "{coin}" ? html`<img class="fc-inline" src=${H("top-coin.png")} alt="coins" />`
-    : p === "{bills}" ? html`<img class="fc-inline bills" src=${FC("bills.webp")} alt="cash" />` : words(fill(p, { convert: time })));
+    : p === "{bills}" ? html`<img class="fc-inline bills" src=${H("cash.webp")} alt="cash" />` : words(fill(p, { convert: time })));
   const iy = ohno ? 1473 : pw ? 1606 : 1633, ix = pw ? 25 : ohno ? 23 : 26;   // the info box
   const rows = (today ? [{ date: CO.history.today, status: "pending", amount: today }] : []).concat(CO.history.entries.map((e) => ({ ...e, amount: fmt.cash(e.amount) })));
   const busy = spinner ? "true" : null;
@@ -314,7 +314,7 @@ export function FirstCashSheet({ state = "Well done", cash = "$10.15", time = "3
         ${ohno && playMore && html`<p class="t c mid fc-sheet-w" style=${at(23, 1254, 1029, 65, 48)}>${CO.sheets.empty.sub}</p>`}
         <span class="f fc-info" style=${ohno ? at(ix, iy, 1029, 523) : at(ix, iy, 1026, 212)}></span>
         ${(!well || info) && html`<${Bulb} x=${78} y=${iy + 48} />
-          <p class="t mid fc-info-t" style=${at(222, iy + 30, 798, 152, 42)}><span>${coins}</span></p>`}
+          <p class="t mid fc-info-t" style=${at(222, iy + 30, 830, 152, 42)}><span>${coins}</span></p>`}
         ${well && limit && html`<span class="f fc-alert" style=${at(78, 1681, 115, 115)} aria-hidden="true"><span class="f" style=${at(50.5, 24, 14, 50)}></span><span class="f dot" style=${at(49.5, 80, 16, 16)}></span></span>
           <p class="t mid fc-limit" role="alert" style=${at(222, 1686, 798, 106, 42)}>${CO.limit}</p>`}
         ${ohno && html`<p class="t c mid fc-info-h" style=${at(23, 1695, 1029, 57, 42)}>${CO.play}</p>

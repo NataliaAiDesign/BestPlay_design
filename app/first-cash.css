@@ -128,10 +128,10 @@
 .fc-history svg { fill: none; stroke: var(--p-white); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .fc-history:active { filter: brightness(.95); }
 .fc-info { border-radius: calc(46 * var(--u)); background: var(--p-blue-100); }
-.fc-info-t { white-space: normal; line-height: calc(57 * var(--u)); font-weight: 500; color: var(--p-navy-350); }
+.fc-info-t { white-space: pre-line; line-height: calc(57 * var(--u)); font-weight: 500; color: var(--p-navy-350); }   /* it breaks where the words do (\n), after the time, as Figma */
 .fc-info-t b { font-weight: 700; }
 .screen.home .fc-inline { display: inline-block; width: auto; height: calc(48 * var(--u)); margin: 0 calc(4 * var(--u)); vertical-align: middle; }
-.screen.home .fc-inline.bills { height: calc(52 * var(--u)); }
+.screen.home .fc-inline.bills { width: calc(54 * var(--u)); height: calc(52 * var(--u)); object-fit: cover; }   /* the stack, filling its box as Figma's Bills */
 .fc-info-h { color: var(--p-navy-350); }
 .fc-keep { padding: 0; border: 0; background: none; font-family: inherit; color: var(--p-navy-350); cursor: pointer; }
 .fc-sheet-go { border-radius: calc(116 * var(--u)); background: var(--p-blue-550); font-size: calc(60 * var(--u)); --ring: var(--p-blue-550); }
