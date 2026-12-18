@@ -55,13 +55,18 @@
 .tt-amt { display: flex; align-items: baseline; }
 .tt-amt span { font-size: calc(var(--fs) * var(--u)); line-height: 1.57; }
 
-/* Grow your share (Figma "Trove/Share block"): the numbers on see-through boxes (alpha/black 25% at 30%, rounded 21), the labels
-   Medium 36 cyan/200, the numbers Bold 42, the player's yellow/100 */
-.tt-block { overflow: hidden; color: var(--p-white); }
-.tt-tile { border-radius: calc(21 * var(--u)); background: var(--p-alpha-black-25); opacity: .3; }
-.tt-block .t { font-weight: 700; color: var(--p-white); }
-.tt-block .t.tt-lab { font-weight: 500; color: var(--p-cyan-200); }
-.tt-block .t.tt-mine { color: var(--p-yellow-100); }
+/* Grow your share (Figma "Trove/Share block", 853 x 299): a column, centred, 8 apart. You collected (Medium 36, cyan/200); the emerald
+   (95 x 80) and the player's number (Baloo 100, .trv-num), 20 apart; the pill (alpha/black 25%, rounded 60, 18 and 40 in, 12 between):
+   of, what all players have collected (Bold 36, white), collected by all players */
+.tt-block { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); color: var(--p-white); }
+.tt-block p { margin: 0; white-space: nowrap; display: flex; align-items: center; }
+.tt-block .tt-lab { font-weight: 500; font-size: calc(36 * var(--u)); line-height: calc(45 * var(--u)); color: var(--p-cyan-200); }
+.tt-mine { gap: calc(20 * var(--u)); }
+.tt-gem { position: relative; width: calc(95 * var(--u)); height: calc(80 * var(--u)); }
+.tt-gem .tt-blk-gem { display: block; width: 100%; height: 100%; }
+.tt-mine .trv-num { font-size: calc(100 * var(--u)); line-height: calc(157 * var(--u)); }
+.tt-all { gap: calc(12 * var(--u)); padding: calc(18 * var(--u)) calc(40 * var(--u)); border-radius: calc(60 * var(--u)); background: var(--p-alpha-black-25); }
+.tt-all b { font-weight: 700; font-size: calc(36 * var(--u)); line-height: calc(45 * var(--u)); }
 /* which way the share has gone (Figma "Trove/Trend", TrendArrow): green up as the player's own emeralds come in, pink down when others
    collected meanwhile. On the page it pops in as the count starts and fades a moment after it (--trend-ms) */
 .tt-trend { overflow: visible; }

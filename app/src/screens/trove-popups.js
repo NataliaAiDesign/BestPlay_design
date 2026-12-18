@@ -154,7 +154,7 @@ export function TrovePopup({ layout = "more", text = "You need 750 emeralds to q
     </${Fragment}>`}
     ${layout === "going" && html`<${Fragment}>
       <${Top} foot="Share" cents=${cents} more=${more} time=${time} ends=${ends} />
-      <${ShareBlock} x=${111} y=${693} all=${all} mine=${mine} />
+      <${ShareBlock} x=${111} y=${746} all=${all} mine=${mine} />
     </${Fragment}>`}
     ${layout === "missed" && html`<${Fragment}>
       <${Top} foot=${null} picture=${false} title=${false} />
@@ -167,7 +167,7 @@ export function TrovePopup({ layout = "more", text = "You need 750 emeralds to q
       <${TrovePrize} prize=${prize} />
       <${WonHead} />
       <h2 class="t c tp-title tp-won-title" style=${at(129, 39, 816, null, 100)}>You won!</h2>
-      <${ShareBlock} x=${111} y=${800} all=${all} mine=${mine} />
+      <${ShareBlock} x=${111} y=${818} all=${all} mine=${mine} />
     </${Fragment}>`}
     <button class=${"f ob-btn tp-btn " + (layout === "missed" ? "go" : "claim")} style=${at(129, 1145, 817, 184)} disabled=${off} onClick=${press(onButton)}>
       <span>${label}</span>
