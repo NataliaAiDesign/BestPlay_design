@@ -245,6 +245,10 @@ rules and the steps for a new component, and is the Storybook's Rules page):
   `font-size: calc(N * var(--u))`, and on the 393-point screens the type tokens); `check` fails on a size off its weight's scale.
 - **Art:** shaded illustrations are pictures, not vectors full of gradients.
 - **Corners:** none baked into screens or pictures; the web shows what the phone shows.
+- **Motion:** the app's own, calm, and off with reduced motion; Figma shows things still. The effects are named pieces, asked for
+  by name (Roll, Gain, Coin spin, Unroll, Letter wave, Swap, Land, Bar glow, Reward burst, Grow from / shrink into, Highlight, Bob,
+  Stretch in, Edge light, Badge clear): `app/motion.css` and `app/src/ui/motion.js`, listed with every animation of the app on the
+  Storybook's Motion page. One is used before a new keyframe is written.
 - **Clean up after a fix:** once an issue is fixed, what showed it goes: the designer's sketch or copy of a component (a loose
   frame beside the components, such as the Event Ended banner drawn for `Home/Event banner`'s `Ended`), and any old layer, frame or
   file the fix replaced. Nothing is kept for later.

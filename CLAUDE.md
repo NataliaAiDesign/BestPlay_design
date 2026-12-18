@@ -75,6 +75,11 @@ rendered by the exported function the screen itself draws it with, never a copy 
 
 - No rounded corners baked into screens or pictures: the web shows exactly what the phone shows.
 - Don't add elements that are not in the design.
+- Motion is the app's own, calm, and off with reduced motion; Figma shows things still. The effects are named pieces, asked for by
+  name (Roll, Gain, Coin spin, Unroll, Letter wave, Swap, Land, Bar glow, Reward burst, Grow from / shrink into, Highlight, Bob,
+  Stretch in, Edge light, Badge clear): `app/motion.css` and `app/src/ui/motion.js`, a Storybook page each under Motion, and every
+  animation of the app on the Storybook's Motion page (`storybook/docs/foundations/Motion.mdx`). Use one before writing a new
+  keyframe; timing from the tokens, colours from the palette.
 - Once an issue is fixed, what showed it goes: the designer's sketch or copy of a component (a loose frame beside the
   components, such as the Event Ended banner drawn for `Home/Event banner`'s `Ended`), and any old layer, frame or file the fix
   replaced. Nothing is kept for later.

@@ -6,8 +6,13 @@
      fly(from, n)                          to the Home's balance in the top bar (the element marked data-fly="balance")
      flyTo(from, to, n, src)               to any element (or selector), with any small picture: the Referral's coins, the Treasure
                                            Trove's gems; cash flies as BILLS (src a list: its pictures by turns, each fluttering like
-                                           paper as it goes, not spinning like a coin) */
+                                           paper as it goes, not spinning like a coin)
+     flyTo(from, to, n, src, { burst, onLand })   the same, with the Reward burst's light round it (burst: a flash where it starts,
+                                           sparks on the way and where each lands, a glow on the target when the last lands; burst() in
+                                           ui/motion.js), and onLand(k, n) as each one lands, so a figure can fill as they come. Without
+                                           them a flight is as it always was. */
 import { tick, reducedMotion } from "../core/platform.js";
+import { burst as burstLight } from "./motion.js";
 
 const COIN = "assets/home/coin.webp";
 /** the bills that fly when cash is won (Figma bill1 and bill2, on "Home - First cash out current"), by turns: every cash flight */
@@ -39,14 +44,17 @@ function inSight(target) {
   return { left: b.left, top: b.top + dy, width: b.width, height: b.height };
 }
 
-export function flyTo(from, to, n = 12, src = COIN) {
-  const target = typeof to === "string" ? document.querySelector(to) : to, layers = document.getElementById("layers");
+export function flyTo(from, to, n = 12, src = COIN, { burst = false, onLand } = {}) {
+  // the app's frame (the Storybook has only its overlay)
+  const target = typeof to === "string" ? document.querySelector(to) : to, layers = document.getElementById("layers") || document.getElementById("overlay");
   const reduce = reducedMotion();
-  if (!from || !target || !layers || reduce) return new Promise((r) => setTimeout(r, reduce ? 300 : 0));
+  if (!from || !target || !layers || reduce) return new Promise((r) => setTimeout(() => { if (onLand) onLand(n, n); r(); }, reduce ? 300 : 0));
   const dest = inSight(target), host = document.getElementById("overlay"), bills = Array.isArray(src);
   // the prototype's coin is 30 px on its 393 px screen (the Home is at most 560 wide); a bill a little bigger
-  const w = (bills ? 40 : 30) * (Math.min(layers.getBoundingClientRect().width, 560) / 393), h = bills ? w : w * 1.17;
+  const frame = Math.min(layers.getBoundingClientRect().width, 560), w = (bills ? 40 : 30) * (frame / 393), h = bills ? w : w * 1.17;
   const sx = from.x + from.w / 2 - w / 2, sy = from.y + from.h / 2 - h / 2, tx = dest.left + dest.width / 2 - w / 2, ty = dest.top + dest.height / 2 - h / 2;
+  const light = burst ? burstLight({ x: sx + w / 2, y: sy + h / 2 }, { x: tx + w / 2, y: ty + h / 2 }, frame / 1074) : null;
+  let landed = 0;
   for (let i = 0; i < n; i++) {
     const c = document.createElement("img");
     c.src = bills ? src[i % src.length] : src; c.alt = "";
@@ -60,7 +68,13 @@ export function flyTo(from, to, n = 12, src = COIN) {
       { transform: `translate(${mx}px,${my}px) scale(1) rotate(300deg)`, opacity: 1, offset: .62, easing: "cubic-bezier(.5,0,.8,.6)" },
       { transform: `translate(${tx - sx}px,${ty - sy}px) scale(.55) rotate(540deg)`, opacity: 1 },
     ], { duration: (bills ? 1000 : 900) + Math.random() * 250, delay: i * 45, fill: "both" });
-    a.onfinish = () => { if (!c.isConnected) return; c.remove(); target.classList.remove("bump"); void target.offsetWidth; target.classList.add("bump"); };
+    a.onfinish = () => {
+      if (!c.isConnected) return;
+      c.remove(); target.classList.remove("bump"); void target.offsetWidth; target.classList.add("bump");
+      landed++;
+      if (light) light(landed, n);
+      if (onLand) onLand(landed, n);
+    };
   }
   tick(14);
   return new Promise((r) => setTimeout(r, 1000 + n * 45 + 450));
