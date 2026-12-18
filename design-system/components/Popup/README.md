@@ -36,7 +36,7 @@ Pick the tone that fits the action and stands out from the card.
 
 | Tone | Use for | Looks like |
 |---|---|---|
-| `claim` | Collecting or confirming something earned | Flat `claim-fill` (#77C926), `claim-ink` label (#0B2A00) |
+| `claim` | Collecting or confirming something earned | Flat `claim-fill` (#73C025), `claim-ink` label (#0B2A00) |
 | `offer` | An optional extra, on dark cards | Flat orange-500, white text |
 
 Buttons are flat: one solid colour, no gradient, no drop shadow. The label is white, except on `claim`, where it is `claim-ink`: `claim-fill` is too light to carry white (2.07:1). A button that plays an ad ends with the ad icon: a 32 × 22pt rounded rectangle (`chip-dark`, 7pt corners) holding a play triangle, 10pt after the label, with the label and icon centred together. The icon carries "Watch ad" as its accessibility label, so the button still announces the ad with nothing written on it.
