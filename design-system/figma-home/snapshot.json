@@ -577,6 +577,23 @@
         {"k": "text", "name": "August", "chars": "August", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [86, 13, 167, 60]}
       ]
     },
+    "Events/Card / Month=August, State=Ended": {
+      "id": "32744:10986", "size": [1038, 520],
+      "code": "August({i, onOpen, state}) in app/src/screens/events.js, drawn by EventCard({month: \"August\", state}): once the event has ended and the next one is not ready (state \"Ended\", or core/trove.js phase \"ended\"), as Home/Event banner with Ended on and Bar off: Event ended in MonthRow, Trove/Title without its timer (TroveTitle timer false), Event Ended under it (Trove/Qualification Status = Ended: Qualification status \"ended\", app/src/ui/qualification.js), the box at rest (.box-hop.still) and no bar; the card opens /events/trove/rewards (Previous rewards)",
+      "props": {},
+      "layers": [
+        {"k": "shape", "name": "Rectangle 7642", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
+        {"k": "shape", "name": "Rectangle 7643", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 46, "box": [0, 105, 1038, 415]},
+        {"k": "instance", "name": "Trove/Title", "main": "Show=Prize", "props": {"More": "678", "Cents": "$0.02", "Time": "04:15:25", "Timer": false, "Amount": "$4,000", "Show": "Prize"}, "box": [98, 141.5, 395, 272.8]},
+        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [98, 141.5, 208, 97.9]},
+        {"k": "text", "name": "Amount", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [98, 196.7, 323, 163.5]},
+        {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [98, 316.4, 137, 97.9]},
+        {"k": "instance", "name": "Ended", "main": "Status=Ended", "props": {"Status": "Ended"}, "box": [83, 415.5, 331, 79]},
+        {"k": "text", "name": "Label", "chars": "Event Ended", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [83, 432.5, 331, 45]},
+        {"k": "text", "name": "Event ended", "chars": "Event ended", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:navy/350 #053183", "box": [714, 18, 290, 60]},
+        {"k": "text", "name": "August", "chars": "August", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [86, 13, 167, 60]}
+      ]
+    },
     "Events/Card / Month=July, State=Qualifying": {
       "id": "31714:4460", "size": [1038, 520],
       "code": "July() in app/src/screens/events.js, drawn by EventCard({month: \"July\"}): MonthRow with the clock; .ev-art.jul, .ev-pill (var(--p-pink-500)), .ev-x2 in app/events.css; tickets app/assets/events/jul-tickets.webp (State has no effect on it: only August changes once qualified)",

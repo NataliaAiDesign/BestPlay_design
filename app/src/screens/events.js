@@ -5,7 +5,8 @@
 
    August is the $4,000 Treasure Trove, drawn with the pictures and emerald bar of the Home's event banner (EventBanner, screens/home-current.js): its
    card opens the event's page (screens/trove.js; the first time, the intro comes up before it); its title's timer counts to the same end as the page's ("event" in core/clock.js), and once the player has
-   qualified it says "Hurry up! Event is on!" with their share and the sack of money. July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
+   qualified it says "Hurry up! Event is on!" with their share and the sack of money; once it has ended and the next one is not ready,
+   "Event ended" and Event Ended under the title, as the Home's banner then, and it opens Previous rewards. July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
    August card hops now and then while the event runs (still once it has ended); the Lucky Draw tickets jump and flip, land, the x2 pops and a shine runs over them (events.css). When the screen is in place the three cards come up and
    fade in, one after another. */
 import { html, useRef } from "../../vendor/htm-preact.js";
@@ -16,6 +17,7 @@ import { HeadTitle, ClockIcon } from "../ui/screen-head.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
+import { Qualification } from "../ui/qualification.js";
 import { trove, barOf, GOAL, shareOf, cents as centsOf } from "../core/trove.js";
 import { useStore } from "../core/store.js";
 
@@ -35,30 +37,36 @@ export function MonthRow({ month = "August", when = "Starts in 22:30:00", clock 
   </div>`;
 }
 
-/* August (Figma "Events/Card", Month = August, State = Qualifying or Qualified): before 2000 emeralds "Qualification ongoing", the
-   event's title with its timer, the mystery box (it hops as on the banner: .box-hop, trove.css; still once the event has ended, its result
-   up or dealt with), the emerald bar and "Get more emeralds";
+/* August (Figma "Events/Card", Month = August, State = Qualifying, Qualified or Ended): before 2000 emeralds "Qualification ongoing",
+   the event's title with its timer, the mystery box (it hops as on the banner: .box-hop, trove.css; still once the event has ended, its
+   result up or dealt with), the emerald bar and "Get more emeralds";
    once qualified "Hurry up! Event is on!", "Grow your share" with the share and its timer, the sack of money and the bar full with the
-   emeralds alone. state: "Qualifying" or "Qualified", from the event (core/trove.js) unless given (the Storybook) */
+   emeralds alone; once the event has ended and the next one is not ready (core/trove.js, phase "ended"), as the Home's event banner
+   then: "Event ended", the title without its timer, Event Ended under it (Trove/Qualification), the box at rest and no bar; it opens
+   Previous rewards. state: "Qualifying", "Qualified" or "Ended", from the event unless given (the Storybook) */
 function August({ i, onOpen, state }) {
   const left = useRemaining("event", 60);
   useStore(trove);
   const s = trove.state, bar = barOf();   // the player's emeralds while the event is live for them, as on the Home's banner
-  const qualified = (state || (s.mine >= GOAL ? "Qualified" : "Qualifying")) === "Qualified";
-  const still = !state && s.phase !== "on";   // the event has ended: the box does not hop
+  const now = state || (s.phase === "ended" ? "Ended" : s.mine >= GOAL ? "Qualified" : "Qualifying");
+  const ended = now === "Ended", qualified = now === "Qualified";
+  const still = ended || (!state && s.phase !== "on");   // the event has ended: the box does not hop
   const [cents, more] = state ? ["$0.02", "678"] : centsOf(shareOf(s));   // the Storybook: Figma's
   const count = state ? (qualified ? "2750" : "0 /  2000") : bar.count, done = state ? (qualified ? 1 : 0) : bar.done;
+  const said = ended ? "The $4,000 Treasure Trove: the event has ended. See previous rewards."
+    : `The $4,000 Treasure Trove: ${qualified ? `grow your share, now ${cents}${more.slice(0, 3)}` : "win the $4,000 prize"}, get more emeralds, ${state ? count : bar.said}. Ends in ${words(left)}.`;
   // the Home event banner's forest, the title (TroveTitle, ui/trove-title.js, with its timer) and the emerald bar (ui/emerald-bar.js),
   // laid out in the card's 1038 x 415
   return html`<section class="ev-card enter" style=${`--i:${i}`}>
-    <${MonthRow} month="August" when=${qualified ? "Hurry up! Event is on!" : "Qualification ongoing"} />
-    <button class="hm-btn ev-art aug" aria-label=${`The $4,000 Treasure Trove: ${qualified ? `grow your share, now ${cents}${more.slice(0, 3)}` : "win the $4,000 prize"}, get more emeralds, ${state ? count : bar.said}. Ends in ${words(left)}.`} onClick=${press(onOpen)}>
+    <${MonthRow} month="August" when=${ended ? "Event ended" : qualified ? "Hurry up! Event is on!" : "Qualification ongoing"} />
+    <button class="hm-btn ev-art aug" aria-label=${said} onClick=${press(onOpen)}>
       <img class="f" style="--x:0;--y:-71.5;--w:1038;--h:531.56" src=${H("banner-bg.webp")} alt="" />
-      <${TroveTitle} x=${98} y=${36.5} show=${qualified ? "Share" : "Prize"} cents=${cents} more=${more.slice(0, 3)} time=${html`<${Countdown} id="event" />`} />
+      <${TroveTitle} x=${98} y=${36.5} show=${qualified ? "Share" : "Prize"} timer=${!ended} cents=${cents} more=${more.slice(0, 3)} time=${html`<${Countdown} id="event" />`} />
       ${qualified ? html`<img class="f" style="--x:608;--y:-0.5;--w:288;--h:358" src="assets/trove/sack.webp" alt="" />`
         : html`<span class=${"f box-hop" + (still ? " still" : "")} style="--x:604;--y:61.5;--w:304.94;--h:277"><img src=${H("banner-box.webp")} alt="" /></span>`}
-      <${EmeraldBar} x=${485} y=${293.5} count=${count} done=${done} />
-      <span class="t bold" style="--x:106;--y:326.5;--w:335;--fs:36">Get more emeralds</span>
+      ${ended ? html`<${Qualification} status="ended" x=${83} y=${310.5} />` : html`
+        <${EmeraldBar} x=${485} y=${293.5} count=${count} done=${done} />
+        <span class="t bold" style="--x:106;--y:326.5;--w:335;--fs:36">Get more emeralds</span>`}
     </button>
   </section>`;
 }
