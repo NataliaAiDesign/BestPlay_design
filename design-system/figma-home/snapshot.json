@@ -4660,8 +4660,8 @@
       ]
     },
     "Banner/Tutorial bubble": {
-      "id": "32628:65", "size": [696, 225],
-      "code": "TutorialBubble({x, y, pointer, close, onClose, children}) in app/src/ui/banner.js: .bn-bubble, .bn-point, .bn-close in app/banner.css (close; pointer, where its pointer sits; its words as children, the bar's first-time tip by default). Also the Trove page's out-of-boxes tip (screens/trove.js), growing in from its pointer (.tt .bn-bubble in app/trove.css)",
+      "id": "32704:11691", "size": [696, 225],
+      "code": "From the team library: not a component of this file, its instances are the Trove 4 tip (the link) and the banner's 4 Game launch · tip; the extract does not read it, so this entry is kept by hand. TutorialBubble({x, y, pointer, close, onClose, children}) in app/src/ui/banner.js: .bn-bubble, .bn-point, .bn-close in app/banner.css (close; pointer, where its pointer sits; its words as children, the bar's first-time tip by default). Also the Trove page's out-of-boxes tip (screens/trove.js), growing in from its pointer (.tt .bn-bubble in app/trove.css)",
       "props": {"Close": true},
       "layers": [
         {"k": "shape", "name": "Pointer", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 6, "box": [138, -20.7, 59.4, 59.4]},

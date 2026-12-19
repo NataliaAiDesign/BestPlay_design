@@ -14,7 +14,7 @@ The BestPlay design system, the onboarding, cash-out and referral flows written 
 
 ## Website (GitHub Pages)
 
-Live at **https://nataliaaidesign.github.io/BestPlay_design/** (this repository's own site: the original design system's, at https://natalivm.github.io/design-system/, is deployed from its own repository and is not changed from here).
+Live at **https://bt-nataliavm.github.io/BestPlay_design/** (this repository's own site: the original design system's, at https://natalivm.github.io/design-system/, is deployed from its own repository and is not changed from here).
 
 1. In the repo on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 2. Merge into `main`. The workflow in `.github/workflows/pages.yml` first checks that the committed generated files match their sources (`python3 tools/build.py --check`), then writes the site to `dist/` and deploys it. You can also run it by hand from the **Actions** tab.
@@ -47,7 +47,7 @@ It is portrait only. The flows are portrait iPhone screens, so there is no lands
 
 ### Install it as an app
 
-The phone version installs on a phone's home screen and then opens full screen, in portrait, with no browser bar. It is a web app (a PWA), so there is nothing to build or send to a store: it is installed from the live site, https://nataliaaidesign.github.io/BestPlay_design/.
+The phone version installs on a phone's home screen and then opens full screen, in portrait, with no browser bar. It is a web app (a PWA), so there is nothing to build or send to a store: it is installed from the live site, https://bt-nataliavm.github.io/BestPlay_design/.
 
 - **Android, Chrome:** open the site, then the ⋮ menu and **Install app** (or **Add to Home screen**).
 - **iPhone, Safari:** Share, then **Add to Home Screen**.
@@ -59,9 +59,9 @@ The phone version installs on a phone's home screen and then opens full screen, 
 
 ## The app
 
-`app/` is the BestPlay app: an installable, full-screen app of its own, at https://nataliaaidesign.github.io/BestPlay_design/app/. It is not the website's phone view: it has its own page, manifest, worker, icons and screens, and the website does not forward to it. It is built from the same sources and deployed by the same workflow, so a change to a screen reaches the phone with the next deploy.
+`app/` is the BestPlay app: an installable, full-screen app of its own, at https://bt-nataliavm.github.io/BestPlay_design/app/. It is not the website's phone view: it has its own page, manifest, worker, icons and screens, and the website does not forward to it. It is built from the same sources and deployed by the same workflow, so a change to a screen reaches the phone with the next deploy.
 
-**Install it** from that link (it is its own address, `/BestPlay_design/app/`, not the website's). Open it in the phone's browser: the sheet that asks who is playing also has an **Install the app** button under the two players. On Android Chrome the button opens Chrome's own install dialog (Chrome often does not show its install popup by itself, so the app keeps the key and asks for it, `app/src/core/install.js`); where Chrome gives no dialog, or on an iPhone (which never has one), the button shows the steps: Android, the ⋮ menu, **Install app**; iPhone, Safari, Share, **Add to Home Screen**. It opens full screen (`display: fullscreen`, standalone where a browser has no full screen) and in portrait: no browser bars, and on Android no status bar either. Android shows the status bar again for a moment on a swipe from an edge (the back gesture too); the app keeps its size and its top inset through that moment instead of jumping (`holdFullScreen()` in `app/src/core/platform.js`). An iPhone cannot hide its status bar: there it is see-through, with the app drawing under it. A phone that installed the app while it asked for standalone (5 to 7 December 2026) keeps that until Chrome updates the installed app (it checks the manifest at most about once a day, when the app opens) or the app is installed again; the debug menu's App section says when the app is not full screen, and why. Nothing about installing shows in the installed app or on a computer. If the website's older phone app (`https://nataliaaidesign.github.io/BestPlay_design/`, "BestPlay Flows", "BestPlay Prototypes" before) is installed, remove it first: its address covers the app's, so Android Chrome can hide Install or open the link inside the old app; the steps say so.
+**Install it** from that link (it is its own address, `/BestPlay_design/app/`, not the website's). Open it in the phone's browser: the sheet that asks who is playing also has an **Install the app** button under the two players. On Android Chrome the button opens Chrome's own install dialog (Chrome often does not show its install popup by itself, so the app keeps the key and asks for it, `app/src/core/install.js`); where Chrome gives no dialog, or on an iPhone (which never has one), the button shows the steps: Android, the ⋮ menu, **Install app**; iPhone, Safari, Share, **Add to Home Screen**. It opens full screen (`display: fullscreen`, standalone where a browser has no full screen) and in portrait: no browser bars, and on Android no status bar either. Android shows the status bar again for a moment on a swipe from an edge (the back gesture too); the app keeps its size and its top inset through that moment instead of jumping (`holdFullScreen()` in `app/src/core/platform.js`). An iPhone cannot hide its status bar: there it is see-through, with the app drawing under it. A phone that installed the app while it asked for standalone (5 to 7 December 2026) keeps that until Chrome updates the installed app (it checks the manifest at most about once a day, when the app opens) or the app is installed again; the debug menu's App section says when the app is not full screen, and why. Nothing about installing shows in the installed app or on a computer. If the website's older phone app (`https://bt-nataliavm.github.io/BestPlay_design/`, "BestPlay Flows", "BestPlay Prototypes" before) is installed, remove it first: its address covers the app's, so Android Chrome can hide Install or open the link inside the old app; the steps say so.
 
 **What is in it** (a start; screens are added one at a time):
 
@@ -99,7 +99,7 @@ The phone version installs on a phone's home screen and then opens full screen, 
 
 `storybook/` is the source of truth for the app's components, shared with designers: every repeatable part of the app, drawn by the
 app's own code and stylesheets, each with its Figma link, its properties (as controls) and where it lives in the code, plus the rules
-for making the next one. Live at https://nataliaaidesign.github.io/BestPlay_design/storybook/, built and deployed with the site.
+for making the next one. Live at https://bt-nataliavm.github.io/BestPlay_design/storybook/, built and deployed with the site.
 
 The rules are one file, `design-system/rules.md` (the Storybook's **Rules** page). The app's motion is under **Motion** (an effect a
 page) and **Foundations/Motion** (every animation of the app, by name). To run it locally, or to add a component, see
