@@ -30,7 +30,7 @@ function useNow(on) {
       earned        Well done: Cashout, the History pill, Keep playing
       limit         the same, the line about the coins turned into the cap's red one (Info off, Limit on)
       cashing out   the same, Cashing out… spinning (Spinner); the rest does not answer
-      success       Well done as Cash out successful: Done, no History pill, no Keep playing
+      success       Well done as Cash out successful: Done, no History pill, no Keep playing; paid, so the light bursts behind the amount
       empty         Oh no without the bar (Progress off, Play more on): Back to Home
       locked        Oh no with the bar to the first cash out's minimum and what is left (core/first-cash.js's player)
       pending       Please wait, the clock (Wait): the Home's Converts in, to the second
@@ -41,7 +41,7 @@ export function sheetProps(s, time, now = Date.now()) {
   if (s.view === "history") return { state: "History", today: s.paid ? fmt.cash(s.paid) : null, onAction: () => cashout.back(), onClose: () => cashout.back() };
   if (s.view === "success") {
     const W = FLOW.sheets.success;
-    return { state: "Well done", cash: fmt.cash(s.paid || 0), time, eyebrow: W.eyebrow, sub: W.sub, action: W.primary, history: false, keep: false,
+    return { state: "Well done", cash: fmt.cash(s.paid || 0), time, eyebrow: W.eyebrow, sub: W.sub, action: W.primary, history: false, keep: false, paid: true,
       onAction: () => cashout.done(), onClose: () => cashout.done() };
   }
   const m = mode(s);

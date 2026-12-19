@@ -17,7 +17,10 @@ export default {
         "in navy with the bar to the first cash out (Current UI/Progress bar, On Sheet, its Count on it) and what is left (Progress), or " +
         "Play more's line; the games to play and Back to Home. State Please wait: the clock (Wait) in the green hero until the coins have " +
         "turned into cash. State History: the payouts (First cash out/History row), the one just made on top (Today), and Back. On a " +
-        "screen shorter than the design it is drawn smaller, whole.",
+        "screen shorter than the design it is drawn smaller, whole. In the app it is alive as it comes up (Figma shows it still): the " +
+        "amount counts up from $0.00, Oh no!'s bar fills to it and glows, Please wait's clock rolls each figure that changes, the " +
+        "History's payouts slide in one after another, the cap's red mark grows in, and Cashout or Done then shines and bounces " +
+        "(Highlight); once paid (Cash out successful) the light bursts behind the amount (Reward burst).",
       ["First cash out/Sheet", "Current UI/Progress bar"],
     ),
     frame: "screen",
