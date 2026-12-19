@@ -13,6 +13,14 @@
 .trt .clock { color: var(--p-grey-50); }
 .trt .trt-pill { border-radius: calc(55 * var(--u)); background: var(--p-alpha-black-40); }   /* Figma "Timer pill", beside Prize */
 .trt.hurry { width: calc(332 * var(--u)); height: calc(191 * var(--u)); }                       /* Show = Timer */
+/* Show = Line (the Home's head folded): the title on one line, the words and the time on one baseline (Figma: an auto layout row,
+   Align baseline), 16 apart, the timer's pill 30 after Prize; what follows the title (the folded head's Event Ended) in the line's
+   middle */
+.trt.line { width: auto; height: auto; display: flex; align-items: baseline; gap: calc(16 * var(--u)); white-space: nowrap; }
+.trt.line .prize { font-size: calc(var(--fs) * var(--u)); line-height: 1.57; }   /* Figma's auto line height for Baloo: the line 113 tall */
+.trt.line > :not(.prize) { flex: none; align-self: center; margin-left: calc(14 * var(--u)); }
+.trt.line > .trt-time { align-self: baseline; height: calc(49 * var(--u)); line-height: calc(49 * var(--u)); padding: 0 calc(19 * var(--u)) 0 calc(9 * var(--u)); font-size: calc(36 * var(--u)); }   /* a line of text: its baseline is the time's */
+.trt.line .trt-time .clock { display: inline-block; vertical-align: top; width: calc(45 * var(--u)); height: calc(45 * var(--u)); margin: calc(2 * var(--u)) calc(10 * var(--u)) 0 0; }
 .trt .trt-words { font-weight: 700; white-space: normal; line-height: 1.25; }
 /* Show = Share: the share's cents (Baloo 100) and the three decimals after them (Baloo 60) on one baseline */
 .trt .trt-share { display: flex; align-items: baseline; }

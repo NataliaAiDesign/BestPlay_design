@@ -119,11 +119,87 @@
    top (a phone's bounce), what shows above the head, not the grey under the page */
 .hc-head::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--p-blue-550); pointer-events: auto; }
 /* the blue with its wave (HeadWave): the page shows under the wave's curve and takes the taps there; the blue does not */
-.hc-head > .hc-wave, .hc-head > .hc-pattern, .hc-head > .hc-forest { pointer-events: none; }
+.hc-head > .hc-wave, .hc-head > .hc-pattern, .hc-head > .hc-forest, .hc-head > .hc-light { pointer-events: none; }
 /* the head's picture, the games on the blue (HeadWave) or the event's forest (EventHead), runs up behind the phone's status bar to the
    screen's top: taller by the status bar's room, filled from its foot, which stays where Figma has it (the Help's hero does the same,
    help.css); with no status bar (Figma, a phone full screen) it is as Figma has it */
-.hc-head > :is(.hc-pattern, .hc-forest) { top: calc(var(--y) * var(--u) - var(--safe-t)); height: calc(var(--h) * var(--u) + var(--safe-t)); object-fit: cover; object-position: 50% 100%; }
+.hc-head > :is(.hc-pattern, .hc-forest, .hc-light) { top: calc(var(--y) * var(--u) - var(--safe-t)); height: calc(var(--h) * var(--u) + var(--safe-t)); object-fit: cover; object-position: 50% 100%; }
+/* the event's head comes alive (EventHead, screens/home-current.js; the app's animation: Figma shows it still). Its light (ForestLight)
+   is laid on the forest as the forest is drawn (cover, from its foot, so wider by the status bar's room, its sides cut), in the
+   picture's own pixels (1200 x 614: --u is one of them inside .hc-light-in): the rays breathe, each brightening (mo-twinkle) and
+   widening (mo-hop, across) in its own time; gold motes, the Reward burst's sparks, float up through them and fade (mo-rise, Gain's
+   move); the emeralds on the ground catch the light (Sparkles). The fox heaves his sack, a burst of bills flying out
+   of it and back in or fluttering down past him, three heaves of their own over 19.5 s, and blinks (EventHead's TOSS and LIDS; the
+   heaves crouch, rise, squash and settle as the Trove's box hops). Once the event has ended he only blinks. None of it with reduced
+   motion */
+.hc-light { overflow: hidden; --pu: calc((553 * var(--u) + var(--safe-t)) / 614); --pl: calc((1080 * var(--u) - 1200 * var(--pu)) / 2); }
+.hc-light-in { position: absolute; left: var(--pl); bottom: 0; --u: var(--pu); width: calc(1200 * var(--u)); height: calc(614 * var(--u)); }
+.hc-ray { position: absolute; left: calc(var(--x) * var(--u)); top: calc(-40 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+  margin-left: calc(var(--w) * var(--u) / -2); transform-origin: 50% 0; rotate: var(--lean);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--p-yellow-50) 38%, transparent) 50%, transparent);
+  -webkit-mask-image: linear-gradient(var(--p-white) 10%, transparent); mask-image: linear-gradient(var(--p-white) 10%, transparent);
+  --mo-dim: .15; --mo-dy: 0px; --mo-s: 1.5 1;
+  animation: mo-twinkle var(--t) ease-in-out var(--dl) infinite, mo-hop var(--t2) ease-in-out var(--dl) infinite; }
+.hc-light .hc-mote { z-index: auto; --mo-dy: calc(-170 * var(--u)); animation: mo-rise var(--t) ease-in-out var(--dl) infinite both; }
+.hc-fox { transform-origin: 50% 100%; animation: hc-heave 19.5s cubic-bezier(.33, 0, .3, 1) 1.8s infinite; }
+/* the cycle (19.5 s): the big heave at 0, the small at 7.2 s, the wiggle at 11.8 s, the middle one at 15 s; each crouches, goes up,
+   lands squashed and settles, as the Trove's box hops (box-hop, trove.css), the wiggle rocks on his feet */
+@keyframes hc-heave {
+  0%, 6.4%, 36.9%, 41.4%, 60.5%, 64.6%, 76.9%, 83.1%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; }
+  1.3% { translate: 0 calc(6 * var(--u)); scale: 1.05 .92; }
+  3% { translate: 0 calc(-46 * var(--u)); scale: .95 1.08; }
+  4.4% { translate: 0 calc(4 * var(--u)); scale: 1.07 .92; }
+  5.4% { translate: 0 calc(-6 * var(--u)); scale: .98 1.03; }
+  37.9% { translate: 0 calc(3 * var(--u)); scale: 1.03 .95; }
+  39.2% { translate: 0 calc(-18 * var(--u)); scale: .98 1.04; }
+  40.3% { translate: 0 calc(2 * var(--u)); scale: 1.03 .96; }
+  61.5% { rotate: -2.5deg; }
+  62.6% { rotate: 2.5deg; }
+  63.6% { rotate: -1.5deg; }
+  78% { translate: 0 calc(5 * var(--u)); scale: 1.04 .93; }
+  79.7% { translate: 0 calc(-30 * var(--u)); scale: .96 1.06; }
+  81% { translate: 0 calc(3 * var(--u)); scale: 1.05 .94; }
+  82.1% { translate: 0 calc(-3 * var(--u)); scale: .99 1.02; }
+}
+/* a bill: its flight over the same cycle, from its heave (--dl); the picture inside flips as it tumbles (hc-flutter, its own --fl) */
+.hc-bill { animation: hc-toss 19.5s linear var(--dl) infinite both; }
+.hc-bill.pop { animation-name: hc-pop; }
+.hc-bill.fly { opacity: 0; animation-name: hc-fly; }
+.hc-bill > img { display: block; width: 100%; height: 100%; animation: hc-flutter var(--fl) ease-in-out infinite alternate; }
+@keyframes hc-flutter { from { scale: 1 1; rotate: -12deg; } to { scale: .3 1; rotate: 14deg; } }
+/* up and back into the sack: thrown, slowing to its top, then falling as paper does (from behind the picture, so it shows only once out) */
+@keyframes hc-toss {
+  0% { translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  6% { translate: calc(var(--tx) * .55) var(--ty); rotate: calc(var(--r) * .5); animation-timing-function: cubic-bezier(.45, 0, .75, .6); }
+  15% { translate: var(--tx) calc(20 * var(--u)); rotate: var(--r); }
+  15.1%, 100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes hc-pop {
+  0% { translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  2.6% { translate: calc(var(--tx) * .6) var(--ty); rotate: calc(var(--r) * .5); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  6.2% { translate: var(--tx) calc(20 * var(--u)); rotate: var(--r); }
+  6.3%, 100% { translate: 0 0; rotate: 0deg; }
+}
+/* out in front: it springs from the sack's top, flies up and flutters down past him, going as it reaches the top card */
+@keyframes hc-fly {
+  0% { translate: 0 0; rotate: 0deg; scale: .2; opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  1.2% { scale: 1; opacity: 1; }
+  5.5% { translate: calc(var(--tx) * .45) var(--ty); rotate: calc(var(--r) * .4); animation-timing-function: cubic-bezier(.4, 0, .7, .7); }
+  16% { opacity: 1; }
+  19% { translate: var(--tx) var(--fall); rotate: var(--r); opacity: 0; }
+  19.1%, 100% { translate: 0 0; rotate: 0deg; scale: .2; opacity: 0; }
+}
+/* the blink: the lids come down and go up, quick (once at 0, twice at 4.6 s, once at 7.6 s of 9.7 s, out of step with the heaves) */
+.hc-lid { clip-path: inset(0 0 100% 0); animation: hc-blink 9.7s linear 3.4s infinite; }
+@keyframes hc-blink {
+  0%, 2.5%, 47%, 49%, 51.2%, 78%, 80.5%, 100% { clip-path: inset(0 0 100% 0); animation-timing-function: ease-in; }
+  0.8%, 1.4%, 47.7%, 48.1%, 49.8%, 50.2%, 78.8%, 79.4% { clip-path: inset(0 0 0 0); animation-timing-function: ease-out; }
+}
+.hc-ev.over :is(.hc-fox, .hc-bill, .hc-bill > img) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hc-fox, .hc-bill, .hc-bill > img, .hc-lid { animation: none; }
+  .hc-light { display: none; }
+}
 .hc-wave path { pointer-events: visiblePainted; }
 .hc-wave .blue { fill: var(--p-blue-550); }
 .hc-wave .deep { fill: var(--p-blue-550); }
@@ -141,6 +217,13 @@
    head's teal in place of the blue, what shows above the head in its deep teal, cyan/700 (the forest's foot fades into it); the forest,
    the title (Trove/Title, .trt in trove.css) and the fox go up with the page; the forest runs up behind the phone's status bar (above) */
 .hc-head.ev::before { background: var(--p-cyan-700); }
+/* folded, the event stays in the head (Head=Folded, Event = On): the forest and its light go up only by the event's room (EV, --ev), so
+   they stay behind the folded head, their foot under the top card fading into the teal; the big title and the fox go with Double Your
+   Coins (.hc-full), and the title comes on one line above the top card (Trove/Title Show = Line, .hc-evline), as the small Double Your
+   Coins does (.hc-small) */
+.hc-up:is(.hc-forest, .hc-light, .hc-ev) { translate: 0 calc(var(--ev, 160) * var(--hp, 0) * -1 * var(--u)); }
+.hc-evline .trt.line { position: absolute; }
+.hc-evend { position: relative; width: calc(331 * var(--u)); height: calc(79 * var(--u)); }
 .hc-wave.ev .w1 { fill: var(--p-cyan-700); }
 .hc-wave.ev .w2 { fill: var(--p-cyan-550); }
 .hc-wave.ev .w3 { fill: var(--p-green-150); }

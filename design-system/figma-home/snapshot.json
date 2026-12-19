@@ -1218,7 +1218,7 @@
     },
     "Trove/Title / Show=Prize": {
       "id": "32106:3276", "size": [395, 272.8],
-      "code": "TroveTitle({x, y, show, amount, cents, more, timer, time, ends}) in app/src/ui/trove-title.js (the Home event banner, the Events August card, Trove/Header, the intro's and Get More!'s tops): Prize, Win the $4,000 Prize, its timer on a pill (.trt-pill); Share, Grow your share and the share (.trt-share), once qualified; Timer, Before timer runs out and the timer under it (.trt.hurry), on the intro and Get More!; .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js",
+      "code": "TroveTitle({x, y, show, amount, cents, more, timer, time, ends}) in app/src/ui/trove-title.js (the Home event banner, the Events August card, Trove/Header, the intro's and Get More!'s tops): Prize, Win the $4,000 Prize, its timer on a pill (.trt-pill); Share, Grow your share and the share (.trt-share), once qualified; Timer, Before timer runs out and the timer under it (.trt.hurry), on the intro and Get More!; Line, the title on one line with the timer after it, on its baseline (.trt.line), on the Home's head folded (EventHead's .hc-evline); .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js",
       "props": {"Amount": "$4,000", "Timer": true, "Time": "04:15:25", "Cents": "$0.02", "More": "678"},
       "layers": [
         {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [0, 0, 208, 97.9]},
@@ -1232,7 +1232,7 @@
     },
     "Trove/Title / Show=Share": {
       "id": "32188:10307", "size": [395, 272.8],
-      "code": "TroveTitle({x, y, show, amount, cents, more, timer, time, ends}) in app/src/ui/trove-title.js (the Home event banner, the Events August card, Trove/Header, the intro's and Get More!'s tops): Prize, Win the $4,000 Prize, its timer on a pill (.trt-pill); Share, Grow your share and the share (.trt-share), once qualified; Timer, Before timer runs out and the timer under it (.trt.hurry), on the intro and Get More!; .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js",
+      "code": "TroveTitle({x, y, show, amount, cents, more, timer, time, ends}) in app/src/ui/trove-title.js (the Home event banner, the Events August card, Trove/Header, the intro's and Get More!'s tops): Prize, Win the $4,000 Prize, its timer on a pill (.trt-pill); Share, Grow your share and the share (.trt-share), once qualified; Timer, Before timer runs out and the timer under it (.trt.hurry), on the intro and Get More!; Line, the title on one line with the timer after it, on its baseline (.trt.line), on the Home's head folded (EventHead's .hc-evline); .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js",
       "props": {"Amount": "$4,000", "Timer": true, "Time": "04:15:25", "Cents": "$0.02", "More": "678"},
       "layers": [
         {"k": "text", "name": "Grow your share", "chars": "Grow your share", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [0, 1, 451, 94]},
@@ -1245,7 +1245,7 @@
     },
     "Trove/Title / Show=Timer": {
       "id": "32719:11541", "size": [332, 191],
-      "code": "TroveTitle({x, y, show, amount, cents, more, timer, time, ends}) in app/src/ui/trove-title.js (the Home event banner, the Events August card, Trove/Header, the intro's and Get More!'s tops): Prize, Win the $4,000 Prize, its timer on a pill (.trt-pill); Share, Grow your share and the share (.trt-share), once qualified; Timer, Before timer runs out and the timer under it (.trt.hurry), on the intro and Get More!; .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js",
+      "code": "TroveTitle({x, y, show, amount, cents, more, timer, time, ends}) in app/src/ui/trove-title.js (the Home event banner, the Events August card, Trove/Header, the intro's and Get More!'s tops): Prize, Win the $4,000 Prize, its timer on a pill (.trt-pill); Share, Grow your share and the share (.trt-share), once qualified; Timer, Before timer runs out and the timer under it (.trt.hurry), on the intro and Get More!; Line, the title on one line with the timer after it, on its baseline (.trt.line), on the Home's head folded (EventHead's .hc-evline); .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js",
       "props": {"Amount": "$4,000", "Timer": true, "Time": "04:15:25", "Cents": "$0.02", "More": "678"},
       "layers": [
         {"k": "text", "name": "Before timer runs out", "chars": "Before timer runs out", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [9, 0, 323, 120]},
@@ -1253,6 +1253,20 @@
         {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [9, 144, 45, 45]},
         {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [14.6, 149.6, 33.8, 33.8]},
         {"k": "text", "name": "Time", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [64, 144, 157, 45]}
+      ]
+    },
+    "Trove/Title / Show=Line": {
+      "id": "32785:17870", "size": [880, 113],
+      "code": "TroveTitle({x, y, show, amount, cents, more, timer, time, ends}) in app/src/ui/trove-title.js (the Home event banner, the Events August card, Trove/Header, the intro's and Get More!'s tops): Prize, Win the $4,000 Prize, its timer on a pill (.trt-pill); Share, Grow your share and the share (.trt-share), once qualified; Timer, Before timer runs out and the timer under it (.trt.hurry), on the intro and Get More!; Line, the title on one line with the timer after it, on its baseline (.trt.line), on the Home's head folded (EventHead's .hc-evline); .trt in app/trove.css; the clock is ClockIcon in app/src/ui/screen-head.js",
+      "props": {"Amount": "$4,000", "Timer": true, "Time": "04:15:25", "Cents": "$0.02", "More": "678"},
+      "layers": [
+        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [0, 12, 208, 94]},
+        {"k": "text", "name": "Amount", "chars": "$4,000", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [224, 0, 233, 113]},
+        {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [473, 12, 137, 94]},
+        {"k": "shape", "name": "Timer pill", "fill": "var:alpha/black 40% #000000@40", "stroke": "", "weight": 0, "radius": 55, "box": [640, 36, 240, 49]},
+        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [649, 38, 45, 45]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [654.6, 43.6, 33.8, 33.8]},
+        {"k": "text", "name": "Time", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [704, 38, 157, 45]}
       ]
     },
     "Trove/Section title": {
@@ -3803,7 +3817,7 @@
       "props": {"First cash out": false, "Referral banner": false, "Cash card": false, "Shortcut": true, "Alerts": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
-        {"k": "instance", "name": "Event head", "main": "Current UI/Event head", "props": {"Ended": false}, "box": [0, 0, 1080, 553]},
+        {"k": "instance", "name": "Event head", "main": "Head=Open", "props": {"Ended": false, "Head": "Open"}, "box": [0, 0, 1080, 553]},
         {"k": "instance", "name": "Top card", "main": "Size=Full", "props": {"Lit": false, "Bar": false, "Cash": "$0.00", "Time": "2h 25", "Coins": "236,378", "Size": "Full"}, "box": [21, 314, 1038, 170]},
         {"k": "instance", "name": "Double coins", "main": "TARGET PROGRESS BAR", "props": {}, "box": [18, 496, 1038, 195]},
         {"k": "instance", "name": "Streak", "main": "slota", "props": {}, "box": [5, 691, 1051, 228]},
@@ -3830,7 +3844,7 @@
       "props": {"First cash out": false, "Referral banner": false, "Cash card": false, "Shortcut": true, "Alerts": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
-        {"k": "instance", "name": "Event head", "main": "Current UI/Event head", "props": {"Ended": false}, "box": [0, -485, 1080, 553]},
+        {"k": "instance", "name": "Event head", "main": "Head=Folded", "props": {"Ended": false, "Head": "Folded"}, "box": [0, -160, 1080, 553]},
         {"k": "instance", "name": "Top card", "main": "Size=Small", "props": {"Lit": false, "Bar": false, "Cash": "$0.00", "Time": "2h 25", "Coins": "236,378", "Size": "Small"}, "box": [40, 154, 993, 137]},
         {"k": "instance", "name": "Shortcut to big money", "main": "Property 1=Default", "props": {"Property 1": "Default"}, "box": [18, 556, 1038, 335]},
         {"k": "instance", "name": "Style_1", "main": "Property 1=Variant2", "props": {"Property 1": "Variant2"}, "box": [18.5, 2017, 1038, 519]},
@@ -3847,21 +3861,6 @@
         {"k": "instance", "name": "Speed label component", "main": "Property 1=Fast", "props": {"Property 1": "Fast"}, "box": [18, 5754.7, 1038, 141.4]},
         {"k": "instance", "name": "offerwall", "main": "offerwall", "props": {}, "box": [18, 5967, 1038, 281.1]},
         {"k": "instance", "name": "Tab bar", "main": "Current=Home", "props": {"Cashout label": "Cashout", "Profile label": "Profile", "Leaderboard label": "Leaderboard", "Events label": "Events", "Home label": "Home", "Current": "Home"}, "box": [0, 2161, 1080, 239]}
-      ]
-    },
-    "Current UI/Event head": {
-      "id": "32755:35000", "size": [1080, 553],
-      "code": "EventHead({onOpen, onRewards, ended, timer}) in app/src/screens/home-current.js, at the top of CurrentHome()'s head while the event is on: the forest app/assets/home/banner-bg.webp (on a phone, run up behind its status bar to the screen's top: taller by the status bar's room, filled from its foot), Trove/Title (TroveTitle, its timer a Countdown) and the fox with his sack app/assets/trove/fox-sack.webp; Ended: Trove/Qualification Ended (Qualification) beside Prize and no timer; it opens /trove (the intro the first time, trove.ask()), or /trove/rewards once the event has ended; .hc-ev in app/home.css, going up with the page and fading (.hc-full) as the head folds",
-      "props": {"Ended": false},
-      "layers": [
-        {"k": "instance", "name": "Trove/Title", "main": "Show=Prize", "props": {"More": "678", "Cents": "$0.02", "Time": "04:15:25", "Timer": true, "Amount": "$4,000", "Show": "Prize"}, "box": [57, 29, 395, 272.8]},
-        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [57, 29, 208, 97.9]},
-        {"k": "text", "name": "Amount", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [57, 84.2, 323, 163.5]},
-        {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [57, 203.9, 137, 97.9]},
-        {"k": "shape", "name": "Timer pill", "fill": "var:alpha/black 40% #000000@40", "stroke": "", "weight": 0, "radius": 55, "box": [231, 233, 240, 49]},
-        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [240, 235, 45, 45]},
-        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [245.6, 240.6, 33.8, 33.8]},
-        {"k": "text", "name": "Time", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [295, 235, 157, 45]}
       ]
     },
     "First cash out/Bulb": {
@@ -4611,6 +4610,36 @@
       "code": "not in the code: a stand-in for a partner game under the bar on Figma's screens",
       "props": {},
       "layers": [
+      ]
+    },
+    "Current UI/Event head / Head=Open": {
+      "id": "32755:35000", "size": [1080, 553],
+      "code": "EventHead({onOpen, onRewards, ended, timer}) in app/src/screens/home-current.js, at the top of CurrentHome()'s head while the event is on: the forest app/assets/home/banner-bg.webp (on a phone, run up behind its status bar to the screen's top: taller by the status bar's room, filled from its foot), Trove/Title (TroveTitle, its timer a Countdown) and the fox with his sack app/assets/trove/fox-sack.webp; Ended: Trove/Qualification Ended (Qualification) beside Prize and no timer; it opens /trove (the intro the first time, trove.ask()), or /trove/rewards once the event has ended; .hc-ev in app/home.css, going up with the page and fading (.hc-full) as the head folds Head=Folded, the Home's head folded (--hp 1): 160 up with the forest and its light (.hc-head.ev > .hc-up:is(.hc-forest, .hc-light, .hc-ev), --ev), the title on one line above the top card (TroveTitle show=\"Line\" at 44, 17 in the button .hc-evline, .hc-small, with Event Ended after it, .hc-evend), the big title and the fox gone (.hc-full).",
+      "props": {"Ended": false},
+      "layers": [
+        {"k": "instance", "name": "Trove/Title", "main": "Show=Prize", "props": {"More": "678", "Cents": "$0.02", "Time": "04:15:25", "Timer": true, "Amount": "$4,000", "Show": "Prize"}, "box": [57, 29, 395, 272.8]},
+        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [57, 29, 208, 97.9]},
+        {"k": "text", "name": "Amount", "chars": "$4,000", "font": "Baloo Regular", "size": 100, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [57, 84.2, 323, 163.5]},
+        {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [57, 203.9, 137, 97.9]},
+        {"k": "shape", "name": "Timer pill", "fill": "var:alpha/black 40% #000000@40", "stroke": "", "weight": 0, "radius": 55, "box": [231, 233, 240, 49]},
+        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [240, 235, 45, 45]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [245.6, 240.6, 33.8, 33.8]},
+        {"k": "text", "name": "Time", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [295, 235, 157, 45]}
+      ]
+    },
+    "Current UI/Event head / Head=Folded": {
+      "id": "32786:36968", "size": [1080, 553],
+      "code": "EventHead({onOpen, onRewards, ended, timer}) in app/src/screens/home-current.js, at the top of CurrentHome()'s head while the event is on: the forest app/assets/home/banner-bg.webp (on a phone, run up behind its status bar to the screen's top: taller by the status bar's room, filled from its foot), Trove/Title (TroveTitle, its timer a Countdown) and the fox with his sack app/assets/trove/fox-sack.webp; Ended: Trove/Qualification Ended (Qualification) beside Prize and no timer; it opens /trove (the intro the first time, trove.ask()), or /trove/rewards once the event has ended; .hc-ev in app/home.css, going up with the page and fading (.hc-full) as the head folds Head=Folded, the Home's head folded (--hp 1): 160 up with the forest and its light (.hc-head.ev > .hc-up:is(.hc-forest, .hc-light, .hc-ev), --ev), the title on one line above the top card (TroveTitle show=\"Line\" at 44, 17 in the button .hc-evline, .hc-small, with Event Ended after it, .hc-evend), the big title and the fox gone (.hc-full).",
+      "props": {"Ended": false},
+      "layers": [
+        {"k": "instance", "name": "Trove/Title", "main": "Show=Line", "props": {"Cents": "$0.02", "Time": "04:15:25", "More": "678", "Timer": true, "Amount": "$4,000", "Show": "Line"}, "box": [44, 177, 880, 113]},
+        {"k": "text", "name": "Win the", "chars": "Win the", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [44, 189, 208, 94]},
+        {"k": "text", "name": "Amount", "chars": "$4,000", "font": "Baloo Regular", "size": 72, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [268, 177, 233, 113]},
+        {"k": "text", "name": "Prize", "chars": "Prize", "font": "Baloo Regular", "size": 60, "fill": "GLINEAR[var:cyan/700 #0d4e57 0, var:teal/600 #0a705c 100] + var:yellow/100 #ffed26", "box": [517, 189, 137, 94]},
+        {"k": "shape", "name": "Timer pill", "fill": "var:alpha/black 40% #000000@40", "stroke": "", "weight": 0, "radius": 55, "box": [684, 213, 240, 49]},
+        {"k": "instance", "name": "icon_time_left", "main": "icon_time_left", "props": {}, "box": [693, 215, 45, 45]},
+        {"k": "shape", "name": "Ellipse 54", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": 0, "box": [698.6, 220.6, 33.8, 33.8]},
+        {"k": "text", "name": "Time", "chars": "04:15:25", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [748, 215, 157, 45]}
       ]
     }
   }

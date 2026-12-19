@@ -1,6 +1,6 @@
 /* The emeralds' sparkle: glints twinkling on the Treasure Trove's emerald pictures, so they catch the light. Small white four-pointed
    stars with a cyan/150 glow (trove.css .spk) light up, turn a little and fade, one after another, each where a facet catches the light.
-   On the emerald of Trove/Emerald bar (ui/emerald-bar.js: the Events August card, the Trove header, the intro and Get More), the emerald and the pile of Trove/Share block, the strip over the games, the game cards' emeralds and Get More's pile
+   On the emerald of Trove/Emerald bar (ui/emerald-bar.js: the Events August card, the Trove header, the intro and Get More), the emerald and the pile of Trove/Share block, the emeralds of the Home's event forest (screens/home-current.js), the strip over the games, the game cards' emeralds and Get More's pile
    (screens/trove.js, screens/trove-popups.js). An animation of the app's, as the box's hop and the bell's ring: Figma shows the pictures
    still. None with reduced motion. */
 import { html } from "../../vendor/htm-preact.js";
@@ -16,6 +16,8 @@ export const GLINTS = {
   pile: [[0.42, 0.2, 40], [0.79, 0.37, 30], [0.5, 0.62, 44], [0.16, 0.3, 26], [0.7, 0.76, 34], [0.55, 0.06, 26], [0.19, 0.78, 32], [0.26, 0.14, 22]],
   // gem.webp, the game cards' emeralds (90 x 90)
   gem: [[0.4, 0.24, 26]],
+  // banner-bg.webp, the event's forest (1200 x 614): the three emeralds on the ground, where the picture has its stars
+  forest: [[0.5, 0.565, 34], [0.437, 0.64, 26], [0.937, 0.585, 30]],
   // share-pile.webp, Trove/Share block's pile (227 x 227): the top gem's crown, the front gem's, the left one's edge
   share: [[0.51, 0.47, 30], [0.36, 0.29, 24], [0.22, 0.48, 22], [0.66, 0.59, 20]],
 };
