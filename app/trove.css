@@ -39,6 +39,15 @@
 @media (prefers-reduced-motion: reduce) { .go .box-hop > img { animation: none; } }
 .tt-head { position: absolute; left: 0; top: 0; width: 100%; height: calc(646 * var(--u)); pointer-events: none; }
 .tt-body { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+/* on the page (Trove, Previous rewards) the header sits just under the phone's status bar, as Figma has it under Back (Back keeps clear of
+   the status bar, styles.css .scr-back), and the page under it by as much; its forest runs up behind the status bar to the screen's top,
+   taller by the status bar's room and filled from its foot (as the Home's head does, home.css), the fox where Figma has him. With no
+   status bar (Figma, the Storybook, a phone full screen) it is as Figma has it. The popups' tops (.tp-top) are not on the screen's top */
+.screen.tt > .tt-head { top: var(--safe-t); }
+.screen.tt > .tt-body { padding-top: var(--safe-t); }
+.screen.tt > .tt-head > .tt-art { top: calc(var(--y) * var(--u) - var(--safe-t)); height: calc(var(--h) * var(--u) + var(--safe-t)); }
+.screen.tt > .tt-head > .tt-art > img { margin-top: var(--safe-t); }
+.screen.tt > .tt-head > .tt-art > img:first-child { margin-top: 0; height: calc(var(--h) * var(--u) + var(--safe-t)); object-fit: cover; object-position: 50% 100%; }
 .tt-page { position: relative; height: calc(var(--end) * var(--u) + var(--safe-b, 0px)); min-height: 100%; }
 .tt .t { font-weight: 700; }
 

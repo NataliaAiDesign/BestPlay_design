@@ -1265,7 +1265,7 @@
     },
     "Trove/Page": {
       "id": "32107:3300", "size": [1080, 2400],
-      "code": "Trove() in app/src/screens/trove.js: the page, its rows placed where Trove/Page has them (pageRows(qualified): HEAD, BLOCK, BOX_ROW, STRIP, CARD_TOP, CARD_STEP, PREV): Trove/Header (its Foot the bar, or the share once qualified), Share on: Trove/Share block (ShareBlock, 65 from the left; All and Mine from core/trove.js totalOf and mine), Trove/Emerald Box (its Opened, State and Time from core/trove.js), the strip over the games (GamesStrip), the game cards and See previous rewards; .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). Every page of the flow (frames Trove 2, 3, 4, 5, 7, 8, 8a and 8b, section \"Treasure Trove flow\") is an instance of it",
+      "code": "Trove() in app/src/screens/trove.js: the page, its rows placed where Trove/Page has them (pageRows(qualified): HEAD, BLOCK, BOX_ROW, STRIP, CARD_TOP, CARD_STEP, PREV): Trove/Header (its Foot the bar, or the share once qualified), Share on: Trove/Share block (ShareBlock, 65 from the left; All and Mine from core/trove.js totalOf and mine), Trove/Emerald Box (its Opened, State and Time from core/trove.js), the strip over the games (GamesStrip), the game cards and See previous rewards; .screen.tt, .tt-body, .tt-page in app/trove.css (background var(--p-teal-600)). Every page of the flow (frames Trove 2, 3, 4, 5, 7, 8, 8a and 8b, section \"Treasure Trove flow\") is an instance of it; on a phone the header and the page sit just under the status bar, the header's forest running up behind it to the screen's top (.screen.tt > .tt-head)",
       "props": {"Share": false},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:teal/600 #0a705c", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 2400]},
@@ -3850,7 +3850,7 @@
     },
     "Current UI/Event head": {
       "id": "32755:35000", "size": [1080, 553],
-      "code": "EventHead({onOpen, onRewards, ended, timer}) in app/src/screens/home-current.js, at the top of CurrentHome()'s head while the event is on: the forest app/assets/home/banner-bg.webp, Trove/Title (TroveTitle, its timer a Countdown) and the fox with his sack app/assets/trove/fox-sack.webp; Ended: Trove/Qualification Ended (Qualification) beside Prize and no timer; it opens /trove (the intro the first time, trove.ask()), or /trove/rewards once the event has ended; .hc-ev in app/home.css, going up with the page and fading (.hc-full) as the head folds",
+      "code": "EventHead({onOpen, onRewards, ended, timer}) in app/src/screens/home-current.js, at the top of CurrentHome()'s head while the event is on: the forest app/assets/home/banner-bg.webp (on a phone, run up behind its status bar to the screen's top: taller by the status bar's room, filled from its foot), Trove/Title (TroveTitle, its timer a Countdown) and the fox with his sack app/assets/trove/fox-sack.webp; Ended: Trove/Qualification Ended (Qualification) beside Prize and no timer; it opens /trove (the intro the first time, trove.ask()), or /trove/rewards once the event has ended; .hc-ev in app/home.css, going up with the page and fading (.hc-full) as the head folds",
       "props": {"Ended": false},
       "layers": [
         {"k": "instance", "name": "Trove/Title", "main": "Show=Prize", "props": {"More": "678", "Cents": "$0.02", "Time": "04:15:25", "Timer": true, "Amount": "$4,000", "Show": "Prize"}, "box": [57, 29, 395, 272.8]},

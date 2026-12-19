@@ -100,12 +100,11 @@
    app's only Home. Its parts are in that frame's own Figma pixels, 1080 wide: .hc-k gives them --u for that width (the overlays over
    the Home, the coach and the popups, stay on the 1074 of the rest). The head is the frame's top, placed as the frame has it (its height,
    --hh, is down to the streak's foot); the card, Turn on notifications and the rest follow it down the page, each with its gap above it.
-   The blue strip under the phone's status bar stays put and the page scrolls under it; the tabs (TabBar, ui/tab-bar.js, .hm-tabs
-   above) stay at the foot. ---------- */
+   The page scrolls from the screen's top, its head kept just under the phone's status bar (--safe-t) with its colour filling the status
+   bar's room above it, so nothing scrolls into sight up there; the tabs (TabBar, ui/tab-bar.js, .hm-tabs above) stay at the foot. ---------- */
 .screen.home .hc-k { --u: calc(100cqw / 1080); }
 .hm-btn.f { position: absolute; }   /* a thing you can press, placed with Figma's numbers */
-.screen.home.hc .hc-scroll { padding-bottom: 0; }
-.hc-status { flex: none; height: var(--safe-t); background: var(--p-blue-550); }
+.screen.home.hc .hc-scroll { padding: var(--safe-t) 0 0; }
 /* the head stays at the top as the page scrolls under it, and folds as it goes: --hp, 0 to 1 over the first --fold of the scroll
    (CurrentHome sets it). The blue with its wave, the big Double Your Coins and the streak go up with the page (.hc-up), and those two
    fade; the small Double Your Coins comes in its place; the top card and the bar fold to their Size Small (fold() in their places). Only
@@ -116,10 +115,15 @@
 .hc-head > * { pointer-events: auto; }
 .hc-up { translate: 0 calc(var(--fold) * var(--hp, 0) * -1 * var(--u)); }   /* translate: a press still scales them */
 .hc-up, .hc-small { will-change: transform, opacity; }
-/* pulled down past its top (a phone's bounce), the page shows the head's blue above it, not the grey under the page */
-.hc-head::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--p-blue-550); }
+/* the head's colour above it: the status bar's room (it takes the taps there, so nothing under it gets one), and, pulled down past its
+   top (a phone's bounce), what shows above the head, not the grey under the page */
+.hc-head::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--p-blue-550); pointer-events: auto; }
 /* the blue with its wave (HeadWave): the page shows under the wave's curve and takes the taps there; the blue does not */
 .hc-head > .hc-wave, .hc-head > .hc-pattern, .hc-head > .hc-forest { pointer-events: none; }
+/* the head's picture, the games on the blue (HeadWave) or the event's forest (EventHead), runs up behind the phone's status bar to the
+   screen's top: taller by the status bar's room, filled from its foot, which stays where Figma has it (the Help's hero does the same,
+   help.css); with no status bar (Figma, a phone full screen) it is as Figma has it */
+.hc-head > :is(.hc-pattern, .hc-forest) { top: calc(var(--y) * var(--u) - var(--safe-t)); height: calc(var(--h) * var(--u) + var(--safe-t)); object-fit: cover; object-position: 50% 100%; }
 .hc-wave path { pointer-events: visiblePainted; }
 .hc-wave .blue { fill: var(--p-blue-550); }
 .hc-wave .deep { fill: var(--p-blue-550); }
@@ -134,9 +138,9 @@
 .hc-head + .hc-shortcut { margin-top: calc(53 * 100cqw / 1080); }
 .screen.home .hc-head + .hm-invite { margin-top: calc(105 * var(--u)); }
 /* the Treasure Trove in the head, while the event is on (EventHead, EventWave: Figma "Current UI/Event head" and Event = On's Wave): the
-   head's teal in place of the blue, the strip over it and what a pull past the top shows in its deep teal, cyan/700 (the forest's
-   foot fades into it); the forest, the title (Trove/Title, .trt in trove.css) and the fox go up with the page */
-.hc-status.ev, .hc-head.ev::before { background: var(--p-cyan-700); }
+   head's teal in place of the blue, what shows above the head in its deep teal, cyan/700 (the forest's foot fades into it); the forest,
+   the title (Trove/Title, .trt in trove.css) and the fox go up with the page; the forest runs up behind the phone's status bar (above) */
+.hc-head.ev::before { background: var(--p-cyan-700); }
 .hc-wave.ev .w1 { fill: var(--p-cyan-700); }
 .hc-wave.ev .w2 { fill: var(--p-cyan-550); }
 .hc-wave.ev .w3 { fill: var(--p-green-150); }
