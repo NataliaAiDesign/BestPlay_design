@@ -6,7 +6,7 @@ export default {
   title: "Trove/Bell",
   parameters: {
     ...docs(
-      "The bell on Notify me! (Oh, no! with notifications off: Trove/Popup's Bell): white, with its red dot. It rings every few " +
+      "The bell on Notify me! (Oh, no! with notifications off, the frame Trove 13): white, with its red dot. It rings every few " +
         "seconds, swinging from its top less each time with the clapper a moment behind (the app's animation; still with reduced motion).",
       "Trove/Bell",
     ),

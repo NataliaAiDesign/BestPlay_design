@@ -1,9 +1,9 @@
 /* The Treasure Trove's popups and its claim moment, over every screen (the layer #overlay holds: main.js), drawn from the event's state
-   (core/trove.js; the page is screens/trove.js). Figma, page "Home · Components and screen", section "Treasure Trove flow components":
-
-     Trove/Popup (Layout = Intro, More, In, Going, Missed, Won; Text; Bell), 1074 x 2394 over the dim, its card at 687. Each has the
-       event's top on its card (Top: Trove/Header, the page's, with what that popup needs of it) and its button (Onboarding/Button, Size =
-       Popup, the onboarding's .ob-btn):
+   (core/trove.js; the page is screens/trove.js). Figma, page "Home · Components and screen": the popups are screens, not a component,
+   the frames Trove 1 (Intro), 6 (More), 7 (In), 9 (Going), 10 (Won), 12 and 13 (Missed), each Onboarding/Dim (1074 x 2394) over the
+   Home or the Trove page and on it the popup's parts, placed, as instances: Trove/Popup card at 687, the event's top on it (Top:
+   Trove/Header, the page's, with what that popup needs of it), Trove/To win, Trove/Qualification, Trove/Share block, Trove/Prize,
+   Trove/Bell and its button (Onboarding/Button, Size = Popup, the onboarding's .ob-btn). TrovePopup's layout is which of them:
        Intro, the first time the player taps the event's banner on the Home or its card on Events, before its page: the forest, the fox
          with his sack, Before timer runs out and the timer (Trove/Title, Show = Timer), the emerald bar at 0, To win $4,000 you need to
          qualify! (Trove/To win) and "Start collecting Emeralds"; Go to Event opens the page, Close x under the card or a tap beside it
@@ -17,8 +17,8 @@
        Going (Keep Going!), on the Home after 2000: the header with "Grow your share" and the share at its foot, the share block (the
          designer's block: all players' emeralds and the player's), centred on the card; Keep Playing
          opens the page.
-       Missed (Oh, no!), when the event ends short of 2000: the sad fox, Qualification Missed, Okay!; with notifications off (Bell) the
-         button is Notify me! with the bell on it, which rings.
+       Missed (Oh, no!), when the event ends short of 2000: the sad fox, Qualification Missed, Okay!; with notifications off (bell,
+         Trove 13) the button is Notify me! with the bell on it, which rings.
        Won (You won!), when it ends past 2000: the title on the card's top in green/450 (its foot a hill), Trove/Prize, the share block,
          Claim!.
      Trove/To win: To win $4,000 and a line under it (Line), the big yellow Baloo, centred on the card; on the intro, Get More! and
@@ -32,7 +32,7 @@
 
    Each part is drawn in Figma pixels of the popup (1074 wide; --u in trove.css's .tpx), the card's top as 0 (Figma y 687). Trove/Header,
    Trove/Share block and Trove/Qualification are the page's (screens/trove.js); the emeralds sparkle (ui/sparkle.js). The Storybook shows
-   them with the same functions: PopupCard, TrovePrize, Bell, TrovePopup and TroveClaim. */
+   the components with the same functions: PopupCard, ToWin, TrovePrize, Bell and TroveClaim; the popups play in the app. */
 import { html, useState, useEffect, useRef, useLayoutEffect } from "../../vendor/htm-preact.js";
 import { trove, GOAL, countOf, totalOf, prizeOf, shareOf, cents as centsOf } from "../core/trove.js";
 import { useStore } from "../core/store.js";
@@ -110,9 +110,9 @@ export const ToWin = ({ amount = "$4,000", line = "you need to qualify!", x = 59
 const BUTTON = { intro: "Go to Event", more: "Keep Playing", in: "Go to the event", going: "Keep Playing", missed: "Okay!", won: "Claim!" };
 const LEAVE = "Join early in the next event so you have more chances to get your prize";
 
-/** a popup (Figma "Trove/Popup"): layout is intro, more, in, going, missed or won (Figma Layout), with its properties:
-      text                      Get More's words (Figma Text: "You need 750 emeralds to qualify")
-      bell                      Oh no with notifications off: Notify me! with the bell (Figma Bell)
+/** a popup (Figma: the frames Trove 1, 6, 7, 9, 10, 12, 13): layout is intro, more, in, going, missed or won, with:
+      text                      Get More's words ("You need 750 emeralds to qualify")
+      bell                      Oh no with notifications off: Notify me! with the bell (Trove 13)
       count, done               the emerald bar's count and how full it is (the intro, Get More)
       cents, more               the share at the header's foot (You're in, Keep Going)
       all, mine                 the share block's (Keep Going, You won)       prize: Trove/Prize's (You won)

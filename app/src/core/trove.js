@@ -1,7 +1,7 @@
 /* The $4,000 Treasure Trove, the event: a small state machine. The page (screens/trove.js) and the popups (screens/trove-popups.js) only
-   draw what it says and call its actions. Figma: page "Home · Components and screen", section "Treasure Trove flow" (Trove 1 to Trove 15)
-   and its components (section "Treasure Trove flow components": Trove/Info, Trove/Share block, Trove/Popup, Trove/Qualification,
-   Trove/Prize, Trove/Bell, Trove/Page).
+   draw what it says and call its actions. Figma: page "Home · Components and screen", the frames Trove 1 to Trove 15
+   and their components, loose on the page (Trove/Page, Trove/Info, Trove/Share block, Trove/Qualification, Trove/Popup card,
+   Trove/To win, Trove/Prize, Trove/Bell, Trove/Claim); the popups are screens built from them.
 
    The player collects emeralds from the Emerald Box and by playing the games on the Trove page; 2000 of them (GOAL) qualify for the
    event (before that the page shows "Qualifying Emeralds" and the emerald bar). When it ends, the $4,000 (PRIZE) is shared out by the

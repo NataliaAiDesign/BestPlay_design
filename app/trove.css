@@ -204,7 +204,7 @@
    the share in the big yellow numbers, .trv-num), so :where() keeps it at one class */
 .tp :where(.t) { font-weight: 700; color: var(--p-white); }
 
-/* Trove/Popup: the dim (alpha/black 90%, Figma's background blur 20), the card's centre 193 under the screen's, a little smaller on a
+/* a Trove popup (the frames Trove 1, 6, 7, 9, 10, 12, 13): the dim, Onboarding/Dim (alpha/black 90%, Figma's background blur 20), the card's centre 193 under the screen's, a little smaller on a
    short screen (--k); it grows in as Grow does (mo-in from 0.44 across and 0.5 down, 0.5 s, as every popup of the app) and gives back to
    0.88 as it goes */
 .tp-pop { position: absolute; inset: 0; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
