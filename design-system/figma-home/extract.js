@@ -2,8 +2,8 @@
    Money Safe components as the designer left them. It returns { palette, components }, the same shape as snapshot.json, so the
    two can be compared with `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
    SECTIONS are "Home components", "Events and Leaderboard components", "Events, Treasure Trove, Tasks and Money Safe components" and
-   "Treasure Trove flow components" (Trove/Page, Trove/Info, Trove/Share block, Trove/Share box, Trove/Trend, Trove/Qualification, Trove/Popup card, Trove/Popup,
-   Trove/Bell, Trove/Prize, Trove/Claim)
+   the page PAGE itself, whose loose components are the Treasure Trove flow's (Trove/Page, Trove/Info, Trove/Share block,
+   Trove/Trend, Trove/Qualification, Trove/Popup card, Trove/Popup, Trove/To win, Trove/Bell, Trove/Prize, Trove/Claim: their section is gone),
    on the page PAGE, "Roulette components" on the page "Home - Roulette",
    "Referral components" on the page "Engage · Referral flow", "Help components" on the page "Home - Help", "First cash out
    components" on the page "Home - First cash out new", and the page "Home - First cash out current" itself, whose components sit
@@ -17,7 +17,7 @@
    page and Help/All questions page; Current UI/Home screen, the Home as the app shows it now, a set by Head) is read as its rows' instances only, each with its
    props and where it sits: what is inside them is read with their own components. The whole result is over the 48 KB a
    use_figma call returns: set ONLY to a pattern of component names to read a part at a time (null reads all). */
-const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', '32188:10306', '31950:617', '31445:911', '32246:3', '32315:3', '32518:34576', '32624:18'];
+const PAGE = '31477:3594', SECTIONS = ['31505:1610', '31669:2533', '31712:2405', PAGE, '31950:617', '31445:911', '32246:3', '32315:3', '32518:34576', '32624:18'];
 const PALETTE = 'VariableCollectionId:31729:621';
 const ONLY = null;   // e.g. /^Home\// for the Home's components only
 const page = await figma.getNodeByIdAsync(PAGE);

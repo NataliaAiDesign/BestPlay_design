@@ -4,18 +4,25 @@
      Trove/Popup (Layout = Intro, More, In, Going, Missed, Won; Text; Bell), 1074 x 2394 over the dim, its card at 687. Each has the
        event's top on its card (Top: Trove/Header, the page's, with what that popup needs of it) and its button (Onboarding/Button, Size =
        Popup, the onboarding's .ob-btn):
-       Intro, coming into the game on the Home: the forest, the fox with his sack, the title with its timer, the emerald bar at 0, the box
-         (it hops now and then, as on the Home's banner) and "Start collecting Emeralds"; Go to Event (a video mark) opens the page, a tap beside it leaves the player on the Home.
-       More (Get More!), on the Home before 2000: the forest with the emerald pile, the title moved left, the bar, "750 left" and how many
-         are needed, on the plain card (its forest picture would show its ground under the header); Keep Playing opens the page.
-       In (You're in!), on the page at 2000: Qualification Passed, the title, the words; Keep Playing is a rewarded video.
+       Intro, the first time the player taps the event's banner on the Home or its card on Events, before its page: the forest, the fox
+         with his sack, Before timer runs out and the timer (Trove/Title, Show = Timer), the emerald bar at 0, To win $4,000 you need to
+         qualify! (Trove/To win) and "Start collecting Emeralds"; Go to Event opens the page, Close x under the card or a tap beside it
+         leaves the player where they were.
+       More (Get More!), once, back on the Home from the page before 2000: the forest with the emerald pile, Before timer runs out and
+         the timer, the bar, To win $4,000 you need to qualify! and how many are needed, on the plain card (its forest picture would show
+         its ground under the header); Keep Playing opens the page.
+       In (You're in!), on the page at 2000: the fox with his sack and "the more you collect the larger your share" on the forest, Grow
+         your share and the share at the header's foot, To win $4,000 keep growing your share, Qualification Passed with its check mark;
+         Go to the event puts it away, on the page.
        Going (Keep Going!), on the Home after 2000: the header with "Grow your share" and the share at its foot, the share block (the
-         designer's block: a stack of emeralds, all players' emeralds, the player's, their share), centred on the card; Keep Playing
+         designer's block: all players' emeralds and the player's), centred on the card; Keep Playing
          opens the page.
        Missed (Oh, no!), when the event ends short of 2000: the sad fox, Qualification Missed, Okay!; with notifications off (Bell) the
          button is Notify me! with the bell on it, which rings.
        Won (You won!), when it ends past 2000: the title on the card's top in green/450 (its foot a hill), Trove/Prize, the share block,
          Claim!.
+     Trove/To win: To win $4,000 and a line under it (Line), the big yellow Baloo, centred on the card; on the intro, Get More! and
+       You're in!.
      Trove/Popup card (Forest): teal/600, rounded 70; with Forest the forest picture over its top and its hill, turned over, fading into it.
      Trove/Prize: the sack of money tipped in its frame, the prize on a plaque under it and the sparks over it; on You won! and on
        Trove/Claim, in the same place, so it stays put when Claim! is pressed.
@@ -27,7 +34,7 @@
    Trove/Share block and Trove/Qualification are the page's (screens/trove.js); the emeralds sparkle (ui/sparkle.js). The Storybook shows
    them with the same functions: PopupCard, TrovePrize, Bell, TrovePopup and TroveClaim. */
 import { html, useState, useEffect, useRef, useLayoutEffect } from "../../vendor/htm-preact.js";
-import { trove, GOAL, countOf, partOf, totalOf, prizeOf, shareOf, percent, cents as centsOf } from "../core/trove.js";
+import { trove, GOAL, countOf, totalOf, prizeOf, shareOf, cents as centsOf } from "../core/trove.js";
 import { useStore } from "../core/store.js";
 import { cashout } from "../core/cashout.js";
 import { fmt } from "../core/format.js";
@@ -37,7 +44,7 @@ import { press, Fragment } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
 import { Sparkles, GLINTS } from "../ui/sparkle.js";
-import { at, VideoIcon } from "../ui/onboarding-parts.js";
+import { at } from "../ui/onboarding-parts.js";
 import { flyTo, rectOf, BILLS } from "../ui/fly.js";
 import { Header, ShareBlock, Qualification, HILLS } from "./trove.js";
 
@@ -90,53 +97,64 @@ export const Bell = ({ x = 0, y = 0 }) => html`<svg class="f tp-bell" style=${at
   </g>
 </svg>`;
 
-// what each layout has on its button (Figma: the Button instance's Label and Video), and its colour (Tone: claim green, go blue)
-const BUTTON = { intro: ["Go to Event", true], more: ["Keep Playing", false], in: ["Keep Playing", true], going: ["Keep Playing", false], missed: ["Okay!", false], won: ["Claim!", false] };
-const IN_TEXT = "Hurray! You collected enough emeralds to qualify for the event";
+/** To win $4,000 and a line under it (Figma "Trove/To win", 956 x 217: Amount, Line), the big yellow Baloo with its navy outline
+    (.trv-num), centred on the card: "you need to qualify!" on the intro and Get More!, "keep growing your share" on You're in!; x, y
+    where it sits */
+export const ToWin = ({ amount = "$4,000", line = "you need to qualify!", x = 59, y = 0 }) => html`<p class="f tp-win" style=${at(x, y, 956, 217)} aria-label=${`To win ${amount}, ${line}`}>
+  <span class="t trv-num" style=${at(194, 31, null, null, 60)} aria-hidden="true">To win</span>
+  <span class="t c trv-num" style=${at(440, 0, 323, null, 100)} aria-hidden="true">${amount}</span>
+  <span class="t c trv-num" style=${at(0, 123, 956, null, 60)} aria-hidden="true">${line}</span>
+</p>`;
+
+// what each layout's button says (Figma: the Button instance's Label), and its colour (Tone: claim green, go blue)
+const BUTTON = { intro: "Go to Event", more: "Keep Playing", in: "Go to the event", going: "Keep Playing", missed: "Okay!", won: "Claim!" };
 const LEAVE = "Join early in the next event so you have more chances to get your prize";
 
 /** a popup (Figma "Trove/Popup"): layout is intro, more, in, going, missed or won (Figma Layout), with its properties:
-      text                      Get More's words (Figma Text), left: how many emeralds are still needed ("750 left")
+      text                      Get More's words (Figma Text: "You need 750 emeralds to qualify")
       bell                      Oh no with notifications off: Notify me! with the bell (Figma Bell)
       count, done               the emerald bar's count and how full it is (the intro, Get More)
-      cents, more               the share at the header's foot (Keep Going)
-      all, mine, share          the share block's (Keep Going, You won)       prize: Trove/Prize's (You won)
+      cents, more               the share at the header's foot (You're in, Keep Going)
+      all, mine                 the share block's (Keep Going, You won)       prize: Trove/Prize's (You won)
       time, ends                the timer of the event's title: words or a countdown, and the time left in words for a screen reader
       button                    the button's words, when not the layout's own
-    off: the button does nothing (it is on its way in or out); onButton: what it does. Drawn from its card's top. */
-export function TrovePopup({ layout = "more", text = "You only 750 emeralds to qualify", left = 750, bell = false, count = "1250 /  2000", done = 1250 / GOAL,
-  cents = "$0.02", more = "76338", all = "22,000,000", mine = "3,080", share = "0.014%", prize = "$0.56", time = "04:15:25", ends = "", button,
-  off = false, onButton = noop }) {
-  const [own, video] = BUTTON[layout] || BUTTON.more;
+    off: the button does nothing (it is on its way in or out); onButton: what it does; onClose: Close x, under the intro's card. Drawn
+    from its card's top. */
+export function TrovePopup({ layout = "more", text = "You need 750 emeralds to qualify", bell = false, count = "1250 /  2000", done = 1250 / GOAL,
+  cents = "$0.02", more = "76338", all = "22,000,000", mine = "3,080", prize = "$0.56", time = "04:15:25", ends = "", button,
+  off = false, onButton = noop, onClose = noop }) {
   const notify = layout === "missed" && bell;
-  const label = button || (notify ? "Notify me!" : own);
+  const label = button || (notify ? "Notify me!" : BUTTON[layout] || BUTTON.more);
   return html`<div class=${"tp-card-area " + layout}>
     <${PopupCard} forest=${layout === "won"} />
     ${layout === "intro" && html`<${Fragment}>
-      <${Top} foot=${null} time=${time} ends=${ends}><${EmeraldBar} x=${235} y=${540} count=${count} done=${done} /></${Top}>
-      <span class="f tp-shadow" style=${at(364, 947, 341, 32)}></span>
-      <img class="f tp-box" style=${at(349, 669, 377, 305)} src=${A("box.webp")} alt="A mystery box" />
-      <p class="t c tp-line" style=${at(129, 1030, 817, null, 48)}>Start collecting Emeralds</p>
+      <${Top} foot=${null} title=${false}>
+        <${TroveTitle} show="Timer" x=${58} y=${204} time=${time} ends=${ends} />
+        <${EmeraldBar} x=${235} y=${540} count=${count} done=${done} />
+      </${Top}>
+      <${ToWin} y=${722} />
+      <p class="t c" style=${at(129, 1030, 817, null, 48)}>Start collecting Emeralds</p>
     </${Fragment}>`}
     ${layout === "more" && html`<${Fragment}>
       <${Top} foot=${null} picture=${false} title=${false}>
         <img class="f" style=${at(325, 65, 661, 372)} src=${A("gem-pile.webp")} alt="" />
         <${Sparkles} x=${325} y=${65} w=${661} h=${372} at=${GLINTS.pile} period=${4.8} />
-        <${TroveTitle} x=${45} y=${69} time=${time} ends=${ends} />
+        <${TroveTitle} show="Timer" x=${58} y=${204} time=${time} ends=${ends} />
         <${EmeraldBar} x=${222} y=${545} count=${count} done=${done} />
       </${Top}>
-      <h2 class="t c tp-title tp-left" style=${at(59, 693, 956, null)}><span style="--fs:100">${left} </span><span style="--fs:60">left</span></h2>
-      <p class="t c tp-text" style=${at(178, 892, 719, 192, 48)}>${text}</p>
+      <${ToWin} y=${730} />
+      <p class="t c" style=${at(163, 1043, 749, null, 48)}>${text}</p>
     </${Fragment}>`}
     ${layout === "in" && html`<${Fragment}>
-      <${Top} foot=${null} time=${time} ends=${ends} />
-      <${Qualification} status="passed" x=${263} y=${545} />
-      <h2 class="t c tp-title" style=${at(59, 703, 956, null, 100)}>You’re in!</h2>
-      <p class="t c tp-text" style=${at(173, 871, 729, 180, 48)}>${IN_TEXT}</p>
+      <${Top} foot="Share" title=${false} cents=${cents} more=${more}>
+        <p class="t tp-words" style=${at(46, 198, 429, null, 48)}>the more you collect the larger your share</p>
+      </${Top}>
+      <${ToWin} y=${727} line="keep growing your share" />
+      <${Qualification} status="passed" x=${259} y=${1011} />
     </${Fragment}>`}
     ${layout === "going" && html`<${Fragment}>
       <${Top} foot="Share" cents=${cents} more=${more} time=${time} ends=${ends} />
-      <${ShareBlock} x=${111} y=${693} all=${all} mine=${mine} share=${share} />
+      <${ShareBlock} x=${111} y=${746} all=${all} mine=${mine} />
     </${Fragment}>`}
     ${layout === "missed" && html`<${Fragment}>
       <${Top} foot=${null} picture=${false} title=${false} />
@@ -149,12 +167,13 @@ export function TrovePopup({ layout = "more", text = "You only 750 emeralds to q
       <${TrovePrize} prize=${prize} />
       <${WonHead} />
       <h2 class="t c tp-title tp-won-title" style=${at(129, 39, 816, null, 100)}>You won!</h2>
-      <${ShareBlock} x=${111} y=${800} all=${all} mine=${mine} share=${share} />
+      <${ShareBlock} x=${111} y=${818} all=${all} mine=${mine} />
     </${Fragment}>`}
     <button class=${"f ob-btn tp-btn " + (layout === "missed" ? "go" : "claim")} style=${at(129, 1145, 817, 184)} disabled=${off} onClick=${press(onButton)}>
-      <span>${label}</span>${video && html`<${VideoIcon} x=${0} y=${0} w=${96.2} h=${62.7} />`}
+      <span>${label}</span>
       ${notify && html`<${Bell} x=${62} y=${27} />`}
     </button>
+    ${layout === "intro" && html`<button class="t c tp-close" style=${at(456 - 24, 1505 - 9, 216, 78, 48)} disabled=${off} onClick=${press(onClose)}>Close x</button>`}
   </div>`;
 }
 
@@ -181,25 +200,32 @@ function useShown(value, ms = 320) {
 }
 
 // the card a little smaller on a short screen, so the whole of it fits (Figma's card is 1406 tall, its centre 193 under the screen's);
+// below: how far what goes with it reaches under the card (the intro's Close x, 168), which has to fit too, 40 over the screen's foot;
 // measured each time it is drawn (shown), and again when the window changes
-function useFit(host, shown) {
+function useFit(host, shown, below = 0) {
   const [k, setK] = useState(1);
   useLayoutEffect(() => {
-    const f = () => { const r = host.current && host.current.getBoundingClientRect(); if (r && r.width) setK(Math.min(1, (r.height / (r.width / 1074) - 2 * 193 - 80) / 1406)); };
+    const f = () => {
+      const r = host.current && host.current.getBoundingClientRect();
+      if (!r || !r.width) return;
+      const h = r.height / (r.width / 1074);
+      setK(Math.min(1, (h - 2 * 193 - 80) / 1406, below ? (h / 2 - 40) / (193 + 703 + below) : 1));
+    };
     f(); addEventListener("resize", f);
     return () => removeEventListener("resize", f);
-  }, [shown]);
+  }, [shown, below]);
   return k;
 }
+const CLOSE_BELOW = 1505 - 9 + 78 - 1406;   // the intro's Close x: its foot under the card's
 
 // what each popup shows, from the state (Figma's frames Trove 1, 6, 7, 9, 10, 12 and 13)
 function propsOf(s, kind) {
   const bar = { count: countOf(s.mine), done: Math.min(1, s.mine / GOAL) };
-  const block = () => ({ all: fmt.coins(totalOf(s)), mine: fmt.coins(s.mine), share: percent(partOf(s)) });
+  const block = () => ({ all: fmt.coins(totalOf(s)), mine: fmt.coins(s.mine) });
   switch (kind) {
     case "intro": return { layout: "intro", ...bar };
-    case "more": { const left = Math.max(0, GOAL - s.mine); return { layout: "more", ...bar, left, text: `You only ${left} emeralds to qualify` }; }
-    case "in": return { layout: "in" };
+    case "more": return { layout: "more", ...bar, text: `You need ${Math.max(0, GOAL - s.mine)} emeralds to qualify` };
+    case "in": { const [cents, more] = centsOf(shareOf(s)); return { layout: "in", cents, more }; }
     case "going": { const [cents, more] = centsOf(shareOf(s)); return { layout: "going", cents, more, ...block() }; }
     case "won": return { layout: "won", prize: fmt.cash(prizeOf(s)), ...block() };
     case "missed": return { layout: "missed" };
@@ -224,7 +250,7 @@ export function TroveLayer({ nav }) {
 function Popup({ s, nav }) {
   const kind = s.on && s.popup;
   const { v, show, on } = useShown(kind && { kind, props: propsOf(s, kind) });
-  const host = useRef(null), k = useFit(host, show);
+  const host = useRef(null), k = useFit(host, show, v && v.kind === "intro" ? CLOSE_BELOW : 0);
   const left = useRemaining("event", 60);
   // the dialog takes the focus when it opens (so Tab reaches its button and Escape works), without a ring on a button nobody chose
   useEffect(() => { if (on && host.current && document.hasFocus()) host.current.focus({ preventScroll: true }); }, [on]);
@@ -235,7 +261,8 @@ function Popup({ s, nav }) {
     return () => document.removeEventListener("keydown", esc);
   }, [on]);
   if (!show) return null;
-  const toPage = () => { const p = nav.route && nav.route.pattern; if (p !== "/trove" && p !== "/events/trove") nav.go("/trove"); };
+  // to the event's page: from Events, its own (Back then goes to Events), else the Home's
+  const toPage = () => { const p = (nav.route && nav.route.pattern) || ""; if (p !== "/trove" && p !== "/events/trove") nav.go(p.startsWith("/events") ? "/events/trove" : "/trove"); };
   const act = () => {
     const now = trove.state.popup;
     if (now === "won") trove.claim();
@@ -250,7 +277,7 @@ function Popup({ s, nav }) {
   const p = v.props;
   return html`<div class=${"tp-pop" + (on ? " on" : "")} ref=${host} tabindex="-1" role="dialog" aria-modal="true" aria-label=${NAME[p.layout]} onClick=${beside}>
     <div class="tp-body" style=${`--k:${k}`}>
-      <${TrovePopup} ...${p} time=${html`<${Countdown} id="event" />`} ends=${words(left)} off=${!on} onButton=${act} />
+      <${TrovePopup} ...${p} time=${html`<${Countdown} id="event" />`} ends=${words(left)} off=${!on} onButton=${act} onClose=${() => trove.close()} />
     </div>
   </div>`;
 }

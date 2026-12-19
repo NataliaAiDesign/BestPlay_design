@@ -50,7 +50,9 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   Home as the app looks today: `Current UI/Home screen` (on "Home - First cash out current"), with `Referral/Home banner` nested and exposed.
   For now the app shows only the Home as it looks today (`CurrentHome()` in `app/src/screens/home-current.js`, drawn from "Home -
   First cash out current", its parts `Current UI/...`), and every flow plays on it; our new Home (`Home/Screen`) is in
-  Figma only: it is not in the code or the Storybook.
+  Figma only: it is not in the code or the Storybook. Its Treasure Trove banner, `Home/Event banner`, is on the Home of today too:
+  nested and exposed in `Current UI/Home screen`'s `Event banner` row, under the head while the event is on (`EventBanner` in
+  `app/src/screens/home-current.js`).
 - A screen with progress (Tasks, the Money Safe and the like) keeps **three states**: none done, a few done, all done. Not one screen
   per step: the app draws every step between, and its debug menu jumps to them.
 
@@ -111,7 +113,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
 ## The app's code
 
 - **One function per Figma component**, with **props named after its Figma properties**: a text property is a string prop, a boolean a
-  boolean, a variant a prop with options (`TroveTitle({ show: "Prize" | "Share", amount, timer, time })` for `Trove/Title`).
+  boolean, a variant a prop with options (`TroveTitle({ show: "Prize" | "Share" | "Timer", amount, timer, time })` for `Trove/Title`).
 - **Shared parts live in `app/src/ui/`** (`tab-bar.js`, `screen-head.js`, `emerald-bar.js`, `onboarding-parts.js`); a part used by one
   screen stays next to it (`CashBar()` in `app/src/screens/first-cash-ui.js`). Its styles go in its feature's stylesheet (`app/home.css`,
   `app/onboarding.css`, …).

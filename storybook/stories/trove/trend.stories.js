@@ -8,8 +8,8 @@ export default {
     ...docs(
       "Which way the player's share has gone while it counts on the Treasure Trove page: an arrow, green up as their own emeralds " +
         "come in, pink down when others collected meanwhile; None, no arrow. On the page it pops in as the count starts and fades a " +
-        "moment after (the app's animation). Outline: the big numbers' navy outline, for the one before the header's share " +
-        "(Trove/Info, Show = Share); the one in Your share's box (Trove/Share box) has none.",
+        "moment after (the app's animation). Outline: the big numbers' navy outline, as the one before the header's share " +
+        "has (Trove/Info, Show = Share).",
       "Trove/Trend",
     ),
     screen: "tt fig",

@@ -12,7 +12,6 @@ app's (`app/src/ui/sparkle.js`): Figma shows the pictures still.
 | `fox-sack.webp` | "Picture" in Trove/Header (`32166:33966`): the fox with his sack of money, 616 x 499 inside the banner, at twice that |
 | `box.webp` | the mystery box's source picture with Figma's crop (`31705:120483`, 415 x 336): the Emerald Box and the intro (Trove/Popup, Layout = Intro, "Box" `32190:10404`) |
 | `emerald.webp` | the emerald's source picture with Figma's crop (`31705:120526`, 164 x 138), at twice that: Trove/Emerald bar, the strip over the games, Trove/Share block's small one |
-| `gem-stack.webp` | "Emeralds" in Trove/Share block (`32202:49340`): the designer's stack of four emeralds, turned 16.4 degrees, cut to what shows (242.5 x 167 at 54.2, 84.2), at twice that |
 | `gem-pile.webp` | "Emeralds" in Trove/Popup, Layout = More (`32190:10426`): the pile of emeralds of Get More!, 661 x 372 |
 | `video.svg` | `31705:120491`, the video mark on Trove/Box button (Open and -1h) |
 | `gem.webp` | "gem_icon_3" of the game cards' emeralds (Figma "Component 6"), 90 x 90, at twice that |

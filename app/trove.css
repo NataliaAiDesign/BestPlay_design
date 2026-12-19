@@ -4,18 +4,21 @@
    once qualified, the Emerald Box and the games, on the dark green of the page (teal/600). */
 .screen.tt { --u: calc(100cqw / 1080); background: var(--p-teal-600); color: var(--p-white); }
 
-/* the event's title (Figma "Trove/Title", ui/trove-title.js), on the Events August card and the Trove header:
+/* the event's title (Figma "Trove/Title", ui/trove-title.js), on the Home's event banner, the Events August card and the Trove header:
    Win the $4,000 Prize in Baloo, yellow/100 with Figma's 8 px navy/600 stroke outside the letters (a stroke twice as wide, under the
    fill), and the timer beside Prize: the clock and the time, white, on Prize's baseline */
 .trt { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(395 * var(--u)); height: calc(272.8 * var(--u)); color: var(--p-white); }
 .trt .prize { font-family: "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; font-weight: 800; color: var(--p-yellow-100); -webkit-text-stroke: calc(16 * var(--u)) var(--p-navy-600); paint-order: stroke fill; }
 .trt .tick { font-weight: 700; }
 .trt .clock { color: var(--p-grey-50); }
+.trt .trt-pill { border-radius: calc(55 * var(--u)); background: var(--p-alpha-black-40); }   /* Figma "Timer pill", beside Prize */
+.trt.hurry { width: calc(332 * var(--u)); height: calc(191 * var(--u)); }                       /* Show = Timer */
+.trt .trt-words { font-weight: 700; white-space: normal; line-height: 1.25; }
 /* Show = Share: the share's cents (Baloo 100) and the three decimals after them (Baloo 60) on one baseline */
 .trt .trt-share { display: flex; align-items: baseline; }
 .trt .trt-share > span { font-size: calc(var(--fs) * var(--u)); }
 
-/* the event on the Events August card (the same pictures as the new Home's event banner, in Figma): its emerald bar (Figma "Trove/Emerald bar",
+/* the event on the Home's event banner and the Events August card, which show the same pictures: its emerald bar (Figma "Trove/Emerald bar",
    ui/emerald-bar.js) and its mystery box, which hops now and then once the screen is in place (.go): a crouch, up, down with a squash, a
    little bounce, then still. First at 2.5s, then every 6.2s: 1.2s of motion and 5s of rest. None once the event has ended (.still: its
    result up, or dealt with, Figma Trove 15), none with reduced motion. */
@@ -52,27 +55,27 @@
 .tt-amt { display: flex; align-items: baseline; }
 .tt-amt span { font-size: calc(var(--fs) * var(--u)); line-height: 1.57; }
 
-/* Grow your share (Figma "Trove/Share block"): the stack of emeralds on its shadow (alpha/black 50% at 60%, blurred), the numbers on
-   see-through boxes (alpha/black 25% at 30%, rounded 21), the labels Medium 36 cyan/200, the numbers Bold 42, the player's yellow/100 */
-.tt-block { overflow: hidden; color: var(--p-white); }
-.tt-blk-shadow { border-radius: 50%; background: var(--p-alpha-black-50); opacity: .6; filter: blur(calc(4.75 * var(--u))); }
-.tt-tile { border-radius: calc(21 * var(--u)); background: var(--p-alpha-black-25); opacity: .3; }
-.tt-block .t, .tt-sbox .t { font-weight: 700; color: var(--p-white); }
-.tt-block .t.tt-lab { font-weight: 500; color: var(--p-cyan-200); }
-.tt-block .t.tt-mine { color: var(--p-yellow-100); }
+/* Grow your share (Figma "Trove/Share block", 853 x 299): a column, centred, 8 apart. You collected (Medium 36, cyan/200); the emerald
+   (95 x 80) and the player's number (Baloo 100, .trv-num), 20 apart; the pill (alpha/black 25%, rounded 60, 18 and 40 in, 12 between):
+   of, what all players have collected (Bold 36, white), collected by all players */
+.tt-block { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); color: var(--p-white); }
+.tt-block p { margin: 0; white-space: nowrap; display: flex; align-items: center; }
+.tt-block .tt-lab { font-weight: 500; font-size: calc(36 * var(--u)); line-height: calc(45 * var(--u)); color: var(--p-cyan-200); }
+.tt-mine { gap: calc(20 * var(--u)); }
+.tt-gem { position: relative; width: calc(95 * var(--u)); height: calc(80 * var(--u)); }
+.tt-gem .tt-blk-gem { display: block; width: 100%; height: 100%; }
+.tt-mine .trv-num { font-size: calc(100 * var(--u)); line-height: calc(157 * var(--u)); }
+.tt-all { gap: calc(12 * var(--u)); padding: calc(18 * var(--u)) calc(40 * var(--u)); border-radius: calc(60 * var(--u)); background: var(--p-alpha-black-25); }
+.tt-all b { font-weight: 700; font-size: calc(36 * var(--u)); line-height: calc(45 * var(--u)); }
 /* which way the share has gone (Figma "Trove/Trend", TrendArrow): green up as the player's own emeralds come in, pink down when others
-   collected meanwhile; in "Trove/Share box" (ShareBox) the box ringed in the same colour. On the page they pop in as the count starts and
-   fade a moment after it (--trend-ms) */
+   collected meanwhile. On the page it pops in as the count starts and fades a moment after it (--trend-ms) */
 .tt-trend { overflow: visible; }
-.tt-trend.in { display: inline-block; width: .6em; height: .72em; margin-right: .14em; vertical-align: -.04em; }
 .tt-trend.up { fill: var(--p-green-100); } .tt-trend.down { fill: var(--p-pink-500); }
 /* Outline, beside the header's big number: the number's navy/600 outline, 8 px outside (the arrow is 54 wide on 40: 16 px is 11.85) */
 .tt-trend.outline path { stroke: var(--p-navy-600); stroke-width: 11.85; stroke-linejoin: round; paint-order: stroke fill; }
-.tt-ring { border-radius: calc(21 * var(--u)); box-shadow: inset 0 0 0 calc(5 * var(--u)) currentColor; }
-.tt-ring.up { color: var(--p-green-100); } .tt-ring.down { color: var(--p-pink-500); }
-.tt.trend .tt-trend, .tt.trend .tt-ring { animation: tt-trend var(--trend-ms, 4s) ease-out both; }
+.tt.trend .tt-trend { animation: tt-trend var(--trend-ms, 4s) ease-out both; }
 @keyframes tt-trend { 0% { opacity: 0; transform: scale(.6); } 8% { opacity: 1; transform: none; } 88% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .tt.trend .tt-trend, .tt.trend .tt-ring { animation-name: tt-trend-still; } }
+@media (prefers-reduced-motion: reduce) { .tt.trend .tt-trend { animation-name: tt-trend-still; } }
 @keyframes tt-trend-still { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
 /* the emeralds' sparkle (ui/sparkle.js): white four-pointed glints with a cyan/150 glow, each lighting up, turning and fading in its turn
@@ -113,7 +116,7 @@
 .tt-prev-pic img { width: 100%; height: 100%; rotate: -13.5deg; }
 
 /* the Trove's bar (Figma "Trove/Progress bar", TroveBar in ui/emerald-bar.js): each colour once, on its part; in the emerald bar (.emb)
-   of the Events August card and the Trove header */
+   of the Home's event banner, the Events August card and the Trove header */
 .tt-track { border-radius: calc(36 * var(--u)); background: var(--p-teal-700); }
 .tt-fill { border-radius: calc(36 * var(--u)); background: var(--p-cyan-150); }
 
@@ -166,6 +169,15 @@
 .tt-box { transition: filter .4s ease; }
 .tt-box.out { filter: grayscale(1); }
 .tt-box.out, .tt-shadow.out { animation: none; }
+/* -1h: the box gives a little nudge (the Highlight's mo-nudge, once) as the hour flies off the wait (Gain, "-1h", from the time, which
+   rolls to its new value: Roll) */
+.tt-box.out.mo-nudge { animation: mo-nudge 1.3s linear both; }
+@media (prefers-reduced-motion: reduce) { .tt-box.out.mo-nudge { animation: none; } }
+
+/* the tip that the boxes are out (Figma "Banner/Tutorial bubble": TutorialBubble in ui/banner.js, its look .bn-bubble in banner.css):
+   over the page's rows, it grows in from its pointer (Grow from: mo-in from 0.9) and goes at the next tap */
+.tt .bn-bubble { z-index: 4; transform-origin: calc(var(--tip) * var(--u)) 0; --mo-sx0: .9; --mo-sy0: .9; animation: mo-in .35s var(--easing-bouncy) both; }
+@media (prefers-reduced-motion: reduce) { .tt .bn-bubble { animation: none; } }
 
 /* ---------- the flow (Figma "Treasure Trove flow components" and "Treasure Trove flow"; core/trove.js, screens/trove-popups.js) ---------- */
 
@@ -212,17 +224,14 @@
 .tp-top { overflow: hidden; border-radius: calc(70 * var(--u)) calc(70 * var(--u)) 0 0; }
 .tp-top .tt-head { left: calc(-62 * var(--u)); width: calc(1080 * var(--u)); }
 .tp .tp-title { line-height: 1.26; }
-/* Get More's "750 left": the number Bold 100, "left" Bold 60, on one baseline */
-.tp .tp-left span { font-size: calc(var(--fs) * var(--u)); }
-/* the intro's box on its shadow (alpha/black 50%): it pops in, then hops now and then, as on the Home's banner (box-hop) */
-.tp-shadow { border-radius: 50%; background: var(--p-alpha-black-50); }
-.tp-box { transform-origin: 50% 100%; animation: box-hop 6.2s cubic-bezier(.33, 0, .3, 1) 1.4s infinite; }
-.tp-pop.on .tp-box { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .5s .08s var(--easing-bouncy) both, box-hop 6.2s cubic-bezier(.33, 0, .3, 1) 1.4s infinite; }
+/* the intro's and Get More's words, You're in's on the forest (Jakarta/Bold/48, two or three lines) and Close x under the intro's card */
+.tp .tp-words { white-space: normal; line-height: 1.25; }
+.tp .tp-close { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: var(--p-white); font: inherit;
+  font-weight: 700; font-size: calc(48 * var(--u)); text-decoration: underline; text-underline-offset: .12em; cursor: pointer; }
 .tp .tp-text { display: flex; align-items: center; justify-content: center; white-space: normal; line-height: 1.25; text-wrap: balance; }
 .tp-pop.on .tp-art { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .5s .08s var(--easing-bouncy) both; }
 /* Trove/Qualification: Passed cyan/450, Missed and Event Ended red/700, rounded 70 (Event Ended under the title on Previous rewards) */
 .tp-qual { border-radius: calc(70 * var(--u)); color: var(--p-white); }
-.tp-qual.passed { background: var(--p-cyan-450); }
 .tp-qual.missed, .tp-qual.ended { background: var(--p-red-700); }
 .tp-qual .t { line-height: 1.25; }
 /* the button: Onboarding/Button, Size = Popup (.ob-btn, onboarding.css: green claim, blue go), Bold 60, the video mark 20 after the words */
@@ -263,6 +272,6 @@
 @media (prefers-reduced-motion: reduce) {
   .tp-body, .tp-pop, .tp-claim, .emb .tt-fill { transition: none; }
   .tp-pop.on .tp-body { animation: none; }
-  .tp-pop.on .tp-art, .tp-pop.on .tp-won-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks, .tp-box, .tp-pop.on .tp-box,
+  .tp-pop.on .tp-art, .tp-pop.on .tp-won-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks,
   .tp-bell .swing, .tp-bell .clap { animation: none; }
 }

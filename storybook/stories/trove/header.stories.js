@@ -28,10 +28,9 @@ export default {
     count: { name: "Count (Emerald bar)", control: "text", if: { arg: "foot", eq: "Bar" } },
     cents: { name: "Cents (Trove/Info)", control: "text", if: { arg: "foot", eq: "Share" } },
     more: { name: "More (Trove/Info)", control: "text", if: { arg: "foot", eq: "Share" } },
-    part: { name: "Part (Trove/Info)", control: "text", if: { arg: "foot", eq: "Result" } },
     prize: { name: "Prize (Trove/Info)", control: "text", if: { arg: "foot", eq: "Result" } },
   },
-  args: { title: true, picture: true, ended: false, foot: "Bar", timer: true, count: "0 /  2000", cents: "$0.02", more: "76338", part: "0.014%", prize: "$0.56" },
+  args: { title: true, picture: true, ended: false, foot: "Bar", timer: true, count: "0 /  2000", cents: "$0.02", more: "76338", prize: "$0.56" },
   render: ({ foot, count, ...a }) => {
     const m = /^(\d+)\s*\/\s*(\d+)$/.exec(String(count ?? "").trim());
     return html`<${Header} foot=${FOOT[foot]} count=${count} done=${m ? m[1] / m[2] : 1} ...${a} />`;

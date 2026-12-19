@@ -117,10 +117,13 @@ export const CashpotChip = ({ x = 0, y = 0, state = "Progress", prize = "$4,000"
 
 const X = () => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>`;
 
-/** Banner/Tutorial bubble: the first-time tip under the bar, pointing at the coin balance, 696 × 225. Close: the X that closes it */
-export const TutorialBubble = ({ x = 0, y = 0, close = true, onClose }) => html`<div class="f bn bn-bubble" style=${at(x, y, 696, 225)} role="note">
-  <span class="bn-point" style="--px:167.7;--py:9"></span>
-  <p class="t" style=${at(39, 33, 555, 159, 42)}>Your <b>BestPlay Coins balance</b> and other useful info appear here.</p>
+/** Banner/Tutorial bubble: a tip under what it is about, 696 × 225, its pointer on its top edge (pointer: the pointer's middle, from the
+    bubble's left; at the coin balance by default). Its words are the children (the bar's first-time tip by default, a bold run in <b>).
+    Close: the X that closes it. The Treasure Trove page shows it when the boxes are out (screens/trove.js), growing in from its pointer */
+export const TutorialBubble = ({ x = 0, y = 0, pointer = 167.7, close = true, onClose, children }) => html`<div class="f bn bn-bubble"
+    style=${at(x, y, 696, 225) + `;--tip:${pointer}`} role="note">
+  <span class="bn-point" style=${`--px:${pointer};--py:9`}></span>
+  <p class="t" style=${at(39, 33, 555, 159, 42)}>${children ?? html`Your <b>BestPlay Coins balance</b> and other useful info appear here.`}</p>
   ${close && html`<button class="f bn-close" style=${at(615, 21, 60, 60)} aria-label="Close" onClick=${onClose}><${X} /></button>`}
 </div>`;
 
