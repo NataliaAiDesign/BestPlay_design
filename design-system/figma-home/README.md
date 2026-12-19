@@ -272,7 +272,7 @@ rules and the steps for a new component, and is the Storybook's Rules page):
 - **Corners:** none baked into screens or pictures; the web shows what the phone shows.
 - **Motion:** the app's own, calm, and off with reduced motion; Figma shows things still. The effects are named pieces, asked for
   by name (Roll, Gain, Coin spin, Unroll, Letter wave, Swap, Land, Bar glow, Reward burst, Grow from / shrink into, Highlight, Bob,
-  Stretch in, Edge light, Badge clear): `app/motion.css` and `app/src/ui/motion.js`, listed with every animation of the app on the
+  Stretch in, Edge light, Badge clear, Confetti): `app/motion.css` and `app/src/ui/motion.js`, listed with every animation of the app on the
   Storybook's Motion page. One is used before a new keyframe is written.
 - **A bell rings, by default:** every bell the app draws swings with `mo-bell` (every 2.6 s, still with reduced motion), as its
   component's own (`First cash out/Bell`, `Trove/Bell`), so a design gets it without asking. A new bell is one of those components,

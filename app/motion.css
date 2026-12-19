@@ -8,7 +8,7 @@
    holds its end, fill both, so the page keeps it and play() can start it again without taking the class off). Settings
    are custom properties on the element: --mo-delay (when it starts), --mo-glow (a palette colour), --mo-dx / --mo-dy (how far).
 
-   Fourteen moves make the fifteen effects, so no effect repeats another's keyframes:
+   Sixteen moves make the sixteen effects, so no effect repeats another's keyframes:
      mo-in      comes in: from a place, a size, see-through       Swap, Roll, Stretch in, Grow from, Gain (beside a figure)
      mo-out     goes: to a place, a size, see-through             Swap, Roll, Badge clear, Shrink into, Gain (into the figure)
      mo-pop     pops bigger, dips, settles (a tilt for an icon)   Land
@@ -24,6 +24,10 @@
      mo-rise    floats up and fades                               Gain (from where it was won)
      mo-flash   a light that grows and fades                      Reward burst: the flash, the sparks, the glow on the balance (and
                                                                   the Trove prize's glows, its sparks lighting by turns)
+     mo-shower  falls from above the screen to below its foot,   Confetti (each scrap)
+                drifting aside
+     mo-flutter a scrap of paper swings and turns over, catching  Confetti (each scrap, inside its fall)
+                the light as it turns
    The features' own motion uses them too, rather than keyframes of their own that repeat one, each feature keeping its own timing in its
    stylesheet (the Storybook's Motion page lists who uses which). Their fades, pops and rises are mo-in: a fade with no setting, a pop from
    a size (--mo-sx0, --mo-sy0), a rise from a place (--mo-x0, --mo-y0). Three more moves are theirs:
@@ -191,9 +195,31 @@
 .mo-burst { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: 0; height: 0; pointer-events: none; }
 .mo-burst > .mo-fx { z-index: auto; left: 0; top: 0; }   /* a spark gives its own place round the point */
 
+/* ---------- Confetti: a shower of paper from the top of the screen (<Confetti>, src/ui/motion.js) ----------
+   Over the whole of what it is in (a popup's layer: the dim and the card), nothing to press. Each scrap (.mo-cf, at --x across, its size
+   --w by --h in Figma pixels, its colour --c from the palette) falls (mo-shower, --t long from --dl, drifting --dx aside) and, inside
+   its fall, swings --sw either way and turns over round its own tilted axis (--ax), lit and shaded as it turns (mo-flutter, every --tf):
+   a rectangle, a ribbon or a dot. Once; with reduced motion there is none. */
+.mo-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; container-type: size; z-index: 2; }
+.mo-cf { position: absolute; top: 0; left: var(--x); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+  translate: 0 calc(-80 * var(--u)); animation: mo-shower var(--t) linear var(--dl) both; }
+.mo-cf > i { display: block; width: 100%; height: 100%; background: var(--c); border-radius: calc(3 * var(--u)); rotate: var(--r0);
+  animation: mo-flutter var(--tf) ease-in-out var(--dl) infinite; }
+.mo-cf.dot > i { border-radius: 50%; }
+.mo-cf.ribbon > i { border-radius: calc(6 * var(--u)); }
+@keyframes mo-shower { from { translate: 0 calc(-80 * var(--u)); } to { translate: calc(var(--dx) * var(--u)) calc(100cqh + 80 * var(--u)); } }
+@keyframes mo-flutter {
+  0%, 100% { translate: calc(var(--sw) * -1 * var(--u)) 0; transform: rotate3d(var(--ax), 0deg); filter: brightness(1); }
+  25% { filter: brightness(.62); }
+  50% { translate: calc(var(--sw) * var(--u)) 0; transform: rotate3d(var(--ax), 180deg); filter: brightness(1.18); }
+  75% { filter: brightness(.74); }
+  99.99% { transform: rotate3d(var(--ax), 359.9deg); }
+}
+
 /* ---------- reduced motion: the end of each effect, at once ---------- */
 @media (prefers-reduced-motion: reduce) {
   .mo-land, .mo-bar-glow::before, .mo-highlight::before, .mo-highlight.mo-shine, .mo-bob, .mo-wave .mo-ch, .mo-spin, .mo-unroll, .mo-edge::after, .mo-swap > *, .mo-stretch, .mo-grow,
   .mo-shrink, .mo-clear, .mo-gain, .mo-fx { animation: none !important; }
   .mo-unroll.mo-back, .mo-swap > .mo-leave, .mo-shrink, .mo-clear, .mo-gain, .mo-fx { visibility: hidden; }
+  .mo-confetti { display: none; }
 }

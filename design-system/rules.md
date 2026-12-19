@@ -123,7 +123,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   they look.
 - **Motion** is the app's own and calm (things come up a little and fade in); nothing moves with reduced motion. Figma shows things
   still. The effects are named pieces a screen asks for by name (Roll, Gain, Coin spin, Unroll, Letter wave, Swap, Land, Bar glow,
-  Reward burst, Grow from / shrink into, Highlight, Bob, Stretch in, Edge light, Badge clear): their moves in `app/motion.css`, their
+  Reward burst, Grow from / shrink into, Highlight, Bob, Stretch in, Edge light, Badge clear, Confetti): their moves in `app/motion.css`, their
   helpers in `app/src/ui/motion.js`, each a page under **Motion** in the Storybook, and every animation of the app listed on the
   Storybook's Motion page (`storybook/docs/foundations/Motion.mdx`). Use a piece before writing a new keyframe; its timing from the
   tokens (`--easing-*`, `--duration-*`), its colours from the palette (`--mo-glow: var(--p-…)`).

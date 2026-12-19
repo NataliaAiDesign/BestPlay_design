@@ -21,7 +21,8 @@
          Trove 13) the button is Notify me! with the bell on it, which rings.
        Won (You won!), when it ends past 2000: the title on the card's top in green/450 (its foot a hill), Trove/Prize, the share block,
          Claim!. It celebrates as it comes in: the title's letters hop (Letter wave), a Reward burst lights up behind the sack as it pops
-         in, the prize counts up from $0.00 and its plaque lands (Land), the sack floats (Bob), and then Claim! breathes gold (Highlight).
+         in, the prize counts up from $0.00 and its plaque lands (Land), the sack floats (Bob), and then Claim! breathes gold (Highlight);
+         confetti showers from the top of the screen over it all (Confetti), once.
      Trove/To win: To win $4,000 and a line under it (Line), the big yellow Baloo, centred on the card; on the intro, Get More! and
        You're in!.
      Trove/Popup card (Forest): teal/600, rounded 70; with Forest the forest picture over its top and its hill, turned over, fading into it.
@@ -42,7 +43,7 @@ import { fmt } from "../core/format.js";
 import { reducedMotion } from "../core/platform.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
-import { play, Burst, LetterWave } from "../ui/motion.js";
+import { play, Burst, LetterWave, Confetti } from "../ui/motion.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
 import { Sparkles, GLINTS } from "../ui/sparkle.js";
@@ -309,6 +310,7 @@ function Popup({ s, nav }) {
     <div class="tp-body" style=${`--k:${k}`}>
       <${TrovePopup} ...${p} time=${html`<${Countdown} id="event" />`} ends=${words(left)} off=${!on} onButton=${act} onClose=${() => trove.close()} />
     </div>
+    ${p.layout === "won" && html`<${Confetti} delay=${0.3} />`}
   </div>`;
 }
 

@@ -88,7 +88,7 @@ type and panels, and shows the app as it runs or with its own pictures.
 - Don't add elements that are not in the design.
 - Motion is the app's own, calm, and off with reduced motion; Figma shows things still. The effects are named pieces, asked for by
   name (Roll, Gain, Coin spin, Unroll, Letter wave, Swap, Land, Bar glow, Reward burst, Grow from / shrink into, Highlight, Bob,
-  Stretch in, Edge light, Badge clear): `app/motion.css` and `app/src/ui/motion.js`, a Storybook page each under Motion, and every
+  Stretch in, Edge light, Badge clear, Confetti): `app/motion.css` and `app/src/ui/motion.js`, a Storybook page each under Motion, and every
   animation of the app on the Storybook's Motion page (`storybook/docs/foundations/Motion.mdx`). Use one before writing a new
   keyframe; timing from the tokens, colours from the palette.
 - A bell rings, by default: every bell the app draws swings with `mo-bell` (every 2.6 s, still with reduced motion), as its
