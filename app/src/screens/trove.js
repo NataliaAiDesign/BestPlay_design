@@ -136,11 +136,12 @@ export function Header({ title = true, picture = true, foot = "Bar", ended = fal
   </div>`;
 }
 
-/** Grow your share (Figma "Trove/Share block", 853 x 299, on the page once qualified, Keep Going! and You won!): what the player has
+/** Grow your share (Figma "Trove/Share block", 853 x 373, on the page once qualified, Keep Going! and You won!): what the player has
     collected, big (You collected; the emerald and their number, Mine, in Baloo 100 yellow/100 outlined like the share), and under it,
-    on a pill, of what all players have collected (All). A column, centred whatever the numbers; x, y where it sits. Its emerald is where
-    the emeralds land once the player is qualified (.tt-blk-gem); it sparkles */
-export const ShareBlock = ({ all = "22,000,000", mine = "3,080", x = 0, y = 0 }) => html`<div class="f tt-block" style=${frame(x, y, 853, 299)}
+    on a pill, of what all players have collected, on two lines: "of" and the number (All, Bold 52 in green/50, a bright lime yellow)
+    over "collected by all players" (Medium 42). A column, centred whatever the numbers; x, y where it sits. Its emerald is where the
+    emeralds land once the player is qualified (.tt-blk-gem); it sparkles */
+export const ShareBlock = ({ all = "22,000,000", mine = "3,080", x = 0, y = 0 }) => html`<div class="f tt-block" style=${frame(x, y, 853, 373)}
     role="group" aria-label=${`You collected ${mine} emeralds, of ${all} collected by all players`}>
   <p class="tt-lab" aria-hidden="true">You collected</p>
   <p class="tt-mine" aria-hidden="true">
@@ -148,7 +149,7 @@ export const ShareBlock = ({ all = "22,000,000", mine = "3,080", x = 0, y = 0 })
       <${Sparkles} x=${0} y=${0} w=${95} h=${80} at=${GLINTS.emerald} scale=${0.7} delay=${1.2} /></span>
     <span class="trv-num">${mine}</span>
   </p>
-  <p class="tt-all" aria-hidden="true"><span class="tt-lab">of</span><b>${all}</b><span class="tt-lab">collected by all players</span></p>
+  <p class="tt-all" aria-hidden="true"><span class="tt-all-row"><span class="tt-lab">of</span><b>${all}</b></span><span class="tt-lab">collected by all players</span></p>
 </div>`;
 
 /** the Emerald Box's button (Figma "Trove/Box button", 431 x 106, nested in the Emerald Box and exposed on it). state "Open": Open with
@@ -246,10 +247,10 @@ export const PreviousRewards = ({ x = 0, y = 0, onOpen = noop }) => html`<button
 </button>`;
 
 /* where Trove/Page has each part (its rows, top to bottom): the header's row 735 (646 and 89 under it); once qualified the share block's
-   299, 65 from the left; the Emerald Box's 540 (40 above it); the
+   373, 65 from the left; the Emerald Box's 540 (40 above it); the
    strip's 274; the games' 3970 (the first card 56 down, one card to the next 568: 506 tall, 62 apart); See previous rewards' 365 (its
    pill 122 down) */
-const HEAD = 735, BLOCK = 299, STRIP = 274, CARD_TOP = 56, CARD_STEP = 568, PREV = 365;
+const HEAD = 735, BLOCK = 373, STRIP = 274, CARD_TOP = 56, CARD_STEP = 568, PREV = 365;
 const GAMES_H = CARD_TOP + CARD_STEP * (GAMES.length - 1) + 506;
 export function pageRows(qualified) {
   const block = HEAD, box = HEAD + (qualified ? BLOCK : 0) + 40, strip = box + 500, games = strip + STRIP, prev = games + GAMES_H;

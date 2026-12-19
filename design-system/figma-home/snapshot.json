@@ -36,6 +36,7 @@
     "cyan/700": {"hex": "#0d4e57", "css": "--p-cyan-700"},
     "teal/600": {"hex": "#0a705c", "css": "--p-teal-600"},
     "teal/700": {"hex": "#0a5345", "css": "--p-teal-700"},
+    "green/50": {"hex": "#dcff3a", "css": "--p-green-50"},
     "green/100": {"hex": "#8eff6f", "css": "--p-green-100"},
     "green/150": {"hex": "#3ff3a5", "css": "--p-green-150"},
     "green/200": {"hex": "#11d933", "css": "--p-green-200"},
@@ -1313,16 +1314,15 @@
       ]
     },
     "Trove/Share block": {
-      "id": "32735:11017", "size": [853, 299],
-      "code": "ShareBlock({all, mine, x, y}) in app/src/screens/trove.js, on Trove/Page (Share on, once qualified), Keep Going! and You won!: a column, centred (.tt-block in app/trove.css): You collected (.tt-lab, var(--p-cyan-200)); the emerald app/assets/trove/emerald.webp (.tt-gem, .tt-blk-gem, sparkling: Sparkles, GLINTS.emerald) and Mine in Baloo 100 (.trv-num, var(--p-yellow-100) outlined var(--p-navy-600)); the pill .tt-all (var(--p-alpha-black-25)) with of, All (Bold 36, var(--p-white)) and collected by all players; the emeralds fly to its emerald once qualified",
+      "id": "32735:11017", "size": [853, 373],
+      "code": "ShareBlock({all, mine, x, y}) in app/src/screens/trove.js, on Trove/Page (Share on, once qualified), Keep Going! and You won!: a column, centred (.tt-block in app/trove.css): You collected (.tt-lab, var(--p-cyan-200)); the emerald app/assets/trove/emerald.webp (.tt-gem, .tt-blk-gem, sparkling: Sparkles, GLINTS.emerald) and Mine in Baloo 100 (.trv-num, var(--p-yellow-100) outlined var(--p-navy-600)); the pill .tt-all (var(--p-alpha-black-25)) on two lines: of and All (Bold 52, var(--p-green-50), .tt-all-row) over collected by all players; the emeralds fly to its emerald once qualified",
       "props": {"All": "22,000,000", "Mine": "3,080"},
       "layers": [
-        {"k": "text", "name": "Mine label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [308, 0, 237, 45]},
-        {"k": "text", "name": "Mine", "chars": "3,080", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [357.5, 53, 253, 157]},
-        {"k": "text", "name": "Of", "chars": "of", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [88, 236, 38, 45]},
-        {"k": "text", "name": "All", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [138, 236, 222, 45]},
-        {"k": "text", "name": "All label", "chars": "collected by all players", "font": "Plus Jakarta Sans Medium", "size": 36, "fill": "var:cyan/200 #bce8e7", "box": [372, 236, 393, 45]},
-        {"k": "shape", "name": "All pill", "fill": "var:alpha/black 25% #000000@25", "stroke": "", "weight": 0, "radius": 60, "box": [48, 218, 757, 81]}
+        {"k": "text", "name": "Mine label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:cyan/200 #bce8e7", "box": [288.5, 0, 276, 53]},
+        {"k": "text", "name": "Mine", "chars": "3,080", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [357.5, 61, 253, 157]},
+        {"k": "text", "name": "Of", "chars": "of", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:cyan/200 #bce8e7", "box": [237, 250, 44, 53]},
+        {"k": "text", "name": "All", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:green/50 #dcff3a", "box": [295, 240, 321, 66]},
+        {"k": "text", "name": "All label", "chars": "collected by all players", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:cyan/200 #bce8e7", "box": [197.5, 306, 458, 53]}
       ]
     },
     "Trove/Trend / Trend=None": {

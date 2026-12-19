@@ -52,8 +52,9 @@ const A = (f) => "assets/trove/" + f;
 const noop = () => {};
 
 /** the popup's card (Figma "Trove/Popup card", 956 x 1406): teal/600; with forest, the forest picture over its top (956 x 871) and its
-    hill, Trove/Header's turned over, from green/450 where the picture ends (744) to the card's teal/600 (1000) */
-export const PopupCard = ({ forest = true, x = 59, y = 0 }) => html`<span class="f tp-card" style=${at(x, y, 956, 1406)}>
+    hill, Trove/Header's turned over, from green/450 where the picture ends (744) to the card's teal/600 (1000). h: its height, taller
+    at its foot where a popup needs it (You won!, 1472: WON_TALLER) */
+export const PopupCard = ({ forest = true, x = 59, y = 0, h = 1406 }) => html`<span class="f tp-card" style=${at(x, y, 956, h)}>
   ${forest && html`<${Fragment}>
     <img class="f" style=${at(0, 0, 956, 871)} src=${A("popup-forest.webp")} alt="" />
     <svg class="f tp-hill" style=${at(0, 0, 956, 1406)} viewBox="0 0 956 1406" aria-hidden="true">
@@ -109,6 +110,8 @@ export const ToWin = ({ amount = "$4,000", line = "you need to qualify!", x = 59
 // what each layout's button says (Figma: the Button instance's Label), and its colour (Tone: claim green, go blue)
 const BUTTON = { intro: "Go to Event", more: "Keep Playing", in: "Go to the event", going: "Keep Playing", missed: "Okay!", won: "Claim!" };
 const LEAVE = "Join early in the next event so you have more chances to get your prize";
+// You won!'s card is 66 taller than the others at its foot (1472), for the Share block's two-line pill under the prize: Claim! is 66 lower
+export const WON_TALLER = 66;
 
 /** a popup (Figma: the frames Trove 1, 6, 7, 9, 10, 12, 13): layout is intro, more, in, going, missed or won, with:
       text                      Get More's words ("You need 750 emeralds to qualify")
@@ -126,7 +129,7 @@ export function TrovePopup({ layout = "more", text = "You need 750 emeralds to q
   const notify = layout === "missed" && bell;
   const label = button || (notify ? "Notify me!" : BUTTON[layout] || BUTTON.more);
   return html`<div class=${"tp-card-area " + layout}>
-    <${PopupCard} forest=${layout === "won"} />
+    <${PopupCard} forest=${layout === "won"} h=${layout === "won" ? 1406 + WON_TALLER : 1406} />
     ${layout === "intro" && html`<${Fragment}>
       <${Top} foot=${null} title=${false}>
         <${TroveTitle} show="Timer" x=${58} y=${204} time=${time} ends=${ends} />
@@ -154,7 +157,7 @@ export function TrovePopup({ layout = "more", text = "You need 750 emeralds to q
     </${Fragment}>`}
     ${layout === "going" && html`<${Fragment}>
       <${Top} foot="Share" cents=${cents} more=${more} time=${time} ends=${ends} />
-      <${ShareBlock} x=${111} y=${746} all=${all} mine=${mine} />
+      <${ShareBlock} x=${111} y=${696} all=${all} mine=${mine} />
     </${Fragment}>`}
     ${layout === "missed" && html`<${Fragment}>
       <${Top} foot=${null} picture=${false} title=${false} />
@@ -169,7 +172,7 @@ export function TrovePopup({ layout = "more", text = "You need 750 emeralds to q
       <h2 class="t c tp-title tp-won-title" style=${at(129, 39, 816, null, 100)}>You won!</h2>
       <${ShareBlock} x=${111} y=${818} all=${all} mine=${mine} />
     </${Fragment}>`}
-    <button class=${"f ob-btn tp-btn " + (layout === "missed" ? "go" : "claim")} style=${at(129, 1145, 817, 184)} disabled=${off} onClick=${press(onButton)}>
+    <button class=${"f ob-btn tp-btn " + (layout === "missed" ? "go" : "claim")} style=${at(129, layout === "won" ? 1145 + WON_TALLER : 1145, 817, 184)} disabled=${off} onClick=${press(onButton)}>
       <span>${label}</span>
       ${notify && html`<${Bell} x=${62} y=${27} />`}
     </button>
@@ -200,7 +203,8 @@ function useShown(value, ms = 320) {
 }
 
 // the card a little smaller on a short screen, so the whole of it fits (Figma's card is 1406 tall, its centre 193 under the screen's);
-// below: how far what goes with it reaches under the card (the intro's Close x, 168), which has to fit too, 40 over the screen's foot;
+// below: how far what goes with it reaches under the card (the intro's Close x, 168; You won's taller card, 66, and the claim that
+// follows it, so its prize stays where You won! had it), which has to fit too, 40 over the screen's foot;
 // measured each time it is drawn (shown), and again when the window changes
 function useFit(host, shown, below = 0) {
   const [k, setK] = useState(1);
@@ -250,7 +254,7 @@ export function TroveLayer({ nav }) {
 function Popup({ s, nav }) {
   const kind = s.on && s.popup;
   const { v, show, on } = useShown(kind && { kind, props: propsOf(s, kind) });
-  const host = useRef(null), k = useFit(host, show, v && v.kind === "intro" ? CLOSE_BELOW : 0);
+  const host = useRef(null), k = useFit(host, show, v && v.kind === "intro" ? CLOSE_BELOW : v && v.kind === "won" ? WON_TALLER : 0);
   const left = useRemaining("event", 60);
   // the dialog takes the focus when it opens (so Tab reaches its button and Escape works), without a ring on a button nobody chose
   useEffect(() => { if (on && host.current && document.hasFocus()) host.current.focus({ preventScroll: true }); }, [on]);
@@ -286,7 +290,7 @@ function Popup({ s, nav }) {
 function Claim({ s }) {
   const { v, show, on } = useShown(s.on && s.claim != null ? { prize: s.claim, run: s.run } : null);
   const pot = useRef(null), host = useRef(null), [hole, setHole] = useState(null);
-  const k = useFit(host, show);
+  const k = useFit(host, show, WON_TALLER);
   useEffect(() => {
     if (!on) return;
     // the top strip stays lit over the dim, so the money is seen landing in Cash out
