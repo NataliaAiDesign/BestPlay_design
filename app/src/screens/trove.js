@@ -421,7 +421,7 @@ export function TroveRewards({ nav }) {
    Live in the app for every player, the first-time one and the one of a week, each from the event's start (0 emeralds, two boxes to
    open, the intro on the first tap) whenever they become that player; on the website, in the Trove flow only (core/embed.js). The debug
    menu ("trove" and "trove-act", which the website's web-app page shows beside the phone) starts the event as one of the Figma states
-   (SCENARIOS), and makes happen what nobody taps: a game played, -1h, the boxes back, others collecting, the event ending, notifications
+   (SCENARIOS: Qualified with You're in! over the Home, whose Go to the event opens the page), and makes happen what nobody taps: a game played, -1h, the boxes back, others collecting, the event ending, notifications
    off. The intro comes up when the event is first tapped (in the Home's head, its card: trove.ask()); Get More! comes up once, back on the Home
    from the page before 2000, a moment after the Home is on top, when nothing else is over it (not the onboarding's dim, its popups or
    its waits either). Keep Going is not put up on the Home (the website's state link, Trove 9, shows it); the result (You won, Oh no)
@@ -440,7 +440,8 @@ export function troveFeature(nav) {
   };
   const toTrove = () => { if (PAGE.includes(pattern())) return; if (pattern() !== "/") nav.home(); when(() => pattern() === "/", () => nav.go("/trove")); };
   // a scenario starts on the Home: the event to tap (from the start, the intro then), the player in the middle of it, or its result (over)
-  const start = (id) => { trove.start(id); nav.home(); };
+  // Qualified starts with You're in! over the Home, once the Home is there; its Go to the event opens the page
+  const start = (id) => { trove.start(id); nav.home(); if (id === "qualified") when(() => pattern() === "/", () => trove.qualified()); };
   const end = () => { nav.home(); when(() => pattern() === "/", () => trove.end()); };
   const onPage = (f) => { toTrove(); when(() => PAGE.includes(pattern()), () => setTimeout(f, 500)); };
   const ACT = {

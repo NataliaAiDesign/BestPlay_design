@@ -13,7 +13,7 @@
          its ground under the header); Keep Playing opens the page.
        In (You're in!), on the page at 2000: the fox with his sack and "the more you collect the larger your share" on the forest, Grow
          your share and the share at the header's foot, To win $4,000 keep growing your share, Qualification Passed with its check mark;
-         Go to the event puts it away, on the page.
+         Go to the event puts it away, on the page (over the Home, where the debug menu's Qualified starts, it opens the page).
        Going (Keep Going!), on the Home after 2000: the header with "Grow your share" and the share at its foot, the share block (the
          designer's block: all players' emeralds and the player's), centred on the card; Keep Playing
          opens the page.
@@ -297,7 +297,7 @@ function Popup({ s, nav }) {
     const now = trove.state.popup;
     if (now === "won") trove.claim();
     else if (now === "notify") trove.notifyMe();
-    else { trove.close(); if (AWAY.includes(now)) toPage(); }
+    else { trove.close(); if (AWAY.includes(now) || now === "in") toPage(); }   // You're in!'s Go to the event: to the page, if not on it
   };
   // a tap beside the card (on the dim, not the card) puts the Home's popups away
   const beside = (e) => {
