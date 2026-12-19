@@ -6,13 +6,13 @@ export default {
   title: "Tasks/Task card",
   parameters: {
     ...docs(
-      "A task on Tasks or the Money Safe: the game's icon, the task and where, the bar when it counts levels (Tasks/Progress bar: the " +
-        "Track at full length, the Fill as far as the levels won), the reward (coins on Tasks, a gem on the Money Safe) and PLAY. Once it " +
+      "A task on the Tasks or Money Safe popup, 903 x 237: the game's icon, the task and where, the bar when it counts levels (Tasks/Progress bar: the " +
+        "Track at full length, the Fill as far as the levels won), the reward (coins on Tasks, with Onboarding/Coin, a gem on the Money Safe) and PLAY. Once it " +
         "is done it keeps its card, its bar full, and DONE in green where PLAY was. The game is not built: in the app PLAY finishes the task.",
       ["Tasks/Task card", "Tasks/Progress bar"],
     ),
     screen: "tk fig go tk-tasks",
-    stage: { w: 986, h: 306 },
+    stage: { w: 903, h: 237 },
   },
   argTypes: {
     reward: { name: "Reward", control: "inline-radio", options: ["Coins", "Gem"] },

@@ -6,8 +6,8 @@ export default {
   title: "Shared/Band",
   parameters: {
     ...docs(
-      "The band under the header picture of Events, the Leaderboard, Tasks and the Money Safe, in the screen's band colour " +
-        "(--s-band). It stays still when the screen opens. What sits on it is the screen's own: a line, or the Leaderboard's timer.",
+      "The band under the header picture of Events and the Leaderboard, in blue/550 (Tasks and the Money Safe, popups now, " +
+        "have none). It stays still when the screen opens. What sits on it is the screen's own: a line, or the Leaderboard's timer.",
       "Band",
     ),
     screen: "ev fig",

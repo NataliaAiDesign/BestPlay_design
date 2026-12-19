@@ -3,7 +3,7 @@
   "_page": "31477:3594",
   "_sections": {"Home components": "31505:1610", "Events and Leaderboard components": "31669:2533", "Events, Treasure Trove, Tasks and Money Safe components": "31712:2405", "Home · Components and screen (the page: the Treasure Trove flow's components, loose on it)": "31477:3594", "Roulette components": "31950:617", "Referral components": "31445:911", "Help components": "32246:3", "First cash out components": "32315:3", "Home - First cash out current (the page)": "32518:34576", "Banner components": "32624:18"},
   "_collections": {"Palette": "VariableCollectionId:31729:621"},
-  "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events screen (in the Events and Leaderboard section, beside the Leaderboard)": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 15 Event ended, with 8a and 8b after 8; Trove 15 the Home as the app shows it now, Current UI/Home screen with Event = On and its Event head Ended; the page frames are instances of Trove/Page, the popups screens of their own: Onboarding/Dim over Home/Screen or Trove/Page, and the popup's parts on it, Trove/Popup card, its Top (Trove/Header), Trove/To win, Trove/Qualification, Trove/Share block, Trove/Prize, Trove/Bell and Onboarding/Button)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32351:10823", "32350:10359", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463", "32286:15780"], "Tasks screens (none, 2 of 5, all done; on the page itself, under the Events, Treasure Trove, Tasks and Money Safe components)": ["31714:2798", "31714:3123", "31714:3452"], "Money Safe screens (none, 2, all done: 5, 7, 10 of 10; on the page itself, under the Tasks screens)": ["31714:3618", "31714:3842", "31714:4178"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states and the keyboard open)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293", "32297:2194"], "First cash out current screens (page 'Home - First cash out current' 32518:34576, sections 'Home screen' 32561:24384, 'Tutorial' 32561:24383, 'Progress' 32562:29038 and 'Push notifications' 32562:34801 over the components: the Home's states (with the Treasure Trove's event in the head, Event = On, alone and with the first cash out), the onboarding's 17 steps, the progress to the first cash out, the three pushes; each frame an instance of Current UI/Home screen with the overlays' instances over it)": ["32560:5118", "32560:6216", "32560:7166", "32560:8113", "32560:9054", "32560:9986", "32709:74838", "32755:53269", "32561:10427", "32561:12355", "32561:14259", "32561:16141", "32561:17556", "32561:18914", "32561:19669", "32561:20427", "32561:22324", "32561:23358", "32562:22939", "32562:24341", "32562:25087", "32562:25836", "32562:26579", "32562:27322", "32562:28081", "32562:29039", "32562:30005", "32562:30952", "32562:31928", "32562:32871", "32562:33830", "32562:34802", "32562:35753", "32562:36701"], "First cash out screens (page 'Home - First cash out new' 32315:2, section 'First cash out screens' over the components: C0 None done $0.00 to C15 After the first cash out, copies of the onboarding's frames with the bar under the top strip, the amounts in cash; C8 and C14 the first cash out's sheet over them, First cash out/Sheet Oh no ($5.00) and Well done ($10.15))": ["32321:24", "32321:357", "32321:598", "32321:829", "32321:1068", "32321:1300", "32321:1525", "32321:1786", "32329:2491", "32329:2546", "32321:2024", "32329:2770", "32321:2260", "32321:2474", "32329:3008", "32329:3048"]},
+  "_screens": {"section": "31518:1860", "Home screen (an instance of Home/Screen)": "31518:1861", "Home screen - Convert sooner (an instance of Home/Screen, Convert sooner on)": "31995:8764", "Home screen - full length (an instance of Home/Page, hugging its height)": "31681:2098", "Events and Leaderboard section": "31671:2611", "Leaderboard screen": "31671:2842", "Events screen (in the Events and Leaderboard section, beside the Leaderboard)": "31714:4484", "Treasure Trove flow (section 32192:12000: Trove 1 Intro to Trove 15 Event ended, with 8a and 8b after 8; Trove 15 the Home as the app shows it now, Current UI/Home screen with Event = On and its Event head Ended; the page frames are instances of Trove/Page, the popups screens of their own: Onboarding/Dim over Home/Screen or Trove/Page, and the popup's parts on it, Trove/Popup card, its Top (Trove/Header), Trove/To win, Trove/Qualification, Trove/Share block, Trove/Prize, Trove/Bell and Onboarding/Button)": ["32166:34068", "32192:10755", "32157:9427", "32171:35836", "32136:8982", "32097:19740", "32171:36073", "32171:37241", "32351:10823", "32350:10359", "32171:38838", "32097:22016", "32097:12810", "32171:36689", "32171:38236", "32097:14463", "32286:15780"], "Tasks screens (popups over the Home: none, 2 of 5, all done; on the page itself, under the Events, Treasure Trove, Tasks and Money Safe components; each the Home (Current UI/Home screen), Onboarding/Dim, the card (Tasks/Header and five Tasks/Task cards on blue/550, 956 wide, 70 round) and Close x)": ["32765:11684", "32765:13426", "32765:14482"], "Money Safe screens (popups over the Home: none, 2, all done: 5, 7, 10 of 10; on the page itself, under the Tasks screens; the same, with Money Safe/Header on amber/400)": ["32765:15538", "32765:16560", "32765:17582"], "Roulette screens (page 'Home - Roulette' 31920:115768, section 'Roulette screens' 31955:867: Spin by video 3/10, Watching a video 3/10, Free spin 4/10, Spinning, None done 0/10, All done 10/10, No spins left 3/10)": ["31955:868", "31964:2037", "31955:2010", "31955:2144", "31955:2278", "31955:2412", "31982:10307"], "Help screens (page 'Home - Help' 32246:2, section 'Help screens' 32252:396: Profile, Help home, All questions with search and nothing found, an answer per question with YES!, NO and not here any more, the chat's states and the keyboard open)": ["32252:397", "32252:537", "32252:643", "32252:717", "32252:795", "32252:869", "32252:972", "32252:1095", "32252:1115", "32252:1146", "32253:1199", "32253:1256", "32253:1312", "32253:1368", "32253:1468", "32253:1539", "32253:1587", "32253:1622", "32253:1687", "32253:1743", "32253:1799", "32253:1855", "32253:1919", "32253:1992", "32253:2070", "32254:1825", "32254:1899", "32254:1943", "32254:2021", "32254:2078", "32254:2169", "32254:2213", "32254:2253", "32254:2293", "32297:2194"], "First cash out current screens (page 'Home - First cash out current' 32518:34576, sections 'Home screen' 32561:24384, 'Tutorial' 32561:24383, 'Progress' 32562:29038 and 'Push notifications' 32562:34801 over the components: the Home's states (with the Treasure Trove's event in the head, Event = On, alone and with the first cash out), the onboarding's 17 steps, the progress to the first cash out, the three pushes; each frame an instance of Current UI/Home screen with the overlays' instances over it)": ["32560:5118", "32560:6216", "32560:7166", "32560:8113", "32560:9054", "32560:9986", "32709:74838", "32755:53269", "32561:10427", "32561:12355", "32561:14259", "32561:16141", "32561:17556", "32561:18914", "32561:19669", "32561:20427", "32561:22324", "32561:23358", "32562:22939", "32562:24341", "32562:25087", "32562:25836", "32562:26579", "32562:27322", "32562:28081", "32562:29039", "32562:30005", "32562:30952", "32562:31928", "32562:32871", "32562:33830", "32562:34802", "32562:35753", "32562:36701"], "First cash out screens (page 'Home - First cash out new' 32315:2, section 'First cash out screens' over the components: C0 None done $0.00 to C15 After the first cash out, copies of the onboarding's frames with the bar under the top strip, the amounts in cash; C8 and C14 the first cash out's sheet over them, First cash out/Sheet Oh no ($5.00) and Well done ($10.15))": ["32321:24", "32321:357", "32321:598", "32321:829", "32321:1068", "32321:1300", "32321:1525", "32321:1786", "32329:2491", "32329:2546", "32321:2024", "32329:2770", "32321:2260", "32321:2474", "32329:3008", "32329:3048"]},
   "palette": {
     "white": {"hex": "#ffffff", "css": "--p-white"},
     "black": {"hex": "#000000", "css": "--p-black"},
@@ -426,7 +426,7 @@
     },
     "Band": {
       "id": "31669:2930", "size": [1113, 118],
-      "code": "Band in app/src/ui/screen-head.js; .band in app/events.css (--s-band); Events has its text, the Leaderboard has Show text off and the Timer",
+      "code": "Band in app/src/ui/screen-head.js; .band in app/events.css (var(--p-blue-550)); Events has its text, the Leaderboard has Show text off and the Timer",
       "props": {"Text": "Win real rewards", "Show text": true},
       "layers": [
         {"k": "shape", "name": "band", "fill": "var:cyan/450 #05b8fa + var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1113, 118]},
@@ -754,237 +754,233 @@
       ]
     },
     "Tasks/Task card / Reward=Coins, Bar=On, State=Play": {
-      "id": "31713:2798", "size": [986, 306],
-      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "id": "31713:2798", "size": [903, 237],
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css; the coin is Onboarding/Coin (assets/home/top-coin.png)",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
-        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/550 #1364ff", "box": [255, 48, 445, 83]},
-        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [264, 122, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 61, "box": [700, 161, 248, 102]},
-        {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 182, 120, 60]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 204, 33]},
-        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [871.2, 62.5, 76.8, 73.2]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [879.8, 70.7, 58.4, 55.6]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [881.4, 72.3, 57.6, 54.9]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [892.6, 45, 35.8, 105.1]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [890.7, 45, 35.8, 105.1]},
-        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [722, 52, 137, 91]}
+        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [213, 51, 445, 83]},
+        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 102, 353, 82.5]},
+        {"k": "shape", "name": "Button bg", "fill": "var:blue/750 #0e3eee", "stroke": "", "weight": 0, "radius": 61, "box": [658, 110, 224, 102]},
+        {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [658, 131, 224, 60]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [213, 172, 388, 20]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [213, 172, 204, 20]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [804, 3.6, 63.5, 94.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [804, 20.5, 63.5, 63.5]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [811.1, 27.6, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [812.4, 29, 47.6, 47.6]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [821.7, 3.6, 30, 94]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [820.1, 3.6, 30, 94]},
+        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [677, 13, 114, 76]}
       ]
     },
     "Tasks/Task card / Reward=Coins, Bar=On, State=Done": {
-      "id": "31713:2822", "size": [986, 306],
-      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "id": "31713:2822", "size": [903, 237],
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css; the coin is Onboarding/Coin (assets/home/top-coin.png)",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
-        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/550 #1364ff", "box": [255, 48, 445, 83]},
-        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [264, 122, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [700, 161, 248, 102]},
-        {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 182, 248, 60]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 388, 33]},
-        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [871.2, 62.5, 76.8, 73.2]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [879.8, 70.7, 58.4, 55.6]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [881.4, 72.3, 57.6, 54.9]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [892.6, 45, 35.8, 105.1]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [890.7, 45, 35.8, 105.1]},
-        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [722, 52, 137, 91]}
+        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [213, 51, 445, 83]},
+        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 102, 353, 82.5]},
+        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [658, 110, 224, 102]},
+        {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [658, 131, 224, 60]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [213, 172, 388, 20]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [213, 172, 388, 20]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [804, 3.6, 63.5, 94.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [804, 20.5, 63.5, 63.5]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [811.1, 27.6, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [812.4, 29, 47.6, 47.6]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [821.7, 3.6, 30, 94]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [820.1, 3.6, 30, 94]},
+        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [677, 13, 114, 76]}
       ]
     },
     "Tasks/Task card / Reward=Coins, Bar=Off, State=Play": {
-      "id": "31713:2846", "size": [986, 306],
-      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "id": "31713:2846", "size": [903, 237],
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css; the coin is Onboarding/Coin (assets/home/top-coin.png)",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
-        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/550 #1364ff", "box": [255, 76, 445, 83]},
-        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [264, 150, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 61, "box": [700, 162, 248, 102]},
-        {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 183, 120, 60]},
-        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [871.2, 62.5, 76.8, 73.2]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [879.8, 70.7, 58.4, 55.6]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [881.4, 72.3, 57.6, 54.9]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [892.6, 45, 35.8, 105.1]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [890.7, 45, 35.8, 105.1]},
-        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [722, 52, 137, 91]}
+        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [213, 75, 445, 83]},
+        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 126, 353, 82.5]},
+        {"k": "shape", "name": "Button bg", "fill": "var:blue/750 #0e3eee", "stroke": "", "weight": 0, "radius": 61, "box": [658, 110, 224, 102]},
+        {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [658, 131, 224, 60]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [804, 3.6, 63.5, 94.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [804, 20.5, 63.5, 63.5]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [811.1, 27.6, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [812.4, 29, 47.6, 47.6]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [821.7, 3.6, 30, 94]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [820.1, 3.6, 30, 94]},
+        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [677, 13, 114, 76]}
       ]
     },
     "Tasks/Task card / Reward=Coins, Bar=Off, State=Done": {
-      "id": "31713:2871", "size": [986, 306],
-      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "id": "31713:2871", "size": [903, 237],
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css; the coin is Onboarding/Coin (assets/home/top-coin.png)",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
-        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/550 #1364ff", "box": [255, 76, 445, 83]},
-        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [264, 150, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [700, 162, 248, 102]},
-        {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 183, 248, 60]},
-        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [871.2, 62.5, 76.8, 73.2]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [879.8, 70.7, 58.4, 55.6]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [881.4, 72.3, 57.6, 54.9]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [892.6, 45, 35.8, 105.1]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [890.7, 45, 35.8, 105.1]},
-        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 72, "fill": "var:navy/350 #053183", "box": [722, 52, 137, 91]}
+        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [213, 75, 445, 83]},
+        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 126, 353, 82.5]},
+        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [658, 110, 224, 102]},
+        {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [658, 131, 224, 60]},
+        {"k": "instance", "name": "Coin", "main": "Onboarding/Coin", "props": {}, "box": [804, 3.6, 63.5, 94.6]},
+        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [804, 20.5, 63.5, 63.5]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [811.1, 27.6, 48.2, 48.2]},
+        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [812.4, 29, 47.6, 47.6]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:amber/400 #ea7e00", "box": [821.7, 3.6, 30, 94]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 60, "fill": "var:yellow/100 #ffed26", "box": [820.1, 3.6, 30, 94]},
+        {"k": "text", "name": "Amount", "chars": "30k", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [677, 13, 114, 76]}
       ]
     },
     "Tasks/Task card / Reward=Gem, Bar=On, State=Play": {
-      "id": "31713:2896", "size": [986, 306],
-      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "id": "31713:2896", "size": [903, 237],
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css; the coin is Onboarding/Coin (assets/home/top-coin.png)",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
-        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/550 #1364ff", "box": [255, 48, 445, 83]},
-        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [264, 122, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 61, "box": [700, 161, 248, 102]},
-        {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 182, 120, 60]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 204, 33]},
-        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [746, 17, 40, 157]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [817.9, 59.9, 77.5, 67]}
+        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [213, 51, 445, 83]},
+        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 102, 353, 82.5]},
+        {"k": "shape", "name": "Button bg", "fill": "var:blue/750 #0e3eee", "stroke": "", "weight": 0, "radius": 61, "box": [658, 110, 224, 102]},
+        {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [658, 131, 224, 60]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [213, 172, 388, 20]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [213, 172, 204, 20]},
+        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [692.7, -18.6, 40, 157]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [764.2, 25.1, 77.5, 67]}
       ]
     },
     "Tasks/Task card / Reward=Gem, Bar=On, State=Done": {
-      "id": "31713:2915", "size": [986, 306],
-      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "id": "31713:2915", "size": [903, 237],
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css; the coin is Onboarding/Coin (assets/home/top-coin.png)",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
-        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/550 #1364ff", "box": [255, 48, 445, 83]},
-        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [264, 122, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [700, 161, 248, 102]},
-        {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 182, 248, 60]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [264, 211, 388, 33]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [264, 211, 388, 33]},
-        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [746, 17, 40, 157]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [817.9, 59.9, 77.5, 67]}
+        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [213, 51, 445, 83]},
+        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 102, 353, 82.5]},
+        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [658, 110, 224, 102]},
+        {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [658, 131, 224, 60]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [213, 172, 388, 20]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [213, 172, 388, 20]},
+        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [692.7, -18.6, 40, 157]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [764.2, 25.1, 77.5, 67]}
       ]
     },
     "Tasks/Task card / Reward=Gem, Bar=Off, State=Play": {
-      "id": "31713:2934", "size": [986, 306],
-      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "id": "31713:2934", "size": [903, 237],
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css; the coin is Onboarding/Coin (assets/home/top-coin.png)",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
-        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/550 #1364ff", "box": [255, 76, 445, 83]},
-        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [264, 150, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 61, "box": [700, 162, 248, 102]},
-        {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [771, 183, 120, 60]},
-        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [746, 17, 40, 157]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [817.9, 59.9, 77.5, 67]}
+        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [213, 75, 445, 83]},
+        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 126, 353, 82.5]},
+        {"k": "shape", "name": "Button bg", "fill": "var:blue/750 #0e3eee", "stroke": "", "weight": 0, "radius": 61, "box": [658, 110, 224, 102]},
+        {"k": "text", "name": "Button", "chars": "PLAY", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [658, 131, 224, 60]},
+        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [692.7, -18.6, 40, 157]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [764.2, 25.1, 77.5, 67]}
       ]
     },
     "Tasks/Task card / Reward=Gem, Bar=Off, State=Done": {
-      "id": "31713:2954", "size": [986, 306],
-      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css",
+      "id": "31713:2954", "size": [903, 237],
+      "code": "TaskCard({game, task, where, reward: \"Coins\" | \"Gem\", coins, gems, bar, done}) in app/src/screens/tasks.js (State Done = progress.done, via Card()); .tk-card, .tk-play(.done), .tk-track in app/tasks.css; the coin is Onboarding/Coin (assets/home/top-coin.png)",
       "props": {"Task": "Win 5/10 levels", "Where": "in Domino", "Coins": "30k", "Gems": "1"},
       "layers": [
-        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:blue/550 #1364ff", "box": [255, 76, 445, 83]},
-        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:blue/550 #1364ff", "box": [264, 150, 353, 82.5]},
-        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [700, 162, 248, 102]},
-        {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [700, 183, 248, 60]},
-        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [746, 17, 40, 157]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [817.9, 59.9, 77.5, 67]}
+        {"k": "text", "name": "Task", "chars": "Win 5/10 levels", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:navy/350 #053183", "box": [213, 75, 445, 83]},
+        {"k": "text", "name": "Where", "chars": "in Domino", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:navy/350 #053183", "box": [222, 126, 353, 82.5]},
+        {"k": "shape", "name": "Button bg", "fill": "var:green/450 #04ae32", "stroke": "", "weight": 0, "radius": 61, "box": [658, 110, 224, 102]},
+        {"k": "text", "name": "Button", "chars": "DONE", "font": "Plus Jakarta Sans Bold", "size": 48, "fill": "var:white #ffffff", "box": [658, 131, 224, 60]},
+        {"k": "text", "name": "Amount", "chars": "1", "font": "Baloo Regular", "size": 100, "fill": "var:navy/350 #053183", "box": [692.7, -18.6, 40, 157]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 9.109832763671875, "radius": 0, "box": [764.2, 25.1, 77.5, 67]}
       ]
     },
     "Tasks/Header": {
-      "id": "31719:4127", "size": [1080, 551],
-      "code": "TasksHeader({label, tasks}) in app/src/screens/tasks.js (tasks: Task 1-5, on = progress.dots(); Label 'All tasks done' at 5); .tk-pill, .tk-dot, .tk-tick in app/tasks.css; the picture is assets/tasks/header-tasks.webp",
+      "id": "31719:4127", "size": [956, 580],
+      "code": "TasksHeader({label, tasks}) in app/src/screens/tasks.js (tasks: Task 1-5, on = progress.dots(); Label 'All tasks done' at 5), the top of the Tasks popup; .tk-head, .tk-pic (the picture, faded into the blue as Figma's Fade), .tk-dot, .tk-tick in app/tasks.css; the picture is assets/tasks/header-tasks.webp",
       "props": {"Label": "Finish all tasks", "Task 1": true, "Task 2": false, "Task 3": false, "Task 4": false, "Task 5": false},
       "layers": [
-        {"k": "shape", "name": "bg_body", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1080, 473]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "var:cyan/450 #05b8fa + var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Label", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [64, 449, 533, 81]},
-        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Done fill", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 0, "radius": 41.26166534423828, "box": [648.1, 460.1, 58.5, 58.5]},
-        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [726.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [804.2, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [881.7, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [959.1, 459.9, 58.5, 58.5]},
-        {"k": "shape", "name": "Rectangle", "fill": "var:grey/50 #f5f4f4", "stroke": "", "weight": 0, "radius": 79, "box": [597, 303, 424, 105]},
-        {"k": "text", "name": "+300k", "chars": "+300k", "font": "Plus Jakarta Sans Bold", "size": 60, "fill": "var:navy/350 #053183", "box": [668, 314, 196, 76]},
-        {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [895, 312.5, 76.8, 73.2]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [903.6, 320.7, 58.4, 55.6]},
-        {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [905.2, 322.3, 57.6, 54.9]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:amber/400 #ea7e00", "box": [916.4, 295, 35.8, 105.1]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 72, "fill": "var:yellow/100 #ffed26", "box": [914.5, 295, 35.8, 105.1]},
-        {"k": "text", "name": "Bonus Play", "chars": "Bonus Play", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [72, 287, 490, 113]}
+        {"k": "shape", "name": "bg_body", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 580]},
+        {"k": "shape", "name": "Fade", "fill": "GLINEAR[var:white #ffffff 0, var:white #ffffff 84, var:alpha/white 0% #ffffff@0 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 556]},
+        {"k": "text", "name": "Label", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [35, 490, 533, 81]},
+        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [539, 501.9, 58.5, 58.5]},
+        {"k": "shape", "name": "Done fill", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 0, "radius": 41.26166534423828, "box": [539, 501.9, 58.5, 58.5]},
+        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [617.6, 501.9, 58.5, 58.5]},
+        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [695.1, 501.9, 58.5, 58.5]},
+        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [772.5, 501.9, 58.5, 58.5]},
+        {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [850, 501.9, 58.5, 58.5]},
+        {"k": "text", "name": "Bonus Tasks", "chars": "Bonus Tasks", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [35, 366, 490, 113]}
       ]
     },
     "Money Safe/Gem bar / Gems=5": {
-      "id": "31719:4572", "size": [600, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "id": "31719:4572", "size": [522, 95],
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 126, 66]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 209, 51]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [192.4, 12.8, 74.8, 64.7]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [198, 21, 324, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [205, 21, 177.5, 51]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [169.4, 12.8, 74.8, 64.7]}
       ]
     },
     "Money Safe/Gem bar / Gems=6": {
-      "id": "31719:4581", "size": [600, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "id": "31719:4581", "size": [522, 95],
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 6/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 240, 51]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [192.4, 12.8, 74.8, 64.7]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [198, 21, 324, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [205, 21, 204, 51]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [169.4, 12.8, 74.8, 64.7]}
       ]
     },
     "Money Safe/Gem bar / Gems=7": {
-      "id": "31719:4590", "size": [600, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "id": "31719:4590", "size": [522, 95],
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 7/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [26, 7.5, 123, 66]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 271, 51]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [192.4, 12.8, 74.8, 64.7]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [198, 21, 324, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [205, 21, 230.5, 51]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [169.4, 12.8, 74.8, 64.7]}
       ]
     },
     "Money Safe/Gem bar / Gems=8": {
-      "id": "31719:4599", "size": [600, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "id": "31719:4599", "size": [522, 95],
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 8/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 127, 66]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 302, 51]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [192.4, 12.8, 74.8, 64.7]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [198, 21, 324, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [205, 21, 257, 51]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [169.4, 12.8, 74.8, 64.7]}
       ]
     },
     "Money Safe/Gem bar / Gems=9": {
-      "id": "31719:4608", "size": [600, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "id": "31719:4608", "size": [522, 95],
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 9/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 333, 51]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [192.4, 12.8, 74.8, 64.7]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [198, 21, 324, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [205, 21, 283.5, 51]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [169.4, 12.8, 74.8, 64.7]}
       ]
     },
     "Money Safe/Gem bar / Gems=10": {
-      "id": "31719:4617", "size": [600, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 54 + 31 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "id": "31719:4617", "size": [522, 95],
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 10/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [11, 7.5, 152, 66]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [221, 21, 371, 51]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [228, 21, 364, 51]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [192.4, 12.8, 74.8, 64.7]}
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [198, 21, 324, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [205, 21, 310, 51]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [169.4, 12.8, 74.8, 64.7]}
       ]
     },
     "Money Safe/Header": {
-      "id": "31719:4627", "size": [1080, 551],
-      "code": "SafeHeader({label, gems}) in app/src/screens/tasks.js (Label 'Safe is ready' at 10; GemBar inside); the safe is cut out of the picture (assets/tasks/safe.webp, .tk-safe-pic: lands, then wiggles)",
+      "id": "31719:4627", "size": [956, 580],
+      "code": "SafeHeader({label, gems}) in app/src/screens/tasks.js (Label 'Safe is ready' at 10; GemBar inside), the top of the Money Safe popup; .tk-head (amber/400) in app/tasks.css; the picture is assets/tasks/header-safe.webp",
       "props": {"Label": "Open a safe "},
       "layers": [
-        {"k": "shape", "name": "Rectangle 7396", "fill": "GLINEAR[var:yellow/200 #ffcb10 0, var:amber/200 #faa83e 100]", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, -3, 1080, 456.3]},
-        {"k": "shape", "name": "Rectangle 7296", "fill": "var:cyan/450 #05b8fa + var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [-15, 433, 1113, 118]},
-        {"k": "text", "name": "Label", "chars": "Open a safe ", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [60, 449, 439, 81]},
-        {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [52, 291, 490, 113]},
-        {"k": "instance", "name": "Gem bar", "main": "Gems=5", "props": {"Gems": "5"}, "box": [440, 445, 600, 95]},
-        {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [464, 452.5, 126, 66]},
-        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [661, 466, 371, 51]},
-        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [668, 466, 209, 51]},
-        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [632.4, 457.8, 74.8, 64.7]}
+        {"k": "shape", "name": "bg_body", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 580]},
+        {"k": "text", "name": "Label", "chars": "Open a safe ", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [58, 477, 439, 81]},
+        {"k": "text", "name": "Money Safe", "chars": "Money Safe", "font": "Baloo Regular", "size": 72, "fill": "var:white #ffffff", "box": [49, 366, 490, 113]},
+        {"k": "instance", "name": "Gem bar", "main": "Gems=5", "props": {"Gems": "5"}, "box": [375, 477, 522, 95]},
+        {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [399, 484.5, 126, 66]},
+        {"k": "instance", "name": "Bar track", "main": "Part=Track", "props": {"Part": "Track"}, "box": [573, 498, 324, 51]},
+        {"k": "instance", "name": "Bar fill", "main": "Part=Fill", "props": {"Part": "Fill"}, "box": [580, 498, 177.5, 51]},
+        {"k": "shape", "name": "Vector 1972", "fill": "", "stroke": "var:black #000000", "weight": 8.798380851745605, "radius": 0, "box": [544.4, 489.8, 74.8, 64.7]}
       ]
     },
     "Home/Progress bar / Part=Track": {
@@ -1164,7 +1160,7 @@
     },
     "Tasks/Progress bar / Part=Track": {
       "id": "31753:3377", "size": [388, 33],
-      "code": "the task card bar, in TaskCard() (app/src/screens/tasks.js): .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-450)",
+      "code": "the task card bar, in TaskCard() (app/src/screens/tasks.js): .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-550)",
       "props": {},
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:grey/200 #b9b9b9", "stroke": "", "weight": 0, "radius": 45, "box": [0, 0, 388, 33]}
@@ -1172,10 +1168,10 @@
     },
     "Tasks/Progress bar / Part=Fill": {
       "id": "31753:3378", "size": [204, 33],
-      "code": "the task card bar, in TaskCard() (app/src/screens/tasks.js): .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-450)",
+      "code": "the task card bar, in TaskCard() (app/src/screens/tasks.js): .tk-track (Track) and .tk-track i (Fill) in app/tasks.css, colours var(--p-grey-200), var(--p-blue-550)",
       "props": {},
       "layers": [
-        {"k": "shape", "name": "(itself)", "fill": "var:blue/450 #5487de", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 204, 33]}
+        {"k": "shape", "name": "(itself)", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 0, 204, 33]}
       ]
     },
     "Money Safe/Progress bar / Part=Track": {

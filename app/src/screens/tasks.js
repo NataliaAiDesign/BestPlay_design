@@ -1,54 +1,54 @@
-/* Tasks ("Bonus Play") and the Money Safe, from the Figma design (file "test", page "Home · Components and screen", section
-   "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header (Task 1-5 turn the ticks on), Money Safe/Header with
-   its Gem bar (Gems 5-10); three states of each (none, 2, all done) in the section of screens next to it, from the designer's frames "tasks" and "money
-   safe"). Tasks opens over the Home from its Tasks tab, the Money Safe at #/safe (their tiles are on the new Home, in Figma only);
-   Back, in the top-left corner, is the Home.
+/* Tasks ("Bonus Tasks") and the Money Safe, popups over the Home, from the Figma design (file "test", page "Home · Components and screen",
+   section "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header (Task 1-5 turn the ticks on), Money
+   Safe/Header with its Gem bar (Gems 5-10); three states of each (none, 2, all done) in the frames on the page, each the Home as the app
+   shows it now (Current UI/Home screen) under Onboarding/Dim, the card and Close x, from the designer's frames "rules" and "rules2").
+   Tasks opens at #/tasks, the Money Safe at #/safe (their tiles are on the new Home, in Figma only): the routes are popups (pop, main.js
+   and core/nav.js), so the Home stays where it is under the dim. Close x under the card, a tap beside it or Escape puts it away.
 
-   They are the same screen in two colours: a header picture with the title (HeadTitle, as on Events), the band under it (Band) with what
-   the list adds up to, and five task cards that scroll under the band: the game's icon, the task, how far it is (a bar, when it counts
-   levels), the reward and PLAY. Tasks pays coins and counts finished tasks in five dots, with +300k for all of them; the Money Safe pays
-   gems towards opening the safe, 5 of 10. tasks.css says how it is sized (Figma pixels, 1080 wide). When the screen is in place the cards
-   come up and fade in one after another, as on Events; the header and the band stay still, but for the Money Safe's safe (its own
-   picture, cut out of the header's): it lands with a little squash, then wiggles every few seconds (tasks.css).
+   They are the same popup in two colours: the card (956 wide, as tall as 1885 when the screen has room), its top (the picture, the title
+   (HeadTitle, as on Events), what the list adds up to) and five task cards that scroll under the top: the game's icon, the task, how far
+   it is (a bar, when it counts levels), the reward and PLAY. Tasks pays coins and counts finished tasks in five dots; the Money Safe pays
+   gems towards opening the safe, 5 of 10. tasks.css says how it is sized (Figma pixels, 1080 wide). The card grows in (Grow from), then
+   the cards come up and fade in one after another, as on Events.
 
    The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress`, core/progress.js). Figma keeps
    three states of each (none done, two done, all done); the app starts where the Home's design is (3 of 5, 9 of 10) and draws every step: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
-   on Tasks a dot gets its tick for each, and when the five are done the band says so; on the Money Safe each task
-   is one more gem, 6/10 up to 10/10, the bar growing to the end, and then the band says the safe is ready. The debug dashboard ("i")
+   on Tasks a dot gets its tick for each, and when the five are done the top says so; on the Money Safe each task
+   is one more gem, 6/10 up to 10/10, the bar growing to the end, and then the top says the safe is ready. The debug dashboard ("i")
    jumps to any of them (tasksFeature below). */
-import { html, useRef } from "../../vendor/htm-preact.js";
-import { press, useEntered, BackButton } from "../ui/kit.js";
+import { html, useRef, useEffect } from "../../vendor/htm-preact.js";
+import { press, useEntered } from "../ui/kit.js";
 import { useUp, Roll } from "../ui/motion.js";
 import { toast } from "../ui/toast.js";
-import { HeadTitle, Band } from "../ui/screen-head.js";
+import { HeadTitle } from "../ui/screen-head.js";
 import { useStore } from "../core/store.js";
 import { progress, TASKS, GEMS } from "../core/progress.js";
 import { debug } from "../core/debug.js";
 
 const A = (f) => "assets/tasks/" + f;
-// the coin of the rewards (Figma "icon_coin": the gold coin with its "c"), and the gem (the picture over its black edge)
-const Coin = ({ style }) => html`<img class="f" style=${style} src=${A("coin.svg")} alt="" />`;
+// the coin of the rewards (Figma "Onboarding/Coin", the Home's coin), and the gem (the picture over its black edge)
+const Coin = ({ style }) => html`<img class="f tk-coin" style=${style} src="assets/home/top-coin.png" alt="" />`;
 const Gem = ({ style }) => html`<span class="f tk-gem" style=${style}><img src=${A("gem-edge.svg")} alt="" /><img src=${A("gem.webp")} alt="" /></span>`;
 
-/* the five tasks of each screen as the design has them: the game's icon, the task, where, the bar (levels done, of 10) when it counts
-   levels, the reward, and whether its words are the darker ones (the first two cards are written darker than the rest in the design) */
+/* the five tasks of each popup as the design has them: the game's icon, the task, where, the bar (levels done, of 10) when it counts
+   levels, and the reward */
 const task = (game, what, where, reward, more = {}) => ({ game, what, where, reward, ...more });
 const SCREENS = {
   tasks: {
-    cls: "tk-tasks", first: 617, unit: "coins",
+    cls: "tk-tasks", name: "Bonus Tasks", unit: "coins",
     list: [
-      task("domino", "Win 5/10 levels", "Domino", "30k", { bar: 5, dark: true }),
-      task("block", "Win 5/10 levels", "Block Blitz", "50k", { bar: 5, dark: true }),
+      task("domino", "Win 5/10 levels", "Domino", "30k", { bar: 5 }),
+      task("block", "Win 5/10 levels", "Block Blitz", "50k", { bar: 5 }),
       task("water", "Win 1 game", "Water Sort", "30k"),
       task("connect", "Use 1 bonus roll", "Domino", "30k"),
       task("domino", "Win 5/10 levels", "Domino", "30k", { bar: 5 }),
     ],
   },
   safe: {
-    cls: "tk-safe", first: 621, unit: "gem",
+    cls: "tk-safe", name: "Money Safe", unit: "gem",
     list: [
-      task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true }),
-      task("block", "Win 5/10 levels", "Domino", "1", { bar: 5, dark: true }),
+      task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5 }),
+      task("block", "Win 5/10 levels", "Domino", "1", { bar: 5 }),
       task("water", "Win 1 game", "Water Sort", "1"),
       task("connect", "Use 1 bonus roll", "Domino", "1"),
       task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5 }),
@@ -79,24 +79,25 @@ export function tasksFeature() {
 
 const noop = () => {};
 
-/** a task (Figma "Tasks/Task card"): the game's icon (game), the task and where (Figma Task, Where), the bar when it counts levels (Bar:
-    fill is the Fill's width of the Track's 388; full when done), the reward (Reward = Coins or Gem, with Coins or Gems) and PLAY, or DONE
-    in green once it is done (State). dark: the darker words of the first two cards. i is its place in the entrance */
+/** a task (Figma "Tasks/Task card", 903 x 237): the game's icon (game), the task and where (Figma Task, Where), the bar when it counts levels
+    (Bar: fill is the Fill's width of the Track's 388; full when done), the reward (Reward = Coins or Gem, with Coins or Gems) and PLAY,
+    or DONE in green once it is done (State). i is its place in the entrance */
 export function TaskCard({ game = "domino", task = "Win 5/10 levels", where = "in Domino", reward = "Coins", coins = "30k", gems = "1",
-  bar = true, fill = 204, done = false, dark = false, i = 0, label = "", onPlay = noop }) {
+  bar = true, fill = 204, done = false, i = 0, label = "", onPlay = noop }) {
   const track = useUp(done ? 388 : fill);   // the bar steps forward: its Track glows (Bar glow)
-  return html`<section class=${"tk-card enter" + (dark ? " dark" : "") + (done ? " done" : "")} style=${`--i:${i}`}>
-    <img class="f tk-icon" style="--x:26;--y:42;--w:208;--h:208" src=${A(`game-${game}.webp`)} alt="" />
-    <p class="t tk-task" style=${`--x:255;--y:${bar ? 49 : 78}`}>${task}</p>
-    <p class="t tk-where" style=${`--x:264;--y:${bar ? 123 : 152};--fs:48`}>${where}</p>
-    ${bar && html`<span ref=${track} class="f tk-track" style="--x:264;--y:212;--w:388;--h:33"><i style=${`width:${done ? 100 : (fill / 388) * 100}%`}></i></span>`}
+  const dy = bar ? 0 : 24;                  // no bar: the words sit lower, in the middle of the card
+  return html`<section class=${"tk-card enter" + (done ? " done" : "")} style=${`--i:${i}`}>
+    <img class="f tk-icon" style="--x:32;--y:44;--w:148;--h:148" src=${A(`game-${game}.webp`)} alt="" />
+    <p class="t tk-task" style=${`--x:213;--y:${51 + dy};--fs:48`}>${task}</p>
+    <p class="t tk-where" style=${`--x:222;--y:${102 + dy};--fs:42`}>${where}</p>
+    ${bar && html`<span ref=${track} class="f tk-track" style="--x:213;--y:172;--w:388;--h:20"><i style=${`width:${done ? 100 : (fill / 388) * 100}%`}></i></span>`}
     ${reward === "Coins"
-      ? html`<span class="t tk-reward" style="--x:722;--y:52;--fs:72">${coins}</span><${Coin} style="--x:871.2;--y:42;--w:76.8;--h:105.1" />`
-      : html`<span class="t tk-one" style="--x:746;--y:49;--fs:100">${gems}</span><${Gem} style="--x:813.4;--y:50.8;--w:87.7;--h:87.7" />`}
+      ? html`<span class="t tk-reward" style="--x:677;--y:13;--fs:60">${coins}</span><${Coin} style="--x:804;--y:3.6;--w:63.5;--h:94.6" />`
+      : html`<span class="t tk-one" style="--x:692.7;--y:14;--fs:100">${gems}</span><${Gem} style="--x:759.7;--y:16;--w:87.7;--h:87.7" />`}
     ${done
-      ? html`<p class="f tk-play done" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label ? label + " Done." : null}><span class="t c" style="--x:0;--y:21;--w:248;--fs:48">DONE</span></p>`
-      : html`<button class="hm-btn f tk-play" style="--x:700;--y:162;--w:248;--h:102" aria-label=${label ? label + " Play." : null} onClick=${press(onPlay)}>
-      <span class="t c" style="--x:0;--y:21;--w:248;--fs:48">PLAY</span>
+      ? html`<p class="f tk-play done" style="--x:658;--y:110;--w:224;--h:102" aria-label=${label ? label + " Done." : null}><span class="t c" style="--x:0;--y:21;--w:224;--fs:48">DONE</span></p>`
+      : html`<button class="hm-btn f tk-play" style="--x:658;--y:110;--w:224;--h:102" aria-label=${label ? label + " Play." : null} onClick=${press(onPlay)}>
+      <span class="t c" style="--x:0;--y:21;--w:224;--fs:48">PLAY</span>
     </button>`}
   </section>`;
 }
@@ -107,73 +108,83 @@ function Card({ t, i, kind }) {
   const what = done && t.bar ? t.what.replace(`${t.bar}/10`, "10/10") : t.what;
   const label = `${what} in ${t.where}${t.bar && !done ? `, ${t.bar} of 10 done` : ""}. Reward: ${t.reward} ${SCREENS[kind].unit}.`;
   return html`<${TaskCard} game=${t.game} task=${what} where=${"in " + t.where} reward=${kind === "tasks" ? "Coins" : "Gem"} coins=${t.reward} gems=${t.reward}
-    bar=${!!t.bar} done=${done} dark=${!!t.dark} i=${i} label=${label} onPlay=${() => play(kind, i)} />`;
+    bar=${!!t.bar} done=${done} i=${i} label=${label} onPlay=${() => play(kind, i)} />`;
 }
 
-/** the top of Tasks (Figma "Tasks/Header"): the picture with Bonus Play, +300k on a light pill, and the band with Label and the five dots,
-    a tick on each task done (Figma Task 1 to Task 5: tasks, five on or off) */
+/** the top of the Tasks popup (Figma "Tasks/Header", 956 x 580): the picture fading into the card's blue (Figma's mask, Fade), Bonus
+    Tasks, Label and the five dots, a tick on each task done (Figma Task 1 to Task 5: tasks, five on or off) */
 export function TasksHeader({ label = "Finish all tasks", tasks = [true, false, false, false, false] }) {
   const n = tasks.filter(Boolean).length;
   return html`<div class="tk-head">
-    <img class="f" style="--x:0;--y:0;--w:1080;--h:529" src=${A("header-tasks.webp")} alt="" />
-    <${HeadTitle} lines=${["Bonus Play"]} at=${[72, 287, 490]} />
-    <div class="f tk-pill" style="--x:597;--y:303;--w:424;--h:105"></div>
-    <span class="t r tk-pill-text" style="--x:0;--y:313;--w:864;--fs:60">+300k</span>
-    <${Coin} style="--x:895;--y:295;--w:76.8;--h:105.1" />
-    <${Band}><p class="t" style="--x:79;--y:16;--w:533;--fs:48">${label}</p><//>
+    <img class="f tk-pic" style="--x:0;--y:0;--w:956;--h:505" src=${A("header-tasks.webp")} alt="" />
+    <${HeadTitle} lines=${["Bonus Tasks"]} at=${[35, 366, 490]} />
+    <p class="t tk-label" style="--x:35;--y:490;--w:533;--fs:48">${label}</p>
     <div class="tk-dots" role="img" aria-label=${`${n} of 5 tasks done`}>
-      ${[648.1, 726.7, 804.2, 881.6, 959.1].map((x, i) => tasks[i]
-        ? html`<span class="f tk-dot done" key=${"d" + i} style=${`--x:${x};--y:459.8;--w:58.5;--h:58.6`}></span>
-          <img class="f tk-tick" key=${"c" + i} style=${`--x:${x - 1.1};--y:459;--w:60.7;--h:60.7`} src=${A("check.webp")} alt="" />`
-        : html`<span class="f tk-dot" key=${"d" + i} style=${`--x:${x};--y:459.8;--w:58.6;--h:58.6`}></span>`)}
+      ${[539, 617.6, 695.1, 772.5, 850].map((x, i) => tasks[i]
+        ? html`<span class="f tk-dot done" key=${"d" + i} style=${`--x:${x};--y:501.9;--w:58.5;--h:58.5`}></span>
+          <img class="f tk-tick" key=${"c" + i} style=${`--x:${x - 1.1};--y:500.8;--w:60.7;--h:60.7`} src=${A("check.webp")} alt="" />`
+        : html`<span class="f tk-dot" key=${"d" + i} style=${`--x:${x};--y:501.9;--w:58.5;--h:58.5`}></span>`)}
     </div>
   </div>`;
 }
 
-/** the gems towards opening the safe (Figma "Money Safe/Gem bar", Gems = 5 to 10, 600 x 95): the count, and the bar (Figma "Money
-    Safe/Progress bar": the Track, and the Fill 54 + 31 x gems long, 209 at 5 and 364 at 10) under the gem */
+/** the gems towards opening the safe (Figma "Money Safe/Gem bar", Gems = 5 to 10, 522 x 95): the count, the gem and the bar (Figma "Money
+    Safe/Progress bar": the Track 324 long, and the Fill 45 + 26.5 x gems long, 177.5 at 5 and 310 at 10) */
 export function GemBar({ gems = 5, x = 0, y = 0 }) {
   const track = useUp(gems);   // a gem more: the Track glows (Bar glow) and the count rolls (Roll)
-  return html`<div class="f" style=${`--x:${x};--y:${y};--w:600;--h:95`} role="img" aria-label=${`${gems} of 10 gems to open the safe`}>
+  return html`<div class="f" style=${`--x:${x};--y:${y};--w:522;--h:95`} role="img" aria-label=${`${gems} of 10 gems to open the safe`}>
   <p class="t c tk-of" style="--x:-13;--y:4;--w:200;--fs:52"><${Roll} value=${`${gems}/10`} /></p>
-  <span ref=${track} class="f tk-safe-track" style="--x:221;--y:21;--w:371;--h:51"></span>
-  <span class="f tk-safe-fill" style=${`--x:228;--y:21;--w:${54 + 31 * gems};--h:51`}></span>
-  <${Gem} style="--x:188;--y:4;--w:84.7;--h:84.7" />
+  <span ref=${track} class="f tk-safe-track" style="--x:198;--y:21;--w:324;--h:51"></span>
+  <span class="f tk-safe-fill" style=${`--x:205;--y:21;--w:${45 + 26.5 * gems};--h:51`}></span>
+  <${Gem} style="--x:165;--y:4;--w:84.7;--h:84.7" />
 </div>`;
 }
 
-/** the top of the Money Safe (Figma "Money Safe/Header"): the picture with Money Safe, the safe (its own picture: it lands, then wiggles),
-    and the band with Label and the Gem bar */
+/** the top of the Money Safe popup (Figma "Money Safe/Header", 956 x 580): the safe and its money on the card's orange, Money Safe,
+    Label and the Gem bar */
 export const SafeHeader = ({ label = "Open a safe", gems = 5 }) => html`<div class="tk-head">
-  <img class="f" style="--x:0;--y:0;--w:1080;--h:551" src=${A("header-safe.webp")} alt="" />
-  <${HeadTitle} lines=${["Money Safe"]} at=${[52, 291, 490]} />
-  <img class="f tk-safe-pic" style="--x:612;--y:129;--w:309;--h:344" src=${A("safe.webp")} alt="" />
-  <${Band}><p class="t" style="--x:75;--y:16;--w:439;--fs:48">${label}</p><//>
-  <${GemBar} gems=${gems} x=${440} y=${445} />
+  <img class="f" style="--x:0;--y:0;--w:956;--h:540" src=${A("header-safe.webp")} alt="" />
+  <${HeadTitle} lines=${["Money Safe"]} at=${[49, 366, 490]} />
+  <p class="t tk-label" style="--x:58;--y:477;--w:439;--fs:48">${label}</p>
+  <${GemBar} gems=${gems} x=${375} y=${477} />
 </div>`;
 
-function TaskList({ kind, nav, header }) {
+/** the popup (Figma's frames: Onboarding/Dim over the Home, the card, Close x under it): its top and the five tasks, which scroll under
+    the top when the card is shorter than they are. Close x, a tap beside the card or Escape puts it away (back: the Home) */
+export function TaskPopup({ kind, nav, header }) {
   const s = SCREENS[kind];
-  const root = useRef(null);
+  const root = useRef(null), host = useRef(null);
   const ready = useEntered(root);
-  return html`<section class=${`screen fig tk ${s.cls}` + (ready ? " go" : "")} ref=${root}>
-    ${header}
-    <div class="tk-list" style=${`--first:${s.first}`}>
-      ${s.list.map((t, i) => html`<${Card} t=${t} i=${i} kind=${kind} />`)}
-    </div>
-    <${BackButton} nav=${nav} />
-  </section>`;
+  const close = () => nav && nav.back();
+  useEffect(() => {
+    if (host.current && document.hasFocus()) host.current.focus({ preventScroll: true });
+    const esc = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, []);
+  const beside = (e) => { if (e.target === host.current || e.target === root.current) close(); };
+  return html`<div class="tk-pop" ref=${host} tabindex="-1" role="dialog" aria-modal="true" aria-label=${s.name} onClick=${beside}>
+    <section class=${`screen fig tk tk-popup ${s.cls}` + (ready ? " go" : "")} ref=${root}>
+      <div class="tk-sheet">
+        ${header}
+        <div class="tk-list">
+          ${s.list.map((t, i) => html`<${Card} t=${t} i=${i} kind=${kind} />`)}
+        </div>
+      </div>
+      <button class="tk-close" onClick=${press(close)}>Close x</button>
+    </section>
+  </div>`;
 }
 
 export function Tasks({ nav }) {
   useStore(progress);
   const n = progress.dots();
-  return html`<${TaskList} kind="tasks" nav=${nav}
+  return html`<${TaskPopup} kind="tasks" nav=${nav}
     header=${html`<${TasksHeader} label=${n === TASKS ? "All tasks done" : "Finish all tasks"} tasks=${[0, 1, 2, 3, 4].map((i) => i < n)} />`} />`;
 }
 
 export function Safe({ nav }) {
   useStore(progress);
   const gems = progress.gems();
-  return html`<${TaskList} kind="safe" nav=${nav} header=${html`<${SafeHeader} label=${gems === GEMS ? "Safe is ready" : "Open a safe"} gems=${gems} />`} />`;
+  return html`<${TaskPopup} kind="safe" nav=${nav} header=${html`<${SafeHeader} label=${gems === GEMS ? "Safe is ready" : "Open a safe"} gems=${gems} />`} />`;
 }

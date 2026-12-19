@@ -71,7 +71,7 @@ export function useEntered(ref) {
       if (!moving()) { set(true); return; }
       let done = false;
       const go = () => { if (!done) { done = true; set(true); } };
-      const end = (e) => { if (e.target === layer && e.propertyName === "transform") go(); };
+      const end = (e) => { if (e.target === layer && (e.propertyName === "transform" || e.propertyName === "opacity")) go(); };   // a popup's layer fades
       layer.addEventListener("transitionend", end);
       const late = setTimeout(go, 650);   // the slide is 0.4 s; never wait longer than this
       stop = () => { done = true; layer.removeEventListener("transitionend", end); clearTimeout(late); };

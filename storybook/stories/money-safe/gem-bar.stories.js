@@ -6,17 +6,17 @@ export default {
   title: "Money Safe/Gem bar",
   parameters: {
     ...docs(
-      "The gems towards opening the safe, on the Money Safe's band: the count and the bar (Money Safe/Progress bar: the Track at full " +
-        "length, the Fill 54 + 31 x gems long) under the gem. A small component of its own inside Money Safe/Header, so the header is not " +
-        "copied once per count.",
+      "The gems towards opening the safe, on the Money Safe popup's top: the count, the gem and the bar (Money Safe/Progress bar: the " +
+        "Track at full length, 324, the Fill 45 + 26.5 x gems long). A small component of its own inside Money Safe/Header, so the header " +
+        "is not copied once per count.",
       ["Money Safe/Gem bar", "Money Safe/Progress bar"],
     ),
     screen: "tk fig tk-safe",
-    stage: { w: 600, h: 95 },
+    stage: { w: 522, h: 95 },
   },
   argTypes: { gems: { name: "Gems", control: { type: "range", min: 5, max: 10, step: 1 } } },
   args: { gems: 5 },
-  render: (a) => html`<div class="band sb-band"></div><${GemBar} ...${a} />`,
+  render: (a) => html`<div class="f" style="--x:0;--y:0;--w:522;--h:95;background:var(--p-amber-400)"></div><${GemBar} ...${a} />`,
 };
 
 export const Gems5 = { name: "Gems=5" };

@@ -69,6 +69,11 @@ h1, h2, h3, p { margin: 0; }
 .layer.leave { transform: translateX(100%); }
 .layer.hide { visibility: hidden; transition: none; }
 .layer.drag { transition: none; }
+/* a popup's layer (a route with pop: Tasks, the Money Safe, core/nav.js): no background of its own, it fades in over the screen under
+   it, which stays where it is; the popup brings its own dim */
+.layer.pop { background: none; transform: none; opacity: 0; transition: opacity .25s ease-out; }
+.layer.pop.on { opacity: 1; }
+.layer.pop.leave { transform: none; opacity: 0; }
 .screen { position: absolute; inset: 0; }
 .scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .scroll::-webkit-scrollbar { display: none; }

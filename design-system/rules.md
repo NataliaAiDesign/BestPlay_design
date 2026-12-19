@@ -72,8 +72,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   in the light blue `blue/50`. It is a service of its own, apart from the other popups, and the surveys will use its look too.
 - **In the app** the palette is `app/palette.css` (`--p-navy-350`, …, each named after the variable's WEB code syntax), and the screens
   use it directly, as their layers do in Figma: a layer filled with `blue/550` is `var(--p-blue-550)`. No colour names of a screen's own
-  (a custom property for a colour is only a setting that changes: `--s-band`, the band's colour on each screen, or a leaderboard row's
-  `--bg` by kind). A stylesheet never writes a hex for a UI colour.
+  (a custom property for a colour is only a setting that changes: a leaderboard row's `--bg` by kind). A stylesheet never writes a hex for a UI colour.
 
 ## Type
 

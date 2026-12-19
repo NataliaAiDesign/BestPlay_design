@@ -14,7 +14,10 @@
    In a frame (the website's Flows tab frames the app once per flow, every flow on one page) the app adds no history entries. A frame's
    history is the page's: an entry the app pushed sits among the page's own and the other frames', so a step back could land on one of
    theirs (the website jumped to its first flow, the onboarding, when Back in the Help's chat landed on the page's #onboarding), and the
-   page's own Back stepped the app. There, go, back and home rewrite the one entry the app has: its trail says what back and home reach. */
+   page's own Back stepped the app. There, go, back and home rewrite the one entry the app has: its trail says what back and home reach.
+
+   A route with pop: true is a popup (Tasks, the Money Safe): its layer has no background of its own and fades in over the screen under
+   it, which stays where it is (not slid aside or darkened: the popup's dim covers it). */
 import { html, render } from "../../vendor/htm-preact.js";
 import { isIOS, installed } from "./platform.js";
 import { createStore } from "./store.js";
@@ -62,17 +65,18 @@ export function createNav(layersEl, routes) {
 
   function mount(entry, cls) {
     const el = document.createElement("div");
-    el.className = "layer " + cls;
+    el.className = "layer " + cls + (entry.route.pop ? " pop" : "");
     layersEl.appendChild(el);
     render(html`<${entry.route.screen} params=${entry.params} nav=${api} />`, el);
     return { ...entry, el };
   }
   function destroy(l) { render(null, l.el); l.el.remove(); }
-  // only the layer under the top one needs to be there to slide back to; the rest are hidden
+  // only the layer under the top one needs to be there to slide back to; the rest are hidden. Under a popup it stays where it is
   function settle() {
+    const pop = layers.length > 0 && !!layers[layers.length - 1].route.pop;
     layers.forEach((l, i) => {
       l.el.classList.toggle("hide", i < layers.length - 2);
-      l.el.classList.toggle("under", i === layers.length - 2);
+      l.el.classList.toggle("under", i === layers.length - 2 && !pop);
     });
   }
 
@@ -113,7 +117,7 @@ export function createNav(layersEl, routes) {
     let x0 = 0, dx = 0, on = false, top, below;
     const w = () => layersEl.clientWidth;
     edge.addEventListener("touchstart", (e) => {
-      if (layers.length < 2) return;
+      if (layers.length < 2 || layers[layers.length - 1].route.pop) return;   // a popup is put away by its own Close
       x0 = e.touches[0].clientX; dx = 0; on = true;
       top = layers[layers.length - 1].el; below = layers[layers.length - 2].el; top.classList.add("drag"); below.classList.add("drag");
     }, { passive: true });
