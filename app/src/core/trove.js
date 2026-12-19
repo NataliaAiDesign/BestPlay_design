@@ -1,14 +1,14 @@
 /* The $4,000 Treasure Trove, the event: a small state machine. The page (screens/trove.js) and the popups (screens/trove-popups.js) only
-   draw what it says and call its actions. Figma: page "Home · Components and screen", section "Treasure Trove flow" (Trove 1 to Trove 15)
-   and its components (section "Treasure Trove flow components": Trove/Info, Trove/Share block, Trove/Popup, Trove/Qualification,
-   Trove/Prize, Trove/Bell, Trove/Page).
+   draw what it says and call its actions. Figma: page "Home · Components and screen", the frames Trove 1 to Trove 15
+   and their components, loose on the page (Trove/Page, Trove/Info, Trove/Share block, Trove/Qualification, Trove/Popup card,
+   Trove/To win, Trove/Prize, Trove/Bell, Trove/Claim); the popups are screens built from them.
 
    The player collects emeralds from the Emerald Box and by playing the games on the Trove page; 2000 of them (GOAL) qualify for the
    event (before that the page shows "Qualifying Emeralds" and the emerald bar). When it ends, the $4,000 (PRIZE) is shared out by the
    emeralds: the player's share is PRIZE x their emeralds / everyone's. Everyone else keeps collecting all the time (RATE a second), so
    while the player is away their share drops, and a box or a game puts it up again:
 
-     - the first time the player taps the event (its banner on the Home, its card on Events: ask()), the intro comes up before its page
+     - the first time the player taps the event (in the Home's head, its card on Events: ask()), the intro comes up before its page
        (popup "intro": the event, To win $4,000 you need to qualify!, "Start collecting Emeralds" and the bar at 0). Go to Event opens
        the page; Close x or a tap beside it leaves the player where they were, and the next tap opens the page.
      - the Emerald Box (open()): two boxes (BOXES) to open, each a rewarded video (video "box", VIDEO_MS), then its emeralds (BOX_GAIN)
@@ -30,8 +30,8 @@
        qualified, Oh no ("missed", Okay; "notify" with notifications off: Notify me!, with the bell). Claim! (claim()) shows the prize
        over the Home and flies it to Cash out (the popups' layer calls claimed() when it has landed; the cash-out's wallet,
        core/cashout.js, gets it). Then the event has ended (phase "ended", Figma Trove 15), the prize collected (or Oh no's Okay or
-       Notify me tapped), and the next one is not ready yet: the Home's banner says Event Ended, its title with no timer and no emerald
-       bar, and opens the Previous rewards page (/trove/rewards), which has the one that ended (previous), its header saying Event
+       Notify me tapped), and the next one is not ready yet: the Home's head says Event Ended, beside its title with no timer,
+       and opens the Previous rewards page (/trove/rewards), which has the one that ended (previous), its header saying Event
        Ended with the player's share. When the next event starts (begin(): the debug menu, until a server says so) it is at 0.
 
      on:        the event is live (in the app for every player, from its start; on the website in the Trove flow)
@@ -247,7 +247,7 @@ export const trove = {
     emit();
   },
 
-  /** the event tapped (its banner on the Home, its card on Events): the first time, the intro comes up, and true (Go to Event then
+  /** the event tapped (in the Home's head, its card on Events): the first time, the intro comes up, and true (Go to Event then
       opens the page); false: the page opens now */
   ask() {
     const s = S;
@@ -278,7 +278,7 @@ export const trove = {
   /** notifications on or off (the debug menu): which Oh no the player gets */
   setNotify(on) { S.notify = on; if (S.popup === "missed" || S.popup === "notify") S.popup = resultOf(S); emit(); },
 
-  /** the next event starts (the debug menu), from 0: the banner has its title's timer and the emerald bar again */
+  /** the next event starts (the debug menu), from 0: the Home's head has its title's timer again */
   begin() { const s = S; if (s.phase !== "ended") return; s.phase = "on"; s.scenario = "none"; s.t0 = Date.now(); emit(); },
   /** the event ends: its result on the Home */
   end() { const s = S; if (s.phase !== "on" || s.playing || s.video) return; s.phase = "over"; s.busy = false; s.gain = 0; s.popup = resultOf(s); emit(); },

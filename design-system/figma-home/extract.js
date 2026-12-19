@@ -3,7 +3,7 @@
    two can be compared with `python3 tools/figma_home_sync.py diff <saved result>`.  Nothing is changed in the file.
    SECTIONS are "Home components", "Events and Leaderboard components", "Events, Treasure Trove, Tasks and Money Safe components" and
    the page PAGE itself, whose loose components are the Treasure Trove flow's (Trove/Page, Trove/Info, Trove/Share block,
-   Trove/Trend, Trove/Qualification, Trove/Popup card, Trove/Popup, Trove/To win, Trove/Bell, Trove/Prize, Trove/Claim: their section is gone),
+   Trove/Trend, Trove/Qualification, Trove/Popup card, Trove/To win, Trove/Bell, Trove/Prize, Trove/Claim: their section is gone),
    on the page PAGE, "Roulette components" on the page "Home - Roulette",
    "Referral components" on the page "Engage · Referral flow", "Help components" on the page "Home - Help", "First cash out
    components" on the page "Home - First cash out new", and the page "Home - First cash out current" itself, whose components sit

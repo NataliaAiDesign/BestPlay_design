@@ -4,7 +4,7 @@
    once qualified, the Emerald Box and the games, on the dark green of the page (teal/600). */
 .screen.tt { --u: calc(100cqw / 1080); background: var(--p-teal-600); color: var(--p-white); }
 
-/* the event's title (Figma "Trove/Title", ui/trove-title.js), on the Home's event banner, the Events August card and the Trove header:
+/* the event's title (Figma "Trove/Title", ui/trove-title.js), on the Home's event head, the Events August card and the Trove header:
    Win the $4,000 Prize in Baloo, yellow/100 with Figma's 8 px navy/600 stroke outside the letters (a stroke twice as wide, under the
    fill), and the timer beside Prize: the clock and the time, white, on Prize's baseline */
 .trt { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(395 * var(--u)); height: calc(272.8 * var(--u)); color: var(--p-white); }
@@ -18,7 +18,7 @@
 .trt .trt-share { display: flex; align-items: baseline; }
 .trt .trt-share > span { font-size: calc(var(--fs) * var(--u)); }
 
-/* the event on the Home's event banner and the Events August card, which show the same pictures: its emerald bar (Figma "Trove/Emerald bar",
+/* the event on the Events August card, with the Home's event head's forest: its emerald bar (Figma "Trove/Emerald bar",
    ui/emerald-bar.js) and its mystery box, which hops now and then once the screen is in place (.go): a crouch, up, down with a squash, a
    little bounce, then still. First at 2.5s, then every 6.2s: 1.2s of motion and 5s of rest. None once the event has ended (.still: its
    result up, or dealt with, Figma Trove 15), none with reduced motion. */
@@ -55,18 +55,20 @@
 .tt-amt { display: flex; align-items: baseline; }
 .tt-amt span { font-size: calc(var(--fs) * var(--u)); line-height: 1.57; }
 
-/* Grow your share (Figma "Trove/Share block", 853 x 299): a column, centred, 8 apart. You collected (Medium 36, cyan/200); the emerald
-   (95 x 80) and the player's number (Baloo 100, .trv-num), 20 apart; the pill (alpha/black 25%, rounded 60, 18 and 40 in, 12 between):
-   of, what all players have collected (Bold 36, white), collected by all players */
+/* Grow your share (Figma "Trove/Share block", 853 x 373): a column, centred, 8 apart. You collected (Medium 42, cyan/200); the emerald
+   (95 x 80) and the player's number (Baloo 100, .trv-num), 20 apart; the pill (alpha/black 25%, rounded 60, 14 and 48 in) on two lines:
+   of and what all players have collected (Bold 52, green/50, a bright lime yellow), 14 apart on their baseline, and under them collected
+   by all players */
 .tt-block { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); color: var(--p-white); }
 .tt-block p { margin: 0; white-space: nowrap; display: flex; align-items: center; }
-.tt-block .tt-lab { font-weight: 500; font-size: calc(36 * var(--u)); line-height: calc(45 * var(--u)); color: var(--p-cyan-200); }
+.tt-block .tt-lab { font-weight: 500; font-size: calc(42 * var(--u)); line-height: calc(53 * var(--u)); color: var(--p-cyan-200); }
 .tt-mine { gap: calc(20 * var(--u)); }
 .tt-gem { position: relative; width: calc(95 * var(--u)); height: calc(80 * var(--u)); }
 .tt-gem .tt-blk-gem { display: block; width: 100%; height: 100%; }
 .tt-mine .trv-num { font-size: calc(100 * var(--u)); line-height: calc(157 * var(--u)); }
-.tt-all { gap: calc(12 * var(--u)); padding: calc(18 * var(--u)) calc(40 * var(--u)); border-radius: calc(60 * var(--u)); background: var(--p-alpha-black-25); }
-.tt-all b { font-weight: 700; font-size: calc(36 * var(--u)); line-height: calc(45 * var(--u)); }
+.tt-all { flex-direction: column; padding: calc(14 * var(--u)) calc(48 * var(--u)); border-radius: calc(60 * var(--u)); background: var(--p-alpha-black-25); }
+.tt-all-row { display: flex; align-items: baseline; gap: calc(14 * var(--u)); }
+.tt-all b { font-weight: 700; font-size: calc(52 * var(--u)); line-height: calc(66 * var(--u)); color: var(--p-green-50); }
 /* which way the share has gone (Figma "Trove/Trend", TrendArrow): green up as the player's own emeralds come in, pink down when others
    collected meanwhile. On the page it pops in as the count starts and fades a moment after it (--trend-ms) */
 .tt-trend { overflow: visible; }
@@ -116,7 +118,7 @@
 .tt-prev-pic img { width: 100%; height: 100%; rotate: -13.5deg; }
 
 /* the Trove's bar (Figma "Trove/Progress bar", TroveBar in ui/emerald-bar.js): each colour once, on its part; in the emerald bar (.emb)
-   of the Home's event banner, the Events August card and the Trove header */
+   of the Events August card and the Trove header */
 .tt-track { border-radius: calc(36 * var(--u)); background: var(--p-teal-700); }
 .tt-fill { border-radius: calc(36 * var(--u)); background: var(--p-cyan-150); }
 
@@ -204,7 +206,7 @@
    the share in the big yellow numbers, .trv-num), so :where() keeps it at one class */
 .tp :where(.t) { font-weight: 700; color: var(--p-white); }
 
-/* Trove/Popup: the dim (alpha/black 90%, Figma's background blur 20), the card's centre 193 under the screen's, a little smaller on a
+/* a Trove popup (the frames Trove 1, 6, 7, 9, 10, 12, 13): the dim, Onboarding/Dim (alpha/black 90%, Figma's background blur 20), the card's centre 193 under the screen's, a little smaller on a
    short screen (--k); it grows in as Grow does (mo-in from 0.44 across and 0.5 down, 0.5 s, as every popup of the app) and gives back to
    0.88 as it goes */
 .tp-pop { position: absolute; inset: 0; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);

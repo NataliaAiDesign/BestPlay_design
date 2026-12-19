@@ -6,12 +6,12 @@ export default {
   title: "Tasks/Header",
   parameters: {
     ...docs(
-      "The top of Tasks (Bonus Play): the picture with the title, +300k for finishing them all, and the band with its line and the five " +
-        "dots, a tick on each task done. When the five are done the band says so (All tasks done).",
+      "The top of the Tasks popup, 956 x 580: the picture fading into the card's blue, Bonus Tasks, and its line with the five dots, a " +
+        "tick on each task done. When the five are done it says so (All tasks done). The tasks scroll under it.",
       "Tasks/Header",
     ),
     screen: "tk fig tk-tasks",
-    stage: { w: 1080, h: 551 },
+    stage: { w: 956, h: 580 },
   },
   argTypes: {
     label: { name: "Label", control: "text" },

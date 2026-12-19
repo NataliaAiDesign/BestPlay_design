@@ -10,7 +10,7 @@ export default {
   title: "Trove/Page",
   parameters: {
     ...docs(
-      "The whole Treasure Trove page, as the Home's event banner, the Events August card and the popups open it. In Figma " +
+      "The whole Treasure Trove page, as the Home's event head, the Events August card and the popups open it. In Figma " +
         "it is one component, an auto layout of rows (each part's gap above it as top padding, its left offset as left padding), and " +
         "every frame of the flow that shows the page is an instance of it. Its Share property puts the share block in once the player " +
         "has qualified: the header's foot then says Grow your share with the share, and the rows under it move down. The header stays " +

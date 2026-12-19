@@ -7,7 +7,7 @@ so the background is keyed back out and the soft edge is un-mixed from it.
 
 | File | Figma node | Used by |
 |---|---|---|
-| `banner-bg.webp` | `31775:11053` in `Home/Event banner` (`31504:1058`), and `32093:7699` in `Trove/Header`: the emerald forest, the whole picture at 1200 x 614, placed with Figma's numbers (the Events August card and the Trove header crop it differently) | Events, the Treasure Trove |
+| `banner-bg.webp` | `31775:11053` in `Home/Event banner` (`31504:1058`), and `32093:7699` in `Trove/Header`: the emerald forest, the whole picture at 1200 x 614, placed with Figma's numbers (the Events August card and the Trove header crop it differently; the Home's event head, `Current UI/Event head`, shows it whole at 1080 x 553) | Events, the Treasure Trove, the Home's event head |
 | `banner-box.webp` | `31775:11090`, the mystery box, at twice its size (it hops) | Events |
 | `top-coin.png` | `31486:6001`, the coin of the top strip | the onboarding, the first cash out, the Referral |
 | `coin.webp`, `cash.webp` | the coin and the cash picture used all over the app (the coins and the bills that fly) | everywhere |

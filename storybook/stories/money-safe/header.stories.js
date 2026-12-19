@@ -6,13 +6,13 @@ export default {
   title: "Money Safe/Header",
   parameters: {
     ...docs(
-      "The top of the Money Safe: the picture with the title, the safe (its own picture, cut out of the header's: it lands with a little " +
-        "squash, then wiggles every few seconds), and the band with its line and the Gem bar (Money Safe/Gem bar). At 10 of 10 the band " +
-        "says the safe is ready.",
+      "The top of the Money Safe popup, 956 x 580: the safe and its money on the card's orange, Money Safe, and its line with the Gem " +
+        "bar (Money Safe/Gem bar). At 10 of 10 it says the safe is ready. The tasks scroll under it. The safe is its own picture: " +
+        "it lands on its feet, then wiggles every 2.6 s (mo-in, mo-bell at --mo-swing 0.2; still with reduced motion).",
       "Money Safe/Header",
     ),
     screen: "tk fig go tk-safe",
-    stage: { w: 1080, h: 551 },
+    stage: { w: 956, h: 580 },
   },
   argTypes: {
     label: { name: "Label", control: "text" },

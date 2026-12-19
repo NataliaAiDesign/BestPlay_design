@@ -3,7 +3,7 @@
    has qualified (Show = Share, on the Events August card), "Grow your share" and the share in dollars, its cents big and three decimals
    after them small, the timer under it; on the intro and Get More! (Show = Timer), "Before timer runs out" and the timer under it.
    Beside Prize and under Before timer runs out the timer sits on a dark pill (Figma "Timer pill", alpha/black 40%), so it reads on the
-   forest. One component for the Home's event banner (EventBanner, screens/home-current.js), the Events August
+   forest. One component for the Home's event head (EventHead, screens/home-current.js), the Events August
    card (events.js), the Treasure Trove's header (trove.js) and the intro and Get More! (trove-popups.js), as in Figma, so they cannot drift apart; the styles are .trt in trove.css. x, y: where its top left sits, in Figma pixels of the picture it is on (--u is
    the screen's). */
 import { html } from "../../vendor/htm-preact.js";

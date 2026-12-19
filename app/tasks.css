@@ -1,43 +1,60 @@
-/* Tasks ("Bonus Play") and the Money Safe (screens/tasks.js): one screen in two colours. Sizes are Figma pixels times --u, one Figma
-   pixel at the width the screen has (the frames are 1080 wide); pieces are placed with Figma's numbers (.f and .t, home.css). The title
-   and the band are Events' (events.css), in this screen's colour; the cards come up as Events' do (.enter). */
-.screen.tk { --u: calc(100cqw / 1080); }
-.screen.tk-tasks { background: var(--p-cyan-350); --s-band: var(--p-blue-550); }
-.screen.tk-safe { background: var(--p-yellow-200); --s-band: var(--p-amber-400); }
-.tk-head { position: relative; flex: none; height: calc(551 * var(--u)); }
-.tk-tasks .tk-head { background: var(--p-blue-550); }
-.tk-list { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: calc(31 * var(--u));
-  padding: calc((var(--first) - 551) * var(--u)) 0 calc(60 * var(--u) + var(--safe-b, 0px)) calc(46 * var(--u)); }
+/* Tasks ("Bonus Tasks") and the Money Safe (screens/tasks.js): one popup in two colours over the Home. Sizes are Figma pixels times --u,
+   one Figma pixel at the width the screen has (the frames are 1080 wide); pieces are placed with Figma's numbers (.f and .t, home.css). The
+   title is Events' (events.css); the cards come up as Events' do (.enter). */
 
-/* a task: Figma "Style_1", tasks/card with a 6 px tasks/card-edge inside and a soft navy shadow */
-.tk-card { position: relative; flex: none; width: calc(986 * var(--u)); height: calc(306 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-grey-50);
-  box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--p-blue-100), 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); color: var(--p-blue-550); }
+/* the dim over the Home (Figma "Onboarding/Dim", as the Treasure Trove's popups have it), and in it the card, 956 wide and as tall as
+   1885 when the screen has room (261 from the top, Close x 84 under it and 110 over the foot, as Figma has it; its tap box is 78 tall, 9
+   over and under the words), shorter when it has not: the tasks then scroll under its top */
+.tk-pop { position: absolute; inset: 0; background: var(--p-alpha-black-90); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.tk-pop:focus { outline: none; }
+.screen.tk { --u: calc(100cqw / 1080); }
+.screen.tk-popup { background: none; align-items: center; justify-content: center; padding: calc(261 * var(--u)) 0 calc(101 * var(--u) + var(--safe-b, 0px)); }
+.tk-sheet { position: relative; flex: 0 1 calc(1885 * var(--u)); min-height: 0; width: calc(956 * var(--u)); display: flex; flex-direction: column;
+  border-radius: calc(70 * var(--u)); overflow: hidden; --mo-sx0: .6; --mo-sy0: .6; animation: mo-in .5s var(--easing-bouncy) both; }
+.tk-tasks .tk-sheet { background: var(--p-blue-550); }
+.tk-safe .tk-sheet { background: var(--p-amber-400); }
+/* the top (Figma's header, bg_body in the card's colour): the tasks scroll under it */
+.tk-head { position: relative; flex: none; height: calc(580 * var(--u)); color: var(--p-white); }
+.tk-tasks .tk-head { background: var(--p-blue-550); }
+.tk-safe .tk-head { background: var(--p-amber-400); }
+.tk-label { font-weight: 500; }
+.tk-list { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  display: flex; flex-direction: column; gap: calc(40 * var(--u)); padding: calc(14 * var(--u)) 0 calc(40 * var(--u)) calc(27 * var(--u)); }
+.tk-list::-webkit-scrollbar { display: none; }
+.tk-close { flex: none; display: flex; align-items: center; justify-content: center; margin-top: calc(84 * var(--u) - 9 * var(--u));
+  width: calc(216 * var(--u)); height: calc(78 * var(--u)); padding: 0; border: 0; background: none; color: var(--p-white); font: inherit;
+  font-weight: 700; font-size: calc(48 * var(--u)); text-decoration: underline; text-underline-offset: .12em; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .tk-sheet { animation: none; } }
+
+/* Tasks: the picture fades into the card's blue under the title (Figma's mask, Fade: clear from 467 to 556) */
+.tk-pic { -webkit-mask-image: linear-gradient(#000 calc(467 * var(--u)), transparent calc(556 * var(--u)));
+  mask-image: linear-gradient(#000 calc(467 * var(--u)), transparent calc(556 * var(--u))); }
+
+/* a task: Figma "Style_1", grey/50 with a 6 px blue/100 edge inside and a soft navy shadow */
+.tk-card { position: relative; flex: none; width: calc(903 * var(--u)); height: calc(237 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-grey-50);
+  box-shadow: inset 0 0 0 calc(6 * var(--u)) var(--p-blue-100), 0 calc(6 * var(--u)) calc(14 * var(--u)) var(--p-alpha-navy-350-50); color: var(--p-navy-350); }
 .tk-icon { border-radius: calc(38 * var(--u)); }
 .tk-card .t { font-weight: 700; }
-.tk-task { --fs: 52; }
 .tk-card .tk-where { font-weight: 500; }
-.tk-card.dark { color: var(--p-navy-350); }
 .tk-track { border-radius: calc(45 * var(--u)); background: var(--p-grey-200); overflow: hidden; }
-.tk-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: calc(45 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(45 * var(--u)); background: var(--p-blue-450); }
+.tk-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: calc(45 * var(--u)); background: var(--p-blue-550); }
 .tk-reward { color: var(--p-navy-350); }
+.tk-coin { object-fit: contain; }
 .tk-card .tk-one { font: 800 calc(100 * var(--u)) / calc(100 * var(--u)) "Baloo 2", "Baloo", var(--font-sans, system-ui), sans-serif; color: var(--p-navy-350); }
-.tk-play { position: absolute; border-radius: calc(61 * var(--u)); background: var(--p-blue-550); color: var(--p-white); }
+.tk-play { position: absolute; border-radius: calc(61 * var(--u)); background: var(--p-blue-750); color: var(--p-white); }
 .tk-gem img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .tk-gem img:first-child { top: 5.25%; width: 98.75%; height: 86.8%; }
 
-/* Tasks: +300k on a light pill, and the five dots of the band (done is the cyan one under the tick) */
-.tk-pill { border-radius: calc(52.5 * var(--u)); background: var(--p-grey-50); }
-.tk-head .tk-pill-text { font-weight: 700; color: var(--p-navy-350); }
+/* Tasks: the five dots (done is the cyan one under the tick) */
 .tk-dot { border-radius: 50%; background: var(--p-navy-350); box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--p-black); }
 .tk-dot.done { background: var(--p-cyan-150); box-shadow: 0 calc(2.3 * var(--u)) calc(2.3 * var(--u)) var(--p-alpha-navy-350-75); }
 
-/* the Money Safe: 5/10 in the band and the gems' bar */
-.tk-head .band .t { font-weight: 500; }
+/* the Money Safe: 5/10 and the gems' bar */
 .tk-of { font-weight: 700; line-height: 1.4; color: var(--p-white); }
 .tk-safe-track { border-radius: calc(45 * var(--u)); background: var(--p-orange-800); box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--p-navy-600); }
 .tk-safe-fill { border-radius: calc(45 * var(--u)); background: var(--p-green-100); }
 
-/* ---------- a task done (no Figma frame for it): the bar full, and DONE in green where PLAY was; the band's new tick and the safe's bar
+/* ---------- a task done (no Figma frame for it): the bar full, and DONE in green where PLAY was; the top's new tick and the safe's bar
    grow into place. None of it moves with reduced motion. */
 .tk-play.done { margin: 0; background: var(--p-green-450); }
 .tk-track i { transition: width .5s cubic-bezier(.33, 0, .3, 1); }
@@ -46,10 +63,10 @@
 .tk-dot.done { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .3s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .tk-track i, .tk-safe-fill { transition: none; } .tk-tick, .tk-dot.done { animation: none; } }
 
-/* ---------- the safe (its own picture over the header, its place filled in behind it): once the screen is in place it lands with a
-   little squash, then gives a wiggle every few seconds, turning on its feet (under the band). Still with reduced motion. */
-.tk-safe-pic { transform-origin: 50% 100%; animation: tk-land .55s cubic-bezier(.3, 0, .3, 1) .05s both, tk-wiggle 2.6s ease-in-out 1s infinite; animation-play-state: paused; }
+/* ---------- the Money Safe's safe (its own picture over the header, its place filled in behind it, the coins in front of its corner over
+   it): once the popup is in place it lands on its feet, squashed and springing back (mo-in from 1.07 x 0.93 on the bouncy easing), then
+   wiggles every 2.6 s, turning on its feet as a bell swings from its top, a fifth as far (mo-bell, --mo-swing). Still with reduced motion. */
+.tk-safe-pic { transform-origin: 50% 97%; --mo-o0: 1; --mo-sx0: 1.07; --mo-sy0: .93; --mo-swing: .2;
+  animation: mo-in .6s var(--easing-bouncy) .3s both, mo-bell 2.6s ease-in-out 1.3s infinite; animation-play-state: paused; }
 .tk.go .tk-safe-pic { animation-play-state: running; }
-@keyframes tk-land { 0% { transform: scale(1.07, .93); } 40% { transform: scale(.97, 1.04); } 70% { transform: scale(1.015, .985); } 100% { transform: none; } }
-@keyframes tk-wiggle { 0%, 26%, 100% { transform: none; } 5% { transform: rotate(-3.5deg); } 10% { transform: rotate(3.5deg); } 15% { transform: rotate(-2.5deg); } 20% { transform: rotate(1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .tk-safe-pic { animation: none; } }
