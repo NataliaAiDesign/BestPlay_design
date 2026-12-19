@@ -892,7 +892,7 @@
       "props": {"Label": "Finish all tasks", "Task 1": true, "Task 2": false, "Task 3": false, "Task 4": false, "Task 5": false},
       "layers": [
         {"k": "shape", "name": "bg_body", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 580]},
-        {"k": "shape", "name": "Fade", "fill": "GLINEAR[var:white #ffffff 0, var:white #ffffff 84, var:alpha/white 0% #ffffff@0 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 556]},
+        {"k": "shape", "name": "Fade", "fill": "GLINEAR[var:white #ffffff 0, var:white #ffffff 82.2, var:alpha/white 0% #ffffff@0 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 505]},
         {"k": "text", "name": "Label", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [35, 490, 533, 81]},
         {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [539, 501.9, 58.5, 58.5]},
         {"k": "shape", "name": "Done fill", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 0, "radius": 41.26166534423828, "box": [539, 501.9, 58.5, 58.5]},

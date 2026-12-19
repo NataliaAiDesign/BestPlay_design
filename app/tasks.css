@@ -26,9 +26,10 @@
   font-weight: 700; font-size: calc(48 * var(--u)); text-decoration: underline; text-underline-offset: .12em; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .tk-sheet { animation: none; } }
 
-/* Tasks: the picture fades into the card's blue under the title (Figma's mask, Fade: clear from 467 to 556) */
-.tk-pic { -webkit-mask-image: linear-gradient(#000 calc(467 * var(--u)), transparent calc(556 * var(--u)));
-  mask-image: linear-gradient(#000 calc(467 * var(--u)), transparent calc(556 * var(--u))); }
+/* Tasks: the picture fades into the card's blue under the title (Figma's mask, Fade: clear from 415 to the picture's foot, 505, so it
+   is gone where the picture ends and no edge shows) */
+.tk-pic { -webkit-mask-image: linear-gradient(#000 calc(415 * var(--u)), transparent calc(505 * var(--u)));
+  mask-image: linear-gradient(#000 calc(415 * var(--u)), transparent calc(505 * var(--u))); }
 
 /* a task: Figma "Style_1", grey/50 with a 6 px blue/100 edge inside and a soft navy shadow */
 .tk-card { position: relative; flex: none; width: calc(903 * var(--u)); height: calc(237 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-grey-50);
