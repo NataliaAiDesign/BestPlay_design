@@ -1,7 +1,7 @@
 # the fox's eyelids for his blink, made from his own picture (app/assets/trove/fox-sack.webp): each lid is the fur around the eye
 # filled in over it (Shepard interpolation of a ring sampled just outside the eye, the cheek's white and the brow left out), with the
 # fur's own grain (the detail of the fur between his eyes) and the lashes' dark curve across its lower half; the cheek's fur that
-# overlaps the right eye stays the picture's. The app lays them over the picture and opens and shuts them (hc-blink, app/home.css).
+# overlaps the right eye stays the picture's. The app lays them over the picture and opens and shuts them (FoxSack in app/src/ui/forest.js, fo-blink in app/trove.css).
 # Run: python3 tools/make_fox_lids.py app/assets/trove/fox-sack.webp app/assets/trove
 import sys, math
 from PIL import Image, ImageDraw, ImageFilter, ImageChops

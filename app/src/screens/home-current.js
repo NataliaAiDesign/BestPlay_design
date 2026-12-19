@@ -25,7 +25,7 @@
 
    The parts that are not live are pictures exported from the frame (app/assets/home-current/, masters in tools/assets/home-current/):
    this UI is not built from our library. What a player can change is live: the coins, the cash, the time, the bar, the card. */
-import { html, useRef, useEffect, useState } from "../../vendor/htm-preact.js";
+import { html, useRef, useEffect } from "../../vendor/htm-preact.js";
 import { press } from "../ui/kit.js";
 import { soon } from "../ui/toast.js";
 import { TabBar } from "../ui/tab-bar.js";
@@ -34,8 +34,7 @@ import { useRemaining, hm, Countdown, words } from "../core/clock.js";
 import { useStore } from "../core/store.js";
 import { trove } from "../core/trove.js";
 import { TroveTitle } from "../ui/trove-title.js";
-import { Sparkles, GLINTS } from "../ui/sparkle.js";
-import { BILLS } from "../ui/fly.js";
+import { ForestLight, FoxSack, useArrivals } from "../ui/forest.js";
 import { Qualification } from "../ui/qualification.js";
 import { at, fold } from "../ui/onboarding-parts.js";
 import { useOnboarding } from "./onboarding-ui.js";
@@ -108,14 +107,9 @@ export function EventHead({ onOpen, onRewards = onOpen, ended, timer }) {
     : `The $4,000 Treasure Trove: win the $4,000 prize. Ends in ${words(left)}.`;
   return html`
     <img class="f hc-forest hc-up" style=${at(0, 0, 1080, 553)} src=${H("banner-bg.webp")} alt="" draggable="false" />
-    <${ForestLight} />
+    <${ForestLight} x=${0} y=${0} w=${1080} h=${553} cls="hc-up" />
     <button class=${"f hm-btn hc-ev hc-up hc-full" + (over ? " over" : "")} style=${at(0, 0, 1080, 441)} aria-label=${said} onClick=${press(over ? onRewards : onOpen)} ref=${btn}>
-      <span class="f hc-fox" style=${at(500, 25, 520, 416)}>
-        ${TOSS.filter((b) => b[5] !== "fly").map(Bill)}
-        <img class="f" style=${at(0, 0, 520, 416)} src="assets/trove/fox-sack.webp" alt="" draggable="false" />
-        ${LIDS.map(([side, x, y, w, h]) => html`<img class="f hc-lid" style=${at(x, y, w, h)} src=${`assets/trove/fox-lid-${side}.webp`} alt="" draggable="false" />`)}
-        ${TOSS.filter((b) => b[5] === "fly").map(Bill)}
-      </span>
+      <${FoxSack} x=${500} y=${25} w=${520} h=${416} still=${over} />
       <${TroveTitle} x=${57} y=${29} timer=${timer ?? !over} time=${html`<${Countdown} id="event" />`} wave=${over ? 0 : wave} />
       ${over && html`<${Qualification} status="ended" x=${231} y=${212} />`}
     </button>
@@ -126,67 +120,8 @@ export function EventHead({ onOpen, onRewards = onOpen, ended, timer }) {
     </button>`;
 }
 
-/* the fox comes alive (the app's animation: Figma shows him still; .hc-fox, .hc-bill, .hc-lid in app/home.css). Over a cycle of 19.5 s
-   he heaves his sack three times, each its own: a big heave that throws a burst of bills out of its top, a small one that pops two, a
-   wiggle, and a middle one, with rests between, so it never ticks like a loop. The bills wait inside the sack, behind its picture (the
-   sack's own bills hide them), fly up, tumbling (each flips as it goes), and drop back in ("toss", "pop"); some come out in front and
-   flutter down past him, behind the top card ("fly"). Now and then he blinks (his eyelids, pictures made from his: fox-lid-*.webp,
-   app/assets/trove/README.md), once, twice, once, in his own time. None of it with reduced motion; once the event has ended he only
-   blinks */
-// the bills, in the fox's picture's place (520 x 416): where each waits (x, y, its width), which bill (BILLS), which heave throws it (0 the
-// big one, 1 the small, 2 the middle), how it goes (toss: up and back in; pop: a little hop; fly: out in front and down past him), how far
-// across and up, how far it turns, its own lag after the heave (s), how fast it flips (s); fly: how far down it falls
-const TOSS = [
-  [285, 136, 116, 0, 0, "toss", -150, -255, -200, 0, 0.55], [331, 143, 108, 1, 0, "toss", -60, -260, 160, 0.06, 0.7],
-  [376, 138, 113, 0, 0, "toss", 40, -245, -140, 0.03, 0.6], [368, 150, 105, 1, 0, "toss", 150, -250, 220, 0.1, 0.5],
-  [308, 158, 97, 1, 0, "toss", -110, -200, 130, 0.16, 0.65], [359, 158, 103, 0, 0, "toss", 90, -225, -180, 0.2, 0.58],
-  [360, 165, 94, 1, 0, "toss", 190, -180, 200, 0.26, 0.52], [322, 148, 100, 0, 0, "toss", -200, -190, -240, 0.12, 0.62],
-  [316, 85, 111, 0, 0, "fly", -230, -270, -260, 0.05, 0.6, 430], [386, 80, 108, 1, 0, "fly", 210, -260, 280, 0.09, 0.55, 410],
-  [347, 90, 103, 0, 0, "fly", -60, -260, 240, 0.15, 0.66, 450], [418, 90, 97, 1, 0, "fly", 300, -220, -260, 0.22, 0.5, 390],
-  [337, 143, 100, 1, 1, "pop", -40, -120, -90, 0, 0.6], [364, 150, 94, 0, 1, "pop", 50, -140, 110, 0.08, 0.55],
-  [297, 143, 105, 0, 2, "toss", -120, -230, -170, 0, 0.6], [351, 138, 111, 1, 2, "toss", 20, -260, 150, 0.05, 0.66],
-  [364, 150, 103, 0, 2, "toss", 130, -215, -200, 0.11, 0.54], [333, 158, 94, 1, 2, "toss", -50, -175, 190, 0.17, 0.6],
-  [372, 85, 105, 0, 2, "fly", 160, -270, 260, 0.09, 0.58, 420],
-];
-const HEAVE = [0.42, 7.5, 15.33];   // when each heave throws its bills, into the cycle (it starts 1.8 s after the Home comes)
-const ASPECT = [239 / 230, 206 / 215];   // the two bills' pictures, height to width
-const Bill = ([x, y, w, pic, heave, how, tx, ty, r, lag, flip, fall = 0]) => html`<span class=${"f hc-bill " + how}
-  style=${`--x:${x};--y:${y};--w:${w};--h:${(w * ASPECT[pic]).toFixed(1)};--tx:calc(${tx} * var(--u));--ty:calc(${ty} * var(--u));--r:${r}deg;--fall:calc(${fall} * var(--u));--dl:${(1.8 + HEAVE[heave] + lag).toFixed(2)}s;--fl:${flip}s`}>
-  <img src=${BILLS[pic]} alt="" draggable="false" /></span>`;
-// his eyelids, over his eyes in his picture's place: which, where, how big (the picture's 1232 x 998 at 520 wide)
-const LIDS = [["left", 128.3, 135.1, 46, 43.9], ["right", 194.6, 114.8, 43.9, 45.6]];
-
-/* the forest's light (the app's animation: Figma shows the forest still), laid on the forest as it is drawn, in the picture's own pixels
-   (1200 x 614; .hc-light in app/home.css): the light rays breathe, each brightening and widening in its own time; gold motes float up
-   through them (the Reward burst's sparks, rising as Gain does: mo-rise); and the emeralds on the ground catch the light (Sparkles).
-   None with reduced motion */
-// the rays: where each starts at the picture's top (x), how wide, how far it leans (its foot to the left for more), how long
-const RAYS = [[600, 64, 24, 470], [690, 92, 14, 520], [790, 74, 4, 540], [865, 116, -6, 520], [950, 66, -17, 480], [1040, 54, -27, 420]];
-// the motes: where each sets off, its size, how long it takes to rise
-const MOTES = [[520, 330, 8, 7.4], [610, 240, 6, 9.2], [700, 380, 10, 8.1], [760, 170, 7, 10.4], [830, 300, 9, 7.8], [905, 220, 6, 9.6],
-  [980, 360, 8, 8.6], [1060, 260, 7, 10.1], [1130, 330, 9, 8.9], [560, 150, 6, 11.2], [880, 120, 7, 9.9], [1010, 140, 6, 10.8]];
-const ForestLight = () => html`<span class="f hc-light hc-up" style=${at(0, 0, 1080, 553)} aria-hidden="true"><span class="hc-light-in">
-  ${RAYS.map(([x, w, lean, h], i) => html`<i class="hc-ray" style=${`--x:${x};--w:${w};--h:${h};--lean:${lean}deg;--t:${(6.4 + (i * 1.3) % 3.2).toFixed(1)}s;--t2:${(9 + (i * 1.7) % 4).toFixed(1)}s;--dl:${(-i * 1.9).toFixed(1)}s`}></i>`)}
-  ${MOTES.map(([x, y, d, t], i) => html`<i class="mo-fx mo-spark hc-mote" style=${`left:calc(${x} * var(--u));top:calc(${y} * var(--u));--d:${d};--t:${t}s;--dl:${(-(i * 2.3) % t).toFixed(1)}s`}></i>`)}
-  <${Sparkles} x=${0} y=${0} w=${1200} h=${614} at=${GLINTS.forest} period=${4.6} delay=${0.8} />
-</span></span>`;
-
-/** how many times the Home has come into view (its layer in place, after the launch splash): the event's prize waves each time */
-function useArrivals(ref) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (reducedMotion()) return;
-    const layer = ref.current && ref.current.closest(".layer");
-    if (!layer) { setN(1); return; }
-    let was = false, t = 0;
-    const look = () => { const on = layer.classList.contains("on"); if (on && !was) setN((k) => k + 1); was = on; };
-    const mo = new MutationObserver(look);
-    mo.observe(layer, { attributes: true, attributeFilter: ["class"] });
-    t = setTimeout(look, 1200);   // the first time, once the launch splash has gone
-    return () => { mo.disconnect(); clearTimeout(t); };
-  }, []);
-  return n;
-}
+/* the forest's light and the fox's heaves, bills and blink are ui/forest.js's (ForestLight, FoxSack), the same on the event's page
+   (Trove/Header); the prize waves as the Home comes into view (useArrivals) */
 
 /** the head's teal while the event is on (Figma: the Wave of "Current UI/Home screen" Event = On, pinned to the head's foot): the deep
     teal (wave_1, cyan/700, which the forest's foot fades into) over two lighter waves turned round (wave 2, cyan/550 at 75%, and wave_3,

@@ -70,7 +70,7 @@ export const PopupCard = ({ forest = true, x = 59, y = 0, h = 1406 }) => html`<s
 // the event's top on the card (Figma "Top", 956 x 646 at the card's top, its corners the card's): Trove/Header, 62 to the left of it so
 // the card shows its middle, and what the popup puts over it (children)
 const Top = ({ children, ...header }) => html`<span class="f tp-top" style=${at(59, 0, 956, 646)}>
-  <${Header} ...${header} />
+  <${Header} alive=${false} ...${header} />
   ${children}
 </span>`;
 

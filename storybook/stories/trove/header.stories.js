@@ -13,7 +13,9 @@ export default {
         "Trove/Qualification), the green hills with their leaves, and at their foot Trove/Info (Foot): before 2000 emeralds Qualifying " +
         "Emeralds and the emerald bar, after it Grow your share and the share, and on Previous rewards the player's share and prize. " +
         "It stays still while the page scrolls under it; the popups show it on their card's top with what they need of it. In the app " +
-        "the time counts down (core/clock.js) and the emerald sparkles.",
+        "the time counts down (core/clock.js) and the emerald sparkles, and it is alive as the Home's event head is (Figma shows it " +
+        "still): the light rays breathe, gold motes drift up, the fox heaves his sack, tosses his bills and blinks (ForestLight and " +
+        "FoxSack, ui/forest.js); Ended, he stays still and only blinks. The popups' tops show him still.",
       ["Trove/Header", "Trove/Info"],
     ),
     screen: "tt fig",

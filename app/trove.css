@@ -56,6 +56,8 @@
 .screen.tt > .tt-head > .tt-art { top: calc(var(--y) * var(--u) - var(--safe-t)); height: calc(var(--h) * var(--u) + var(--safe-t)); }
 .screen.tt > .tt-head > .tt-art > img { margin-top: var(--safe-t); }
 .screen.tt > .tt-head > .tt-art > img:first-child { margin-top: 0; height: calc(var(--h) * var(--u) + var(--safe-t)); object-fit: cover; object-position: 50% 100%; }
+.screen.tt > .tt-head > .tt-art > .fo-light { --bh: calc(var(--h) * var(--u) + var(--safe-t)); height: var(--bh); }
+.screen.tt > .tt-head > .tt-art > .fo-fox { margin-top: var(--safe-t); }
 .tt-page { position: relative; height: calc(var(--end) * var(--u) + var(--safe-b, 0px)); min-height: 100%; }
 .tt .t { font-weight: 700; }
 
@@ -63,6 +65,84 @@
    its foot with the leaves (vectors in palette colours: the hills teal/600 at the foot to green/450 at the top, the leaves cyan/700 behind
    them and teal/600 in front), and at their foot Trove/Info: Qualifying Emeralds and the emerald bar, or Grow your share and the share */
 .tt-art { overflow: hidden; }
+
+/* the forest and the fox, alive (ForestLight, FoxSack: ui/forest.js; the app's animation, Figma shows them still), the same on the
+   Home's event head (home-current.js) and on the event's page and Previous rewards (Header). The light is laid on the forest as the
+   forest is drawn (its box, covered from its foot: --bh its height), in the picture's own pixels (1200 x 614: --u is one of them inside
+   .fo-light-in): the rays breathe, each brightening (mo-twinkle) and widening (mo-hop, across) in its own time; gold motes, the Reward
+   burst's sparks, float up through them and fade (mo-rise, Gain's move); the emeralds on the ground catch the light (Sparkles). The fox
+   (drawn 520 wide inside his box) heaves his sack, a burst of bills flying out of it and back in or fluttering down past him, three
+   heaves of their own over 19.5 s, and blinks (FoxSack's TOSS and LIDS; the heaves crouch, rise, squash and settle as the box hops,
+   box-hop). Still (the event has ended), he only blinks. None of it with reduced motion */
+.fo-light { overflow: hidden; --bh: calc(var(--h) * var(--u)); --pu: calc(var(--bh) / 614); --pl: calc((var(--w) * var(--u) - 1200 * var(--pu)) / 2); }
+.fo-light-in { position: absolute; left: var(--pl); bottom: 0; --u: var(--pu); width: calc(1200 * var(--u)); height: calc(614 * var(--u)); }
+.fo-ray { position: absolute; left: calc(var(--x) * var(--u)); top: calc(-40 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+  margin-left: calc(var(--w) * var(--u) / -2); transform-origin: 50% 0; rotate: var(--lean);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--p-yellow-50) 38%, transparent) 50%, transparent);
+  -webkit-mask-image: linear-gradient(var(--p-white) 10%, transparent); mask-image: linear-gradient(var(--p-white) 10%, transparent);
+  --mo-dim: .15; --mo-dy: 0px; --mo-s: 1.5 1;
+  animation: mo-twinkle var(--t) ease-in-out var(--dl) infinite, mo-hop var(--t2) ease-in-out var(--dl) infinite; }
+.fo-light .fo-mote { z-index: auto; --mo-dy: calc(-170 * var(--u)); animation: mo-rise var(--t) ease-in-out var(--dl) infinite both; }
+.fo-fox { --fu: calc(var(--w) * var(--u) / 520); }   /* drawn inside as 520 wide: --u is one of those inside .fo-fox-in */
+.fo-fox-in { position: absolute; inset: 0; --u: var(--fu); transform-origin: 50% 100%; animation: fo-heave 19.5s cubic-bezier(.33, 0, .3, 1) 1.8s infinite; }
+/* the cycle (19.5 s): the big heave at 0, the small at 7.2 s, the wiggle at 11.8 s, the middle one at 15 s; each crouches, goes up,
+   lands squashed and settles, as the Trove's box hops (box-hop, trove.css), the wiggle rocks on his feet */
+@keyframes fo-heave {
+  0%, 6.4%, 36.9%, 41.4%, 60.5%, 64.6%, 76.9%, 83.1%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; }
+  1.3% { translate: 0 calc(6 * var(--u)); scale: 1.05 .92; }
+  3% { translate: 0 calc(-46 * var(--u)); scale: .95 1.08; }
+  4.4% { translate: 0 calc(4 * var(--u)); scale: 1.07 .92; }
+  5.4% { translate: 0 calc(-6 * var(--u)); scale: .98 1.03; }
+  37.9% { translate: 0 calc(3 * var(--u)); scale: 1.03 .95; }
+  39.2% { translate: 0 calc(-18 * var(--u)); scale: .98 1.04; }
+  40.3% { translate: 0 calc(2 * var(--u)); scale: 1.03 .96; }
+  61.5% { rotate: -2.5deg; }
+  62.6% { rotate: 2.5deg; }
+  63.6% { rotate: -1.5deg; }
+  78% { translate: 0 calc(5 * var(--u)); scale: 1.04 .93; }
+  79.7% { translate: 0 calc(-30 * var(--u)); scale: .96 1.06; }
+  81% { translate: 0 calc(3 * var(--u)); scale: 1.05 .94; }
+  82.1% { translate: 0 calc(-3 * var(--u)); scale: .99 1.02; }
+}
+/* a bill: its flight over the same cycle, from its heave (--dl); the picture inside flips as it tumbles (fo-flutter, its own --fl) */
+.fo-bill { animation: fo-toss 19.5s linear var(--dl) infinite both; }
+.fo-bill.pop { animation-name: fo-pop; }
+.fo-bill.fly { opacity: 0; animation-name: fo-fly; }
+.fo-bill > img { display: block; width: 100%; height: 100%; animation: fo-flutter var(--fl) ease-in-out infinite alternate; }
+@keyframes fo-flutter { from { scale: 1 1; rotate: -12deg; } to { scale: .3 1; rotate: 14deg; } }
+/* up and back into the sack: thrown, slowing to its top, then falling as paper does (from behind the picture, so it shows only once out) */
+@keyframes fo-toss {
+  0% { translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  6% { translate: calc(var(--tx) * .55) var(--ty); rotate: calc(var(--r) * .5); animation-timing-function: cubic-bezier(.45, 0, .75, .6); }
+  15% { translate: var(--tx) calc(20 * var(--u)); rotate: var(--r); }
+  15.1%, 100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes fo-pop {
+  0% { translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  2.6% { translate: calc(var(--tx) * .6) var(--ty); rotate: calc(var(--r) * .5); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  6.2% { translate: var(--tx) calc(20 * var(--u)); rotate: var(--r); }
+  6.3%, 100% { translate: 0 0; rotate: 0deg; }
+}
+/* out in front: it springs from the sack's top, flies up and flutters down past him, going as it reaches the top card */
+@keyframes fo-fly {
+  0% { translate: 0 0; rotate: 0deg; scale: .2; opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  1.2% { scale: 1; opacity: 1; }
+  5.5% { translate: calc(var(--tx) * .45) var(--ty); rotate: calc(var(--r) * .4); animation-timing-function: cubic-bezier(.4, 0, .7, .7); }
+  16% { opacity: 1; }
+  19% { translate: var(--tx) var(--fall); rotate: var(--r); opacity: 0; }
+  19.1%, 100% { translate: 0 0; rotate: 0deg; scale: .2; opacity: 0; }
+}
+/* the blink: the lids come down and go up, quick (once at 0, twice at 4.6 s, once at 7.6 s of 9.7 s, out of step with the heaves) */
+.fo-lid { clip-path: inset(0 0 100% 0); animation: fo-blink 9.7s linear 3.4s infinite; }
+@keyframes fo-blink {
+  0%, 2.5%, 47%, 49%, 51.2%, 78%, 80.5%, 100% { clip-path: inset(0 0 100% 0); animation-timing-function: ease-in; }
+  0.8%, 1.4%, 47.7%, 48.1%, 49.8%, 50.2%, 78.8%, 79.4% { clip-path: inset(0 0 0 0); animation-timing-function: ease-out; }
+}
+.fo-fox.still :is(.fo-fox-in, .fo-bill, .fo-bill > img) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fo-fox-in, .fo-bill, .fo-bill > img, .fo-lid { animation: none; }
+  .fo-light { display: none; }
+}
 .tt-hills .s0 { stop-color: var(--p-teal-600); }
 .tt-hills .s1 { stop-color: var(--p-green-450); }
 .tt-hills .back path { fill: var(--p-cyan-700); }
