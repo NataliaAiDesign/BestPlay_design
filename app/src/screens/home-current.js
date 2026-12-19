@@ -16,7 +16,8 @@
      - Turn on notifications (CurrentAlerts, screens/first-cash-ui.js) while the first-time player has notifications off
      - the rest of the page, the Mission Board to the games (a picture)
    The tabs (TabBar in ui/tab-bar.js, the same bar as Events', the Leaderboard's and the Profile's: Home, Cashout, Events, Leaderboard,
-   Profile) stay at the foot, and a blue strip under the phone's status bar stays at the top as the page scrolls under it. The head stays at the top too, under the strip, and folds
+   Profile) stay at the foot. The head stays at the top as the page scrolls under it, just under the phone's status bar, its colour
+   filling the status bar's room above it (the blue, the event's teal; with the event on, the forest runs up behind the status bar), and folds
    as the page scrolls (Head=Folded, the frame "Home · Scrolled · the head folded"): see CurrentHome.
 
    The parts that are not live are pictures exported from the frame (app/assets/home-current/, masters in tools/assets/home-current/):
@@ -133,8 +134,9 @@ export const HeadWave = ({ dy = 0 }) => html`
 
 const FOLD = 325;   // how far the page scrolls while the head folds: the streak's foot (875) up to the small Double Your Coins' (550)
 
-/** the Home's parts, in the Home's screen (Home in screens/home.js, which adds the layers over it): the status strip, the page that
-    scrolls (scroller: its ref, for the coach marks and the Home tab) and the tabs. coins, cash: the balances as the Home shows them;
+/** the Home's parts, in the Home's screen (Home in screens/home.js, which adds the layers over it): the page that scrolls (scroller:
+    its ref, for the coach marks and the Home tab), from the screen's top, its head under the phone's status bar and its colour above it,
+    and the tabs. coins, cash: the balances as the Home shows them;
     zero: no cash yet; invite: the Referral's banner, or nothing. While the Treasure Trove is on, the event is in the head (EventHead,
     EventWave) and the top card and all under it are EV lower; the head folds over EV more of the scroll, the card coming up to its place.
     The head stays at the top as the page scrolls under it, and folds as it goes (--hp, 0 to 1 over the first FOLD of the scroll): the top card and the bar to their Size Small, Double Your Coins and the
@@ -194,7 +196,6 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
     };
   }, [ev]);
   return html`
-    <div class=${"hc-status" + (event ? " ev" : "")}></div>
     <div class="hm-scroll hc-scroll" ref=${scroller}>
       <header class=${"hc-k hc-head" + (event ? " ev" : "")} ref=${head} style=${`--hh:${875 + dy + ev};--fold:${FOLD + ev}`}>
         ${event ? html`<${EventWave} dy=${dy} /><${EventHead} onOpen=${() => trove.ask() || nav.go("/trove")} onRewards=${() => nav.go("/trove/rewards")} />`
