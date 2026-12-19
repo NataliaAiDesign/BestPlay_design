@@ -970,7 +970,7 @@
     },
     "Money Safe/Header": {
       "id": "31719:4627", "size": [956, 580],
-      "code": "SafeHeader({label, gems}) in app/src/screens/tasks.js (Label 'Safe is ready' at 10; GemBar inside), the top of the Money Safe popup; .tk-head (amber/400) in app/tasks.css; the picture is assets/tasks/header-safe.webp",
+      "code": "SafeHeader({label, gems}) in app/src/screens/tasks.js (Label 'Safe is ready' at 10; GemBar inside), the top of the Money Safe popup; .tk-head (amber/400) in app/tasks.css; the picture is assets/tasks/header-safe.webp, the safe cut out of it (assets/tasks/safe.webp, safe-front.webp over it; .tk-safe-pic lands, then wiggles)",
       "props": {"Label": "Open a safe "},
       "layers": [
         {"k": "shape", "name": "bg_body", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 580]},

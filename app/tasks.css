@@ -62,3 +62,11 @@
 .tk-tick { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .4s var(--easing-bouncy) both; }
 .tk-dot.done { --mo-sx0: .4; --mo-sy0: .4; animation: mo-in .3s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .tk-track i, .tk-safe-fill { transition: none; } .tk-tick, .tk-dot.done { animation: none; } }
+
+/* ---------- the Money Safe's safe (its own picture over the header, its place filled in behind it, the coins in front of its corner over
+   it): once the popup is in place it lands on its feet, squashed and springing back (mo-in from 1.07 x 0.93 on the bouncy easing), then
+   wiggles every 2.6 s, turning on its feet as a bell swings from its top, a fifth as far (mo-bell, --mo-swing). Still with reduced motion. */
+.tk-safe-pic { transform-origin: 50% 97%; --mo-o0: 1; --mo-sx0: 1.07; --mo-sy0: .93; --mo-swing: .2;
+  animation: mo-in .6s var(--easing-bouncy) .3s both, mo-bell 2.6s ease-in-out 1.3s infinite; animation-play-state: paused; }
+.tk.go .tk-safe-pic { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .tk-safe-pic { animation: none; } }

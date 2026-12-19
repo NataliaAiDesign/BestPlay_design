@@ -7,7 +7,8 @@ export default {
   parameters: {
     ...docs(
       "The top of the Money Safe popup, 956 x 580: the safe and its money on the card's orange, Money Safe, and its line with the Gem " +
-        "bar (Money Safe/Gem bar). At 10 of 10 it says the safe is ready. The tasks scroll under it.",
+        "bar (Money Safe/Gem bar). At 10 of 10 it says the safe is ready. The tasks scroll under it. The safe is its own picture: " +
+        "it lands on its feet, then wiggles every 2.6 s (mo-in, mo-bell at --mo-swing 0.2; still with reduced motion).",
       "Money Safe/Header",
     ),
     screen: "tk fig go tk-safe",

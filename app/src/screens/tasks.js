@@ -9,7 +9,7 @@
    (HeadTitle, as on Events), what the list adds up to) and five task cards that scroll under the top: the game's icon, the task, how far
    it is (a bar, when it counts levels), the reward and PLAY. Tasks pays coins and counts finished tasks in five dots; the Money Safe pays
    gems towards opening the safe, 5 of 10. tasks.css says how it is sized (Figma pixels, 1080 wide). The card grows in (Grow from), then
-   the cards come up and fade in one after another, as on Events.
+   the cards come up and fade in one after another, as on Events; the Money Safe's safe lands on its feet, then wiggles every few seconds.
 
    The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress`, core/progress.js). Figma keeps
    three states of each (none done, two done, all done); the app starts where the Home's design is (3 of 5, 9 of 10) and draws every step: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
@@ -141,9 +141,12 @@ export function GemBar({ gems = 5, x = 0, y = 0 }) {
 }
 
 /** the top of the Money Safe popup (Figma "Money Safe/Header", 956 x 580): the safe and its money on the card's orange, Money Safe,
-    Label and the Gem bar */
+    Label and the Gem bar. The safe is its own picture, cut out of the header's (its place filled in behind it), with the coins in front
+    of its corner over it again, so it can land and wiggle (tasks.css) */
 export const SafeHeader = ({ label = "Open a safe", gems = 5 }) => html`<div class="tk-head">
   <img class="f" style="--x:0;--y:0;--w:956;--h:540" src=${A("header-safe.webp")} alt="" />
+  <img class="f tk-safe-pic" style="--x:577;--y:119;--w:235;--h:255" src=${A("safe.webp")} alt="" />
+  <img class="f" style="--x:785;--y:325;--w:34;--h:61" src=${A("safe-front.webp")} alt="" />
   <${HeadTitle} lines=${["Money Safe"]} at=${[49, 366, 490]} />
   <p class="t tk-label" style="--x:58;--y:477;--w:439;--fs:48">${label}</p>
   <${GemBar} gems=${gems} x=${375} y=${477} />
