@@ -17,6 +17,8 @@
                                        figure is in and flies up into the figure; { emerald: true }, any way, for emeralds (green)
      burst(from, to, u)                Reward burst's light, which flyTo(..., { burst: true }) in fly.js plays: a flash where the flight
                                        starts and sparks on the way; landed(k, n) a spark where each lands and, for the last, a glow
+     <Burst x=… y=…>                   Reward burst in place, for a reward that shows where it is rather than flies (You won!'s sack):
+                                       the flash and the sparks round it, drawn in its card, behind what comes after it
      <Roll value=…>                    Roll: a figure or a word rolls up to its next one
      <Swap at=… axis="x">…</Swap>      Swap: one of its children at a time, the next sliding in as the last slides out (axis "y": Roll's way)
      <LetterWave text=… from=… run=…>  Letter wave: each letter hops once, in turn, from the start or from the middle; a new run plays it again
@@ -155,6 +157,26 @@ export function burst(from, to, u) {
     o.appendChild(put("mo-fx mo-spark", { x: to.x + (r() - .5) * 48 * u, y: to.y + (r() - .5) * 48 * u }, u, "animation-duration:380ms"));
     if (k === n) o.appendChild(put("mo-fx mo-flash", to, u, "--d:210;--mo-s0:.3;--mo-s1:1;--mo-s2:1.7;animation-duration:600ms"));
   };
+}
+
+/** Reward burst in place: for a reward that shows where it is rather than flies (You won!'s sack of money), the same light drawn
+    in its card, behind what comes after it (so the reward stays clear): the flash, d across, at x, y (Figma pixels of what it is in), and
+    twelve sparks round it, on a ring w by h, each lighting at its own moment, from delay (in seconds). Plays once, when it shows;
+    nothing with reduced motion */
+export function Burst({ x, y, d = 780, w = 760, h = 640, delay = 0 }) {
+  const bits = useRef(null);
+  if (!bits.current) {
+    const r = Math.random;
+    bits.current = Array.from({ length: 12 }, (_, i) => {
+      const a = (i + r() * .8) * Math.PI / 6, k = .6 + r() * .4;
+      return [Math.cos(a) * k * w / 2, Math.sin(a) * k * h / 2, 18 + r() * 12, 450 + r() * 350, r() * 1300];
+    });
+  }
+  return html`<span class="mo-burst" style=${`--x:${x};--y:${y}`} aria-hidden="true">
+    <i class="mo-fx mo-flash" style=${`--d:${d};animation-delay:${delay}s`}></i>
+    ${bits.current.map(([dx, dy, s, ms, t]) => html`<i class="mo-fx mo-spark"
+      style=${`--d:${s.toFixed(0)};left:calc(${dx.toFixed(0)} * var(--u));top:calc(${dy.toFixed(0)} * var(--u));animation-duration:${ms.toFixed(0)}ms;animation-delay:${(delay * 1000 + t).toFixed(0)}ms`}></i>`)}
+  </span>`;
 }
 
 /* ---------- Swap, Roll, Letter wave ---------- */

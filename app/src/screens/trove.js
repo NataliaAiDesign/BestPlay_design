@@ -137,19 +137,25 @@ export function Header({ title = true, picture = true, foot = "Bar", ended = fal
 }
 
 /** Grow your share (Figma "Trove/Share block", 853 x 373, on the page once qualified, Keep Going! and You won!): what the player has
-    collected, big (You collected; the emerald and their number, Mine, in Baloo 100 yellow/100 outlined like the share), and under it,
-    on a pill, of what all players have collected, on two lines: "of" and the number (All, Bold 52 in green/50, a bright lime yellow)
-    over "collected by all players" (Medium 42). A column, centred whatever the numbers; x, y where it sits. Its emerald is where the
-    emeralds land once the player is qualified (.tt-blk-gem); it sparkles */
+    collected, on one line: You collected (Medium 42, cyan/50) and, right of it, the emerald and their number (Mine, Baloo 100 yellow/100
+    outlined like the share); under them, on a pill, the pile of emeralds and what all players have collected, on two lines: of and the
+    number (All, Bold 52 in green/50, a bright lime yellow) over collected by all players (Medium 42). Each part where Figma has it; the
+    numbers grow to the right. x, y where it sits (centred on the page and the popups). Its emerald is where the emeralds land once the
+    player is qualified (.tt-blk-gem); it and the pile sparkle */
 export const ShareBlock = ({ all = "22,000,000", mine = "3,080", x = 0, y = 0 }) => html`<div class="f tt-block" style=${frame(x, y, 853, 373)}
     role="group" aria-label=${`You collected ${mine} emeralds, of ${all} collected by all players`}>
-  <p class="tt-lab" aria-hidden="true">You collected</p>
-  <p class="tt-mine" aria-hidden="true">
+  <p class="f tt-lab" style=${frame(73, 8, "initial", 53)} aria-hidden="true">You collected</p>
+  <p class="f tt-mine" style=${frame(437, -26, "initial", 157)} aria-hidden="true">
     <span class="tt-gem"><img class="tt-blk-gem" src=${A("emerald.webp")} alt="" />
       <${Sparkles} x=${0} y=${0} w=${95} h=${80} at=${GLINTS.emerald} scale=${0.7} delay=${1.2} /></span>
     <span class="trv-num">${mine}</span>
   </p>
-  <p class="tt-all" aria-hidden="true"><span class="tt-all-row"><span class="tt-lab">of</span><b>${all}</b></span><span class="tt-lab">collected by all players</span></p>
+  <div class="f tt-all" style=${frame(17, 142, 820, 178)} aria-hidden="true">
+    <p class="f tt-all-row" style=${frame(296, 28, "initial", 66)}><span class="tt-lab">of</span><b>${all}</b></p>
+    <p class="f tt-lab" style=${frame(296, 91, "initial", 53)}>collected by all players</p>
+  </div>
+  <span class="f tt-pile" style=${frame(62, 117, 227.1, 227.1)} aria-hidden="true"><img src=${A("share-pile.webp")} alt="" />
+    <${Sparkles} x=${0} y=${0} w=${227.1} h=${227.1} at=${GLINTS.share} scale=${0.8} delay=${0.4} /></span>
 </div>`;
 
 /** the Emerald Box's button (Figma "Trove/Box button", 431 x 106, nested in the Emerald Box and exposed on it). state "Open": Open with
@@ -247,7 +253,7 @@ export const PreviousRewards = ({ x = 0, y = 0, onOpen = noop }) => html`<button
 </button>`;
 
 /* where Trove/Page has each part (its rows, top to bottom): the header's row 735 (646 and 89 under it); once qualified the share block's
-   373, 65 from the left; the Emerald Box's 540 (40 above it); the
+   373, centred (113.5 from the left); the Emerald Box's 540 (40 above it); the
    strip's 274; the games' 3970 (the first card 56 down, one card to the next 568: 506 tall, 62 apart); See previous rewards' 365 (its
    pill 122 down) */
 const HEAD = 735, BLOCK = 373, STRIP = 274, CARD_TOP = 56, CARD_STEP = 568, PREV = 365;
@@ -365,7 +371,7 @@ export function Trove({ nav }) {
       style=${`--trend-ms:${ms + TREND_HOLD}ms`}>
     <div class="tt-body">
       <div class="tt-page" style=${`--end:${rows.end}`}>
-        ${qualified && html`<${ShareBlock} x=${65} y=${rows.block} all=${fmt.coins(Math.round(all))} mine=${fmt.coins(Math.round(mine))} />`}
+        ${qualified && html`<${ShareBlock} x=${113.5} y=${rows.block} all=${fmt.coins(Math.round(all))} mine=${fmt.coins(Math.round(mine))} />`}
         <${EmeraldBox} y=${rows.box} opened=${`${s.opened}/${BOXES}`} state=${boxReady(s) ? "Open" : "Waiting"} time=${boxTime(boxLeft)}
           onOpen=${() => trove.open()} onMinus=${() => trove.minus()} />
         ${tip && html`<${TutorialBubble} x=${49} y=${rows.box + 358} onClose=${() => trove.tipped()}>You are out of boxes, play more games to collect <b>emeralds</b><//>`}

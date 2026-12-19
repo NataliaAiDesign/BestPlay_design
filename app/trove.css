@@ -64,20 +64,21 @@
 .tt-amt { display: flex; align-items: baseline; }
 .tt-amt span { font-size: calc(var(--fs) * var(--u)); line-height: 1.57; }
 
-/* Grow your share (Figma "Trove/Share block", 853 x 373): a column, centred, 8 apart. You collected (Medium 42, cyan/200); the emerald
-   (95 x 80) and the player's number (Baloo 100, .trv-num), 20 apart; the pill (alpha/black 25%, rounded 60, 14 and 48 in) on two lines:
-   of and what all players have collected (Bold 52, green/50, a bright lime yellow), 14 apart on their baseline, and under them collected
-   by all players */
-.tt-block { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); color: var(--p-white); }
-.tt-block p { margin: 0; white-space: nowrap; display: flex; align-items: center; }
-.tt-block .tt-lab { font-weight: 500; font-size: calc(42 * var(--u)); line-height: calc(53 * var(--u)); color: var(--p-cyan-200); }
-.tt-mine { gap: calc(20 * var(--u)); }
+/* Grow your share (Figma "Trove/Share block", 853 x 373): each part where Figma has it. You collected (Medium 42, cyan/50) and, from 437,
+   the emerald (95 x 80) and the player's number (Baloo 100, .trv-num), 20 apart, centred on one line; the pill (alpha/black 25%, rounded
+   60) with of and what all players have collected (Bold 52, green/50, a bright lime yellow), 14 apart on their baseline, over collected by
+   all players, both from 296; the pile of emeralds (a picture, its shadow in it) over the pill's left end */
+.tt-block { color: var(--p-cyan-50); }
+.tt-block p { margin: 0; white-space: nowrap; }
+.tt-block .tt-lab { width: auto; font-weight: 500; font-size: calc(42 * var(--u)); line-height: calc(53 * var(--u)); }
+.tt-mine { width: auto; display: flex; align-items: center; gap: calc(20 * var(--u)); }
 .tt-gem { position: relative; width: calc(95 * var(--u)); height: calc(80 * var(--u)); }
 .tt-gem .tt-blk-gem { display: block; width: 100%; height: 100%; }
 .tt-mine .trv-num { font-size: calc(100 * var(--u)); line-height: calc(157 * var(--u)); }
-.tt-all { flex-direction: column; padding: calc(14 * var(--u)) calc(48 * var(--u)); border-radius: calc(60 * var(--u)); background: var(--p-alpha-black-25); }
-.tt-all-row { display: flex; align-items: baseline; gap: calc(14 * var(--u)); }
+.tt-all { border-radius: calc(60 * var(--u)); background: var(--p-alpha-black-25); }
+.tt-block .tt-all-row { width: auto; display: flex; align-items: baseline; gap: calc(14 * var(--u)); }
 .tt-all b { font-weight: 700; font-size: calc(52 * var(--u)); line-height: calc(66 * var(--u)); color: var(--p-green-50); }
+.tt-pile > img { display: block; width: 100%; height: 100%; }
 /* which way the share has gone (Figma "Trove/Trend", TrendArrow): green up as the player's own emeralds come in, pink down when others
    collected meanwhile. On the page it pops in as the count starts and fades a moment after it (--trend-ms) */
 .tt-trend { overflow: visible; }
@@ -260,11 +261,15 @@
 }
 /* You won, all solid (no see-through boxes): the card's top green/450 down to its hill, the title Bold 100 white on it */
 .tp-head path { fill: var(--p-green-450); }
-/* Trove/Prize: the sack tipped 12.8 degrees in its frame (Pot), the sparks twinkle over it (mo-twinkle, motion.css); the plaque teal/700,
-   rimmed 8 in yellow/200 inside, rounded 95, at least 560 wide, 70 each side of the prize */
+/* Trove/Prize: the sack tipped 12.8 degrees in its frame (Pot); the plaque teal/700, rimmed 8 in yellow/200 inside, rounded 95, at least
+   560 wide, 70 each side of the prize. The glows over them (Figma's Sparks) are the Reward burst's sparks (.mo-fx.mo-spark, motion.css),
+   in the prize, under what comes after it (You won's head): each lights and fades (mo-flash) over and over, in its own time (--t) and
+   from its own moment (--dl), so a few are always lit. On You won! the sack floats (Bob) a moment after it has popped in */
 .tp-pot { overflow: hidden; }
 .tp-pot > img { transform-origin: 0 0; rotate: 12.8deg; }
-.tp-sparks { mix-blend-mode: screen; animation: mo-twinkle 2.6s ease-in-out infinite; pointer-events: none; }
+.tp-sack.mo-bob { --mo-delay: 1.4s; --mo-dy: calc(-14 * var(--u)); }
+.tp-glows { position: absolute; inset: 0; pointer-events: none; }
+.tp-glows > .tp-glow { z-index: auto; animation: mo-flash var(--t) ease-in-out var(--dl) infinite both; }
 .tp-plaque { position: absolute; left: 0; right: 0; top: calc(var(--y) * var(--u)); height: calc(var(--h) * var(--u)); display: flex; justify-content: center; }
 .tp-plaque > span { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-width: calc(560 * var(--u)); height: 100%;
   padding: 0 calc(70 * var(--u)); border-radius: calc(95 * var(--u)); background: var(--p-teal-700); box-shadow: inset 0 0 0 calc(8 * var(--u)) var(--p-yellow-200);
@@ -283,6 +288,7 @@
 @media (prefers-reduced-motion: reduce) {
   .tp-body, .tp-pop, .tp-claim, .emb .tt-fill { transition: none; }
   .tp-pop.on .tp-body { animation: none; }
-  .tp-pop.on .tp-art, .tp-pop.on .tp-won-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque, .tp-sparks,
+  .tp-pop.on .tp-art, .tp-pop.on .tp-won-title, .tp-pop.on .tp-pot, .tp-pop.on .tp-plaque,
   .tp-bell .swing, .tp-bell .clap { animation: none; }
+  .tp-glows > .tp-glow { visibility: visible; opacity: .85; }   /* the glows stay, lit and still, as Figma has them */
 }

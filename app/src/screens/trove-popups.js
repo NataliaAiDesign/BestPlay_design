@@ -20,12 +20,13 @@
        Missed (Oh, no!), when the event ends short of 2000: the sad fox, Qualification Missed, Okay!; with notifications off (bell,
          Trove 13) the button is Notify me! with the bell on it, which rings.
        Won (You won!), when it ends past 2000: the title on the card's top in green/450 (its foot a hill), Trove/Prize, the share block,
-         Claim!.
+         Claim!. It celebrates as it comes in: the title's letters hop (Letter wave), a Reward burst lights up behind the sack as it pops
+         in, the prize counts up from $0.00 and its plaque lands (Land), the sack floats (Bob), and then Claim! breathes gold (Highlight).
      Trove/To win: To win $4,000 and a line under it (Line), the big yellow Baloo, centred on the card; on the intro, Get More! and
        You're in!.
      Trove/Popup card (Forest): teal/600, rounded 70; with Forest the forest picture over its top and its hill, turned over, fading into it.
-     Trove/Prize: the sack of money tipped in its frame, the prize on a plaque under it and the sparks over it; on You won! and on
-       Trove/Claim, in the same place, so it stays put when Claim! is pressed.
+     Trove/Prize: the sack of money tipped in its frame, the prize on a plaque under it and the glows over it (the Reward burst's
+       sparks, lighting by turns); on You won! and on Trove/Claim, in the same place, so it stays put when Claim! is pressed.
      Trove/Bell: the bell with its red dot (vectors in palette colours), on Notify me!; it rings every few seconds (trove.css).
      Trove/Claim: Claim! leaves the prize over the Home and the money flies from the sack to Cash out (the cash-out's wallet gets it:
        core/cashout.js), the top strip lit over the dim.
@@ -40,7 +41,8 @@ import { cashout } from "../core/cashout.js";
 import { fmt } from "../core/format.js";
 import { reducedMotion } from "../core/platform.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
-import { press, Fragment } from "../ui/kit.js";
+import { press, Fragment, useCount } from "../ui/kit.js";
+import { play, Burst, LetterWave } from "../ui/motion.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
 import { Sparkles, GLINTS } from "../ui/sparkle.js";
@@ -71,14 +73,35 @@ const Top = ({ children, ...header }) => html`<span class="f tp-top" style=${at(
   ${children}
 </span>`;
 
+// the glows over the prize (Figma's Sparks, a picture of glowing dots): the Reward burst's sparks, each where a dot is (x, y and its size,
+// in the prize's Figma pixels), lighting and fading over and over, one after another, as fireflies would
+const GLOWS = [[436, 48, 8], [440, 132, 8], [246, 150, 8], [542, 247, 15], [351, 246, 10], [678, 262, 8], [185, 348, 10], [704, 402, 15],
+  [545, 409, 8], [140, 424, 14], [222, 464, 15], [582, 458, 8], [597, 492, 8], [463, 545, 8], [385, 576, 12]];
+
 /** the prize (Figma "Trove/Prize", 826 x 751; Prize): the sack of money tipped in its frame (Pot, 376 x 467, where the claimed money flies
     from: potRef), the plaque with the prize (teal/700 rimmed in yellow/200, the amount Baloo 100 in the big yellow numbers, at least 560
-    wide) and the sparks over them; x, y where it sits */
-export const TrovePrize = ({ prize = "$0.56", x = 124, y = 40, potRef }) => html`<span class="f tp-prize-art" style=${at(x, y, 826, 751)}>
-  <span class="f tp-pot" style=${at(225, 134, 376, 467)} ref=${potRef}><img class="f" style=${at(69.4, -21, 371, 461)} src=${A("sack.webp")} alt="A sack of money" /></span>
-  <span class="tp-plaque" style=${at(0, 561, null, 190)}><span class="trv-num">${prize}</span></span>
-  <img class="f tp-sparks" style=${at(101, 32, 645, 569)} src=${A("prize-sparks.webp")} alt="" />
-</span>`;
+    wide) and the glows over them (Figma's Sparks: the Reward burst's sparks, lighting and fading by turns); x, y where it sits.
+    celebrate (You won!): it shows with its moment, once it is in place (live: the popup has come in): a Reward burst behind the sack
+    as it pops in, the prize counting up from $0.00, the plaque landing on it (Land), then the sack floating (Bob); onSettled once it has
+    landed (its button then calls for the tap). The Claim shows it as it is, the money flying from the sack. With reduced motion nothing
+    moves: the prize is there and it is settled */
+export function TrovePrize({ prize = "$0.56", x = 124, y = 40, potRef, celebrate = false, live = true, onSettled = noop }) {
+  const to = parseFloat(String(prize).replace(/[^0-9.]/g, "")), counts = celebrate && to > 0;
+  // once in, it has started: it does not count back as the popup goes
+  const started = useRef(false);
+  if (live) started.current = true;
+  const go = started.current, n = useCount(counts && go ? to : 0, { ms: 900, from: 0, delay: 500 }), there = !counts || n === to, plaque = useRef(null);
+  useEffect(() => { if (counts && there) play(plaque.current, "land").then(() => onSettled()); }, [counts && there]);
+  return html`<span class="f tp-prize-art" style=${at(x, y, 826, 751)}>
+    ${celebrate && go && html`<${Burst} x=${413} y=${367} delay=${0.12} />`}
+    <span class=${"f tp-sack" + (celebrate ? " mo-bob" : "")} style=${at(225, 134, 376, 467)}>
+      <span class="f tp-pot" style=${at(0, 0, 376, 467)} ref=${potRef}><img class="f" style=${at(69.4, -21, 371, 461)} src=${A("sack.webp")} alt="A sack of money" /></span>
+    </span>
+    <span class="tp-plaque" style=${at(0, 490, null, 190)}><span class="trv-num mo-here" ref=${plaque}>${counts ? fmt.cash(n) : prize}</span></span>
+    <span class="tp-glows" aria-hidden="true">${GLOWS.map(([gx, gy, d], i) => html`<i class="mo-fx mo-spark tp-glow"
+      style=${`--d:${d};left:calc(${gx} * var(--u));top:calc(${gy} * var(--u));--t:${(2.4 + ((i * 0.37) % 1.3)).toFixed(2)}s;--dl:${((i * 0.61) % 3).toFixed(2)}s`}></i>`)}</span>
+  </span>`;
+}
 
 // You won's head (Figma "Ribbon" > "Mask group"): the card's top in green/450, its foot the card's hill turned over (Figma "bg", the hill
 // of Trove/Popup card mirrored), inside the card's rounded corners; the title is on it
@@ -126,8 +149,11 @@ export const WON_TALLER = 66;
 export function TrovePopup({ layout = "more", text = "You need 750 emeralds to qualify", bell = false, count = "1250 /  2000", done = 1250 / GOAL,
   cents = "$0.02", more = "76338", all = "22,000,000", mine = "3,080", prize = "$0.56", time = "04:15:25", ends = "", button,
   off = false, onButton = noop, onClose = noop }) {
-  const notify = layout === "missed" && bell;
+  const notify = layout === "missed" && bell, won = layout === "won";
   const label = button || (notify ? "Notify me!" : BUTTON[layout] || BUTTON.more);
+  // You won!'s Claim! calls for the tap (Highlight) once the prize has counted up and landed
+  const [settled, setSettled] = useState(reducedMotion());
+  useEffect(() => setSettled(reducedMotion()), [layout]);
   return html`<div class=${"tp-card-area " + layout}>
     <${PopupCard} forest=${layout === "won"} h=${layout === "won" ? 1406 + WON_TALLER : 1406} />
     ${layout === "intro" && html`<${Fragment}>
@@ -167,12 +193,12 @@ export function TrovePopup({ layout = "more", text = "You need 750 emeralds to q
       <p class="t c tp-text" style=${at(173, 871, 729, 180, 48)}>${LEAVE}</p>
     </${Fragment}>`}
     ${layout === "won" && html`<${Fragment}>
-      <${TrovePrize} prize=${prize} />
+      <${TrovePrize} prize=${prize} celebrate live=${!off} onSettled=${() => setSettled(true)} />
       <${WonHead} />
-      <h2 class="t c tp-title tp-won-title" style=${at(129, 39, 816, null, 100)}>You won!</h2>
+      <h2 class="t c tp-title tp-won-title" style=${at(129, 39, 816, null, 100)}><${LetterWave} text="You won!" from="middle" step=${45} /></h2>
       <${ShareBlock} x=${111} y=${818} all=${all} mine=${mine} />
     </${Fragment}>`}
-    <button class=${"f ob-btn tp-btn " + (layout === "missed" ? "go" : "claim")} style=${at(129, layout === "won" ? 1145 + WON_TALLER : 1145, 817, 184)} disabled=${off} onClick=${press(onButton)}>
+    <button class=${"f ob-btn tp-btn " + (layout === "missed" ? "go" : "claim") + (won && settled && !off ? " mo-highlight" : "")} style=${at(129, won ? 1145 + WON_TALLER : 1145, 817, 184)} disabled=${off} onClick=${press(onButton)}>
       <span>${label}</span>
       ${notify && html`<${Bell} x=${62} y=${27} />`}
     </button>
