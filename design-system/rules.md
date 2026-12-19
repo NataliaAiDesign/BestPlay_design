@@ -27,7 +27,7 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   `Trove/Progress bar`, `Roulette/Progress bar`, `Double coins/Progress bar`, `Watch & Earn/Progress bar`, `Referral/Progress bar`) with two parts, `Part=Track` and `Part=Fill`. Each colour lives once, on its part. Place a Track at full
   length and a Fill resized to the progress; never recolour an instance (an override stops it following).
 - **Shared things are one component**, an instance wherever they appear, edited once. The event's title and timer are `Trove/Title`
-  and its emerald bar `Trove/Emerald bar`, used by the Home event banner, the Events August card and the Trove header (the bar also on
+  and its emerald bar `Trove/Emerald bar`, used by the Home event banner, the Events August card and the Trove header (the title also on the current Home's event head, `Current UI/Event head`; the bar also on
   the event's popups; `TroveTitle` in `app/src/ui/trove-title.js`, `EmeraldBar` in `app/src/ui/emerald-bar.js`); the share block is
   `Trove/Share block` on the Trove page, Keep Going! and You won! (`ShareBlock` in `app/src/screens/trove.js`), moved to fit each,
   never redrawn; the tab bar is one set for the Home, Events, the Leaderboard and the Profile. A property of the shared part stays on it (the banner's `Time` is on its `Trove/Title`), not copied onto the big one.
@@ -50,9 +50,10 @@ Figma is where a design changes. The app follows it, and the Storybook shows wha
   Home as the app looks today: `Current UI/Home screen` (on "Home - First cash out current"), with `Referral/Home banner` nested and exposed.
   For now the app shows only the Home as it looks today (`CurrentHome()` in `app/src/screens/home-current.js`, drawn from "Home -
   First cash out current", its parts `Current UI/...`), and every flow plays on it; our new Home (`Home/Screen`) is in
-  Figma only: it is not in the code or the Storybook. Its Treasure Trove banner, `Home/Event banner`, is on the Home of today too:
-  nested and exposed in `Current UI/Home screen`'s `Event banner` row, under the head while the event is on (`EventBanner` in
-  `app/src/screens/home-current.js`).
+  Figma only: it is not in the code or the Storybook. While the Treasure Trove is on, the Home of today has the event in its head:
+  `Current UI/Home screen`'s `Event` = On, with `Current UI/Event head` (the forest, `Trove/Title`, the fox; nested and exposed, `Ended`
+  once the event has ended) over the head's teal `Wave` and the head's parts 160 lower (`EventHead` in
+  `app/src/screens/home-current.js`); our new Home's `Home/Event banner` is in Figma only, with it.
 - A screen with progress (Tasks, the Money Safe and the like) keeps **three states**: none done, a few done, all done. Not one screen
   per step: the app draws every step between, and its debug menu jumps to them.
 

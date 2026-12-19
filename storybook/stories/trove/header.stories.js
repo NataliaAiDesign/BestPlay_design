@@ -8,7 +8,7 @@ export default {
   title: "Trove/Header",
   parameters: {
     ...docs(
-      "The top of the $4,000 Treasure Trove, over everything: the forest (the event banner's, as in Figma) with the fox and his sack (Picture), " +
+      "The top of the $4,000 Treasure Trove, over everything: the forest (the Home's event head's, as in Figma) with the fox and his sack (Picture), " +
         "the event's title with its countdown (Title: Trove/Title, the August card's own), Event Ended under it on Previous rewards (Ended: " +
         "Trove/Qualification), the green hills with their leaves, and at their foot Trove/Info (Foot): before 2000 emeralds Qualifying " +
         "Emeralds and the emerald bar, after it Grow your share and the share, and on Previous rewards the player's share and prize. " +

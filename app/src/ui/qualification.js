@@ -1,7 +1,7 @@
 /* Where the player is with the Treasure Trove (Figma "Trove/Qualification", Status = Passed, Missed or Ended): Qualification Passed,
    white with the check mark before it (the tasks' check, app/assets/tasks/check.webp), on You're in!; Qualification Missed, a red pill,
    on Oh, no!; and Event Ended, red and smaller, under the event's title once it has ended: on Previous rewards (Trove/Header's Ended) and
-   on the Home's event banner (Home/Event banner's Ended, EventBanner in screens/home-current.js). One component for the three, as in
+   on the Home's event head (Current UI/Event head's Ended, EventHead in screens/home-current.js). One component for the three, as in
    Figma; the styles are .tp-qual in trove.css. x, y: where its top left sits, in Figma pixels of the picture it is on (--u is the
    screen's). */
 import { html } from "../../vendor/htm-preact.js";

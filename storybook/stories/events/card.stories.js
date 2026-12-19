@@ -10,7 +10,7 @@ export default {
         "event banner's pictures (Figma's new Home) and its emerald bar (Trove/Emerald bar); its card opens the event's page. Qualifying: Qualification " +
         "ongoing, the title with its timer (Trove/Title), the hopping box. Qualified (2000 emeralds): Hurry up! Event is on!, Grow your " +
         "share with the share and the timer (Trove/Title, Show = Share), the sack of money, the bar full. Ended (the event is over and " +
-        "the next one is not ready, as the Home's event banner then): Event ended, the title without its timer, Event Ended under it " +
+        "the next one is not ready, as the Home's event head then): Event ended, the title without its timer, Event Ended under it " +
         "(Trove/Qualification), the box at rest, no bar; it opens Previous rewards. July is the Lucky " +
         "Draw, its tickets jumping and flipping with the x2 popping; June is coming soon. On the screen the three come up one after another.",
       "Events/Card",

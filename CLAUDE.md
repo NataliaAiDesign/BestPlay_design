@@ -20,7 +20,7 @@ rendered by the exported function the screen itself draws it with, never a copy 
 - The event's emerald bar (the emerald, the Trove bar and the count) is one component, `Trove/Emerald bar`, shared by the Home event
   banner, the Events August card, the Trove header and the event's popups (`EmeraldBar` in `app/src/ui/emerald-bar.js`).
 - A part on more than one screen is one component, an instance everywhere, edited once: the event's title and timer are `Trove/Title`
-  on the banner, the card and the header (`TroveTitle` in `app/src/ui/trove-title.js`); the share block is `Trove/Share block` on the
+  on the banner, the current Home's event head, the card and the header (`TroveTitle` in `app/src/ui/trove-title.js`); the share block is `Trove/Share block` on the
   Trove page, Keep Going! and You won! (`ShareBlock` in `app/src/screens/trove.js`), moved to fit each, never redrawn. A property of
   the shared part stays on it (the banner's `Time` is on its `Trove/Title`), not copied onto the big component.
 
@@ -41,9 +41,10 @@ rendered by the exported function the screen itself draws it with, never a copy 
   today: `Current UI/Home screen` (on "Home - First cash out current"), with `Referral/Home banner` nested and exposed for its `Kind`.
   For now the app shows only the Home as it looks today (`CurrentHome()` in `app/src/screens/home-current.js`, drawn from "Home -
   First cash out current", its parts `Current UI/...`), and every flow plays on it; our new Home (`Home/Screen`) is in
-  Figma only: it is not in the code or the Storybook. Its Treasure Trove banner, `Home/Event banner`, is on the Home of today too:
-  nested and exposed in `Current UI/Home screen`'s `Event banner` row, under the head while the event is on (`EventBanner` in
-  `app/src/screens/home-current.js`).
+  Figma only: it is not in the code or the Storybook. While the Treasure Trove is on, the Home of today has the event in its head:
+  `Current UI/Home screen`'s `Event` = On, with `Current UI/Event head` (the forest, `Trove/Title`, the fox; nested and exposed, `Ended`
+  once the event has ended) over the head's teal `Wave` and the head's parts 160 lower (`EventHead` in
+  `app/src/screens/home-current.js`); our new Home's `Home/Event banner` is in Figma only, with it.
 - For a screen with progress (Tasks, the Money Safe and the like), keep **three states**: none done, a few done, all done. Not one
   screen per step. The app can draw every step between; the debug menu jumps to them.
 

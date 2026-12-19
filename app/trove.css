@@ -4,7 +4,7 @@
    once qualified, the Emerald Box and the games, on the dark green of the page (teal/600). */
 .screen.tt { --u: calc(100cqw / 1080); background: var(--p-teal-600); color: var(--p-white); }
 
-/* the event's title (Figma "Trove/Title", ui/trove-title.js), on the Home's event banner, the Events August card and the Trove header:
+/* the event's title (Figma "Trove/Title", ui/trove-title.js), on the Home's event head, the Events August card and the Trove header:
    Win the $4,000 Prize in Baloo, yellow/100 with Figma's 8 px navy/600 stroke outside the letters (a stroke twice as wide, under the
    fill), and the timer beside Prize: the clock and the time, white, on Prize's baseline */
 .trt { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(395 * var(--u)); height: calc(272.8 * var(--u)); color: var(--p-white); }
@@ -18,7 +18,7 @@
 .trt .trt-share { display: flex; align-items: baseline; }
 .trt .trt-share > span { font-size: calc(var(--fs) * var(--u)); }
 
-/* the event on the Home's event banner and the Events August card, which show the same pictures: its emerald bar (Figma "Trove/Emerald bar",
+/* the event on the Events August card, with the Home's event head's forest: its emerald bar (Figma "Trove/Emerald bar",
    ui/emerald-bar.js) and its mystery box, which hops now and then once the screen is in place (.go): a crouch, up, down with a squash, a
    little bounce, then still. First at 2.5s, then every 6.2s: 1.2s of motion and 5s of rest. None once the event has ended (.still: its
    result up, or dealt with, Figma Trove 15), none with reduced motion. */
@@ -116,7 +116,7 @@
 .tt-prev-pic img { width: 100%; height: 100%; rotate: -13.5deg; }
 
 /* the Trove's bar (Figma "Trove/Progress bar", TroveBar in ui/emerald-bar.js): each colour once, on its part; in the emerald bar (.emb)
-   of the Home's event banner, the Events August card and the Trove header */
+   of the Events August card and the Trove header */
 .tt-track { border-radius: calc(36 * var(--u)); background: var(--p-teal-700); }
 .tt-fill { border-radius: calc(36 * var(--u)); background: var(--p-cyan-150); }
 

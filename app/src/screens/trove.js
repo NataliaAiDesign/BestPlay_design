@@ -1,8 +1,8 @@
 /* The $4,000 Treasure Trove, the event's page, from the Figma design (file "test", page "Home · Components and screen"): Trove/Page, the
    whole page, made of Trove/Header (with Trove/Title and Trove/Info), Trove/Share block, Trove/Emerald Box (with Trove/Box button), its
    strip over the games, Trove/Game card and Trove/See previous rewards (sections "Events, Treasure Trove, Tasks and Money Safe
-   components" and "Treasure Trove flow components"), and the states of the section "Treasure Trove flow". It opens from the Home's
-   event banner, the August card on Events and the popups (the intro, the first time, and Get More!); Back, in the top-left corner, is where
+   components" and "Treasure Trove flow components"), and the states of the section "Treasure Trove flow". It opens from the event in
+   the Home's head, the August card on Events and the popups (the intro, the first time, and Get More!); Back, in the top-left corner, is where
    it came from.
 
    At the top, over everything: the forest with the fox and his sack, the event's title with its countdown (Trove/Title, as on the
@@ -119,7 +119,7 @@ export function TroveInfo({ show = "Bar", count = "0 /  2000", done = 0, glow = 
   </div>`;
 }
 
-/** the top, over everything (Figma "Trove/Header", 1080 x 646): the forest (the event banner's, as in Figma) and the fox with his sack (Picture)
+/** the top, over everything (Figma "Trove/Header", 1080 x 646): the forest (the Home's event head's, as in Figma) and the fox with his sack (Picture)
     inside the banner's 1080 x 550, the event's title (Title: Trove/Title, with timer, the clock and the time left, off on Previous
     rewards; time, words or a countdown; ends, the time left in words, for a screen reader), Event Ended under it (ended), the hills and
     their leaves, and at their foot Trove/Info (foot: "Bar", "Share", "Result", or null for none) with what it shows */
@@ -415,7 +415,7 @@ export function TroveRewards({ nav }) {
    open, the intro on the first tap) whenever they become that player; on the website, in the Trove flow only (core/embed.js). The debug
    menu ("trove" and "trove-act", which the website's web-app page shows beside the phone) starts the event as one of the Figma states
    (SCENARIOS), and makes happen what nobody taps: a game played, -1h, the boxes back, others collecting, the event ending, notifications
-   off. The intro comes up when the event is first tapped (its banner, its card: trove.ask()); Get More! comes up once, back on the Home
+   off. The intro comes up when the event is first tapped (in the Home's head, its card: trove.ask()); Get More! comes up once, back on the Home
    from the page before 2000, a moment after the Home is on top, when nothing else is over it (not the onboarding's dim, its popups or
    its waits either). Keep Going is not put up on the Home (the website's state link, Trove 9, shows it); the result (You won, Oh no)
    comes up when the event ends. */
@@ -522,13 +522,14 @@ export function troveFeature(nav) {
 
 /* ---------- Play: the story, tapped through ----------
    What a player would tap now, for the website's web-app page (core/embed.js; tools/src/kit.js taps it): a control, null to wait, or
-   "done". From the start: the Home's event banner, the intro and its Go to Event, the page at 0 / 2000, the Emerald Box's two boxes (Open:
+   "done". From the start: the event in the Home's head, the intro and its Go to Event, the page at 0 / 2000, the Emerald Box's two boxes (Open:
    a rewarded video, then the emeralds), then no box (the tip says so) and -1h (a video, then the hour flies off the wait), a game (Domino
    Legends, the hyper one), back to the Home where Get More! comes up, once, Keep Playing, games until the player has 2000 (You're in, Go
    to the event), one more game to grow the share; back to the Home, then the event ends (Play makes that happen, after a pause), You
-   won and Claim! (the prize flies to Cash out), or Oh no and Okay. Then the event has ended and the next one is not ready: the Home's banner says so and opens Previous rewards, the
+   won and Claim! (the prize flies to Cash out), or Oh no and Okay. Then the event has ended and the next one is not ready: the Home's head says so and opens Previous rewards, the
    winners. Met in the middle (almost: the boxes open, waiting), it starts at Get More. The Home is the app as it looks today
-   (screens/home-current.js): the way to the event is its banner (EventBanner, Figma "Home/Event banner"), and back to the Home, Back. */
+   (screens/home-current.js): the way to the event is the event in its head (EventHead, Figma "Current UI/Event head"), and back to the
+   Home, Back. */
 function troveStory(nav, end) {
   const q = onTop;
   const top = (sel) => document.querySelector(sel);                 // the popups' layer, over every page
@@ -539,10 +540,10 @@ function troveStory(nav, end) {
   let minus = false;  // -1h once, when the boxes are out of stock
   let grown = false;  // qualified: one more game, past 2000
   let homeward = false;   // on the way back to the Home (from Events, its Home tab)
-  // to the event from the Home: its banner (the event, or once it has ended Previous rewards); on Events, the August card, or on the
+  // to the event from the Home: the event in its head (the event, or once it has ended Previous rewards); on Events, the August card, or on the
   // way back its Home tab
   const toEvent = (p) => {
-    if (p === "/") { homeward = false; return q(".hc-event"); }
+    if (p === "/") { homeward = false; return q(".hc-ev"); }
     if (p === "/events") return homeward ? q('.hm-tabs .tab[data-tab="home"]') : q(".ev-art.aug");
     return q(".scr-back");
   };
@@ -557,7 +558,7 @@ function troveStory(nav, end) {
       const b = top(".tpx .tp-pop.on .tp-btn");
       return b && !b.disabled ? b : null;
     }
-    // the event has ended (the banner says Event Ended), or has made way for the next one: the winners of the one that ended
+    // the event has ended (the Home's head says Event Ended), or has made way for the next one: the winners of the one that ended
     if (s.run !== run || s.phase !== "on") {
       if (/rewards$/.test(p)) return after("rewards", 3500) ? "done" : null;
       if (page) return q(".tt-prev");

@@ -3,7 +3,7 @@
    calendar under the "Exclusive Events" title, and one card a month scrolling under them; the tabs at the bottom (ui/tab-bar.js).
    events.css says how it is sized (Figma pixels, like the Home).
 
-   August is the $4,000 Treasure Trove, drawn with the pictures and emerald bar of the Home's event banner (EventBanner, screens/home-current.js): its
+   August is the $4,000 Treasure Trove, drawn with the forest of the Home's event head (EventHead, screens/home-current.js) and the event's emerald bar: its
    card opens the event's page (screens/trove.js; the first time, the intro comes up before it); its title's timer counts to the same end as the page's ("event" in core/clock.js), and once the player has
    qualified it says "Hurry up! Event is on!" with their share and the sack of money; once it has ended and the next one is not ready,
    "Event ended" and Event Ended under the title, as the Home's banner then, and it opens Previous rewards. July is the Lucky Draw, with its own countdown; June is coming soon. The mystery box on the
@@ -41,7 +41,7 @@ export function MonthRow({ month = "August", when = "Starts in 22:30:00", clock 
    the event's title with its timer, the mystery box (it hops as on the banner: .box-hop, trove.css; still once the event has ended, its
    result up or dealt with), the emerald bar and "Get more emeralds";
    once qualified "Hurry up! Event is on!", "Grow your share" with the share and its timer, the sack of money and the bar full with the
-   emeralds alone; once the event has ended and the next one is not ready (core/trove.js, phase "ended"), as the Home's event banner
+   emeralds alone; once the event has ended and the next one is not ready (core/trove.js, phase "ended"), as the Home's event head
    then: "Event ended", the title without its timer, Event Ended under it (Trove/Qualification), the box at rest and no bar; it opens
    Previous rewards. state: "Qualifying", "Qualified" or "Ended", from the event unless given (the Storybook) */
 function August({ i, onOpen, state }) {
@@ -55,7 +55,7 @@ function August({ i, onOpen, state }) {
   const count = state ? (qualified ? "2750" : "0 /  2000") : bar.count, done = state ? (qualified ? 1 : 0) : bar.done;
   const said = ended ? "The $4,000 Treasure Trove: the event has ended. See previous rewards."
     : `The $4,000 Treasure Trove: ${qualified ? `grow your share, now ${cents}${more.slice(0, 3)}` : "win the $4,000 prize"}, get more emeralds, ${state ? count : bar.said}. Ends in ${words(left)}.`;
-  // the Home event banner's forest, the title (TroveTitle, ui/trove-title.js, with its timer) and the emerald bar (ui/emerald-bar.js),
+  // the Home event head's forest, the title (TroveTitle, ui/trove-title.js, with its timer) and the emerald bar (ui/emerald-bar.js),
   // laid out in the card's 1038 x 415
   return html`<section class="ev-card enter" style=${`--i:${i}`}>
     <${MonthRow} month="August" when=${ended ? "Event ended" : qualified ? "Hurry up! Event is on!" : "Qualification ongoing"} />
