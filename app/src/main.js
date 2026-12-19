@@ -22,7 +22,7 @@ import { Profile, HelpHome, AllQuestions, Answer, Chat, helpFeature, HELP_ROUTES
 
 // Events and the Leaderboard open over the Home (its tabs), so back from either is the Home; the Treasure Trove opens over Events (its
 // August card) and over the Home (its popups' Go to Event), and its Previous rewards over it. Tasks (#/tasks) and the Money Safe (#/safe)
-// are popups over the Home (pop: core/nav.js; their tiles are on the new Home, in Figma only).
+// are popups over the Home (pop: core/nav.js), opened by the Mission Board's Best Maker and Cash Rewards on today's Home (their tiles on the new Home are in Figma only).
 // The referral program's pages are stacked as they are reached: Home, the invite hub, then a friend's page or the welcome bonus.
 // The Profile opens over the Home (its tab), Help over the Profile: the Help home, All questions over it, an answer over any of the three
 // (the Profile's Learn card opens one straight away), and the chat with Besty over any of those (screens/help-ui.js).

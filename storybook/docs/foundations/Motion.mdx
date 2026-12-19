@@ -9,7 +9,7 @@ things still; the motion is the app's. It is calm, and with reduced motion nothi
 
 ## The effects: ask for one by name
 
-Fifteen named pieces, brought over from the team's BestPlay mockup kit and made the app's own. A screen plays one at the moment it is
+Sixteen named pieces, fifteen brought over from the team's BestPlay mockup kit and made the app's own, and Confetti, the app's. A screen plays one at the moment it is
 for, as the integrated banner's prototype does (below, **Where they are**). Each has its page under **Motion**, playing, with
 **Play again**.
 
@@ -31,6 +31,7 @@ for, as the integrated banner's prototype does (below, **Where they are**). Each
     <tr><td><b>Stretch in</b></td><td>A bar unfolds from its middle.</td><td><code>{'play(el, "stretch")'}</code></td></tr>
     <tr><td><b>Edge light</b></td><td>A light runs along a bar's edge, then fades.</td><td><code>{'play(el, "edge")'}</code></td></tr>
     <tr><td><b>Badge clear</b></td><td>A badge shrinks away once it has been seen.</td><td><code>{'play(badge, "clear")'}</code></td></tr>
+    <tr><td><b>Confetti</b></td><td>A shower of paper falls from the top of the screen, each scrap swinging and turning over, lit and shaded as it turns; once.</td><td><code>{"<Confetti n=… spread=… delay=… />"}</code></td></tr>
   </tbody>
 </table>
 
@@ -50,16 +51,17 @@ The same moment plays the same effect on every screen:
     <tr><td>A button wants a tap</td><td><b>Highlight</b> until it is pressed: a green one breathes gold (<code>{"mo-highlight"}</code>), a blue one shines and bounces (<code>{"mo-highlight mo-shine"}</code>), as gold sits badly on blue</td><td>gold: the onboarding's Claim!, the popups' Claim!, the first cash out's bar once it is ready, the Treasure Trove's Open and -1h and You won!'s Claim!; shine: Get $0.50 on Earn more with Notifications, the tasks' GO!</td></tr>
     <tr><td>A bell is on screen</td><td>it rings, <b><code>{"mo-bell"}</code></b>, every 2.6 s</td><td>every bell: the first cash out's on Earn more with Notifications, the phone's ask and the alerts bar; the Treasure Trove's on Notify me!</td></tr>
     <tr><td>A popup comes in</td><td>it grows in as <b>Grow</b> does (from 0.44 across and 0.5 down, 0.5 s)</td><td>the onboarding's and the first cash out's popups, the Treasure Trove's, the Referral's</td></tr>
-    <tr><td>A popup pays</td><td>its amount counts up from 0 (<code>{"useCount"}</code>, 0.8 s; Congrats at $10 from the card's $5, shown just before) and the bills beside it drop in, <b>Land</b> (<code>{"mo-land mo-drop"}</code>), as the figure gets there; only then does its button call for the tap (<b>Highlight</b>)</td><td>the first cash out's Welcome, Earn more with Notifications, Congrats with the card's $5 and Congrats at $10; the Treasure Trove's You won! (its prize counts up from $0.00, 0.9 s, and its plaque lands, <b>Land</b>, in place of the bills; the sack then floats, <b>Bob</b>, and the title's letters hop as it comes in, <b>Letter wave</b>)</td></tr>
+    <tr><td>A popup pays</td><td>its amount counts up from 0 (<code>{"useCount"}</code>, 0.8 s; Congrats at $10 from the card's $5, shown just before) and the bills beside it drop in, <b>Land</b> (<code>{"mo-land mo-drop"}</code>), as the figure gets there; only then does its button call for the tap (<b>Highlight</b>)</td><td>the first cash out's Welcome, Earn more with Notifications, Congrats with the card's $5 and Congrats at $10; the Treasure Trove's You won! (its prize counts up from $0.00, 0.9 s, and its plaque lands, <b>Land</b>, in place of the bills; the sack then floats, <b>Bob</b>, the title's letters hop as it comes in, <b>Letter wave</b>, and confetti showers from the top of the screen over it all, <b>Confetti</b>)</td></tr>
   </tbody>
 </table>
 
 ### How they are made
 
-- **Fourteen moves, fifteen effects.** No effect repeats another's keyframes: Swap, Roll, Stretch in, Grow from and Gain come in with
+- **Sixteen moves, sixteen effects.** No effect repeats another's keyframes: Swap, Roll, Stretch in, Grow from and Gain come in with
   one move (`mo-in`) and Swap, Roll, Badge clear, Shrink into and Gain go with another (`mo-out`); Bob and Letter wave are one hop
   (`mo-hop`); Bar glow and Highlight one glow (`mo-ring`); the Reward burst's flash, sparks and glow one light (`mo-flash`). Land drops
-  in with `mo-fall`; Highlight on a blue button is a light that runs across (`mo-sweep`) and a little bounce (`mo-nudge`). An effect
+  in with `mo-fall`; Highlight on a blue button is a light that runs across (`mo-sweep`) and a little bounce (`mo-nudge`); Confetti's scraps fall
+  (`mo-shower`) and swing and turn over as they fall (`mo-flutter`). An effect
   is the move with its own settings.
 - **The features use them too.** The app's own fades, pops and rises are `mo-in`, and two more moves are theirs: `mo-bump` and
   `mo-twinkle` (below, with each feature's motion).
@@ -113,6 +115,7 @@ bells are one move. `rl-tick-a` and `rl-tick-b` are the same on purpose: switchi
   <tbody>
     <tr><td>The launch</td><td><code>{"mo-in"}</code>, <code>{"splash-draw"}</code>, <code>{"splash-ring"}</code> (<code>{"app/styles.css"}</code>)</td><td>the mark pops from 0.78, draws itself and rings once, and the name rises; the mark grows a little as the launch fades into the Home</td></tr>
     <tr><td>Every screen</td><td><code>{".layer"}</code> (<code>{"app/styles.css"}</code>)</td><td>screens slide over each other (<code>{"--push"}</code>)</td></tr>
+    <tr><td>The Home's event head</td><td><code>{"hc-heave"}</code>, <code>{"hc-toss"}</code>, <code>{"hc-pop"}</code>, <code>{"hc-fly"}</code>, <code>{"hc-flutter"}</code>, <code>{"hc-blink"}</code>, <code>{"mo-twinkle"}</code>, <code>{"mo-hop"}</code>, <code>{"mo-rise"}</code>, <code>{"Sparkles"}</code>, Letter wave (<code>{"app/home.css"}</code>)</td><td>the forest's rays of light breathe and sway, motes of light rise through them and glints twinkle on its leaves; the fox heaves his sack on a 19.5 s round that is never the same twice: a big toss (the bills burst up out of the sack, tumbling and turning, and fall back in or drift down past it), a small pop, a wiggle, a middle heave with one straggler, and rests between; he blinks, once or twice, on a round of his own (9.7 s), so the two never line up; the prize's letters hop as the Home comes in. Folded, the forest keeps its light behind the one-line title, and the fox fades out with the open head. Once the event has ended, the fox and his sack stay still</td></tr>
     <tr><td>The debug menu</td><td><code>{"mo-bump"}</code> (<code>{"app/styles.css"}</code>)</td><td>the dot on the <b>i</b> gives, over and over, when there is a Suggested next</td></tr>
     <tr><td>Coins, bills, gems</td><td><code>{"flyTo"}</code> (<code>{"app/src/ui/fly.js"}</code>), <code>{"mo-bump"}</code> (<code>{".bump"}</code>, <code>{"app/onboarding.css"}</code>)</td><td>the flight to a balance, the balance giving a little as each lands</td></tr>
     <tr><td>Balances</td><td><code>{"useCount"}</code> (<code>{"app/src/ui/kit.js"}</code>)</td><td>a figure counts up</td></tr>
@@ -121,7 +124,7 @@ bells are one move. `rl-tick-a` and `rl-tick-b` are the same on purpose: switchi
     <tr><td>Events, Leaderboard</td><td><code>{"mo-in"}</code> (<code>{".fig .enter"}</code>, <code>{"app/events.css"}</code>)</td><td>the cards come up 56 and fade in, one after another</td></tr>
     <tr><td>Events</td><td><code>{"ev-draw"}</code>, <code>{"ev-shine"}</code>, <code>{"ev-x2-pop"}</code> (<code>{"app/events.css"}</code>)</td><td>the Lucky Draw's tickets jump, flip, land; the x2 pops; a shine runs over them</td></tr>
     <tr><td>Treasure Trove</td><td><code>{"box-hop"}</code>, <code>{"tt-drop"}</code>, <code>{"tt-rattle"}</code> and their shadows, <code>{"tt-trend"}</code>, Highlight, Reward burst, Bar glow (<code>{"app/trove.css"}</code>)</td><td>the box hops, drops in and rattles; Open breathes gold; the emeralds fly in with their light and the bar glows; the share's arrow</td></tr>
-    <tr><td>Treasure Trove popups</td><td><code>{"mo-in"}</code>, <code>{"mo-bell"}</code>, <code>{"tp-clap"}</code>, <code>{"mo-flash"}</code>, Reward burst, Land, Bob, Letter wave, Highlight (<code>{"app/trove.css"}</code>)</td><td>the card grows in; the box, the pictures, the prize and its plaque pop from 0.4; the title drops from 60 above; the bell rings; the prize's glows (the Reward burst's sparks) light and fade by turns, 2.4 to 3.7 s each; You won! celebrates (A popup pays, above)</td></tr>
+    <tr><td>Treasure Trove popups</td><td><code>{"mo-in"}</code>, <code>{"mo-bell"}</code>, <code>{"tp-clap"}</code>, <code>{"mo-flash"}</code>, Reward burst, Land, Bob, Letter wave, Highlight, Confetti (<code>{"app/trove.css"}</code>)</td><td>the card grows in; the box, the pictures, the prize and its plaque pop from 0.4; the title drops from 60 above; the bell rings; the prize's glows (the Reward burst's sparks) light and fade by turns, 2.4 to 3.7 s each; You won! celebrates (A popup pays, above)</td></tr>
     <tr><td>Tasks, Money Safe</td><td><code>{"mo-in"}</code> (Grow from), <code>{"mo-bell"}</code>, Bar glow, Roll (<code>{"app/tasks.css"}</code>)</td><td>the popup's card grows in from 0.6 over the dimmed Home; the Money Safe's safe lands on its feet (from 1.07 x 0.93, on the bouncy easing), then wiggles every 2.6 s (mo-bell at <code>{"--mo-swing"}</code> 0.2); a tick and its dot pop from 0.4; a bar that steps forward glows, the gems' count rolls</td></tr>
     <tr><td>Onboarding</td><td><code>{"mo-in"}</code>, <code>{"ob-tap"}</code>, <code>{"ob-arc"}</code>, Highlight (<code>{"app/onboarding.css"}</code>)</td><td>the coach's line comes up 24, the dim, the hand and the waits fade in; the popups grow in; the hand taps; coins arc into the pill; Claim! breathes gold until it is pressed, GO! shines and bounces</td></tr>
     <tr><td>First cash out</td><td><code>{"mo-in"}</code>, <code>{"mo-bell"}</code>, Reward burst, Bar glow, Roll, Land, Highlight (<code>{"app/first-cash.css"}</code>)</td><td>the next tasks slide in from 80 to the right, the popups' pictures and Claimed pop from 0.6; a popup's amount counts up and its bills drop in; the cash flies to the bar in its light, the bars glow and their figures roll; the ready bar breathes gold, Get $0.50 shines and bounces; the bell rings</td></tr>

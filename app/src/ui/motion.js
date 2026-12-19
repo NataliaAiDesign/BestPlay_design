@@ -22,6 +22,8 @@
      <Roll value=…>                    Roll: a figure or a word rolls up to its next one
      <Swap at=… axis="x">…</Swap>      Swap: one of its children at a time, the next sliding in as the last slides out (axis "y": Roll's way)
      <LetterWave text=… from=… run=…>  Letter wave: each letter hops once, in turn, from the start or from the middle; a new run plays it again
+     <Confetti n=… spread=… delay=…>  Confetti: a shower of paper falls from the top of what it is in (a popup's layer), tumbling and
+                                       catching the light, once (You won!); a new run plays it again
 */
 import { html, useRef, useEffect } from "../../vendor/htm-preact.js";
 import { reducedMotion } from "../core/platform.js";
@@ -208,4 +210,36 @@ export function LetterWave({ text = "", from = "start", step = 35, run = 0, clas
     return html`<span class="mo-ch" style=${`--d:${d}`}>${ch}</span>`;
   })}</span>`);
   return html`<span key=${run} class=${"mo-wave" + (cls ? " " + cls : "")}><span class="mo-sr">${text}</span><span aria-hidden="true">${words}</span></span>`;
+}
+
+/* ---------- Confetti ---------- */
+
+// the scraps' colours, from the palette: the event's golds and greens, with a little pink, cyan and white
+const PAPER = ["--p-yellow-100", "--p-yellow-200", "--p-green-50", "--p-green-100", "--p-green-150", "--p-yellow-50", "--p-pink-250", "--p-cyan-150", "--p-white"];
+// what the scraps are, in Figma pixels: a rectangle (most), a ribbon, a dot
+const SHAPES = [["rect", 44, 62, 22, 32, 6], ["ribbon", 15, 20, 60, 82, 2], ["dot", 24, 32, 0, 0, 2]];
+
+/** Confetti: a shower of paper from the top of what it is in (a popup's layer: over the dim and the card), once: n scraps, starting over
+    spread seconds from delay (more at first), each falling 2.6 to 4.2 s, swinging and turning over as it falls (mo-shower, mo-flutter in
+    motion.css). The same shower each time for the same seed; a new run plays it again. Nothing to press; none with reduced motion */
+export function Confetti({ n = 100, spread = 2.6, delay = 0, seed = 7, run = 0 }) {
+  const bits = useRef(null);
+  if (!bits.current || bits.current.key !== `${n},${spread},${delay},${seed}`) {
+    let a = seed >>> 0;
+    const r = () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const weights = SHAPES.reduce((s, x) => s + x[5], 0);
+    const list = Array.from({ length: n }, (_, i) => {
+      let k = r() * weights, shape = SHAPES[0];
+      for (const s of SHAPES) { if ((k -= s[5]) < 0) { shape = s; break; } }
+      const [kind, w0, w1, h0, h1] = shape, w = w0 + r() * (w1 - w0), h = kind === "dot" ? w : h0 + r() * (h1 - h0);
+      const ax = [r() * 2 - 1, r() * 2 - 1, r() * .6].map((v) => v.toFixed(2)).join(",");
+      return { kind, x: ((i + r()) / n) * 104 - 2, w, h, c: PAPER[Math.floor(r() * PAPER.length)], t: 2.6 + r() * 1.6, dl: delay + spread * Math.pow(r(), 1.5),
+        dx: (r() * 2 - 1) * 120, sw: 14 + r() * 30, tf: .7 + r() * .9, ax, r0: Math.round(r() * 360) };
+    });
+    // shuffled across, so the order they fall in is not the order they lie
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [list[i].x, list[j].x] = [list[j].x, list[i].x]; }
+    bits.current = { key: `${n},${spread},${delay},${seed}`, list };
+  }
+  return html`<span key=${run} class="mo-confetti" aria-hidden="true">${bits.current.list.map((b) => html`<span class=${"mo-cf " + b.kind}
+    style=${`--x:${b.x.toFixed(2)}%;--w:${b.w.toFixed(1)};--h:${b.h.toFixed(1)};--c:var(${b.c});--t:${b.t.toFixed(2)}s;--dl:${b.dl.toFixed(2)}s;--dx:${b.dx.toFixed(0)};--sw:${b.sw.toFixed(0)};--tf:${b.tf.toFixed(2)}s;--ax:${b.ax};--r0:${b.r0}deg`}><i></i></span>`)}</span>`;
 }

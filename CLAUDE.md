@@ -44,7 +44,9 @@ rendered by the exported function the screen itself draws it with, never a copy 
   Figma only: it is not in the code or the Storybook. While the Treasure Trove is on, the Home of today has the event in its head:
   `Current UI/Home screen`'s `Event` = On, with `Current UI/Event head` (the forest, `Trove/Title`, the fox; nested and exposed, `Ended`
   once the event has ended) over the head's teal `Wave` and the head's parts 160 lower (`EventHead` in
-  `app/src/screens/home-current.js`); our new Home's `Home/Event banner` is in Figma only, with it.
+  `app/src/screens/home-current.js`). Folded (`Head` = Folded, the page scrolled), the event stays in the head: `Current UI/Event
+  head`'s `Head` = Folded, 160 up, the forest behind the folded head and the title on one line above the top card (`Trove/Title`
+  Show = Line); it never leaves the screen. Our new Home's `Home/Event banner` is in Figma only, with it.
 - For a screen with progress (Tasks, the Money Safe and the like), keep **three states**: none done, a few done, all done. Not one
   screen per step. The app can draw every step between; the debug menu jumps to them.
 
@@ -86,7 +88,7 @@ type and panels, and shows the app as it runs or with its own pictures.
 - Don't add elements that are not in the design.
 - Motion is the app's own, calm, and off with reduced motion; Figma shows things still. The effects are named pieces, asked for by
   name (Roll, Gain, Coin spin, Unroll, Letter wave, Swap, Land, Bar glow, Reward burst, Grow from / shrink into, Highlight, Bob,
-  Stretch in, Edge light, Badge clear): `app/motion.css` and `app/src/ui/motion.js`, a Storybook page each under Motion, and every
+  Stretch in, Edge light, Badge clear, Confetti): `app/motion.css` and `app/src/ui/motion.js`, a Storybook page each under Motion, and every
   animation of the app on the Storybook's Motion page (`storybook/docs/foundations/Motion.mdx`). Use one before writing a new
   keyframe; timing from the tokens, colours from the palette.
 - A bell rings, by default: every bell the app draws swings with `mo-bell` (every 2.6 s, still with reduced motion), as its

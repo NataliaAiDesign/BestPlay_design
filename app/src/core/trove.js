@@ -20,7 +20,8 @@
        the game's speed: GAIN), which fly to the bar (the page calls collect() when they land); once qualified the share counts up to
        its new value in its small decimals (the page calls settle() when it is there). Crossing 2000 puts up You're in (popup "in");
        Go to the event puts it away, on the page, qualified: "Grow your share" with the share in dollars, and the share block (all
-       players' emeralds and the player's: Trove/Share block).
+       players' emeralds and the player's: Trove/Share block). The debug menu's Qualified starts there, You're in over the Home
+       (qualified()), and its Go to the event opens the page.
      - coming to the page from elsewhere (enter()), the share counts down from what the player last saw (seen) to what it is now: others
        collected meanwhile.
      - back on the Home from the page before 2000 (back(), when the Home is on top), Get More (popup "more"), once an event; Keep
@@ -264,6 +265,9 @@ export const trove = {
     emit();
     return true;
   },
+  /** You're in! over the Home: where the debug menu's Qualified (and the website's) starts, as a player who has just qualified; its Go to
+      the event takes them to the page */
+  qualified() { const s = S; if (!s.on || s.phase !== "on" || s.mine < GOAL || s.popup) return; s.popup = "in"; emit(); },
   /** a popup's way out: Keep Playing, Go to Event, Go to the event, Okay, Close x, a tap beside the Home's */
   close() {
     const s = S;

@@ -13,7 +13,7 @@
          its ground under the header); Keep Playing opens the page.
        In (You're in!), on the page at 2000: the fox with his sack and "the more you collect the larger your share" on the forest, Grow
          your share and the share at the header's foot, To win $4,000 keep growing your share, Qualification Passed with its check mark;
-         Go to the event puts it away, on the page.
+         Go to the event puts it away, on the page (over the Home, where the debug menu's Qualified starts, it opens the page).
        Going (Keep Going!), on the Home after 2000: the header with "Grow your share" and the share at its foot, the share block (the
          designer's block: all players' emeralds and the player's), centred on the card; Keep Playing
          opens the page.
@@ -21,7 +21,8 @@
          Trove 13) the button is Notify me! with the bell on it, which rings.
        Won (You won!), when it ends past 2000: the title on the card's top in green/450 (its foot a hill), Trove/Prize, the share block,
          Claim!. It celebrates as it comes in: the title's letters hop (Letter wave), a Reward burst lights up behind the sack as it pops
-         in, the prize counts up from $0.00 and its plaque lands (Land), the sack floats (Bob), and then Claim! breathes gold (Highlight).
+         in, the prize counts up from $0.00 and its plaque lands (Land), the sack floats (Bob), and then Claim! breathes gold (Highlight);
+         confetti showers from the top of the screen over it all (Confetti), once.
      Trove/To win: To win $4,000 and a line under it (Line), the big yellow Baloo, centred on the card; on the intro, Get More! and
        You're in!.
      Trove/Popup card (Forest): teal/600, rounded 70; with Forest the forest picture over its top and its hill, turned over, fading into it.
@@ -42,7 +43,7 @@ import { fmt } from "../core/format.js";
 import { reducedMotion } from "../core/platform.js";
 import { Countdown, useRemaining, words } from "../core/clock.js";
 import { press, Fragment, useCount } from "../ui/kit.js";
-import { play, Burst, LetterWave } from "../ui/motion.js";
+import { play, Burst, LetterWave, Confetti } from "../ui/motion.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
 import { Sparkles, GLINTS } from "../ui/sparkle.js";
@@ -297,7 +298,7 @@ function Popup({ s, nav }) {
     const now = trove.state.popup;
     if (now === "won") trove.claim();
     else if (now === "notify") trove.notifyMe();
-    else { trove.close(); if (AWAY.includes(now)) toPage(); }
+    else { trove.close(); if (AWAY.includes(now) || now === "in") toPage(); }   // You're in!'s Go to the event: to the page, if not on it
   };
   // a tap beside the card (on the dim, not the card) puts the Home's popups away
   const beside = (e) => {
@@ -309,6 +310,7 @@ function Popup({ s, nav }) {
     <div class="tp-body" style=${`--k:${k}`}>
       <${TrovePopup} ...${p} time=${html`<${Countdown} id="event" />`} ends=${words(left)} off=${!on} onButton=${act} onClose=${() => trove.close()} />
     </div>
+    ${p.layout === "won" && html`<${Confetti} delay=${0.3} />`}
   </div>`;
 }
 
