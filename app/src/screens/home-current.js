@@ -15,7 +15,9 @@
        is collected, or else Shortcut to big money! (a picture); the Referral's banner (InviteBanner, screens/referral-ui.js) above it
        while a friend flow is on
      - Turn on notifications (CurrentAlerts, screens/first-cash-ui.js) while the first-time player has notifications off
-     - the rest of the page, the Mission Board to the games (a picture)
+     - the rest of the page, the Mission Board to the games (a picture; MissionBoard): the board's two tiles are buttons, Best Maker
+       opens Tasks (#/tasks) and Cash Rewards the Money Safe (#/safe), the popups over the Home (screens/tasks.js), in the app and in
+       every flow of the website
    The tabs (TabBar in ui/tab-bar.js, the same bar as Events', the Leaderboard's and the Profile's: Home, Cashout, Events, Leaderboard,
    Profile) stay at the foot. The head stays at the top as the page scrolls under it, just under the phone's status bar, its colour
    filling the status bar's room above it (the blue, the event's teal; with the event on, the forest runs up behind the status bar), and folds
@@ -222,6 +224,24 @@ const FOLD = 325;   // how far the page scrolls while the head folds: the streak
     it; the page goes on scrolling under the wave. A scroll the player lets go of with the head half folded ends open or folded,
     whichever is nearer, as a phone's large title does (only the player's own: the coach's and the flying bills' scrolls stop where
     they stop) */
+/* the rest of the page under the card (a picture, rest.webp: the Mission Board to the end of the games), with the Mission Board's two
+   tiles on it as buttons, their own pictures where the long one has them (in picture pixels, 1074 wide): Best Maker opens Tasks, Cash
+   Rewards the Money Safe, the popups over the Home */
+const TILES = [
+  ["best-maker.webp", 12, "Best Maker: tasks", "/tasks"],
+  ["cash-rewards.webp", 552, "Cash Rewards: the Money Safe", "/safe"],
+];
+const pct = (v, of) => `${((v / of) * 100).toFixed(4)}%`;
+function MissionBoard({ nav }) {
+  return html`<div class="hc-rest">
+    <img src=${A("rest.webp")} width="1074" height="5424" alt="" loading="lazy" decoding="async" />
+    ${TILES.map(([pic, x, label, to]) => html`<button class="hm-btn hc-tile" aria-label=${label}
+      style=${`left:${pct(x, 1074)};top:${pct(140, 5424)};width:${pct(510, 1074)};height:${pct(432, 5424)}`} onClick=${press(() => nav.go(to))}>
+      <img src=${A(pic)} width="510" height="432" alt="" loading="lazy" decoding="async" />
+    </button>`)}
+  </div>`;
+}
+
 export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite = null }) {
   const f = useFirstCash(), o = useOnboarding(), head = useRef(null);
   useStore(trove);   // the event is in the head while it is on
@@ -293,7 +313,7 @@ export function CurrentHome({ nav, scroller, coins, cash, zero = false, invite =
       ${invite}
       <${Card} />
       <${CurrentAlerts} />
-      <img class="hc-rest" src=${A("rest.webp")} width="1074" height="5424" alt="" loading="lazy" decoding="async" />
+      <${MissionBoard} nav=${nav} />
     </div>
     <${TabBar} nav=${nav} on="home" onTop=${() => glide(0)} />`;
 }

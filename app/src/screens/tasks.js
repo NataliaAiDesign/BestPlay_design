@@ -2,7 +2,7 @@
    section "Events, Treasure Trove, Tasks and Money Safe components": Tasks/Task card, Tasks/Header (Task 1-5 turn the ticks on), Money
    Safe/Header with its Gem bar (Gems 5-10); three states of each (none, 2, all done) in the frames on the page, each the Home as the app
    shows it now (Current UI/Home screen) under Onboarding/Dim, the card and Close x, from the designer's frames "rules" and "rules2").
-   Tasks opens at #/tasks, the Money Safe at #/safe (their tiles are on the new Home, in Figma only): the routes are popups (pop, main.js
+   Tasks opens at #/tasks, the Money Safe at #/safe (from today's Home, the Mission Board's Best Maker and Cash Rewards: MissionBoard in screens/home-current.js; their tiles on the new Home are in Figma only): the routes are popups (pop, main.js
    and core/nav.js), so the Home stays where it is under the dim. Close x under the card, a tap beside it or Escape puts it away.
 
    They are the same popup in two colours: the card (956 wide, as tall as 1885 when the screen has room), its top (the picture, the title
