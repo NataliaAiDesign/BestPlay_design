@@ -182,7 +182,7 @@ export const FriendRow = ({ n, name, status, tone = "Default", claim = "", pill 
 </button>`;
 
 // Referral/Badge (State = Done, Ready or Locked) and Referral/Reward (Kind = Cash or Coins)
-export const Badge = ({ n, state = "Locked" }) => html`<span class=${"rf-no" + (state === "Done" ? " done" : state === "Ready" ? " ready" : "")}>${state === "Done" ? I.check : n}</span>`;
+export const Badge = ({ n, state = "Locked", cls = "" }) => html`<span class=${"rf-no" + (state === "Done" ? " done" : state === "Ready" ? " ready" : "") + (cls && " " + cls)}>${state === "Done" ? I.check : n}</span>`;
 export const Reward = ({ label = "You get:", value, kind = "Cash" }) => html`<div class="rf-rw"><span>${label}</span>${kind === "Coins" ? html`<em class="coins">${value}<img src=${COIN} alt="coins" /></em>` : html`<em>${value}</em>`}</div>`;
 
 // Referral/Milestone row: the Badge, the title, the chips (Show progress, Show streak), the Reward, and Claim when it is Ready
@@ -235,18 +235,19 @@ export const ClaimPopup = ({ title = "Code accepted!", amount = "+200,000", mess
 </div>`;
 
 // Referral/Path step (State = Done, Now, Ready, Locked): a milestone of the Milestone path, its Badge (Now is Done's check, ringed: the
-// milestone just reached) and its reward under it (Reward; Now's in green)
+// milestone just reached) and its reward under it (Reward; Now's in green). live: Now is reached as it is seen (its dot lands, referral.css)
 const STEP = { done: "Done", now: "Done", ready: "Ready", locked: "Locked" };
-export const PathStep = ({ n, state = "locked", reward }) => html`<div class=${"rf-step " + state}>
-  <${Badge} n=${n} state=${STEP[state]} /><span class="rw">${reward}</span>
+export const PathStep = ({ n, state = "locked", reward, live = false }) => html`<div class=${"rf-step " + state + (live ? " in" : "")}>
+  <${Badge} n=${n} state=${STEP[state]} cls=${live ? "mo-land" : ""} /><span class="rw">${reward}</span>
 </div>`;
 
 // Referral/Milestone path: the 7 milestones of a friend, a Path step each (steps: [{ state, reward }]), joined by the Progress bar's parts:
-// Part = Fill up to a milestone reached, Ready up to one to claim, Track after
+// Part = Fill up to a milestone reached, Ready up to one to claim, Track after. live (the Milestone sheet coming up): the milestone just
+// reached is reached before the player's eyes, the bar into it filling and glowing (Bar glow), then its dot landing in its ring (Land)
 const PART = { done: "fill", now: "fill", ready: "ready", locked: "" };
-export const MilestonePath = ({ steps }) => html`<div class="rf-path" aria-hidden="true">
-  ${steps.slice(1).map((st, i) => html`<i class=${"bar " + PART[st.state]} style=${"--i:" + i}></i>`)}
-  ${steps.map((st, i) => html`<${PathStep} n=${i + 1} state=${st.state} reward=${st.reward} />`)}
+export const MilestonePath = ({ steps, live = false }) => html`<div class="rf-path" aria-hidden="true">
+  ${steps.slice(1).map((st, i) => { const go = live && st.state === "now"; return html`<i class=${"bar " + PART[st.state] + (go ? " in mo-bar-glow" : "")} style=${"--i:" + i}></i>`; })}
+  ${steps.map((st, i) => html`<${PathStep} n=${i + 1} state=${st.state} reward=${st.reward} live=${live && st.state === "now"} />`)}
 </div>`;
 
 // a milestone's reward as the path says it: the coins short (25K), the cash without empty cents ($3), the one just reached with its plus
@@ -256,10 +257,13 @@ const PATH3 = ["done", "done", "now", "locked", "locked", "locked", "locked"].ma
 
 // Referral/Milestone sheet: a friend reached a milestone. Up from the foot: the fox duo and the bills over a white sheet (as on the first
 // cash out's Well done!), the reward card (Milestone, Amount with the cash, Friend), the Milestone path, Next reward (Show next reward),
-// Collect (Onboarding/Button Tone=Claim, Size=Popup) and Invite more friends (Show invite)
+// Collect (Onboarding/Button Tone=Claim, Size=Popup) and Invite more friends (Show invite). live (in the app, as it comes up): as on Well
+// done!, the amount counts up (the host counts it) and the cash drops in by it (Land), then the milestone is reached on the path (the bar
+// fills, the dot lands), and once all that is done (settled) Collect calls for the tap (Highlight); onLanded hears each of its animations end
 export const MilestoneSheet = ({ milestone = "Milestone 3 of 7 reached", amount = "+$0.50", friend = "Friend #1 earned $2 since joining", steps = PATH3,
   next = { t: "Friend #1 earns $3", v: "+$1.50" }, button = "Collect $0.50", invite = "Invite more friends", showInvite = true, disabled = false, k = 1,
-  onButton = noop, onInvite = noop, cardRef }) => html`<div class="rf-msheet" tabindex="-1" ref=${cardRef} style=${k < 1 ? "--k:" + k : null}>
+  live = false, settled = false, onLanded, onButton = noop, onInvite = noop, cardRef }) => html`<div class=${"rf-msheet" + (live ? " live" : "")} tabindex="-1" ref=${cardRef}
+  style=${k < 1 ? "--k:" + k : null} onAnimationEnd=${onLanded}>
   <div class="art" aria-hidden="true">
     <img class="rays" src=${F("rays.webp")} alt="" />
     <img class="duo" src=${R("fox-duo.webp")} alt="" />
@@ -269,12 +273,12 @@ export const MilestoneSheet = ({ milestone = "Milestone 3 of 7 reached", amount 
     <span class="grab"></span>
     <div class="hero">
       <p>${milestone}</p>
-      <div class="amt"><b>${amount}</b><img src=${H("cash.webp")} alt="" /></div>
+      <div class="amt"><b>${amount}</b><img class=${live ? "mo-land mo-drop" : null} src=${H("cash.webp")} alt="" /></div>
       <p>${friend}</p>
     </div>
-    <${MilestonePath} steps=${steps} />
+    <${MilestonePath} steps=${steps} live=${live} />
     ${next && html`<div class="next"><span class="ic">${I.flag}</span><div class="tx"><small>Next reward</small><b>${next.t}</b></div><em>${next.v}</em></div>`}
-    <button class="pp-btn" disabled=${disabled} onClick=${press(onButton)}>${button}</button>
+    <button class=${"pp-btn" + (settled && !disabled ? " mo-highlight" : "")} disabled=${disabled} onClick=${press(onButton)}>${button}</button>
     ${showInvite && html`<button class="invite" disabled=${disabled} onClick=${press(onInvite)}>${invite}</button>`}
   </div>
 </div>`;
@@ -560,13 +564,20 @@ function WonCard({ v, on }) {
 }
 
 // a milestone was claimed: the Milestone sheet, up from the foot. Collect sends the cash to the top bar (Cash landed); Invite more friends
-// puts it in the balance at once and opens the share menu
+// puts it in the balance at once and opens the share menu. Each time it comes up it is alive (RecapCard, mounted anew): the amount counts
+// up from $0.00 once the sheet is up, the cash lands as it gets there, then the milestone is reached on the path, and only then does
+// Collect call for the tap. With reduced motion nothing moves, so it is settled at once.
 function Recap({ s }) {
-  const { v, show, on } = useShown(s && s.recap), ref = useFocus(on), k = useFit(ref, show);
-  if (!show) return null;
+  const { v, show, on } = useShown(s && s.recap);
+  return show ? html`<${RecapCard} v=${v} on=${on} />` : null;
+}
+function RecapCard({ v, on }) {
+  const ref = useFocus(on), k = useFit(ref, true), amt = useCount(v.amt, { ms: 800, from: 0, delay: 450 });
+  const [reached, setReached] = useState(reducedMotion()), settled = reached && amt === v.amt;
+  const onLanded = (e) => { if (e.animationName === "mo-pop" && e.target.closest(".rf-step.now")) setReached(true); };
   const steps = v.steps.map((st, i) => ({ state: st, reward: stepReward(FR[i], st === "now") }));
   return html`<${Pop} on=${on} label=${`Milestone ${v.i + 1} of 7 reached`} cls="rf-mss">
-    <${MilestoneSheet} cardRef=${ref} k=${k} milestone=${`Milestone ${v.i + 1} of 7 reached`} amount=${"+" + fmt.cash(v.amt)}
+    <${MilestoneSheet} cardRef=${ref} k=${k} live=${true} settled=${settled} onLanded=${onLanded} milestone=${`Milestone ${v.i + 1} of 7 reached`} amount=${"+" + fmt.cash(amt)}
       friend=${`Friend #${v.n} earned ${cashShort(v.at)} since joining`} steps=${steps}
       next=${v.next && { t: v.next.t.replace(/^New friend/, "Friend #" + v.n), v: "+" + fmt.cash(v.next.v) }} button=${"Collect " + fmt.cash(v.amt)}
       disabled=${!on} onButton=${(e) => referral.recapGo(rectOf(e.currentTarget))} onInvite=${() => referral.recapInvite()} />

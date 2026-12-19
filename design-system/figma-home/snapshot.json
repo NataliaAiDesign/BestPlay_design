@@ -2731,7 +2731,7 @@
     },
     "Referral/Milestone sheet": {
       "id": "32604:7221", "size": [1074, 1931],
-      "code": "MilestoneSheet() in app/src/screens/referral-ui.js, in Recap(); .rf-msheet in app/referral.css; the art is app/assets/referral/fox-duo.webp, with the first cash out's rays.webp, bill1.webp and bill2.webp and the Home's cash.webp",
+      "code": "MilestoneSheet() in app/src/screens/referral-ui.js, in Recap() (RecapCard: live, the amount counting up, the cash landing, the milestone reached on the path, then Collect highlighted); .rf-msheet in app/referral.css; the art is app/assets/referral/fox-duo.webp, with the first cash out's rays.webp, bill1.webp and bill2.webp and the Home's cash.webp",
       "props": {"Milestone": "Milestone 3 of 7 reached", "Amount": "+$0.50", "Friend": "Friend #1 earned $2 since joining", "Next title": "Friend #1 earns $3", "Next amount": "+$1.50", "Show next reward": true, "Invite": "Invite more friends", "Show invite": true},
       "layers": [
         {"k": "shape", "name": "Sheet", "fill": "var:white #ffffff", "stroke": "", "weight": 0, "radius": "mixed", "box": [0, 590, 1074, 1341]},
