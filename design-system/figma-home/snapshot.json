@@ -905,7 +905,7 @@
     },
     "Money Safe/Gem bar / Gems=5": {
       "id": "31719:4572", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 126, 66]},
@@ -916,7 +916,7 @@
     },
     "Money Safe/Gem bar / Gems=6": {
       "id": "31719:4581", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 6/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
@@ -927,7 +927,7 @@
     },
     "Money Safe/Gem bar / Gems=7": {
       "id": "31719:4590", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 7/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [26, 7.5, 123, 66]},
@@ -938,7 +938,7 @@
     },
     "Money Safe/Gem bar / Gems=8": {
       "id": "31719:4599", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 8/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 127, 66]},
@@ -949,7 +949,7 @@
     },
     "Money Safe/Gem bar / Gems=9": {
       "id": "31719:4608", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 9/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
@@ -960,7 +960,7 @@
     },
     "Money Safe/Gem bar / Gems=10": {
       "id": "31719:4617", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 10/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [11, 7.5, 152, 66]},
