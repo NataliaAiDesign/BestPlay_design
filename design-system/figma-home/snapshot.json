@@ -4558,8 +4558,8 @@
         {"k": "shape", "name": "Vector", "fill": "var:yellow/200 #ffcb10", "stroke": "", "weight": 0, "radius": 0, "box": [635, 38.6, 51, 51]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/400 #ea7e00", "stroke": "", "weight": 0, "radius": 0, "box": [640.7, 44.3, 38.8, 38.7]},
         {"k": "shape", "name": "Vector", "fill": "var:amber/200 #faa83e", "stroke": "", "weight": 0, "radius": 0, "box": [641.8, 45.4, 38.2, 38.2]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48.22677993774414, "fill": "var:amber/400 #ea7e00", "box": [649.2, 25, 24, 76]},
-        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48.22677993774414, "fill": "var:yellow/100 #ffed26", "box": [647.9, 25, 24, 76]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48, "fill": "var:amber/400 #ea7e00", "box": [649.2, 25, 24, 76]},
+        {"k": "text", "name": "c", "chars": "c", "font": "Baloo Regular", "size": 48, "fill": "var:yellow/100 #ffed26", "box": [647.9, 25, 24, 76]},
         {"k": "instance", "name": "Button", "main": "Tone=Claim, Size=Card", "props": {"Video": false, "Label": "CLAIM", "Tone": "Claim", "Size": "Card"}, "box": [774, 18, 240, 91]},
         {"k": "text", "name": "Label", "chars": "CLAIM", "font": "Plus Jakarta Sans Bold", "size": 36, "fill": "var:white #ffffff", "box": [836, 41, 116, 45]}
       ]
