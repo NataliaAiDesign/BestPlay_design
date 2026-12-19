@@ -10,7 +10,7 @@ app's (`app/src/ui/sparkle.js`): Figma shows the pictures still.
 | File | Figma node |
 |---|---|
 | `fox-sack.webp` | "Picture" in Trove/Header (`32166:33966`): the fox with his sack of money, 616 x 499 inside the banner, at twice that; also on the Home's event head (`Current UI/Event head`, `EventHead`), at 520 x 416 |
-| `fox-lid-left.webp`, `fox-lid-right.webp` | not in Figma: the fox's eyelids for his blink on the Home's event head (`EventHead`), made from `fox-sack.webp` by `tools/make_fox_lids.py` (the fur around each eye filled in over it, with the fur's grain and the lashes' curve); 109 x 104 and 104 x 108 at the picture's 304, 320 and 461, 272, laid over it and opened and shut by `hc-blink` (`app/home.css`) |
+| `fox-lid-left.webp`, `fox-lid-right.webp` | not in Figma: the fox's eyelids for his blink on the Home's event head and the event's page (`FoxSack` in `app/src/ui/forest.js`), made from `fox-sack.webp` by `tools/make_fox_lids.py` (the fur around each eye filled in over it, with the fur's grain and the lashes' curve); 109 x 104 and 104 x 108 at the picture's 304, 320 and 461, 272, laid over it and opened and shut by `fo-blink` (`app/trove.css`) |
 | `box.webp` | the mystery box's source picture with Figma's crop (`31705:120483`, 415 x 336): the Emerald Box and the intro ("Box" on Trove 1) |
 | `emerald.webp` | the emerald's source picture with Figma's crop (`31705:120526`, 164 x 138), at twice that: Trove/Emerald bar, the strip over the games, Trove/Share block's small one |
 | `gem-pile.webp` | "Emeralds" on Trove 6: the pile of emeralds of Get More!, 661 x 372 |

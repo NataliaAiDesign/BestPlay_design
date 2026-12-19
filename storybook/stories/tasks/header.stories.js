@@ -7,10 +7,11 @@ export default {
   parameters: {
     ...docs(
       "The top of the Tasks popup, 956 x 580: the picture fading into the card's blue, Bonus Tasks, and its line with the five dots, a " +
-        "tick on each task done. When the five are done it says so (All tasks done). The tasks scroll under it.",
+        "tick on each task done. When the five are done it says so (All tasks done). The tasks scroll under it. In the app the pen " +
+        "writes, turning on its tip every 2.6 s (mo-bell at --mo-swing 0.2, as the Money Safe's safe wiggles; still with reduced motion).",
       "Tasks/Header",
     ),
-    screen: "tk fig tk-tasks",
+    screen: "tk fig go tk-tasks",
     stage: { w: 956, h: 580 },
   },
   argTypes: {

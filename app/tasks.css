@@ -26,9 +26,10 @@
   font-weight: 700; font-size: calc(48 * var(--u)); text-decoration: underline; text-underline-offset: .12em; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .tk-sheet { animation: none; } }
 
-/* Tasks: the picture fades into the card's blue under the title (Figma's mask, Fade: clear from 467 to 556) */
-.tk-pic { -webkit-mask-image: linear-gradient(#000 calc(467 * var(--u)), transparent calc(556 * var(--u)));
-  mask-image: linear-gradient(#000 calc(467 * var(--u)), transparent calc(556 * var(--u))); }
+/* Tasks: the picture fades into the card's blue under the title (Figma's mask, Fade: clear from 415 to the picture's foot, 505, so it
+   is gone where the picture ends and no edge shows) */
+.tk-pic { -webkit-mask-image: linear-gradient(#000 calc(415 * var(--u)), transparent calc(505 * var(--u)));
+  mask-image: linear-gradient(#000 calc(415 * var(--u)), transparent calc(505 * var(--u))); }
 
 /* a task: Figma "Style_1", grey/50 with a 6 px blue/100 edge inside and a soft navy shadow */
 .tk-card { position: relative; flex: none; width: calc(903 * var(--u)); height: calc(237 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--p-grey-50);
@@ -70,3 +71,16 @@
   animation: mo-in .6s var(--easing-bouncy) .3s both, mo-bell 2.6s ease-in-out 1.3s infinite; animation-play-state: paused; }
 .tk.go .tk-safe-pic { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) { .tk-safe-pic { animation: none; } }
+
+/* ---------- Tasks' pen (its own picture over the header, its place filled in behind it): it writes, turning on its tip as a bell swings
+   from its top, a fifth as far (mo-bell, --mo-swing), every 2.6 s once the popup is in place, as the Money Safe's safe wiggles on its feet.
+   Still with reduced motion. */
+.tk-pen { transform-origin: 95.7% 98.8%; --mo-swing: .2; animation: mo-bell 2.6s ease-in-out 1.3s infinite; animation-play-state: paused; }
+.tk.go .tk-pen { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .tk-pen { animation: none; } }
+
+/* ---------- closing (Close x, a tap beside the card, Escape): the card swells a little, then shrinks away (Shrink into: mo-out to 0.3, 0.4 s
+   on --easing-bouncy-out, the bouncy curve backwards), while the dim waits, then fades with it (its layer, .layer.pop.leave in styles.css).
+   With reduced motion it only fades. */
+.layer.pop.leave .tk-sheet { --mo-sx1: .3; --mo-sy1: .3; animation: mo-out var(--duration-slow) var(--easing-bouncy-out) both; }
+@media (prefers-reduced-motion: reduce) { .layer.pop.leave .tk-sheet { animation: none; } }

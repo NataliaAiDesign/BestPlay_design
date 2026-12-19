@@ -888,11 +888,11 @@
     },
     "Tasks/Header": {
       "id": "31719:4127", "size": [956, 580],
-      "code": "TasksHeader({label, tasks}) in app/src/screens/tasks.js (tasks: Task 1-5, on = progress.dots(); Label 'All tasks done' at 5), the top of the Tasks popup; .tk-head, .tk-pic (the picture, faded into the blue as Figma's Fade), .tk-dot, .tk-tick in app/tasks.css; the picture is assets/tasks/header-tasks.webp",
+      "code": "TasksHeader({label, tasks}) in app/src/screens/tasks.js (tasks: Task 1-5, on = progress.dots(); Label 'All tasks done' at 5), the top of the Tasks popup; .tk-head, .tk-pic (the picture, faded into the blue as Figma's Fade), .tk-dot, .tk-tick in app/tasks.css; the picture is assets/tasks/header-tasks.webp, the pen cut out of it (assets/tasks/pen.webp, .tk-pen) so it writes, turning on its tip",
       "props": {"Label": "Finish all tasks", "Task 1": true, "Task 2": false, "Task 3": false, "Task 4": false, "Task 5": false},
       "layers": [
         {"k": "shape", "name": "bg_body", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 580]},
-        {"k": "shape", "name": "Fade", "fill": "GLINEAR[var:white #ffffff 0, var:white #ffffff 84, var:alpha/white 0% #ffffff@0 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 556]},
+        {"k": "shape", "name": "Fade", "fill": "GLINEAR[var:white #ffffff 0, var:white #ffffff 82.2, var:alpha/white 0% #ffffff@0 100]", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 505]},
         {"k": "text", "name": "Label", "chars": "Finish all tasks", "font": "Plus Jakarta Sans Medium", "size": 48, "fill": "var:white #ffffff", "box": [35, 490, 533, 81]},
         {"k": "shape", "name": "Dot", "fill": "var:navy/350 #053183", "stroke": "var:black #000000", "weight": 3, "radius": 41.26166534423828, "box": [539, 501.9, 58.5, 58.5]},
         {"k": "shape", "name": "Done fill", "fill": "var:cyan/150 #6bfaff", "stroke": "", "weight": 0, "radius": 41.26166534423828, "box": [539, 501.9, 58.5, 58.5]},
@@ -905,7 +905,7 @@
     },
     "Money Safe/Gem bar / Gems=5": {
       "id": "31719:4572", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 5/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 126, 66]},
@@ -916,7 +916,7 @@
     },
     "Money Safe/Gem bar / Gems=6": {
       "id": "31719:4581", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 6/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
@@ -927,7 +927,7 @@
     },
     "Money Safe/Gem bar / Gems=7": {
       "id": "31719:4590", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 7/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [26, 7.5, 123, 66]},
@@ -938,7 +938,7 @@
     },
     "Money Safe/Gem bar / Gems=8": {
       "id": "31719:4599", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 8/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [24, 7.5, 127, 66]},
@@ -949,7 +949,7 @@
     },
     "Money Safe/Gem bar / Gems=9": {
       "id": "31719:4608", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 9/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [25, 7.5, 125, 66]},
@@ -960,7 +960,7 @@
     },
     "Money Safe/Gem bar / Gems=10": {
       "id": "31719:4617", "size": [522, 95],
-      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(); fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
+      "code": "GemBar({gems}) in app/src/screens/tasks.js (Gems = progress.gems(), 0 to 10 in the app: ten tasks, a gem each; fill 45 + 26.5 x gems); .tk-of, .tk-safe-track, .tk-safe-fill in app/tasks.css",
       "props": {},
       "layers": [
         {"k": "text", "name": "Count", "chars": " 10/10", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:white #ffffff", "box": [11, 7.5, 152, 66]},
@@ -4614,7 +4614,7 @@
     },
     "Current UI/Event head / Head=Open": {
       "id": "32755:35000", "size": [1080, 553],
-      "code": "EventHead({onOpen, onRewards, ended, timer}) in app/src/screens/home-current.js, at the top of CurrentHome()'s head while the event is on: the forest app/assets/home/banner-bg.webp (on a phone, run up behind its status bar to the screen's top: taller by the status bar's room, filled from its foot), Trove/Title (TroveTitle, its timer a Countdown) and the fox with his sack app/assets/trove/fox-sack.webp; Ended: Trove/Qualification Ended (Qualification) beside Prize and no timer; it opens /trove (the intro the first time, trove.ask()), or /trove/rewards once the event has ended; .hc-ev in app/home.css, going up with the page and fading (.hc-full) as the head folds Head=Folded, the Home's head folded (--hp 1): 160 up with the forest and its light (.hc-head.ev > .hc-up:is(.hc-forest, .hc-light, .hc-ev), --ev), the title on one line above the top card (TroveTitle show=\"Line\" at 44, 17 in the button .hc-evline, .hc-small, with Event Ended after it, .hc-evend), the big title and the fox gone (.hc-full).",
+      "code": "EventHead({onOpen, onRewards, ended, timer}) in app/src/screens/home-current.js, at the top of CurrentHome()'s head while the event is on: the forest app/assets/home/banner-bg.webp (on a phone, run up behind its status bar to the screen's top: taller by the status bar's room, filled from its foot), Trove/Title (TroveTitle, its timer a Countdown) and the fox with his sack app/assets/trove/fox-sack.webp; Ended: Trove/Qualification Ended (Qualification) beside Prize and no timer; it opens /trove (the intro the first time, trove.ask()), or /trove/rewards once the event has ended; .hc-ev in app/home.css, going up with the page and fading (.hc-full) as the head folds Head=Folded, the Home's head folded (--hp 1): 160 up with the forest and its light (.hc-head.ev > .hc-up:is(.hc-forest, .fo-light, .hc-ev), --ev), the title on one line above the top card (TroveTitle show=\"Line\" at 44, 17 in the button .hc-evline, .hc-small, with Event Ended after it, .hc-evend), the big title and the fox gone (.hc-full).",
       "props": {"Ended": false},
       "layers": [
         {"k": "instance", "name": "Trove/Title", "main": "Show=Prize", "props": {"More": "678", "Cents": "$0.02", "Time": "04:15:25", "Timer": true, "Amount": "$4,000", "Show": "Prize"}, "box": [57, 29, 395, 272.8]},
@@ -4629,7 +4629,7 @@
     },
     "Current UI/Event head / Head=Folded": {
       "id": "32786:36968", "size": [1080, 553],
-      "code": "EventHead({onOpen, onRewards, ended, timer}) in app/src/screens/home-current.js, at the top of CurrentHome()'s head while the event is on: the forest app/assets/home/banner-bg.webp (on a phone, run up behind its status bar to the screen's top: taller by the status bar's room, filled from its foot), Trove/Title (TroveTitle, its timer a Countdown) and the fox with his sack app/assets/trove/fox-sack.webp; Ended: Trove/Qualification Ended (Qualification) beside Prize and no timer; it opens /trove (the intro the first time, trove.ask()), or /trove/rewards once the event has ended; .hc-ev in app/home.css, going up with the page and fading (.hc-full) as the head folds Head=Folded, the Home's head folded (--hp 1): 160 up with the forest and its light (.hc-head.ev > .hc-up:is(.hc-forest, .hc-light, .hc-ev), --ev), the title on one line above the top card (TroveTitle show=\"Line\" at 44, 17 in the button .hc-evline, .hc-small, with Event Ended after it, .hc-evend), the big title and the fox gone (.hc-full).",
+      "code": "EventHead({onOpen, onRewards, ended, timer}) in app/src/screens/home-current.js, at the top of CurrentHome()'s head while the event is on: the forest app/assets/home/banner-bg.webp (on a phone, run up behind its status bar to the screen's top: taller by the status bar's room, filled from its foot), Trove/Title (TroveTitle, its timer a Countdown) and the fox with his sack app/assets/trove/fox-sack.webp; Ended: Trove/Qualification Ended (Qualification) beside Prize and no timer; it opens /trove (the intro the first time, trove.ask()), or /trove/rewards once the event has ended; .hc-ev in app/home.css, going up with the page and fading (.hc-full) as the head folds Head=Folded, the Home's head folded (--hp 1): 160 up with the forest and its light (.hc-head.ev > .hc-up:is(.hc-forest, .fo-light, .hc-ev), --ev), the title on one line above the top card (TroveTitle show=\"Line\" at 44, 17 in the button .hc-evline, .hc-small, with Event Ended after it, .hc-evend), the big title and the fox gone (.hc-full).",
       "props": {"Ended": false},
       "layers": [
         {"k": "instance", "name": "Trove/Title", "main": "Show=Line", "props": {"Cents": "$0.02", "Time": "04:15:25", "More": "678", "Timer": true, "Amount": "$4,000", "Show": "Line"}, "box": [44, 177, 880, 113]},

@@ -14,7 +14,7 @@ import { LetterWave } from "./motion.js";
 /** show: "Prize", "Share", "Timer" or "Line" (Figma Show); amount: the prize (Figma "Amount"); cents, more: the share, its cents and the decimals after
     them (Figma "Cents" and "More"); timer: the clock and the time (Figma "Timer"); time: words, or a countdown (Figma "Time"); ends: the
     time left in words, for a screen reader, when the title is not inside a button that says it already; wave: the prize's letters hop
-    (Letter wave) each time it changes, from 1 (the Home's event head, as the Home comes into view; 0: still); children: Show = Line
+    (Letter wave) each time it changes, from 1 (the Home's event head and the event's page, as they come into view; 0: still); children: Show = Line
     only, what follows the title on its line (the folded head's Event Ended) */
 export function TroveTitle({ x = 0, y = 0, show = "Prize", amount = "$4,000", cents = "$0.02", more = "678", timer = true, time = "04:15:25", ends = "", wave = 0, children = null }) {
   const share = show === "Share", hurry = show === "Timer";

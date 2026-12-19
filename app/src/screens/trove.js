@@ -32,6 +32,7 @@ import { html, useRef, useState, useEffect } from "../../vendor/htm-preact.js";
 import { press, useEntered, useCount, BackButton } from "../ui/kit.js";
 import { EmeraldBar } from "../ui/emerald-bar.js";
 import { TroveTitle } from "../ui/trove-title.js";
+import { ForestLight, FoxSack, useArrivals } from "../ui/forest.js";
 import { Qualification } from "../ui/qualification.js";
 import { Sparkles, GLINTS } from "../ui/sparkle.js";
 import { WaitLine } from "../ui/onboarding-parts.js";
@@ -122,14 +123,19 @@ export function TroveInfo({ show = "Bar", count = "0 /  2000", done = 0, glow = 
 /** the top, over everything (Figma "Trove/Header", 1080 x 646): the forest (the Home's event head's, as in Figma) and the fox with his sack (Picture)
     inside the banner's 1080 x 550, the event's title (Title: Trove/Title, with timer, the clock and the time left, off on Previous
     rewards; time, words or a countdown; ends, the time left in words, for a screen reader), Event Ended under it (ended), the hills and
-    their leaves, and at their foot Trove/Info (foot: "Bar", "Share", "Result", or null for none) with what it shows */
-export function Header({ title = true, picture = true, foot = "Bar", ended = false, time = "04:15:25", ends = "", timer = true, ...info }) {
-  return html`<div class="tt-head">
+    their leaves, and at their foot Trove/Info (foot: "Bar", "Share", "Result", or null for none) with what it shows. alive: as on the
+    Home's event head, the forest's light plays, the fox heaves his sack and blinks (ui/forest.js; once the event has ended he only
+    blinks) and the prize's letters hop as the page comes in; off on the popups' tops, which come in with their own moves */
+export function Header({ title = true, picture = true, foot = "Bar", ended = false, time = "04:15:25", ends = "", timer = true, alive = true, ...info }) {
+  const ref = useRef(null), wave = useArrivals(ref, alive && title && !ended);
+  return html`<div class="tt-head" ref=${ref}>
     <div class="f tt-art" style="--x:0;--y:0;--w:1080;--h:550">
       <img class="f" style="--x:-79;--y:-47;--w:1183;--h:606" src="assets/home/banner-bg.webp" alt="" />
-      ${picture && html`<img class="f" style="--x:464;--y:10;--w:616;--h:499" src=${A("fox-sack.webp")} alt="The fox with a sack of money" />`}
+      ${alive && html`<${ForestLight} x=${-79} y=${-47} w=${1183} h=${606} />`}
+      ${picture && (alive ? html`<${FoxSack} x=${464} y=${10} w=${616} h=${499} still=${ended} alt="The fox with a sack of money" />`
+        : html`<img class="f" style="--x:464;--y:10;--w:616;--h:499" src=${A("fox-sack.webp")} alt="The fox with a sack of money" />`)}
     </div>
-    ${title && html`<${TroveTitle} x=${93} y=${69} timer=${timer} time=${time} ends=${ends} />`}
+    ${title && html`<${TroveTitle} x=${93} y=${69} timer=${timer} time=${time} ends=${ends} wave=${wave} />`}
     ${ended && html`<${Qualification} status="ended" x=${78} y=${343} />`}
     <${Hills} />
     ${foot && html`<${TroveInfo} show=${foot} ...${info} />`}
