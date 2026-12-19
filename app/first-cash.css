@@ -137,6 +137,11 @@
 .cx-layer { z-index: 72; }
 /* what changes from one State to the next fades in; the fox and the sheet stay */
 .fc-sheet-c { animation: mo-in var(--duration-base) var(--easing-smooth) both; }
+/* alive as it comes up (FirstCashSheet; Figma shows it still): the amount counts up and, on Oh no!, the bar fills to it and glows (in
+   the screen's code); the History's payouts come in one after another as the card's next tasks do (from 80 to the right, 90 ms apart);
+   the cap's red mark grows in (Grow) as the sheet gets there; Well done!'s button then shines (Highlight) */
+.fc-list .fc-row { --mo-x0: calc(80 * var(--u)); animation: mo-in .45s calc(150ms + var(--row) * 90ms) cubic-bezier(.22, 1, .36, 1) both; }
+.fc-alert.mo-grow { --mo-delay: .45s; }
 .fc-sheet-title { font-weight: 700; color: var(--p-navy-350); }   /* Please wait, History */
 .fc-gauge { fill: var(--p-green-100); }
 .fc-gauge .ring { fill: none; stroke: var(--p-green-100); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
@@ -183,6 +188,6 @@
 @keyframes fc-spin { to { rotate: 1turn; } }
 @media (prefers-reduced-motion: reduce) {
   .fc-cfill, .fc-ccard-fill, .fc-sheet-dim, .fc-sheet-bg, .fc-sheet-body, .fc-push { transition: none; }
-  .fc-bell, .fc-art, .fc-task-claimed, .fc-task.in, .fc-sheet-c { animation: none !important; }
+  .fc-bell, .fc-art, .fc-task-claimed, .fc-task.in, .fc-sheet-c, .fc-list .fc-row { animation: none !important; }
   .fc-spin { animation-duration: 2.4s; }
 }

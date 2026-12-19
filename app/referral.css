@@ -335,6 +335,18 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
   border: calc(8 * var(--u)) solid var(--p-green-250); border-radius: 50%; background: var(--p-white); }
 .rf-step .rw { margin-top: calc(22 * var(--u)); font: 500 calc(36 * var(--u)) / 1.26 var(--font-sans); color: var(--p-grey-500); white-space: nowrap; }
 .rf-step.now .rw { font-weight: 700; color: var(--p-green-500); }
+/* the milestone reached before the player's eyes (live, the Milestone sheet coming up; screens/referral-ui.js): once the amount has
+   counted up and its cash has landed, the bar into the milestone fills from the left (mo-in from 0 across, 0.45 s from 1.25 s) and glows
+   (Bar glow, from 1.6 s); as the fill gets there the dot lands (Land: it pops in with its gold glow, from 1.6 s), its ring grows round it
+   on the bouncy easing and its reward rises in under it. Collect calls for the tap once the dot has landed. Still with reduced motion. */
+.rf-path .bar.in { --mo-delay: 1.6s; background: var(--p-blue-100); }
+.rf-path .bar.in::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--p-green-200); transform-origin: 0 50%;
+  --mo-sx0: 0; --mo-o0: 1; animation: mo-in .45s var(--easing-smooth) 1.25s both; }
+.rf-step.now.in { --mo-delay: 1.6s; }
+.rf-step.now.in::before { --mo-sx0: .3; --mo-sy0: .3; animation: mo-in .45s var(--easing-bouncy) 1.6s both; }
+.rf-step.now.in .rw { --mo-y0: calc(24 * var(--u)); animation: mo-in .4s ease-out 1.8s both; }
+.rfx .rf-msheet.live .amt img { --mo-delay: .95s; }   /* it lands as the amount gets there */
+@media (prefers-reduced-motion: reduce) { .rf-path .bar.in::after, .rf-step.now.in::before, .rf-step.now.in .rw { animation: none; } }
 
 /* How it works (Figma "Referral/How it works"): white, the purple head with "Referral program", the title, five lines and Got it */
 .rfx .rf-how { overflow: hidden; border-radius: calc(71.5 * var(--u)); background: var(--p-white); color: var(--p-navy-350); }

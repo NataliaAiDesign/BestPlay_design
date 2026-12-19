@@ -11,7 +11,9 @@ export default {
       "A friend reached a milestone: the sheet comes up from the foot, the fox duo and the bills rising over it (as on the first cash out's " +
         "Well done!). The reward leads (Milestone, the Amount by the cash, the Friend who earned it), the 7 milestones as a path (Referral/" +
         "Milestone path), the Next reward, Collect (the cash flies to the top bar: Referral/Cash landed) and Invite more friends (the cash goes " +
-        "to the balance and the share menu opens).",
+        "to the balance and the share menu opens). In the app it is alive as it comes up (Figma shows it still): the amount counts up from " +
+        "$0.00 and the cash drops in by it, then the milestone is reached on the path (the bar into it fills and glows, its dot lands in " +
+        "its ring, its reward rises in), and Collect then calls for the tap (Highlight).",
       "Referral/Milestone sheet",
     ),
     ...PAGE, stage: { w: 1080, h: 1931 },
