@@ -22,12 +22,13 @@
      mo-unroll  comes out from behind, or goes back (reverse)     Unroll
      mo-edge    a light runs along an edge                        Edge light
      mo-rise    floats up and fades                               Gain (from where it was won)
-     mo-flash   a light that grows and fades                      Reward burst: the flash, the sparks, the glow on the balance
+     mo-flash   a light that grows and fades                      Reward burst: the flash, the sparks, the glow on the balance (and
+                                                                  the Trove prize's glows, its sparks lighting by turns)
    The features' own motion uses them too, rather than keyframes of their own that repeat one, each feature keeping its own timing in its
    stylesheet (the Storybook's Motion page lists who uses which). Their fades, pops and rises are mo-in: a fade with no setting, a pop from
    a size (--mo-sx0, --mo-sy0), a rise from a place (--mo-x0, --mo-y0). Three more moves are theirs:
      mo-bump    gives a little: grows and comes back              a balance as each coin lands (.bump), the debug menu's dot
-     mo-twinkle dims a little and comes back (--mo-dim)           the sparks over a prize, Referral's ready dot, the Cash Roulette's lights
+     mo-twinkle dims a little and comes back (--mo-dim)           Referral's ready dot, the Cash Roulette's lights
      mo-bell    a bell rings: swings from its top, less each time, then rests (a loop's first 42%)   every bell of the app, as its
                                                                   component's own (First cash out/Bell, Trove/Bell); how far is
                                                                   --mo-swing (1, a bell's 18 degrees): the Money Safe's safe wiggles
@@ -179,12 +180,16 @@
 
 /* ---------- Reward burst: the light round a reward flight (flyTo(..., { burst: true }) in src/ui/fly.js) ----------
    A flash where it starts (under the coins), sparks on the way and where each lands, a glow on the balance when the last one lands: one
-   move (mo-flash), two looks. --d: its size in Figma pixels. */
+   move (mo-flash), two looks. --d: its size in Figma pixels. In place (<Burst>), for a reward that shows where it is: the flash and the
+   sparks round it, in its card, behind it (You won!'s sack). */
 .mo-fx { position: absolute; z-index: 645; width: calc(var(--d) * var(--u)); height: calc(var(--d) * var(--u)); margin: calc(var(--d) * var(--u) / -2) 0 0 calc(var(--d) * var(--u) / -2);
   border-radius: 50%; pointer-events: none; opacity: 0; animation: mo-flash .7s ease-out both; }
 .mo-fx.mo-flash { z-index: 635; background: radial-gradient(circle, var(--p-white) 0, color-mix(in srgb, var(--p-yellow-100) 70%, transparent) 30%, transparent 70%); }
 .mo-fx.mo-spark { --d: 18; --mo-s0: .4; --mo-s1: 1.2; --mo-s2: .4; background: var(--p-yellow-50);
   box-shadow: 0 0 calc(24 * var(--u)) calc(6 * var(--u)) color-mix(in srgb, var(--p-yellow-200) 90%, transparent); animation-timing-function: ease-in-out; }
+/* in place (<Burst>, src/ui/motion.js): the same lights in a card, at a point of it (--x, --y), behind what comes after them */
+.mo-burst { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: 0; height: 0; pointer-events: none; }
+.mo-burst > .mo-fx { z-index: auto; left: 0; top: 0; }   /* a spark gives its own place round the point */
 
 /* ---------- reduced motion: the end of each effect, at once ---------- */
 @media (prefers-reduced-motion: reduce) {

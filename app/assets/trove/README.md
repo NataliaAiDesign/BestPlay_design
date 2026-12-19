@@ -20,4 +20,4 @@ app's (`app/src/ui/sparkle.js`): Figma shows the pictures still.
 | `popup-forest.webp` | the forest on Trove/Popup card, Forest on (`32166:33946`), the part over the card: 956 x 871 (the card rounds it in CSS) |
 | `fox-sad.webp` | "Fox" on Trove 12 and 13: the sad fox of Oh, no!, 420 x 571, at twice that |
 | `sack.webp` | "Lucky red cash sack" in Trove/Prize (`32171:37652`): the sack, 371 x 461 before Figma turns it 12.8 degrees in its frame (the app turns it too); also the Events August card's, once qualified |
-| `prize-sparks.webp` | "Sparks" in Trove/Prize (`32148:9181`), 645 x 569 |
+| `share-pile.webp` | "Pile" in Trove/Share block (`32775:17893`): the pile of emeralds turned 12.67 degrees as Figma turns it, with its shadow (`alpha/black 50%`, blurred), 227 x 227, at twice that |

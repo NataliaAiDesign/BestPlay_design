@@ -1315,14 +1315,15 @@
     },
     "Trove/Share block": {
       "id": "32735:11017", "size": [853, 373],
-      "code": "ShareBlock({all, mine, x, y}) in app/src/screens/trove.js, on Trove/Page (Share on, once qualified), Keep Going! and You won!: a column, centred (.tt-block in app/trove.css): You collected (.tt-lab, var(--p-cyan-200)); the emerald app/assets/trove/emerald.webp (.tt-gem, .tt-blk-gem, sparkling: Sparkles, GLINTS.emerald) and Mine in Baloo 100 (.trv-num, var(--p-yellow-100) outlined var(--p-navy-600)); the pill .tt-all (var(--p-alpha-black-25)) on two lines: of and All (Bold 52, var(--p-green-50), .tt-all-row) over collected by all players; the emeralds fly to its emerald once qualified",
+      "code": "ShareBlock({all, mine, x, y}) in app/src/screens/trove.js, on Trove/Page (Share on, once qualified: centred, x 113.5), Keep Going! and You won! (x 111 on the card, centred): each part placed (.tt-block in app/trove.css, var(--p-cyan-50)): You collected (.tt-lab) at 73, 8; from 437, -26 the emerald app/assets/trove/emerald.webp (.tt-gem, .tt-blk-gem, sparkling: Sparkles, GLINTS.emerald) and Mine in Baloo 100 (.trv-num, var(--p-yellow-100) outlined var(--p-navy-600)), 20 apart (.tt-mine); the pill .tt-all (var(--p-alpha-black-25), rounded 60) at 17, 142 with of and All (Bold 52, var(--p-green-50), .tt-all-row) at 296, 28 over collected by all players at 296, 91; the pile app/assets/trove/share-pile.webp (its shadow in the picture, sparkling: GLINTS.share) at 62, 117 (.tt-pile); the emeralds fly to its emerald once qualified",
       "props": {"All": "22,000,000", "Mine": "3,080"},
       "layers": [
-        {"k": "text", "name": "Mine label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:cyan/200 #bce8e7", "box": [288.5, 0, 276, 53]},
-        {"k": "text", "name": "Mine", "chars": "3,080", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [357.5, 61, 253, 157]},
-        {"k": "text", "name": "Of", "chars": "of", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:cyan/200 #bce8e7", "box": [237, 250, 44, 53]},
-        {"k": "text", "name": "All", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:green/50 #dcff3a", "box": [295, 240, 321, 66]},
-        {"k": "text", "name": "All label", "chars": "collected by all players", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:cyan/200 #bce8e7", "box": [197.5, 306, 458, 53]}
+        {"k": "text", "name": "Mine label", "chars": "You collected", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:cyan/50 #eaf7fa", "box": [73, 8, 276, 53]},
+        {"k": "text", "name": "Mine", "chars": "3,080", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [552, -26, 253, 157]},
+        {"k": "text", "name": "Of", "chars": "of", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:cyan/50 #eaf7fa", "box": [313, 180, 44, 53]},
+        {"k": "text", "name": "All", "chars": "22,000,000", "font": "Plus Jakarta Sans Bold", "size": 52, "fill": "var:green/50 #dcff3a", "box": [371, 170, 321, 66]},
+        {"k": "text", "name": "All label", "chars": "collected by all players", "font": "Plus Jakarta Sans Medium", "size": 42, "fill": "var:cyan/50 #eaf7fa", "box": [313, 233, 458, 53]},
+        {"k": "shape", "name": "Shadow", "fill": "var:alpha/black 50% #000000@50", "stroke": "", "weight": 0, "radius": 0, "box": [92, 262, 131, 24]}
       ]
     },
     "Trove/Trend / Trend=None": {
@@ -1414,17 +1415,17 @@
       "layers": [
         {"k": "shape", "name": "(itself)", "fill": "var:alpha/black 75% #000000@75", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 1074, 2394]},
         {"k": "instance", "name": "Prize", "main": "Trove/Prize", "props": {"Prize": "$0.56"}, "box": [124, 727, 826, 751]},
-        {"k": "shape", "name": "Plaque", "fill": "var:teal/700 #0a5345", "stroke": "var:yellow/200 #ffcb10", "weight": 8, "radius": 95, "box": [257, 1288, 560, 190]},
-        {"k": "text", "name": "Prize", "chars": "$0.56", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [412.5, 1304.5, 249, 157]}
+        {"k": "shape", "name": "Plaque", "fill": "var:teal/700 #0a5345", "stroke": "var:yellow/200 #ffcb10", "weight": 8, "radius": 95, "box": [257, 1217, 560, 190]},
+        {"k": "text", "name": "Prize", "chars": "$0.56", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [412.5, 1233.5, 249, 157]}
       ]
     },
     "Trove/Prize": {
       "id": "32148:9180", "size": [826, 751],
-      "code": "TrovePrize({prize, x, y, potRef}) in app/src/screens/trove-popups.js, on You won! (Trove 10) and on Trove/Claim in the same place (124, 40 from the card's top): the sack app/assets/trove/sack.webp turned 12.8 degrees in its frame (.tp-pot), the plaque .tp-plaque in app/trove.css (var(--p-teal-700) rimmed var(--p-yellow-200)), the prize .trv-num and the sparks app/assets/trove/prize-sparks.webp over it",
+      "code": "TrovePrize({prize, x, y, potRef, celebrate, live, onSettled}) in app/src/screens/trove-popups.js, on You won! (Trove 10, celebrate) and on Trove/Claim in the same place (124, 40 from the card's top): the sack app/assets/trove/sack.webp turned 12.8 degrees in its frame (.tp-pot), the plaque .tp-plaque at 490 in app/trove.css (var(--p-teal-700) rimmed var(--p-yellow-200)), the prize .trv-num; Sparks, the glows over them, are the Reward burst's sparks at its dots (GLOWS, .tp-glows .mo-fx.mo-spark, lighting by turns: mo-flash); celebrate: a Reward burst behind the sack (Burst in app/src/ui/motion.js), the prize counting up (useCount), the plaque landing (Land), the sack floating (Bob, .tp-sack)",
       "props": {"Prize": "$0.56"},
       "layers": [
-        {"k": "shape", "name": "Plaque", "fill": "var:teal/700 #0a5345", "stroke": "var:yellow/200 #ffcb10", "weight": 8, "radius": 95, "box": [133, 561, 560, 190]},
-        {"k": "text", "name": "Prize", "chars": "$0.56", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [288.5, 577.5, 249, 157]}
+        {"k": "shape", "name": "Plaque", "fill": "var:teal/700 #0a5345", "stroke": "var:yellow/200 #ffcb10", "weight": 8, "radius": 95, "box": [133, 490, 560, 190]},
+        {"k": "text", "name": "Prize", "chars": "$0.56", "font": "Baloo Regular", "size": 100, "fill": "var:yellow/100 #ffed26", "box": [288.5, 506.5, 249, 157]}
       ]
     },
     "Onboarding/Card": {
