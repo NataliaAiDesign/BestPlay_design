@@ -6,10 +6,12 @@
    and core/nav.js), so the Home stays where it is under the dim. Close x under the card, a tap beside it or Escape puts it away.
 
    They are the same popup in two colours: the card (956 wide, as tall as 1885 when the screen has room), its top (the picture, the title
-   (HeadTitle, as on Events), what the list adds up to) and five task cards that scroll under the top: the game's icon, the task, how far
+   (HeadTitle, as on Events), what the list adds up to) and eight task cards that scroll under the top (the design's five and three more, so the list
+   scrolls further): the game's icon, the task, how far
    it is (a bar, when it counts levels), the reward and PLAY. Tasks pays coins and counts finished tasks in five dots; the Money Safe pays
    gems towards opening the safe, 5 of 10. tasks.css says how it is sized (Figma pixels, 1080 wide). The card grows in (Grow from), then
-   the cards come up and fade in one after another, as on Events; the Money Safe's safe lands on its feet, then wiggles every few seconds.
+   the cards come up and fade in one after another, as on Events; the Money Safe's safe lands on its feet, then wiggles every few seconds,
+   and Tasks' pen writes, turning on its tip every few seconds. Closing, the card swells a little, then shrinks away (Shrink into).
 
    The game itself is not built: PLAY finishes the task at once, so each press shows the next state (`progress`, core/progress.js). Figma keeps
    three states of each (none done, two done, all done); the app starts where the Home's design is (3 of 5, 9 of 10) and draws every step: a finished task keeps its card, its bar full, and DONE in green where PLAY was;
@@ -30,8 +32,8 @@ const A = (f) => "assets/tasks/" + f;
 const Coin = ({ style }) => html`<img class="f tk-coin" style=${style} src="assets/home/top-coin.png" alt="" />`;
 const Gem = ({ style }) => html`<span class="f tk-gem" style=${style}><img src=${A("gem-edge.svg")} alt="" /><img src=${A("gem.webp")} alt="" /></span>`;
 
-/* the five tasks of each popup as the design has them: the game's icon, the task, where, the bar (levels done, of 10) when it counts
-   levels, and the reward */
+/* the tasks of each popup: the design's five, then three more so the list scrolls further (Tasks' five dots and the safe's five gems
+   fill with any five of them): the game's icon, the task, where, the bar (levels done, of 10) when it counts levels, and the reward */
 const task = (game, what, where, reward, more = {}) => ({ game, what, where, reward, ...more });
 const SCREENS = {
   tasks: {
@@ -42,6 +44,9 @@ const SCREENS = {
       task("water", "Win 1 game", "Water Sort", "30k"),
       task("connect", "Use 1 bonus roll", "Domino", "30k"),
       task("domino", "Win 5/10 levels", "Domino", "30k", { bar: 5 }),
+      task("water", "Win 3 games", "Water Sort", "40k"),
+      task("block", "Win 5/10 levels", "Block Blitz", "50k", { bar: 5 }),
+      task("connect", "Use 2 bonus rolls", "Domino", "20k"),
     ],
   },
   safe: {
@@ -52,15 +57,20 @@ const SCREENS = {
       task("water", "Win 1 game", "Water Sort", "1"),
       task("connect", "Use 1 bonus roll", "Domino", "1"),
       task("domino", "Win 5/10 levels", "Domino", "1", { bar: 5 }),
+      task("water", "Win 3 games", "Water Sort", "1"),
+      task("block", "Win 5/10 levels", "Block Blitz", "1", { bar: 5 }),
+      task("connect", "Use 2 bonus rolls", "Domino", "1"),
     ],
   },
 };
 
 /* ---------- how far the player is: core/progress.js ----------
-   PLAY finishes a task: Tasks ticks one of its five dots and a toast says the coins; the Money Safe gets one more gem. */
+   PLAY finishes a task: Tasks ticks one of its five dots and a toast says the coins (all five: the bonus, once); the Money Safe gets one
+   more gem. */
 function play(kind, i) {
+  const dots = progress.dots();
   if (!progress.finish(kind, i)) return;
-  if (kind === "tasks") toast(progress.dots() === TASKS ? "All tasks done: +300k coins" : `+${SCREENS.tasks.list[i].reward} coins`);
+  if (kind === "tasks") toast(dots < TASKS && progress.dots() === TASKS ? "All tasks done: +300k coins" : `+${SCREENS.tasks.list[i].reward} coins`);
   else toast(progress.gems() === GEMS ? "The safe is ready to open" : "+1 gem");
 }
 
@@ -112,11 +122,13 @@ function Card({ t, i, kind }) {
 }
 
 /** the top of the Tasks popup (Figma "Tasks/Header", 956 x 580): the picture fading into the card's blue (Figma's mask, Fade), Bonus
-    Tasks, Label and the five dots, a tick on each task done (Figma Task 1 to Task 5: tasks, five on or off) */
+    Tasks, Label and the five dots, a tick on each task done (Figma Task 1 to Task 5: tasks, five on or off). The pen is its own picture,
+    cut out of the header's (its place filled in behind it), so it can write on its tip as the Money Safe's safe wiggles (tasks.css) */
 export function TasksHeader({ label = "Finish all tasks", tasks = [true, false, false, false, false] }) {
   const n = tasks.filter(Boolean).length;
   return html`<div class="tk-head">
     <img class="f tk-pic" style="--x:0;--y:0;--w:956;--h:505" src=${A("header-tasks.webp")} alt="" />
+    <img class="f tk-pen" style="--x:550;--y:83;--w:141;--h:258" src=${A("pen.webp")} alt="" />
     <${HeadTitle} lines=${["Bonus Tasks"]} at=${[35, 366, 490]} />
     <p class="t tk-label" style="--x:35;--y:490;--w:533;--fs:48">${label}</p>
     <div class="tk-dots" role="img" aria-label=${`${n} of 5 tasks done`}>
@@ -152,7 +164,7 @@ export const SafeHeader = ({ label = "Open a safe", gems = 5 }) => html`<div cla
   <${GemBar} gems=${gems} x=${375} y=${477} />
 </div>`;
 
-/** the popup (Figma's frames: Onboarding/Dim over the Home, the card, Close x under it): its top and the five tasks, which scroll under
+/** the popup (Figma's frames: Onboarding/Dim over the Home, the card, Close x under it): its top and the tasks, which scroll under
     the top when the card is shorter than they are. Close x, a tap beside the card or Escape puts it away (back: the Home) */
 export function TaskPopup({ kind, nav, header }) {
   const s = SCREENS[kind];

@@ -15,4 +15,5 @@
   --easing-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);       /* presses, digit changes */
   --easing-smooth: cubic-bezier(0.4, 0, 0.2, 1);         /* sheets, fades, layout changes */
   --easing-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);    /* a moment of success */
+  --easing-bouncy-out: cubic-bezier(0.36, 0, 0.66, -0.56); /* the same, going: --easing-bouncy backwards (swells, then goes) */
 }

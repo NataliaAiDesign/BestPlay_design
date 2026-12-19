@@ -1,4 +1,5 @@
-/* How far the player is on Tasks and the Money Safe: which of each screen's five tasks are done, in the order they were played. The two
+/* How far the player is on Tasks and the Money Safe: which of each screen's tasks are done, in the order they were played
+   (the design's five and three more; Tasks' five dots and the safe's five gems fill with any five). The two
    screens draw it (screens/tasks.js).
 
    It starts where the Home's design is: 3 of 5 tasks on Tasks, and 9 of 10 gems on the Money Safe, which starts at 5 gems and gets one

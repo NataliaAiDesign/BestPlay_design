@@ -888,7 +888,7 @@
     },
     "Tasks/Header": {
       "id": "31719:4127", "size": [956, 580],
-      "code": "TasksHeader({label, tasks}) in app/src/screens/tasks.js (tasks: Task 1-5, on = progress.dots(); Label 'All tasks done' at 5), the top of the Tasks popup; .tk-head, .tk-pic (the picture, faded into the blue as Figma's Fade), .tk-dot, .tk-tick in app/tasks.css; the picture is assets/tasks/header-tasks.webp",
+      "code": "TasksHeader({label, tasks}) in app/src/screens/tasks.js (tasks: Task 1-5, on = progress.dots(); Label 'All tasks done' at 5), the top of the Tasks popup; .tk-head, .tk-pic (the picture, faded into the blue as Figma's Fade), .tk-dot, .tk-tick in app/tasks.css; the picture is assets/tasks/header-tasks.webp, the pen cut out of it (assets/tasks/pen.webp, .tk-pen) so it writes, turning on its tip",
       "props": {"Label": "Finish all tasks", "Task 1": true, "Task 2": false, "Task 3": false, "Task 4": false, "Task 5": false},
       "layers": [
         {"k": "shape", "name": "bg_body", "fill": "var:blue/550 #1364ff", "stroke": "", "weight": 0, "radius": 0, "box": [0, 0, 956, 580]},

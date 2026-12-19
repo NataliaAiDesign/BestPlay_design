@@ -6,7 +6,8 @@ and "Money Safe · …"); the header pictures are the designer's new ones, from 
 
 | File | Figma node |
 |---|---|
-| `header-tasks.webp` | Tasks/Header's picture (`32764:11780`), the notepad with the coins and the clouds, 956 x 505, square corners; it fades into the header's blue (`.tk-pic`'s mask, the header's `Fade` in Figma) |
+| `header-tasks.webp` | Tasks/Header's picture (`32764:11780`), the notepad with the coins and the clouds, 956 x 505, square corners; it fades into the header's blue (`.tk-pic`'s mask, the header's `Fade` in Figma); the pen is cut out and its place filled in (each side of the notepad's edge from its own side: the sky and the coins, the paper), so its turn shows no hole |
+| `pen.webp` | the pen cut out of that picture, at 550, 83 (141 x 258), so it can write on its tip on its own (`.tk-pen`, tasks.css) |
 | `header-safe.webp` | Money Safe/Header's picture (`32764:11796`), the money, 956 x 540, square corners; the safe is cut out and its place filled in (the band inside its edge mirrored from what is round it, the money behind and the floor under it, so a wiggle shows no hole) |
 | `safe.webp` | the safe cut out of that picture, with its feet, at 577, 119 (235 x 255), so it can land and wiggle on its own (tasks.css) |
 | `safe-front.webp` | the gold coins in front of the safe's lower right corner, cut out of the same picture, at 785, 325 (34 x 61): drawn over the safe, so they stay in front when it moves |
